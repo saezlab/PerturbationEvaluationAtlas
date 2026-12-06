@@ -60,10 +60,10 @@ describe('protocol explorer snapshot', () => {
 
   it('shows the curated manuscript examples with their winners', () => {
     const examples: [string, string, string, Side['aggregation'], string, string][] = [
-      ['essential_perturbation_generalization', 'atlas-2941cd03a59a', 'atlas-9d5a81b78415', 'mean', 'tabicl', 'scgpt'],
-      ['genetic_context_transfer', 'atlas-3d0c98d117ec', 'atlas-943d06b9f50a', 'mean', 'linear', 'no-change'],
-      ['chemical_context_transfer', 'atlas-5891c67acb2a', 'atlas-727bef1a4b26', 'mean', 'linear', 'sams-vae-s'],
-      ['chemical_context_transfer', 'atlas-e54e61617f0d', 'atlas-e54e61617f0d', 'median', 'sams-vae-s', 'no-change'],
+      ['essential_perturbation_generalization', 'atlas-82fa0e6eeea5', 'atlas-a59ef7a63008', 'mean', 'tabicl', 'scgpt'],
+      ['genetic_context_transfer', 'atlas-c71f67d8c406', 'atlas-aba5a0c5e9da', 'mean', 'linear', 'no-change'],
+      ['chemical_context_transfer', 'atlas-a742ad649071', 'atlas-91bc534a0bfd', 'mean', 'linear', 'sams-vae-s'],
+      ['chemical_context_transfer', 'atlas-a73f96af6466', 'atlas-a73f96af6466', 'median', 'sams-vae-s', 'no-change'],
     ]
     for (const [taskId, first, second, aggregation, winnerA, winnerB] of examples) {
       const item = task(taskId)
