@@ -20,6 +20,8 @@ The perturbation discrimination score (PDS; equivalently, **transposed retrieval
 
 KiPERT masks the query target gene in two discrimination experiments but changes the rank convention. Its unseen-single evaluation uses squared Euclidean or cosine distance and gives ties half credit with denominator $N-1$. Its cell-line transfer evaluation uses L1 distance and zero-based ordinal rank with denominator $N$, where $N$ is the number of candidates [@liangKiPERTPredictsResponses2026].
 
+Dong et al. rank candidate perturbations by L1 distance between the absolute gene-wise shifts from control. Their evaluator masks a target only when its gene name exactly matches the query label. In the RPE1 benchmark, labels such as `GENE+ctrl` therefore retain the perturbed gene [@dongCausallyStructuredDifferential2026].
+
 ## Classifier discrimination score (CDS)
 
 CDS averages a classifier’s per-cell probabilities within each perturbation and ranks candidate labels by their mean probabilities. With cells held out within already observed perturbations in Tahoe-100M and the Virtual Cell Challenge, Marrakchi et al. found that grouping cells improved identification on both datasets. Population accuracy approached 100% on Tahoe-100M and remained lower on the Virtual Cell Challenge. This provides a check on how reliably the measured populations themselves can be distinguished [@marrakchiScoreDistributionsNot2026].

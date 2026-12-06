@@ -242,8 +242,8 @@ protocols:
   - sciplex3_unseen_pathway_compounds
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -266,8 +266,8 @@ protocols:
       evidence:
       - sciplex_compound_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -277,8 +277,8 @@ protocols:
       expression.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -288,8 +288,8 @@ protocols:
       evidence:
       - sciplex_compound_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - prnet_inference_code
@@ -298,7 +298,7 @@ protocols:
       (PRnetTrainer.test); analysis_sciplex.py averages these predicted cells by condition without re-applying count
       normalization or log1p.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -306,11 +306,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 in compounds
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -360,8 +359,8 @@ protocols:
   - sciplex3_unseen_pathway_compounds
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -385,8 +384,8 @@ protocols:
       evidence:
       - metric_reducers
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -398,8 +397,8 @@ protocols:
       cov_compounds evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -410,8 +409,8 @@ protocols:
       evidence:
       - metric_reducers
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_reducers
@@ -421,7 +420,7 @@ protocols:
       aggregation and DMSO-control handling remain unverified because analysis_sciplex.py imports condition_fc_groups_by_cov
       without invoking it.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -429,11 +428,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 in cov_compounds
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -462,8 +460,8 @@ protocols:
   - lincs_unseen_cell_line
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -479,8 +477,8 @@ protocols:
       evidence:
       - lincs_logfc_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -490,8 +488,8 @@ protocols:
       change fc_i = (x_i + 1) / x_i^u, and mean log(fc) per compound.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -506,8 +504,8 @@ protocols:
       evidence:
       - lincs_logfc_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - lincs_logfc_metrics
@@ -515,7 +513,7 @@ protocols:
     details: Methods define per-observation predicted fold change fc_hat_i = (x_hat_i + 1) / x_hat_i^u averaged
       per compound; PRnetTrainer.test emits sampled predictions in log-normalized expression space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 978
     target_gene_policy:
       policy: not_applicable
@@ -523,11 +521,10 @@ protocols:
       evidence: []
       details: Chemical compound evaluation with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson of log(FC) in compounds
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -564,8 +561,8 @@ protocols:
   - lincs_unseen_cell_line
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -582,8 +579,8 @@ protocols:
       evidence:
       - lincs_logfc_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -594,8 +591,8 @@ protocols:
       additionally applies normalize_total + log1p and condition_fc_groups_by_cov computes drug_mean - control_mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -613,8 +610,8 @@ protocols:
       - lincs_logfc_metrics
       - lincs_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - lincs_logfc_metrics
@@ -624,7 +621,7 @@ protocols:
       PRnetTrainer.test emits sampled log1p predictions and analysis_lincs.py / condition_fc_groups_by_cov computes
       drug_mean - control_mean using shared observed control_df.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 978
     target_gene_policy:
       policy: not_applicable
@@ -632,11 +629,10 @@ protocols:
       evidence: []
       details: Chemical compound evaluation with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson of log(FC) in cov_compounds
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -701,7 +697,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_reducers
     - sciplex_compound_eval_code
@@ -712,7 +707,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - lincs_results
     - split_settings
@@ -734,7 +728,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_reducers
     confidence: explicit
@@ -743,7 +736,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - lincs_results
     - split_settings
@@ -763,7 +755,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - lincs_logfc_metrics
     confidence: explicit
@@ -771,7 +762,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - lincs_results
     - split_settings
@@ -791,7 +781,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - lincs_logfc_metrics
     - lincs_analysis_code
@@ -800,7 +789,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - lincs_results
     - split_settings

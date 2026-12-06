@@ -359,8 +359,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -391,8 +391,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -402,8 +402,8 @@ protocols:
       averaged per perturbation, and centered by batch- and cell-line-matched control means (onboard_dataset.ipynb#L179 selects 5,000 HVGs for onboarded datasets).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -420,8 +420,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -430,7 +430,7 @@ protocols:
       rather than raw counts, with model-specific prediction heads and basal-state parameterizations before condition
       averaging and control centering.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -439,11 +439,10 @@ protocols:
       details: Pinned valence-labs/TxPert gspp/metrics.py computes Pearson correlation over all genes without removing
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -487,8 +486,8 @@ protocols:
   - nadig_jurkat_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -519,8 +518,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -530,8 +529,8 @@ protocols:
       averaged per perturbation, and centered by batch- and cell-line-matched control means (onboard_dataset.ipynb#L179 selects 5,000 HVGs for onboarded datasets).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -548,8 +547,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -558,7 +557,7 @@ protocols:
       rather than raw counts, with model-specific prediction heads and basal-state parameterizations before condition
       averaging and control centering.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -567,11 +566,10 @@ protocols:
       details: Pinned valence-labs/TxPert gspp/metrics.py computes Pearson correlation over all genes without removing
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: normalized retrieval
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-pearson
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -621,7 +619,7 @@ protocols:
   perturbation_discrimination:
     distance_metric: pearson
     candidate_pool: held_out_only
-    tie_handling: inclusive
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
   details: For each predicted perturbation delta, Section 4.2.2 (678a31d3:L225-L231) defines normalized retrieval over
     held-out observed perturbation candidates excluding self (q != p) using Pearson similarity with >= inclusive tie
@@ -635,8 +633,8 @@ protocols:
   - nadig_jurkat_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -667,8 +665,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -678,8 +676,8 @@ protocols:
       averaged per perturbation, and centered by batch- and cell-line-matched control means (onboard_dataset.ipynb#L179 selects 5,000 HVGs for onboarded datasets).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -696,8 +694,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -706,7 +704,7 @@ protocols:
       rather than raw counts, with model-specific prediction heads and basal-state parameterizations before condition
       averaging and control centering.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -715,11 +713,10 @@ protocols:
       details: Pinned valence-labs/TxPert gspp/metrics.py computes Pearson correlation over all genes without removing
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: fast retrieval
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-pearson
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -768,7 +765,7 @@ protocols:
   perturbation_discrimination:
     distance_metric: pearson
     candidate_pool: subsampled
-    tie_handling: inclusive
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
   details: Same predicted-query Pearson rank as normalized retrieval, but Section 4.2.2 (678a31d3:L225-L231) defines
     fast retrieval over a seeded random candidate set of 100 observed perturbations (plus the matching query perturbation
@@ -780,8 +777,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -812,8 +809,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -823,8 +820,8 @@ protocols:
       averaged per perturbation, and centered by batch- and cell-line-matched control means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -841,8 +838,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -851,7 +848,7 @@ protocols:
       rather than raw counts, with model-specific prediction heads and basal-state parameterizations before condition
       averaging and control centering.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Pharos knowledge rank level 0 assayed gene subset (adata.uns['pharos'] == 0 in gspp/metrics.py#L343-L358, Fig. 5A)
     target_gene_policy:
       policy: ordinary
@@ -861,11 +858,10 @@ protocols:
       - txpert_pearson_delta_code
       details: PharosBreakdown masks expressed genes where adata.uns['pharos'] == 0 and delegates directly to pearson_delta without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta (Pharos knowledge level 0)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -900,8 +896,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -932,8 +928,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -943,8 +939,8 @@ protocols:
       averaged per perturbation, and centered by batch- and cell-line-matched control means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -961,8 +957,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -971,7 +967,7 @@ protocols:
       rather than raw counts, with model-specific prediction heads and basal-state parameterizations before condition
       averaging and control centering.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Pharos knowledge rank level 1 assayed gene subset (adata.uns['pharos'] == 1 in gspp/metrics.py#L343-L358, Fig. 5A)
     target_gene_policy:
       policy: ordinary
@@ -981,11 +977,10 @@ protocols:
       - txpert_pearson_delta_code
       details: PharosBreakdown masks expressed genes where adata.uns['pharos'] == 1 and delegates directly to pearson_delta without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta (Pharos knowledge level 1)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1020,8 +1015,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1052,8 +1047,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1063,8 +1058,8 @@ protocols:
       averaged per perturbation, and centered by batch- and cell-line-matched control means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1081,8 +1076,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1091,7 +1086,7 @@ protocols:
       rather than raw counts, with model-specific prediction heads and basal-state parameterizations before condition
       averaging and control centering.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Pharos knowledge rank level 2 assayed gene subset (adata.uns['pharos'] == 2 in gspp/metrics.py#L343-L358, Fig. 5A)
     target_gene_policy:
       policy: ordinary
@@ -1101,11 +1096,10 @@ protocols:
       - txpert_pearson_delta_code
       details: PharosBreakdown masks expressed genes where adata.uns['pharos'] == 2 and delegates directly to pearson_delta without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta (Pharos knowledge level 2)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1140,8 +1134,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1172,8 +1166,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1183,8 +1177,8 @@ protocols:
       averaged per perturbation, and centered by batch- and cell-line-matched control means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1201,8 +1195,8 @@ protocols:
       - metric_definitions
       - txpert_eval_loop_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1211,7 +1205,7 @@ protocols:
       rather than raw counts, with model-specific prediction heads and basal-state parameterizations before condition
       averaging and control centering.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Pharos knowledge rank level 3 assayed gene subset (adata.uns['pharos'] == 3 in gspp/metrics.py#L343-L358, Fig. 5A)
     target_gene_policy:
       policy: ordinary
@@ -1221,11 +1215,10 @@ protocols:
       - txpert_pearson_delta_code
       details: PharosBreakdown masks expressed genes where adata.uns['pharos'] == 3 and delegates directly to pearson_delta without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta (Pharos knowledge level 3)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1265,7 +1258,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - txpert_eval_loop_code
@@ -1283,7 +1275,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - txpert_eval_loop_code
@@ -1302,7 +1293,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - txpert_eval_loop_code
@@ -1321,7 +1311,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - txpert_eval_loop_code
@@ -1339,7 +1328,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - txpert_eval_loop_code
@@ -1357,7 +1345,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - txpert_eval_loop_code
@@ -1375,7 +1362,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - txpert_eval_loop_code

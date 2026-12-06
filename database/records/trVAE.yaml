@@ -355,8 +355,8 @@ protocols:
   - kang_nk_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -378,8 +378,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_design
@@ -389,8 +389,8 @@ protocols:
       Kang) followed by condition-level mean expression across cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -398,15 +398,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression with ReLU decoder output and predicts directly on the log_expression
       scale (scripts/train_trVAE.py#L38-L95); mean expression is computed directly on predicted log1p profiles.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: dataset-specific 1000 or 2000
     target_gene_policy:
       policy: not_applicable
@@ -414,11 +414,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 all genes (mean)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -441,8 +440,8 @@ protocols:
   - kang_nk_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -463,8 +462,8 @@ protocols:
       estimator: other
       details: numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_design
@@ -474,23 +473,23 @@ protocols:
       Kang) followed by per-gene population variance (ddof=0).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
       estimator: other
       details: numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression with ReLU decoder output and predicts directly on the log_expression
       scale (scripts/train_trVAE.py#L38-L95); gene variance is computed directly on predicted log1p profiles.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: dataset-specific 1000 or 2000
     target_gene_policy:
       policy: not_applicable
@@ -498,11 +497,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 all genes (variance)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -525,8 +523,8 @@ protocols:
   - kang_nk_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -548,8 +546,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_design
@@ -559,8 +557,8 @@ protocols:
       Kang) followed by condition-level mean expression across cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -568,15 +566,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression with ReLU decoder output and predicts directly on the log_expression
       scale (scripts/train_trVAE.py#L38-L95); mean expression is computed directly on predicted log1p profiles.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy rank_genes_groups lists, 50 genes for each response direction
     k: 100
@@ -601,11 +599,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 top 100 DEGs (mean)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -631,8 +628,8 @@ protocols:
   - kang_nk_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -653,8 +650,8 @@ protocols:
       estimator: other
       details: numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_design
@@ -664,23 +661,23 @@ protocols:
       Kang) followed by per-gene population variance (ddof=0).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
       estimator: other
       details: numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression with ReLU decoder output and predicts directly on the log_expression
       scale (scripts/train_trVAE.py#L38-L95); gene variance is computed directly on predicted log1p profiles.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy rank_genes_groups lists, 50 genes for each response direction
     k: 100
@@ -705,11 +702,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 top 100 DEGs (variance)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -734,8 +730,8 @@ protocols:
   - haber_tuft_hpoly_day10
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -755,8 +751,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_design
@@ -765,8 +761,8 @@ protocols:
       followed by condition-level mean expression.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -774,15 +770,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression and predicts directly on log_expression scale (scripts/train_trVAE.py#L38-L95);
       count-generating baseline scVI applies normalize_per_cell and log1p inside scVI.predict before evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 1000
     target_gene_policy:
       policy: not_applicable
@@ -790,11 +786,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean R2 for mean expression across models
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -813,8 +808,8 @@ protocols:
   - haber_tuft_hpoly_day10
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -833,8 +828,8 @@ protocols:
       estimator: other
       details: numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_design
@@ -843,23 +838,23 @@ protocols:
       followed by per-gene population variance (ddof=0).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
       estimator: other
       details: numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression and predicts directly on log_expression scale (scripts/train_trVAE.py#L38-L95);
       count-generating baseline scVI applies normalize_per_cell and log1p inside scVI.predict before evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 1000
     target_gene_policy:
       policy: not_applicable
@@ -867,11 +862,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean R2 for expression variance across models
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -891,8 +885,8 @@ protocols:
   - kang_nk_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -912,8 +906,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_design
@@ -922,8 +916,8 @@ protocols:
       followed by condition-level mean expression.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -931,15 +925,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression and predicts directly on log_expression scale (scripts/train_trVAE.py#L38-L95);
       count-generating baseline scVI applies normalize_per_cell and log1p inside scVI.predict before evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy Wilcoxon ranking of stimulated versus control NK cells
     k: 1000
@@ -963,11 +957,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean R2 for mean expression across models
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -997,8 +990,8 @@ protocols:
   - kang_nk_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1017,8 +1010,8 @@ protocols:
       estimator: other
       details: numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_design
@@ -1027,23 +1020,23 @@ protocols:
       followed by per-gene population variance (ddof=0).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
       estimator: other
       details: numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression and predicts directly on log_expression scale (scripts/train_trVAE.py#L38-L95);
       count-generating baseline scVI applies normalize_per_cell and log1p inside scVI.predict before evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy Wilcoxon ranking of stimulated versus control NK cells
     k: 1000
@@ -1067,11 +1060,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean R2 for expression variance across models
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1101,8 +1093,8 @@ protocols:
   - haber_all_cell_types_multi_infection
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1122,8 +1114,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_design
@@ -1132,8 +1124,8 @@ protocols:
       followed by condition-level mean expression.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1141,14 +1133,14 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression and predicts directly on the log_expression scale (scripts/train_trVAE.py#L38-L95).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 1000
     target_gene_policy:
       policy: not_applicable
@@ -1156,11 +1148,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 for mean gene expression across eight cell types and three conditions (Fig. 5f)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1181,8 +1172,8 @@ protocols:
   - haber_all_cell_types_multi_infection
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1201,8 +1192,8 @@ protocols:
       estimator: other
       details: numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_design
@@ -1211,22 +1202,22 @@ protocols:
       followed by per-gene population variance (ddof=0).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
       estimator: other
       details: numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression and predicts directly on the log_expression scale (scripts/train_trVAE.py#L38-L95).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 1000
     target_gene_policy:
       policy: not_applicable
@@ -1234,11 +1225,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 for gene expression variance across eight cell types and three conditions (Fig. 5f)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1259,8 +1249,8 @@ protocols:
   - kang_all_cell_types_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1280,8 +1270,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_design
@@ -1290,8 +1280,8 @@ protocols:
       establish preprocessing, while scoring-time feature subsetting remains unverified without the Fig. 6f script.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1299,15 +1289,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression and predicts directly on the log_expression scale (scripts/train_trVAE.py#L38-L95),
       while scoring-time feature subsetting remains unverified without the Fig. 6f script.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1315,11 +1305,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 for mean gene expression across eight PBMC cell types (Fig. 6f)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1341,8 +1330,8 @@ protocols:
   - kang_all_cell_types_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1362,8 +1351,8 @@ protocols:
       details: Variance estimator unverified without the Fig. 6f script (omitted from trvae_reproducibility@2a594b6c);
         shared Haber/reptrvae.plotting convention uses numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_design
@@ -1373,8 +1362,8 @@ protocols:
       the Fig. 6f script.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -1382,15 +1371,15 @@ protocols:
       details: Variance estimator unverified without the Fig. 6f script (omitted from trvae_reproducibility@2a594b6c);
         shared Haber/reptrvae.plotting convention uses numpy.var(..., axis=0) with ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - train_trvae_output_scale_code
     details: trVAE trains on normalized log1p expression and predicts directly on the log_expression scale (scripts/train_trVAE.py#L38-L95),
       while scoring-time feature subsetting and variance estimator remain unverified without the Fig. 6f script.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1398,11 +1387,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 for gene expression variance across eight PBMC cell types (Fig. 6f)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1424,8 +1412,8 @@ protocols:
   - kang_all_cell_types_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1447,8 +1435,8 @@ protocols:
       evidence:
       - specificity_boxplot_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - kang_preprocessing_code
@@ -1458,8 +1446,8 @@ protocols:
       - Kang.ipynb#L515-L527.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1469,8 +1457,8 @@ protocols:
       evidence:
       - specificity_boxplot_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - train_trvae_output_scale_code
@@ -1479,9 +1467,9 @@ protocols:
       BoxPlots_StackedViolins - Kang.ipynb#L515-L527 averages predicted stimulated cells per held-out PBMC cell
       type (count-generating baseline scVI is evaluated on the same normalized log1p scale).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     k: 50
@@ -1510,11 +1498,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: AE:max(x, 1) (|x - xhat| / max(x, 1)) across 50-gene cell-type-specificity DEG bins (Fig. 7b-c)
-  metric_canonical: normalized_mae
-  ranking_equivalence_family: normalized-absolute-error
+  metric_canonical: clipped_mean_relative_absolute_error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1531,7 +1518,7 @@ protocols:
   - kang_preprocessing_code
   - train_trvae_output_scale_code
   confidence: code_backed
-  details: Per-gene normalized MAE |real_stim_avg - pred_stim_avg| / max(real_stim_avg, 1.0) (y_measure='AE:max(x,
+  details: Clipped mean relative absolute error |real_stim_avg - pred_stim_avg| / max(real_stim_avg, 1.0) (y_measure='AE:max(x,
     1)', scale='normal') evaluated within each of five 50-gene cell-type-specificity DEG bins across all 8 PBMC
     cell types (50 genes x 8 cell types = 400 gene-by-cell-type points per bin in Fig. 7b-c boxplots). Note minor
     internal paper caption typo at L199 ('top 500 DEGs') whereas Results L186 ('top 250'), plotted Fig. 7b-c (Bin-0..Bin-4),
@@ -1546,7 +1533,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - comparison_reporting
     - haber_comparison_bootstrap_code
@@ -1566,7 +1552,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - comparison_reporting
     - haber_comparison_bootstrap_code
@@ -1586,7 +1571,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - comparison_reporting
     - kang_comparison_bootstrap_code
@@ -1606,7 +1590,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - comparison_reporting
     - kang_comparison_bootstrap_code
@@ -1626,7 +1609,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - multi_condition_paper
     - haber_multi_celltype_code
@@ -1646,7 +1628,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - multi_condition_paper
     - haber_multi_celltype_code
@@ -1693,7 +1674,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - specificity_error_paper
     - specificity_boxplot_code

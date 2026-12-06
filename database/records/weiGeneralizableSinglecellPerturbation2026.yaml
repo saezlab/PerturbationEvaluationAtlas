@@ -122,13 +122,13 @@ protocols:
   - sciplex3_unseen_a549_context
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - datasets_preprocessing
@@ -136,20 +136,20 @@ protocols:
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat-v3 HVGs selected on training cells before splitting evaluation features
     k: 2000
     target_gene_policy:
@@ -158,11 +158,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -181,33 +180,33 @@ protocols:
   - sciplex3_unseen_a549_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat-v3 HVGs selected on training cells before splitting evaluation features
     k: 2000
     target_gene_policy:
@@ -216,7 +215,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: explicit
@@ -228,7 +227,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD2
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -249,33 +247,33 @@ protocols:
   - sciplex3_unseen_a549_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat-v3 HVGs selected on training cells before splitting evaluation features
     k: 2000
     target_gene_policy:
@@ -284,7 +282,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: explicit
@@ -296,7 +294,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -315,33 +312,33 @@ protocols:
   - sciplex3_unseen_a549_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat-v3 HVGs selected on training cells before splitting evaluation features
     k: 2000
     target_gene_policy:
@@ -350,7 +347,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: explicit
@@ -362,7 +359,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sinkhorn divergence
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -382,33 +378,33 @@ protocols:
   - combo_sciplex_unseen_drug_combinations
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat-v3 HVGs selected on training cells before splitting evaluation features
     k: 2000
     target_gene_policy:
@@ -417,11 +413,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: other
   reference_population: none
   code_review:
@@ -441,33 +436,33 @@ protocols:
   - combo_sciplex_unseen_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat-v3 HVGs selected on training cells before splitting evaluation features
     k: 2000
     target_gene_policy:
@@ -476,7 +471,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: explicit
@@ -488,7 +483,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD2
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: other
   reference_population: none
   code_review:
@@ -509,33 +503,33 @@ protocols:
   - combo_sciplex_unseen_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat-v3 HVGs selected on training cells before splitting evaluation features
     k: 2000
     target_gene_policy:
@@ -544,7 +538,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: explicit
@@ -556,7 +550,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: other
   reference_population: none
   code_review:
@@ -576,33 +569,33 @@ protocols:
   - combo_sciplex_unseen_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat-v3 HVGs selected on training cells before splitting evaluation features
     k: 2000
     target_gene_policy:
@@ -611,7 +604,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: explicit
@@ -623,7 +616,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sinkhorn divergence
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: other
   reference_population: none
   code_review:
@@ -644,33 +636,33 @@ protocols:
   - lincs_unseen_drug_dose_direction
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: training-cell-only Seurat-v3 selection of 2,000 HVGs followed by count normalization, log transformation,
       and 200-PC model space; evaluation is back-transformed to the 2,000-gene space
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute matched Level-5 moderated z-scores within each cell-line-compound-dose setting
     k: 98
@@ -693,11 +685,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: directional concordance
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -746,7 +737,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - reduction_pipeline
@@ -755,7 +745,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -773,7 +762,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - reduction_pipeline
@@ -782,7 +770,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -800,7 +787,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - reduction_pipeline
@@ -809,7 +795,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -827,7 +812,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - reduction_pipeline
@@ -836,7 +820,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -854,7 +837,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - reduction_pipeline
@@ -874,7 +856,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - reduction_pipeline
@@ -894,7 +875,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - reduction_pipeline
@@ -914,7 +894,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - reduction_pipeline

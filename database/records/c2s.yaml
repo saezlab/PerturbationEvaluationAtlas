@@ -126,18 +126,18 @@ protocols:
   - type_exposure
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: scGPT
       fit_scope: pretrained
     output:
-      population: SC
-      space: FM
+      population: single_cell
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - dataset
@@ -146,18 +146,18 @@ protocols:
     details: scGPT embeddings of measured or generated transcriptomes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: scGPT
       fit_scope: pretrained
     output:
-      population: SC
-      space: FM
+      population: single_cell
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - dataset
@@ -165,7 +165,7 @@ protocols:
     - scgpt_metrics
     details: scGPT embeddings of measured or generated transcriptomes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Coordinates of the scGPT representation derived from 5,000 variable input genes.
     target_gene_policy:
       policy: not_applicable
@@ -175,11 +175,10 @@ protocols:
       - scores
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: Maximum mean discrepancy
   metric_canonical: mmd
-  ranking_equivalence_family: mmd
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -210,18 +209,18 @@ protocols:
   - type_exposure
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: scGPT
       fit_scope: pretrained
     output:
-      population: SC
-      space: FM
+      population: single_cell
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - dataset
@@ -230,18 +229,18 @@ protocols:
     details: scGPT embeddings of measured or generated transcriptomes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: scGPT
       fit_scope: pretrained
     output:
-      population: SC
-      space: FM
+      population: single_cell
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - dataset
@@ -249,7 +248,7 @@ protocols:
     - scgpt_metrics
     details: scGPT embeddings of measured or generated transcriptomes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Coordinates of the scGPT representation derived from 5,000 variable input genes.
     target_gene_policy:
       policy: not_applicable
@@ -259,11 +258,10 @@ protocols:
       - scores
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: Wasserstein distance
   metric_canonical: wasserstein
-  ranking_equivalence_family: wasserstein
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -294,18 +292,18 @@ protocols:
   - type_exposure
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: scGPT
       fit_scope: pretrained
     output:
-      population: SC
-      space: FM
+      population: single_cell
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - dataset
@@ -315,18 +313,18 @@ protocols:
     details: scGPT embeddings of measured or generated transcriptomes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: scGPT
       fit_scope: pretrained
     output:
-      population: SC
-      space: FM
+      population: single_cell
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - dataset
@@ -335,7 +333,7 @@ protocols:
     - scgpt_metrics
     details: scGPT embeddings of measured or generated transcriptomes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Coordinates of the scGPT representation derived from 5,000 variable input genes.
     target_gene_policy:
       policy: not_applicable
@@ -346,11 +344,10 @@ protocols:
       - scfid
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: scFID
   metric_canonical: frechet_distance
-  ranking_equivalence_family: frechet-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -390,7 +387,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - scores
     confidence: explicit

@@ -342,8 +342,8 @@ protocols:
   - mcfarland_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -364,8 +364,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -373,8 +373,8 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -382,8 +382,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -392,7 +392,7 @@ protocols:
     details: Predictions are generated directly on the normalized log-expression scale (2,000 HVGs for SciPlex3
       and McFarland, 1,000 HVGs for ComboSciPlex).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 highly variable genes for both SciPlex3 and McFarland.
     target_gene_policy:
@@ -401,7 +401,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 20000
@@ -416,7 +416,6 @@ protocols:
   metric_family: centroid
   metric_reported: R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -445,8 +444,8 @@ protocols:
   - mcfarland_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -467,8 +466,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -476,8 +475,8 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -485,8 +484,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -495,7 +494,7 @@ protocols:
     details: Predictions are generated directly on the normalized log-expression scale (2,000 HVGs for SciPlex3
       and McFarland, 1,000 HVGs for ComboSciPlex).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: top 50 observed differentially expressed genes per condition; exact historical ranking statistic
       is not exposed in the primary article or pinned code
@@ -518,15 +517,14 @@ protocols:
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (DEGs)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -551,8 +549,8 @@ protocols:
   - mcfarland_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -569,8 +567,8 @@ protocols:
       evidence:
       - datasets_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -578,13 +576,13 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -593,7 +591,7 @@ protocols:
     details: Predictions are generated directly on the normalized log-expression scale (2,000 HVGs for SciPlex3
       and McFarland, 1,000 HVGs for ComboSciPlex).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: training-data highly variable genes
     target_gene_policy:
       policy: not_applicable
@@ -602,7 +600,7 @@ protocols:
       details: No evaluated context in this protocol has a gene perturbation target.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 20000
@@ -618,7 +616,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -643,8 +640,8 @@ protocols:
   - mcfarland_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -661,8 +658,8 @@ protocols:
       evidence:
       - datasets_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -670,13 +667,13 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -685,7 +682,7 @@ protocols:
     details: Predictions are generated directly on the normalized log-expression scale (2,000 HVGs for SciPlex3
       and McFarland, 1,000 HVGs for ComboSciPlex).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: top 50 observed differentially expressed genes per condition; exact historical ranking statistic
       is not exposed in the primary article or pinned code
@@ -708,11 +705,11 @@ protocols:
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 20000
@@ -728,7 +725,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance (DEGs)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -753,8 +749,8 @@ protocols:
   - mcfarland_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -771,8 +767,8 @@ protocols:
       evidence:
       - datasets_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -780,13 +776,13 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -795,7 +791,7 @@ protocols:
     details: Predictions are generated directly on the normalized log-expression scale (2,000 HVGs for SciPlex3
       and McFarland, 1,000 HVGs for ComboSciPlex).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: training-data highly variable genes
     target_gene_policy:
       policy: not_applicable
@@ -804,7 +800,7 @@ protocols:
       details: No evaluated context in this protocol has a gene perturbation target.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 20000
@@ -820,7 +816,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -845,8 +840,8 @@ protocols:
   - mcfarland_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -863,8 +858,8 @@ protocols:
       evidence:
       - datasets_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -872,13 +867,13 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -887,7 +882,7 @@ protocols:
     details: Predictions are generated directly on the normalized log-expression scale (2,000 HVGs for SciPlex3
       and McFarland, 1,000 HVGs for ComboSciPlex).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: top 50 observed differentially expressed genes per condition; exact historical ranking statistic
       is not exposed in the primary article or pinned code
@@ -910,11 +905,11 @@ protocols:
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 20000
@@ -930,7 +925,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD (DEGs)
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -952,8 +946,8 @@ protocols:
   - sciplexcombo_unseen_drug_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -972,8 +966,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -981,15 +975,15 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1000,7 +994,7 @@ protocols:
       and McFarland, 1,000 HVGs for ComboSciPlex); non-negative clipping np.maximum(X, 0) and minimum expressed-cell
       gene filtering are applied prior to downstream DEG/GSEA evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: separately ranked observed and predicted Cell-Eval DEG lists; exact historical Cell-Eval revision
       is not pinned
@@ -1024,11 +1018,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1082,8 +1075,8 @@ protocols:
   - sciplexcombo_unseen_drug_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1102,8 +1095,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -1111,15 +1104,15 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1130,7 +1123,7 @@ protocols:
       and McFarland, 1,000 HVGs for ComboSciPlex); non-negative clipping np.maximum(X, 0) and minimum expressed-cell
       gene filtering are applied prior to downstream DEG/GSEA evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: separately ranked observed and predicted Cell-Eval DEG lists; exact historical Cell-Eval revision
       is not pinned
@@ -1154,11 +1147,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1212,8 +1204,8 @@ protocols:
   - sciplexcombo_unseen_drug_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1232,8 +1224,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -1241,15 +1233,15 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1260,7 +1252,7 @@ protocols:
       and McFarland, 1,000 HVGs for ComboSciPlex); non-negative clipping np.maximum(X, 0) and minimum expressed-cell
       gene filtering are applied prior to downstream DEG/GSEA evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: separately ranked observed and predicted Cell-Eval DEG lists; exact historical Cell-Eval revision
       is not pinned
@@ -1284,11 +1276,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@200
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1342,8 +1333,8 @@ protocols:
   - sciplexcombo_unseen_drug_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1362,8 +1353,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -1371,15 +1362,15 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1390,7 +1381,7 @@ protocols:
       and McFarland, 1,000 HVGs for ComboSciPlex); non-negative clipping np.maximum(X, 0) and minimum expressed-cell
       gene filtering are applied prior to downstream DEG/GSEA evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Cell-Eval significance-filtered observed and predicted DEG results; exact historical revision is
       not pinned
@@ -1411,11 +1402,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE direction match
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1463,8 +1453,8 @@ protocols:
   - sciplex3_unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1488,15 +1478,15 @@ protocols:
       reference_population: control
       details: matched DMSO controls
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark 2020
       fit_scope: not_applicable
       details: GSEApy prerank with 1,000 permutations, gene-set size 5-500, and condition-mean treatment-minus-control
         gene ranks.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -1504,8 +1494,8 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1516,15 +1506,15 @@ protocols:
       reference_population: control
       details: matched DMSO controls
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark 2020
       fit_scope: not_applicable
       details: GSEApy prerank with 1,000 permutations, gene-set size 5-500, and condition-mean treatment-minus-control
         gene ranks.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1535,7 +1525,7 @@ protocols:
       and McFarland, 1,000 HVGs for ComboSciPlex); non-negative clipping np.maximum(X, 0) and minimum expressed-cell
       gene filtering are applied prior to downstream DEG/GSEA evaluation.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: pre-ranked GSEA normalized enrichment scores for MSigDB Hallmark 2020 pathways
     target_gene_policy:
       policy: not_applicable
@@ -1543,11 +1533,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: NES Spearman rho
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1584,8 +1573,8 @@ protocols:
   - sciplex3_unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1609,15 +1598,15 @@ protocols:
       reference_population: control
       details: matched DMSO controls
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark 2020
       fit_scope: not_applicable
       details: GSEApy prerank with 1,000 permutations, gene-set size 5-500, and condition-mean treatment-minus-control
         gene ranks.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -1625,8 +1614,8 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1637,15 +1626,15 @@ protocols:
       reference_population: control
       details: matched DMSO controls
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark 2020
       fit_scope: not_applicable
       details: GSEApy prerank with 1,000 permutations, gene-set size 5-500, and condition-mean treatment-minus-control
         gene ranks.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1656,7 +1645,7 @@ protocols:
       and McFarland, 1,000 HVGs for ComboSciPlex); non-negative clipping np.maximum(X, 0) and minimum expressed-cell
       gene filtering are applied prior to downstream DEG/GSEA evaluation.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: pre-ranked GSEA normalized enrichment scores for MSigDB Hallmark 2020 pathways
     target_gene_policy:
       policy: not_applicable
@@ -1664,11 +1653,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: pathway direction accuracy
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1705,8 +1693,8 @@ protocols:
   - sciplex3_unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1730,15 +1718,15 @@ protocols:
       reference_population: control
       details: matched DMSO controls
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark 2020
       fit_scope: not_applicable
       details: GSEApy prerank with 1,000 permutations, gene-set size 5-500, and condition-mean treatment-minus-control
         gene ranks.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -1746,8 +1734,8 @@ protocols:
       for ComboSciPlex
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1758,15 +1746,15 @@ protocols:
       reference_population: control
       details: matched DMSO controls
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark 2020
       fit_scope: not_applicable
       details: GSEApy prerank with 1,000 permutations, gene-set size 5-500, and condition-mean treatment-minus-control
         gene ranks.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1777,7 +1765,7 @@ protocols:
       and McFarland, 1,000 HVGs for ComboSciPlex); non-negative clipping np.maximum(X, 0) and minimum expressed-cell
       gene filtering are applied prior to downstream DEG/GSEA evaluation.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: pre-ranked GSEA normalized enrichment scores for MSigDB Hallmark 2020 pathways
     k: 10
     target_gene_policy:
@@ -1786,11 +1774,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: top-10 pathway overlap
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1832,7 +1819,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - core_aggregation_code
@@ -1840,7 +1826,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - datasets_preprocessing
     - reported_tables
@@ -1860,7 +1845,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - core_aggregation_code
@@ -1868,7 +1852,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - datasets_preprocessing
     - reported_tables
@@ -1888,7 +1871,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - core_aggregation_code
@@ -1896,7 +1878,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - datasets_preprocessing
     - reported_tables
@@ -1916,7 +1897,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - core_aggregation_code
@@ -1924,7 +1904,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - datasets_preprocessing
     - reported_tables
@@ -1944,7 +1923,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - core_aggregation_code
@@ -1952,7 +1930,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - datasets_preprocessing
     - reported_tables
@@ -1972,7 +1949,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - core_aggregation_code
@@ -1980,7 +1956,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - datasets_preprocessing
     - reported_tables
@@ -2000,7 +1975,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - cell_eval_invocation
@@ -2019,7 +1993,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - cell_eval_invocation
@@ -2038,7 +2011,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - cell_eval_invocation
@@ -2057,7 +2029,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - cell_eval_invocation
@@ -2076,7 +2047,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - pathway_code
@@ -2095,7 +2065,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - pathway_code
@@ -2114,7 +2083,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_tables
     - pathway_code

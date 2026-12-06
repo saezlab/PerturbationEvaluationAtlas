@@ -272,8 +272,8 @@ protocols:
   - rpe1_heldout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -281,8 +281,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - averages
@@ -291,20 +291,20 @@ protocols:
     details: Average cells within the intervention and line on the supplied batch-standardized expression scale.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - averages
     - predict_score
     details: LPM directly predicts a population-level scalar for each requested transcript.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -313,11 +313,10 @@ protocols:
       - score_rmse
       details: The evaluator consumes all provided test rows. It has no gene-specific target mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -343,8 +342,8 @@ protocols:
   - rpe1_heldout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -352,8 +351,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - averages
@@ -362,20 +361,20 @@ protocols:
     details: Average cells within the intervention and line on the supplied batch-standardized expression scale.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - averages
     - predict_score
     details: LPM directly predicts a population-level scalar for each requested transcript.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -384,11 +383,10 @@ protocols:
       - score_r2
       details: The evaluator consumes all provided test rows. It has no gene-specific target mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R²
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -414,8 +412,8 @@ protocols:
   - rpe1_heldout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -423,8 +421,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - averages
@@ -433,20 +431,20 @@ protocols:
     details: Average cells within the intervention and line on the supplied batch-standardized expression scale.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - averages
     - predict_score
     details: LPM directly predicts a population-level scalar for each requested transcript.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -455,11 +453,10 @@ protocols:
       - score_pearson
       details: The evaluator consumes all provided test rows. It has no gene-specific target mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -486,8 +483,8 @@ protocols:
   - rpe1_heldout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -495,8 +492,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - averages
@@ -505,20 +502,20 @@ protocols:
     details: Average cells within the intervention and line on the supplied batch-standardized expression scale.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - averages
     - predict_score
     details: LPM directly predicts a population-level scalar for each requested transcript.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -527,11 +524,10 @@ protocols:
       - score_mae
       details: The evaluator consumes all provided test rows. It has no gene-specific target mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -558,8 +554,8 @@ protocols:
   - norman_log
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -569,8 +565,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -579,15 +575,15 @@ protocols:
     details: Measured condition mean on the log-expression scale, relative to control.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -596,7 +592,7 @@ protocols:
     details: Direct predicted population response expressed as a change from control. The control construction is
       unreported.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: unspecified
@@ -610,11 +606,10 @@ protocols:
         before scoring.
     details: All genes after preprocessing; the Methods describe a 5,000-HVG filter for this benchmark.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PearsonDelta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: unresolved
   cross_perturbation_group: null
   reference_population: control
@@ -655,8 +650,8 @@ protocols:
   - norman_log
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -666,8 +661,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -676,15 +671,15 @@ protocols:
     details: Measured condition mean on the log-expression scale, relative to control.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -693,7 +688,7 @@ protocols:
     details: Direct predicted population response expressed as a change from control. The control construction is
       unreported.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 20
     target_gene_policy:
       policy: unspecified
@@ -706,7 +701,7 @@ protocols:
       unresolved_reason: The published panel and score workbook do not specify whether the perturbed gene was removed
         before scoring.
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: unknown
     details: The 20 top differentially expressed transcripts are selected from the processed panel. The exact ranking
@@ -725,11 +720,10 @@ protocols:
       details: The paper reports an evaluation panel of top DE transcripts and cites the GEARS/scGPT preprocessing.
         It does not specify the DE ranking procedure used for Figure 2c.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PearsonDeltaTop20DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: unresolved
   cross_perturbation_group: null
   reference_population: control

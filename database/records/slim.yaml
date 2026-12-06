@@ -201,8 +201,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -216,8 +216,8 @@ protocols:
       evidence:
       - code_perturbation_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -226,8 +226,8 @@ protocols:
       MMD compare uncentered post-perturbation expression
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -242,8 +242,8 @@ protocols:
       - code_perturbation_metrics
       - code_run_eval_genes_and_agg
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -252,7 +252,7 @@ protocols:
     details: benchmark-provided processed expression; Pearson Delta subtracts matched control means, while MAE and
       MMD compare uncentered post-perturbation expression
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -262,11 +262,10 @@ protocols:
       details: '`scripts/eval/run_eval.py` aligns on all shared genes (`bg_vars`) and `compute_perturbation_metrics`
         scores every gene uniformly without excluding or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -305,13 +304,13 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -319,20 +318,20 @@ protocols:
       MMD compare uncentered post-perturbation expression
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: benchmark-provided processed expression; Pearson Delta subtracts matched control means, while MAE and
       MMD compare uncentered post-perturbation expression
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -342,7 +341,7 @@ protocols:
       details: '`scripts/eval/run_eval.py` aligns on all shared genes (`bg_vars`) and `compute_perturbation_metrics`
         scores every gene uniformly without excluding or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -356,7 +355,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -388,8 +386,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -398,8 +396,8 @@ protocols:
       evidence:
       - code_perturbation_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -408,8 +406,8 @@ protocols:
       MMD compare uncentered post-perturbation expression
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -418,8 +416,8 @@ protocols:
       evidence:
       - code_perturbation_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -427,7 +425,7 @@ protocols:
     details: benchmark-provided processed expression; Pearson Delta subtracts matched control means, while MAE and
       MMD compare uncentered post-perturbation expression
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -437,11 +435,10 @@ protocols:
       details: '`scripts/eval/run_eval.py` aligns on all shared genes (`bg_vars`) and `compute_perturbation_metrics`
         scores every gene uniformly without excluding or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -468,7 +465,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_run_eval_genes_and_agg
@@ -487,7 +483,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_run_eval_genes_and_agg
@@ -506,7 +501,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_run_eval_genes_and_agg

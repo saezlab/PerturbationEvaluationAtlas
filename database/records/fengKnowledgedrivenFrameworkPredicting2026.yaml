@@ -344,8 +344,8 @@ protocols:
   - combo_sciplex_two_drug_responses__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -376,8 +376,8 @@ protocols:
       - pearson_pds_code
       - tahoe_metric_construction_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_overview
@@ -389,8 +389,8 @@ protocols:
       across cells, and subtraction of matched vehicle-control pseudobulk.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -407,8 +407,8 @@ protocols:
       - pearson_pds_code
       - tahoe_metric_construction_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_overview
@@ -419,7 +419,7 @@ protocols:
       averaged per condition (whereas the paper states full-library log1p(CP10k)); comparator baselines vary in
       model-internal output transformations prior to shared HVG evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: dataset-level Seurat-v3 variance on raw counts
     k: 2000
     target_gene_policy:
@@ -428,11 +428,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -498,8 +497,8 @@ protocols:
   - combo_sciplex_two_drug_responses__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -530,8 +529,8 @@ protocols:
       - pearson_pds_code
       - tahoe_metric_construction_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_overview
@@ -543,8 +542,8 @@ protocols:
       across cells, and subtraction of matched vehicle-control pseudobulk.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -561,8 +560,8 @@ protocols:
       - pearson_pds_code
       - tahoe_metric_construction_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_overview
@@ -573,12 +572,12 @@ protocols:
       averaged per condition (whereas the paper states full-library log1p(CP10k)); comparator baselines vary in
       model-internal output transformations prior to shared HVG evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed Wilcoxon FDR<0.05 genes ranked by absolute observed log fold change within the 2,000-HVG
       universe
     k: 50
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     de_definition:
@@ -604,11 +603,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -682,8 +680,8 @@ protocols:
   - combo_sciplex_two_drug_responses__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -721,8 +719,8 @@ protocols:
       - multicell_reporting_code
       - combosciplex_eval_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_overview
@@ -735,8 +733,8 @@ protocols:
       datasets.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -760,8 +758,8 @@ protocols:
       - multicell_reporting_code
       - combosciplex_eval_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_overview
@@ -774,7 +772,7 @@ protocols:
       log1p(CP10k)); comparator baselines vary in model-internal output parameterization before evaluation on the
       shared HVG scale.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: dataset-level Seurat-v3 variance on raw counts
     k: 2000
     target_gene_policy:
@@ -783,11 +781,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction accuracy
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -870,8 +867,8 @@ protocols:
   - combo_sciplex_two_drug_responses__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -909,8 +906,8 @@ protocols:
       - multicell_reporting_code
       - combosciplex_eval_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_overview
@@ -923,8 +920,8 @@ protocols:
       datasets.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -948,8 +945,8 @@ protocols:
       - multicell_reporting_code
       - combosciplex_eval_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_overview
@@ -962,12 +959,12 @@ protocols:
       log1p(CP10k)); comparator baselines vary in model-internal output parameterization before evaluation on the
       shared HVG scale.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed Wilcoxon FDR<0.05 genes ranked by absolute observed log fold change within the 2,000-HVG
       universe
     k: 50
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     de_definition:
@@ -993,11 +990,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction accuracy
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1084,8 +1080,8 @@ protocols:
   - combo_sciplex_two_drug_responses__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1110,8 +1106,8 @@ protocols:
       - tahoe_metric_construction_code
       - multicell_reporting_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_overview
@@ -1123,8 +1119,8 @@ protocols:
       across cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1135,8 +1131,8 @@ protocols:
       - tahoe_metric_construction_code
       - multicell_reporting_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_overview
@@ -1147,7 +1143,7 @@ protocols:
       averaged per condition (whereas the paper states full-library log1p(CP10k)); comparator baselines vary in
       model-internal output transformations prior to shared HVG evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: dataset-level Seurat-v3 variance on raw counts
     k: 2000
     target_gene_policy:
@@ -1156,11 +1152,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean square error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1206,8 +1201,8 @@ protocols:
   - combo_sciplex_two_drug_responses__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1238,8 +1233,8 @@ protocols:
       - pearson_pds_code
       - tahoe_metric_construction_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_overview
@@ -1251,8 +1246,8 @@ protocols:
       across cells, and subtraction of matched vehicle-control pseudobulk.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1269,8 +1264,8 @@ protocols:
       - pearson_pds_code
       - tahoe_metric_construction_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_overview
@@ -1281,12 +1276,12 @@ protocols:
       averaged per condition (whereas the paper states full-library log1p(CP10k)); comparator baselines vary in
       model-internal output transformations prior to shared HVG evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed Wilcoxon FDR<0.05 genes ranked by absolute observed log fold change within the 2,000-HVG
       universe
     k: 50
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     de_definition:
@@ -1312,11 +1307,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean square error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1385,8 +1379,8 @@ protocols:
   - combo_sciplex_two_drug_responses__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1411,8 +1405,8 @@ protocols:
       - tahoe_metric_construction_code
       - multicell_reporting_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_overview
@@ -1425,8 +1419,8 @@ protocols:
       within each cell line or cell type (translation-invariant to any shared control vector).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1437,8 +1431,8 @@ protocols:
       - tahoe_metric_construction_code
       - multicell_reporting_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_overview
@@ -1449,7 +1443,7 @@ protocols:
       averaged per condition (whereas the paper states full-library log1p(CP10k)); comparator baselines vary in
       model-internal output transformations prior to shared HVG evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: dataset-level Seurat-v3 variance on raw counts
     k: 2000
     target_gene_policy:
@@ -1458,11 +1452,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation discrimination score
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-unspecified
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1502,7 +1495,7 @@ protocols:
   perturbation_discrimination:
     distance_metric: unspecified
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: best_rank
     rank_denominator: n
     details: eval_utils.compute_discrimination_score_global compares each predicted condition against the N held-out
       conditions within the cell line/type using strict inequality (di < d_true) and returns 1 - 2*(mean_rank / N).
@@ -1535,7 +1528,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_pds_code
     - tahoe_metric_reporting_code
@@ -1546,7 +1538,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - tahoe_context_aggregation_code
     - multicell_reporting_code
@@ -1555,7 +1546,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - headline_reporting
     confidence: explicit
@@ -1597,7 +1587,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - tahoe_metric_reporting_code
     - multicell_reporting_code
@@ -1607,7 +1596,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - tahoe_context_aggregation_code
     - multicell_reporting_code
@@ -1616,7 +1604,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - headline_reporting
     confidence: explicit
@@ -1644,7 +1631,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - tahoe_metric_reporting_code
     - multicell_reporting_code
@@ -1654,7 +1640,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - tahoe_context_aggregation_code
     - multicell_reporting_code
@@ -1663,7 +1648,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - headline_reporting
     confidence: explicit

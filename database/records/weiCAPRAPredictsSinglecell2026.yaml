@@ -196,8 +196,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -207,16 +207,16 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -226,14 +226,14 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -260,11 +260,10 @@ protocols:
         before running pertpy Distance across pearson_distance, mse, edistance, sym_kldiv, and wasserstein without
         excluding or force-including the perturbed target gene; compound contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-delta Top-100
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -297,8 +296,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -306,16 +305,16 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -323,14 +322,14 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -357,11 +356,10 @@ protocols:
         before running pertpy Distance across pearson_distance, mse, edistance, sym_kldiv, and wasserstein without
         excluding or force-including the perturbed target gene; compound contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-100 DEG MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -381,8 +379,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -390,16 +388,16 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -407,14 +405,14 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: ordinary
@@ -425,11 +423,10 @@ protocols:
         before running pertpy Distance across mse, edistance, and sym_kldiv without excluding or force-including
         the perturbed target gene; compound contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: all-gene MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -447,36 +444,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       method: no additional transformation established
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       method: no additional transformation established
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -503,7 +500,7 @@ protocols:
         before running pertpy Distance across pearson_distance, mse, edistance, sym_kldiv, and wasserstein without
         excluding or force-including the perturbed target gene; compound contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -523,7 +520,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Top-100 energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -543,36 +539,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       method: no additional transformation established
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       method: no additional transformation established
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: ordinary
@@ -583,7 +579,7 @@ protocols:
         before running pertpy Distance across mse, edistance, and sym_kldiv without excluding or force-including
         the perturbed target gene; compound contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -601,7 +597,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: all-gene energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -619,36 +614,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       method: no additional transformation established
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       method: no additional transformation established
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -675,179 +670,7 @@ protocols:
         before running pertpy Distance across pearson_distance, mse, edistance, sym_kldiv, and wasserstein without
         excluding or force-including the perturbed target gene; compound contexts have no gene target.
   feature_weighting:
-    weighting: uniform
-  cell_sample_size:
-    policy: independent_cap
-    n_cells: 2000
-    details: With doSubSample=True, calPerformance_genetic.py applies f_subSample(adata, 2000) before pertpy onesided_distances
-      for edistance, wasserstein, and sym_kldiv, independently capping predicted ('imputed') and observed ('stimulated')
-      cell groups at <=2,000 cells without replacement and without equalizing counts below 2,000.
-    evidence:
-    - metric_definitions
-    - distance_code
-    - deg_protocols_paper
-    - capra_deg_calling_code
-    - capra_f_subsample_2000
-    - capra_calperfor_subsample_call
-    - capra_dosubsample_true
-    - capra_generate_n_pred_500
-    confidence: code_backed
-  metric_family: joint_distribution
-  metric_reported: log2(1+symmetric KL), Top-100
-  metric_canonical: kl_divergence
-  ranking_equivalence_family: kl-divergence
-  comparison_axis: across_cells_and_features_per_condition
-  reference_population: none
-  code_review:
-    outcome: code_evidence_linked
-    evidence:
-    - distance_code
-  evidence:
-  - metric_definitions
-  - distance_code
-  - deg_protocols_paper
-  - capra_deg_calling_code
-  confidence: code_backed
-  details: Direct comparison of a predicted perturbation outcome with experimental truth; excluded analyses are
-    outside the declared coverage.
-- id: symmetric_kl_all
-  contexts:
-  - reported_response_panel
-  observed_representation:
-    input_state:
-      population: SC
-      space: GEX
-      expression_scale: unknown
-    steps:
-    - operation: other
-      method: no additional transformation established
-    output:
-      population: SC
-      space: GEX
-    pipeline_completeness: partial
-    evidence:
-    - metric_definitions
-    details: Unreported preprocessing or implementation choices remain explicit uncertainty.
-  predicted_representation:
-    input_state:
-      population: SC
-      space: GEX
-      expression_scale: unknown
-    steps:
-    - operation: other
-      method: no additional transformation established
-    output:
-      population: SC
-      space: GEX
-    pipeline_completeness: partial
-    evidence:
-    - metric_definitions
-    details: Unreported preprocessing or implementation choices remain explicit uncertainty.
-  comparison_features:
-    feature_set: All
-    details: The source-reported evaluation feature universe is retained.
-    target_gene_policy:
-      policy: ordinary
-      confidence: code_backed
-      evidence:
-      - distance_code
-      details: calPerformance_genetic.py getDEG loads DEG_hvg5000.pkl and slices all 5,000 HVG genes (index[:5000])
-        before running pertpy Distance across mse, edistance, and sym_kldiv without excluding or force-including
-        the perturbed target gene; compound contexts have no gene target.
-  feature_weighting:
-    weighting: uniform
-  cell_sample_size:
-    policy: independent_cap
-    n_cells: 2000
-    details: With doSubSample=True, calPerformance_genetic.py applies f_subSample(adata, 2000) before pertpy onesided_distances
-      for edistance, wasserstein, and sym_kldiv, independently capping predicted ('imputed') and observed ('stimulated')
-      cell groups at <=2,000 cells without replacement and without equalizing counts below 2,000.
-    evidence:
-    - metric_definitions
-    - distance_code
-    - capra_f_subsample_2000
-    - capra_calperfor_subsample_call
-    - capra_dosubsample_true
-    - capra_generate_n_pred_500
-    confidence: code_backed
-  metric_family: joint_distribution
-  metric_reported: log2(1+symmetric KL), all genes
-  metric_canonical: kl_divergence
-  ranking_equivalence_family: kl-divergence
-  comparison_axis: across_cells_and_features_per_condition
-  reference_population: none
-  code_review:
-    outcome: code_evidence_linked
-    evidence:
-    - distance_code
-  evidence:
-  - metric_definitions
-  - distance_code
-  confidence: code_backed
-  details: Direct comparison of a predicted perturbation outcome with experimental truth; excluded analyses are
-    outside the declared coverage.
-- id: wasserstein_top100
-  contexts:
-  - reported_response_panel
-  observed_representation:
-    input_state:
-      population: SC
-      space: GEX
-      expression_scale: unknown
-    steps:
-    - operation: other
-      method: no additional transformation established
-    output:
-      population: SC
-      space: GEX
-    pipeline_completeness: partial
-    evidence:
-    - metric_definitions
-    details: Unreported preprocessing or implementation choices remain explicit uncertainty.
-  predicted_representation:
-    input_state:
-      population: SC
-      space: GEX
-      expression_scale: unknown
-    steps:
-    - operation: other
-      method: no additional transformation established
-    output:
-      population: SC
-      space: GEX
-    pipeline_completeness: partial
-    evidence:
-    - metric_definitions
-    details: Unreported preprocessing or implementation choices remain explicit uncertainty.
-  comparison_features:
-    feature_set: DEG
-    feature_ranking_basis: significance
-    k: 100
-    de_definition:
-      method: t_test
-      reference_population: control
-      multiple_testing: benjamini_hochberg
-      evidence_basis: test_statistic
-      evaluated_object: top_k_set
-      thresholds: []
-      applies_to: observed
-      ranking_basis: test_statistic
-      top_k: 100
-      top_k_rule: fixed
-      details: Observed top-K DEGs sliced from the released scPerturBench DEG dictionary computed via Scanpy group-wise
-        t-test (`sc.tl.rank_genes_groups(..., method='t-test')`) ranked by descending absolute test score; Scanpy
-        computes Benjamini-Hochberg adjusted p-values by default without p-value gating of top-K selection.
-    details: The source-reported evaluation feature universe is retained.
-    target_gene_policy:
-      policy: ordinary
-      confidence: code_backed
-      evidence:
-      - distance_code
-      details: calPerformance_genetic.py getDEG loads DEG_hvg5000.pkl and slices the top 100 observed DE genes (index[:100])
-        before running pertpy Distance across pearson_distance, mse, edistance, sym_kldiv, and wasserstein without
-        excluding or force-including the perturbed target gene; compound contexts have no gene target.
-  feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -865,9 +688,8 @@ protocols:
     - capra_generate_n_pred_500
     confidence: code_backed
   metric_family: marginal_distribution
-  metric_reported: Top-100 Wasserstein distance
-  metric_canonical: wasserstein
-  ranking_equivalence_family: wasserstein
+  metric_reported: log2(1+symmetric KL), Top-100
+  metric_canonical: symmetric_gaussian_kl
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -880,15 +702,187 @@ protocols:
   - deg_protocols_paper
   - capra_deg_calling_code
   confidence: code_backed
-  details: Direct comparison of a predicted perturbation outcome with experimental truth; excluded analyses are
+  details: Pertpy Distance('sym_kldiv') per-gene 1D Gaussian Jeffreys (symmetric KL) divergence averaged across the
+    top-100 observed DEGs with monotone log2(1 + sym_kldiv) transform (calPerformance_genetic.py); excluded analyses
+    are outside the declared coverage.
+- id: symmetric_kl_all
+  contexts:
+  - reported_response_panel
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: other
+      method: no additional transformation established
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - metric_definitions
+    details: Unreported preprocessing or implementation choices remain explicit uncertainty.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: other
+      method: no additional transformation established
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - metric_definitions
+    details: Unreported preprocessing or implementation choices remain explicit uncertainty.
+  comparison_features:
+    feature_set: all
+    details: The source-reported evaluation feature universe is retained.
+    target_gene_policy:
+      policy: ordinary
+      confidence: code_backed
+      evidence:
+      - distance_code
+      details: calPerformance_genetic.py getDEG loads DEG_hvg5000.pkl and slices all 5,000 HVG genes (index[:5000])
+        before running pertpy Distance across mse, edistance, and sym_kldiv without excluding or force-including
+        the perturbed target gene; compound contexts have no gene target.
+  feature_weighting:
+    scheme: unweighted
+  cell_sample_size:
+    policy: independent_cap
+    n_cells: 2000
+    details: With doSubSample=True, calPerformance_genetic.py applies f_subSample(adata, 2000) before pertpy onesided_distances
+      for edistance, wasserstein, and sym_kldiv, independently capping predicted ('imputed') and observed ('stimulated')
+      cell groups at <=2,000 cells without replacement and without equalizing counts below 2,000.
+    evidence:
+    - metric_definitions
+    - distance_code
+    - capra_f_subsample_2000
+    - capra_calperfor_subsample_call
+    - capra_dosubsample_true
+    - capra_generate_n_pred_500
+    confidence: code_backed
+  metric_family: marginal_distribution
+  metric_reported: log2(1+symmetric KL), all genes
+  metric_canonical: symmetric_gaussian_kl
+  comparison_axis: across_cells_and_features_per_condition
+  reference_population: none
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - distance_code
+  evidence:
+  - metric_definitions
+  - distance_code
+  confidence: code_backed
+  details: Pertpy Distance('sym_kldiv') per-gene 1D Gaussian Jeffreys (symmetric KL) divergence averaged across all
+    5,000 HVG genes with monotone log2(1 + sym_kldiv) transform (calPerformance_genetic.py); excluded analyses are
     outside the declared coverage.
+- id: wasserstein_top100
+  contexts:
+  - reported_response_panel
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: other
+      method: no additional transformation established
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - metric_definitions
+    details: Unreported preprocessing or implementation choices remain explicit uncertainty.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: other
+      method: no additional transformation established
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - metric_definitions
+    details: Unreported preprocessing or implementation choices remain explicit uncertainty.
+  comparison_features:
+    feature_set: deg
+    feature_ranking_basis: significance
+    k: 100
+    de_definition:
+      method: t_test
+      reference_population: control
+      multiple_testing: benjamini_hochberg
+      evidence_basis: test_statistic
+      evaluated_object: top_k_set
+      thresholds: []
+      applies_to: observed
+      ranking_basis: test_statistic
+      top_k: 100
+      top_k_rule: fixed
+      details: Observed top-K DEGs sliced from the released scPerturBench DEG dictionary computed via Scanpy group-wise
+        t-test (`sc.tl.rank_genes_groups(..., method='t-test')`) ranked by descending absolute test score; Scanpy
+        computes Benjamini-Hochberg adjusted p-values by default without p-value gating of top-K selection.
+    details: The source-reported evaluation feature universe is retained.
+    target_gene_policy:
+      policy: ordinary
+      confidence: code_backed
+      evidence:
+      - distance_code
+      details: calPerformance_genetic.py getDEG loads DEG_hvg5000.pkl and slices the top 100 observed DE genes (index[:100])
+        before running pertpy Distance across pearson_distance, mse, edistance, sym_kldiv, and wasserstein without
+        excluding or force-including the perturbed target gene; compound contexts have no gene target.
+  feature_weighting:
+    scheme: unweighted
+  cell_sample_size:
+    policy: independent_cap
+    n_cells: 2000
+    details: With doSubSample=True, calPerformance_genetic.py applies f_subSample(adata, 2000) before pertpy onesided_distances
+      for edistance, wasserstein, and sym_kldiv, independently capping predicted ('imputed') and observed ('stimulated')
+      cell groups at <=2,000 cells without replacement and without equalizing counts below 2,000.
+    evidence:
+    - metric_definitions
+    - distance_code
+    - deg_protocols_paper
+    - capra_deg_calling_code
+    - capra_f_subsample_2000
+    - capra_calperfor_subsample_call
+    - capra_dosubsample_true
+    - capra_generate_n_pred_500
+    confidence: code_backed
+  metric_family: joint_distribution
+  metric_reported: Top-100 Wasserstein distance
+  metric_canonical: sinkhorn_distance
+  comparison_axis: across_cells_and_features_per_condition
+  reference_population: none
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - distance_code
+  evidence:
+  - metric_definitions
+  - distance_code
+  - deg_protocols_paper
+  - capra_deg_calling_code
+  confidence: code_backed
+  details: Pertpy Distance('wasserstein') joint multivariate OTT-JAX entropic Sinkhorn optimal-transport cost evaluated
+    across the top-100 observed DEGs (calPerformance_genetic.py); excluded analyses are outside the declared coverage.
 - id: perturbed_reference_pcc_top20
   contexts:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -898,16 +892,16 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -917,14 +911,14 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     de_definition:
@@ -953,11 +947,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.6 perturbed-reference and centroid-retrieval
         evaluation scripts, and the manuscript does not explicitly state target-gene handling for these diagnostics.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbed-reference PCC-delta Top-20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -988,8 +981,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -999,16 +992,16 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1018,14 +1011,14 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -1054,11 +1047,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.6 perturbed-reference and centroid-retrieval
         evaluation scripts, and the manuscript does not explicitly state target-gene handling for these diagnostics.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbed-reference PCC-delta Top-100
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1089,8 +1081,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1100,16 +1092,16 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1119,14 +1111,14 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: unspecified
@@ -1139,11 +1131,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.6 perturbed-reference and centroid-retrieval
         evaluation scripts, and the manuscript does not explicitly state target-gene handling for these diagnostics.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbed-reference PCC-delta all genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1170,8 +1161,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1179,16 +1170,16 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1196,14 +1187,14 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: unspecified
@@ -1216,11 +1207,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.6 perturbed-reference and centroid-retrieval
         evaluation scripts, and the manuscript does not explicitly state target-gene handling for these diagnostics.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: continuous centroid accuracy
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1233,7 +1223,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -1244,8 +1234,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1253,16 +1243,16 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1270,14 +1260,14 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: unspecified
@@ -1290,11 +1280,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.6 perturbed-reference and centroid-retrieval
         evaluation scripts, and the manuscript does not explicitly state target-gene handling for these diagnostics.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-5 centroid retrieval
   metric_canonical: topk_retrieval_accuracy
-  ranking_equivalence_family: transposed-retrieval-top5-MSE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1307,7 +1296,8 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
+    top_k: 5
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: not_applicable
@@ -1317,8 +1307,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1326,16 +1316,16 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1343,14 +1333,14 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbed_reference
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: unspecified
@@ -1363,11 +1353,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.6 perturbed-reference and centroid-retrieval
         evaluation scripts, and the manuscript does not explicitly state target-gene handling for these diagnostics.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: median centroid rank
   metric_canonical: retrieval_median_rank
-  ranking_equivalence_family: transposed-retrieval-median-rank-MSE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1380,7 +1369,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: not_applicable
@@ -1391,36 +1380,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     de_definition:
@@ -1449,11 +1438,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: t-test-ranked Top-20 Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1498,36 +1486,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 50
     de_definition:
@@ -1556,11 +1544,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: t-test-ranked Top-50 Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1605,36 +1592,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -1663,11 +1650,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: t-test-ranked Top-100 Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1712,36 +1698,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 200
     de_definition:
@@ -1770,11 +1756,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: t-test-ranked Top-200 Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1819,36 +1804,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 500
     de_definition:
@@ -1877,11 +1862,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: t-test-ranked Top-500 Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1926,36 +1910,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 20
     de_definition:
@@ -1985,11 +1969,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: delta-ranked Top-20 Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2034,36 +2017,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 50
     de_definition:
@@ -2093,11 +2076,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: delta-ranked Top-50 Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2142,36 +2124,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 100
     de_definition:
@@ -2201,11 +2183,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: delta-ranked Top-100 Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2250,36 +2231,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 200
     de_definition:
@@ -2309,11 +2290,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: delta-ranked Top-200 Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2358,36 +2338,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 500
     de_definition:
@@ -2417,11 +2397,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: delta-ranked Top-500 Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2466,36 +2445,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - affected_gene_recovery
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 100
     de_definition:
@@ -2525,11 +2504,10 @@ protocols:
         for the 8 primary pertpy distance metrics and omits the Section 4.7 affected-gene recovery scripts, and
         the manuscript does not explicitly state target-gene handling for these evaluations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: affected-gene average precision, observed Top-100 positives
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

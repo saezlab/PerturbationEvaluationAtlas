@@ -57,36 +57,36 @@ protocols:
   - wessels_unseen_combinations
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control distribution
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Evaluation compares predicted and observed Limma-style control log-fold-change vectors on all retained
       genes and the 20 largest observed absolute effects.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control distribution
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Evaluation compares predicted and observed Limma-style control log-fold-change vectors on all retained
       genes and the 20 largest observed absolute effects.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -98,11 +98,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -129,36 +128,36 @@ protocols:
   - wessels_unseen_combinations
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control distribution
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Evaluation compares predicted and observed Limma-style control log-fold-change vectors on all retained
       genes and the 20 largest observed absolute effects.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control distribution
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Evaluation compares predicted and observed Limma-style control log-fold-change vectors on all retained
       genes and the 20 largest observed absolute effects.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: 20 genes with largest absolute observed Limma log-fold change per perturbation
     k: 20
@@ -187,11 +186,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE TOP20 ES
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -222,7 +220,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - rmse_definition
     confidence: explicit
@@ -238,7 +235,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - rmse_definition
     confidence: explicit

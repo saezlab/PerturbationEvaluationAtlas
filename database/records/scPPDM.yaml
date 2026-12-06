@@ -80,13 +80,13 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - dataset_and_tasks
@@ -94,31 +94,30 @@ protocols:
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: logFC-Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -161,44 +160,43 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: logFC-Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -241,33 +239,33 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: 200 largest absolute observed log2 fold changes per condition
     k: 200
@@ -290,11 +288,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: logFC-Pearson (DEG)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -340,33 +337,33 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: 200 largest absolute observed log2 fold changes per condition
     k: 200
@@ -389,11 +386,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: logFC-Spearman (DEG)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -439,44 +435,43 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Delta-Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -522,44 +517,43 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Delta-Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -605,33 +599,33 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: 200 largest absolute observed log2 fold changes per condition
     k: 200
@@ -654,11 +648,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Delta-Pearson (DEG)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -707,33 +700,33 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: 200 largest absolute observed log2 fold changes per condition
     k: 200
@@ -756,11 +749,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Delta-Spearman (DEG)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -809,44 +801,43 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: E[EV]
   metric_canonical: explained_variance
-  ranking_equivalence_family: explained-variance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -865,33 +856,33 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: 200 largest absolute observed log2 fold changes per condition
     k: 200
@@ -914,11 +905,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: E[EV] (DEG)
   metric_canonical: explained_variance
-  ranking_equivalence_family: explained-variance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -937,44 +927,43 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: EV-median
   metric_canonical: explained_variance
-  ranking_equivalence_family: explained-variance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -993,33 +982,33 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: 200 largest absolute observed log2 fold changes per condition
     k: 200
@@ -1042,11 +1031,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: EV-median (DEG)
   metric_canonical: explained_variance
-  ranking_equivalence_family: explained-variance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1065,33 +1053,33 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted genes ranked separately by absolute log2 fold change
     k: 50
@@ -1114,11 +1102,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG-accuracy (top50)
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1166,33 +1153,33 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted genes ranked separately by absolute log2 fold change
     k: 100
@@ -1215,11 +1202,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG-accuracy (top100)
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1267,33 +1253,33 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted genes ranked separately by absolute log2 fold change
     k: 200
@@ -1316,11 +1302,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG-accuracy (top200)
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1368,33 +1353,33 @@ protocols:
   - tahoe_unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_tasks
     details: Plate-matched single-cell profiles are averaged within each cell-line, drug, dose, and plate key; every
       non-DMSO condition is paired to its same-plate DMSO mean
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted genes ranked separately by absolute log2 fold change
     k: 1000
@@ -1417,11 +1402,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG-accuracy (top1000)
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1473,7 +1457,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1493,7 +1476,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1513,7 +1495,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1533,7 +1514,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1553,7 +1533,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1573,7 +1552,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1593,7 +1571,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1613,7 +1590,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1633,7 +1609,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1651,7 +1626,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1669,7 +1643,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1687,7 +1660,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1705,7 +1677,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1725,7 +1696,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1745,7 +1715,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables
@@ -1765,7 +1734,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_rules
     - complete_tables

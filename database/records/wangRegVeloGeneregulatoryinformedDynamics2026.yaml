@@ -360,14 +360,14 @@ protocols:
   - three_tf_knockouts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Experimentally called knockout-versus-control DE genes in the Perturb-seq assay. The test and thresholds
       used to generate these exact plotted calls are unresolved.
@@ -376,16 +376,16 @@ protocols:
     - assay
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       details: Sum fitted spliced and unspliced expression within each simulated cell.
     - operation: compute_differential_expression
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Smart-seq3 input moments are min-max scaled to [0, 1] by velovi.preprocess_data (1_ss3_analysis.py#L153-L155).
       RegVelo rgv_expression_fit generates fitted spliced and unspliced readouts for original and perturbed dynamical
@@ -395,7 +395,7 @@ protocols:
     - s9c
     - ss3_preprocess_code
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Genes eligible for comparison between the assay and the model; the exact overlap universe and final
       filtering are unreported.
     target_gene_policy:
@@ -408,11 +408,10 @@ protocols:
         those genes enter the final DEG comparison.
       unresolved_reason: Neither the final comparison list nor executable Figure S9C overlap code was identified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Fraction of correctly predicted DEGs
   metric_canonical: set_overlap
-  ranking_equivalence_family: deg-set-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -457,8 +456,8 @@ protocols:
   - full_lineage_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -469,8 +468,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     details: Four separate terminal-lineage relative likelihoods per knockout. Released scripts/zebrafish_perturb/2_perturb_seq_ts.py#L126-L137
       takes only pseudo-replicate A (f"{g}A") and computes np.median across terminal-state cells, whereas STAR Methods
@@ -482,8 +481,8 @@ protocols:
     - truth_median
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -494,8 +493,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     details: Four signed abundance changes per knockout after velovi.preprocess_data [0, 1] min-max scaling on Smart-seq3
       spliced/unspliced moments (1_ss3_analysis.py#L153-L155). The figure implementation uses arithmetic differences in
@@ -507,7 +506,7 @@ protocols:
     - perturb_simulation
     - ss3_preprocess_code
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 4
     details: 'Four named terminal lineage coordinates: second pharyngeal arch, facial mesenchyme, post-otic mNC
       hox34, and pigment.'
@@ -517,11 +516,10 @@ protocols:
       evidence: []
       details: The values scored are terminal lineage likelihoods and visit-count changes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Spearman correlation between predicted density changes and MELD likelihoods
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -594,7 +592,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - s5l
     - plot_bars

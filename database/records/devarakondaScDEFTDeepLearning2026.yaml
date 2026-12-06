@@ -120,23 +120,23 @@ protocols:
   - ibd_heldout_donor_state_change
   observed_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched pre-treatment donor-neighborhood mean
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: Geneformer-V2
       dimensions: 768
       fit_scope: pretrained
       details: 768-dimensional zero-shot Geneformer-V2 cell embedding shift.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence: &id001
     - atlas_and_representation
@@ -144,30 +144,30 @@ protocols:
       scaffold.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched pre-treatment donor-neighborhood mean
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: Geneformer-V2
       dimensions: 768
       fit_scope: pretrained
       details: 768-dimensional zero-shot Geneformer-V2 cell embedding shift.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - atlas_and_representation
     details: Zero-shot Geneformer-V2 cell embeddings; no additional batch integration beyond a shared K=80 transcriptional-neighborhood
       scaffold.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -176,11 +176,10 @@ protocols:
         (chemical) therapies compared in 768-dimensional Geneformer-V2 embedding space; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: cosine of predicted and observed pre-to-post shift
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -215,53 +214,53 @@ protocols:
   - ibd_heldout_donor_state_change
   observed_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched pre-treatment donor-neighborhood mean
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: Geneformer-V2
       dimensions: 768
       fit_scope: pretrained
       details: 768-dimensional zero-shot Geneformer-V2 cell embedding shift.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence: *id001
     details: Zero-shot Geneformer-V2 cell embeddings; no additional batch integration beyond a shared K=80 transcriptional-neighborhood
       scaffold.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched pre-treatment donor-neighborhood mean
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: Geneformer-V2
       dimensions: 768
       fit_scope: pretrained
       details: 768-dimensional zero-shot Geneformer-V2 cell embedding shift.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - atlas_and_representation
     details: Zero-shot Geneformer-V2 cell embeddings; no additional batch integration beyond a shared K=80 transcriptional-neighborhood
       scaffold.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -270,11 +269,10 @@ protocols:
         (chemical) therapies compared in 768-dimensional Geneformer-V2 embedding space; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: percentage of reproducibility headroom
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -305,64 +303,63 @@ protocols:
   - cross_cohort_tofacitinib_counterfactual
   observed_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched pre-treatment donor-neighborhood mean
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: Geneformer-V2
       dimensions: 768
       fit_scope: pretrained
       details: 768-dimensional zero-shot Geneformer-V2 cell embedding shift.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence: *id001
     details: Zero-shot Geneformer-V2 cell embeddings; no additional batch integration beyond a shared K=80 transcriptional-neighborhood
       scaffold.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched pre-treatment donor-neighborhood mean
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: Geneformer-V2
       dimensions: 768
       fit_scope: pretrained
       details: 768-dimensional zero-shot Geneformer-V2 cell embedding shift.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - atlas_and_representation
     details: Zero-shot Geneformer-V2 cell embeddings; no additional batch integration beyond a shared K=80 transcriptional-neighborhood
       scaffold.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: directional agreement (cosine similarity)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -394,64 +391,63 @@ protocols:
   - cross_cohort_tofacitinib_counterfactual
   observed_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched pre-treatment donor-neighborhood mean
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: Geneformer-V2
       dimensions: 768
       fit_scope: pretrained
       details: 768-dimensional zero-shot Geneformer-V2 cell embedding shift.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence: *id001
     details: Zero-shot Geneformer-V2 cell embeddings; no additional batch integration beyond a shared K=80 transcriptional-neighborhood
       scaffold.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched pre-treatment donor-neighborhood mean
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: Geneformer-V2
       dimensions: 768
       fit_scope: pretrained
       details: 768-dimensional zero-shot Geneformer-V2 cell embedding shift.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - atlas_and_representation
     details: Zero-shot Geneformer-V2 cell embeddings; no additional batch integration beyond a shared K=80 transcriptional-neighborhood
       scaffold.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: cosine relative to native Salas/tofacitinib prediction
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -485,7 +481,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - state_change_metric
     - fold_reporting
@@ -494,7 +489,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_reporting
     confidence: explicit
@@ -514,7 +508,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - state_change_metric
     - fold_reporting
@@ -523,7 +516,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_reporting
     confidence: explicit
@@ -558,7 +550,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - counterfactual_method
     confidence: explicit
@@ -577,7 +568,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - counterfactual_method
     confidence: explicit

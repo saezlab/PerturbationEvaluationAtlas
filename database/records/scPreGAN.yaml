@@ -155,8 +155,8 @@ protocols:
   - hagai_lps_unseen_species
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -164,8 +164,8 @@ protocols:
       evidence:
       - deg_overlap_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - prediction_tasks
@@ -176,8 +176,8 @@ protocols:
       contrary to the paper's per-stratum description.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -185,8 +185,8 @@ protocols:
       evidence:
       - deg_overlap_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - prediction_tasks
@@ -195,7 +195,7 @@ protocols:
       separately lists optional sc.pp.scale in example usage) are filtered with observed controls to the current cell
       type or species before Scanpy Wilcoxon ranking.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: First 100 genes from separate Scanpy Wilcoxon-statistic rankings against real controls; the released
       observed ranking is global rather than cell-type-specific
@@ -221,11 +221,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: number of common DEGs
-  metric_canonical: intersection_count
-  ranking_equivalence_family: topk-overlap
+  metric_canonical: topk_overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -292,45 +291,61 @@ protocols:
   - pbmc_ifnb_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
-    steps: []
+    steps:
+    - operation: embed
+      target_space: other
+      method: other
+      fit_scope: observed_data
+      evidence:
+      - ablation_metrics
+      details: Binary k-NN classifier fitted on real unperturbed vs. perturbed cells (2,000 HVGs) mapping cells to discrete {unperturbed, perturbed} class predictions (ground-truth target label for evaluated stimulated cells is perturbed).
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: other
     pipeline_completeness: partial
     evidence:
     - prediction_tasks
+    - ablation_metrics
     - scpregan_ood_config_code
     details: Evaluation operates on the 2,000-HVG PBMC matrix (pbmc-2000hvg.h5ad, log-normalized expression from scgen-reproducibility
-      DataDownloader.py); remains partial because the Table 1 ablation script is not released and scPreGAN/README.md
+      DataDownloader.py) with ground-truth label perturbed; remains partial because the Table 1 ablation script is not released and scPreGAN/README.md
       shows optional sc.pp.scale not applied to train_pbmc.h5ad.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
-    steps: []
+    steps:
+    - operation: embed
+      target_space: other
+      method: other
+      fit_scope: observed_data
+      evidence:
+      - ablation_metrics
+      details: Binary k-NN classifier fitted on real unperturbed vs. perturbed cells (2,000 HVGs) mapping cells to discrete {unperturbed, perturbed} class predictions.
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: other
     pipeline_completeness: partial
     evidence:
     - prediction_tasks
+    - ablation_metrics
     - scpregan_ood_config_code
-    details: Predicted PBMC profiles are generated in the same 2,000-HVG log-expression space (ReLU AC-GAN decoder outputs);
+    details: Predicted PBMC profiles are generated in the same 2,000-HVG log-expression space (ReLU AC-GAN decoder outputs) and mapped via the real-cell binary k-NN classifier to {unperturbed, perturbed} class predictions;
       remains partial because the Table 1 ablation script is not released and scPreGAN/README.md shows optional
       sc.pp.scale.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     details: Trained kNN classifier accuracy (fraction of predicted cells classified as perturbed) rather than a
@@ -340,8 +355,7 @@ protocols:
     confidence: explicit
   metric_family: joint_distribution
   metric_reported: accuracy classified as perturbed data
-  metric_canonical: perturbation_classifier_accuracy
-  ranking_equivalence_family: classifier-accuracy
+  metric_canonical: accuracy
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -363,13 +377,13 @@ protocols:
   - pbmc_ifnb_unseen_cell_type
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_tasks
@@ -379,13 +393,13 @@ protocols:
       are aggregated into PBULK vectors or whether per-gene vs flattened R^2 is computed.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_tasks
@@ -394,18 +408,17 @@ protocols:
       outputs); remains partial because the Table 1 R^2 script is not released and cell-to-PBULK aggregation is
       unstated.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: squared Pearson correlation (R2)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -427,7 +440,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - ablation_metrics
     confidence: explicit

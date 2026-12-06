@@ -289,8 +289,8 @@ protocols:
   - jurkat_active_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -309,8 +309,8 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Raw-count screens use CP10k + log1p (Appendix A.10.2), but all protocols pool replogle_nadig_few_shot,
       which uses a pre-normalized STATE release where CP10k and log1p are skipped.
@@ -318,8 +318,8 @@ protocols:
     - preprocessing
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -338,15 +338,15 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: X-Cell outputs log1p-CP10k expression while pooled protocols include pre-normalized Replogle-Nadig
       and heterogeneous baseline models (Cell2Sentence, STATE, scGPT, Pert Mean, Control Mean, Linear).
     evidence:
     - preprocessing
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -356,11 +356,10 @@ protocols:
         the full bulk_array feature vector without excluding the perturbed target gene; chemical and cytokine contexts
         have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -395,8 +394,8 @@ protocols:
   - tahoe_subset_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -410,8 +409,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Raw-count screens use CP10k + log1p (Appendix A.10.2), but all protocols pool replogle_nadig_few_shot,
       which uses a pre-normalized STATE release where CP10k and log1p are skipped.
@@ -419,8 +418,8 @@ protocols:
     - preprocessing
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -434,15 +433,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: X-Cell outputs log1p-CP10k expression while pooled protocols include pre-normalized Replogle-Nadig
       and heterogeneous baseline models (Cell2Sentence, STATE, scGPT, Pert Mean, Control Mean, Linear).
     evidence:
     - preprocessing
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute LFC after FDR < 0.05
     k: observed significant DEG count
@@ -469,11 +468,10 @@ protocols:
         DE tables at FDR < 0.05 and ranks by abs_log2_fold_change without excluding the perturbed target gene; chemical
         and cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@N
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -533,8 +531,8 @@ protocols:
   - tahoe_subset_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -548,8 +546,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Raw-count screens use CP10k + log1p (Appendix A.10.2), but all protocols pool replogle_nadig_few_shot,
       which uses a pre-normalized STATE release where CP10k and log1p are skipped.
@@ -557,8 +555,8 @@ protocols:
     - preprocessing
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -572,15 +570,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: X-Cell outputs log1p-CP10k expression while pooled protocols include pre-normalized Replogle-Nadig
       and heterogeneous baseline models (Cell2Sentence, STATE, scGPT, Pert Mean, Control Mean, Linear).
     evidence:
     - preprocessing
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: unknown
@@ -606,11 +604,10 @@ protocols:
         and score observed and predicted DE tables without excluding the perturbed target gene; chemical and cytokine
         contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Direction Match
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -663,8 +660,8 @@ protocols:
   - tahoe_subset_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -678,8 +675,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Raw-count screens use CP10k + log1p (Appendix A.10.2), but all protocols pool replogle_nadig_few_shot,
       which uses a pre-normalized STATE release where CP10k and log1p are skipped.
@@ -687,8 +684,8 @@ protocols:
     - preprocessing
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -702,15 +699,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: X-Cell outputs log1p-CP10k expression while pooled protocols include pre-normalized Replogle-Nadig
       and heterogeneous baseline models (Cell2Sentence, STATE, scGPT, Pert Mean, Control Mean, Linear).
     evidence:
     - preprocessing
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: unknown
@@ -736,11 +733,10 @@ protocols:
         and score observed and predicted DE tables without excluding the perturbed target gene; chemical and cytokine
         contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE LogFC Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -787,8 +783,8 @@ protocols:
   - tahoe_subset_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -804,8 +800,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Raw-count screens use CP10k + log1p (Appendix A.10.2), but all protocols pool replogle_nadig_few_shot,
       which uses a pre-normalized STATE release where CP10k and log1p are skipped.
@@ -813,8 +809,8 @@ protocols:
     - preprocessing
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -830,15 +826,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: X-Cell outputs log1p-CP10k expression while pooled protocols include pre-normalized Replogle-Nadig
       and heterogeneous baseline models (Cell2Sentence, STATE, scGPT, Pert Mean, Control Mean, Linear).
     evidence:
     - preprocessing
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -848,11 +844,10 @@ protocols:
         the full bulk_array feature vector without excluding the perturbed target gene; chemical and cytokine contexts
         have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -876,8 +871,8 @@ protocols:
   - tahoe_subset_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -896,8 +891,8 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Raw-count screens use CP10k + log1p (Appendix A.10.2), but all protocols pool replogle_nadig_few_shot,
       which uses a pre-normalized STATE release where CP10k and log1p are skipped.
@@ -905,8 +900,8 @@ protocols:
     - preprocessing
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -925,15 +920,15 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: X-Cell outputs log1p-CP10k expression while pooled protocols include pre-normalized Replogle-Nadig
       and heterogeneous baseline models (Cell2Sentence, STATE, scGPT, Pert Mean, Control Mean, Linear).
     evidence:
     - preprocessing
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: not_applicable
@@ -944,11 +939,10 @@ protocols:
       details: In genetic contexts, the current perturbation target gene is removed from the expression-space comparison
         before distance, set, or rank scoring; compound and cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Discrimination L2 / Centroid Accuracy
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -978,9 +972,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: For each predicted signed control-delta pseudobulk, rank the matching observed perturbation among all
     observed signed control-delta pseudobulks by Euclidean distance and return 1 - rank / number of perturbations.
@@ -999,8 +993,8 @@ protocols:
   - jurkat_active_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1014,8 +1008,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Raw-count screens use CP10k + log1p (Appendix A.10.2), but all protocols pool replogle_nadig_few_shot,
       which uses a pre-normalized STATE release where CP10k and log1p are skipped.
@@ -1023,8 +1017,8 @@ protocols:
     - preprocessing
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1038,15 +1032,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: X-Cell outputs log1p-CP10k expression while pooled protocols include pre-normalized Replogle-Nadig
       and heterogeneous baseline models (Cell2Sentence, STATE, scGPT, Pert Mean, Control Mean, Linear).
     evidence:
     - preprocessing
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1056,11 +1050,10 @@ protocols:
         and score observed and predicted DE tables without excluding the perturbed target gene; chemical and cytokine
         contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: auROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1101,7 +1094,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation_code
     - cell_eval_mean_code
@@ -1120,7 +1112,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation_code
     - cell_eval_mean_code
@@ -1139,7 +1130,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation_code
     - cell_eval_mean_code
@@ -1158,7 +1148,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation_code
     - cell_eval_mean_code
@@ -1177,7 +1166,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation_code
     - cell_eval_mean_code
@@ -1196,7 +1184,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation_code
     - cell_eval_mean_code
@@ -1215,7 +1202,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation_code
     - cell_eval_mean_code

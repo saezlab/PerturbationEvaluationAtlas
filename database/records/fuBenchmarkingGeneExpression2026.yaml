@@ -531,8 +531,8 @@ protocols:
   - pbmc_heldout_donor_type_cytokine
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -553,16 +553,16 @@ protocols:
       evidence:
       - r2
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - features
     - r2
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -571,8 +571,8 @@ protocols:
       evidence:
       - r2
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Start with expression decoded from the predicted latent cell states on the modeled log-normalized scale.
     evidence:
@@ -580,7 +580,7 @@ protocols:
     - features
     - r2
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5412
     target_gene_policy:
       policy: not_applicable
@@ -588,11 +588,10 @@ protocols:
       evidence: []
       details: The intervention is a cytokine treatment.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R²
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -630,8 +629,8 @@ protocols:
   - pbmc_heldout_donor_type_cytokine
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -653,8 +652,8 @@ protocols:
       - reference_pair
       - scanpy_de
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - features
@@ -665,8 +664,8 @@ protocols:
       treated cells against matched observed PBS controls within donor and cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -676,8 +675,8 @@ protocols:
       - reference_pair
       - scanpy_de
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     details: Canonical manuscript definition runs scanpy.tl.rank_genes_groups (Wilcoxon rank-sum test) comparing decoded
       treated cells against matched decoded PBS controls within donor and cell type.
@@ -687,7 +686,7 @@ protocols:
     - reference_pair
     - scanpy_de
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5412
     target_gene_policy:
       policy: not_applicable
@@ -697,11 +696,10 @@ protocols:
     details: Score across all genes within the 5,412-HVG panel that have defined Scanpy Wilcoxon log-fold-change values
       on both observed and reconstructed contrasts (no FDR pre-filtering).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: LogFC Sp.
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -787,8 +785,8 @@ protocols:
   - pbmc_heldout_donor_type_cytokine
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -811,8 +809,8 @@ protocols:
       - scanpy_de
       - dice_select
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - features
@@ -823,8 +821,8 @@ protocols:
     details: Compare observed treatment and corresponding PBS cells on the log-normalized scale.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -835,8 +833,8 @@ protocols:
       - scanpy_de
       - dice_select
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     details: Compare predicted treatment and corresponding PBS cells on the log-normalized scale.
     evidence:
@@ -846,7 +844,7 @@ protocols:
     - scanpy_de
     - dice_select
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 100
     target_gene_policy:
       policy: not_applicable
@@ -871,17 +869,16 @@ protocols:
       details: Independently select up to 100 genes by decreasing absolute Scanpy log-fold change among genes passing
         Benjamini-Hochberg adjusted p <= 0.05. The public scorer (_deg.py#L392-L400) falls back to all genes (if candidates.empty
         candidates = deg) when zero genes pass; the manuscript omits this fallback.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5412
     feature_universe_ranking: expression_variance
     details: Rank each side independently from the dataset-recommended 5,412-HVG panel. Use both actual set sizes
       in the denominator.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG dice@100
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -978,8 +975,8 @@ protocols:
   - pbmc_heldout_donor_type_cytokine
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -996,7 +993,7 @@ protocols:
       - features
     - operation: embed
       method: pca
-      target_space: PCA
+      target_space: pca
       dimensions: 50
       fit_scope: observed_data
       evidence:
@@ -1005,8 +1002,8 @@ protocols:
       details: Project log-normalized expression into the shared 50-PC space fitted on ground-truth PBMC-10M cells
         (pc_50.zarr / mean.zarr).
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - features
@@ -1014,13 +1011,13 @@ protocols:
     - st_pert_config
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
       method: pca
-      target_space: PCA
+      target_space: pca
       dimensions: 50
       fit_scope: observed_data
       evidence:
@@ -1029,8 +1026,8 @@ protocols:
       details: Project decoded log-expression into the shared 50-PC space fitted on ground-truth PBMC-10M cells
         (pc_50.zarr / mean.zarr).
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - task
@@ -1038,7 +1035,7 @@ protocols:
     - energy_methods
     - st_pert_config
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5412
     target_gene_policy:
       policy: not_applicable
@@ -1046,11 +1043,10 @@ protocols:
       evidence: []
       details: The intervention is a cytokine treatment, and cells are projected from the 5,412-HVG panel into 50 PCs.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: Energy dist
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   cell_sample_size:
@@ -1101,8 +1097,8 @@ protocols:
   - pbmc_heldout_donor_type_cytokine
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1119,7 +1115,7 @@ protocols:
       - features
     - operation: embed
       method: scanpy_score_genes
-      target_space: BIO
+      target_space: biological_program
       resource: Immune Dictionary
       fit_scope: not_applicable
       evidence:
@@ -1136,8 +1132,8 @@ protocols:
       - cytokine_code
       details: Average cell-level Immune Dictionary cytokine scores across cells in the condition.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - features
@@ -1146,13 +1142,13 @@ protocols:
     - st_pert_config
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
       method: scanpy_score_genes
-      target_space: BIO
+      target_space: biological_program
       resource: Immune Dictionary
       fit_scope: not_applicable
       evidence:
@@ -1169,8 +1165,8 @@ protocols:
       - cytokine_code
       details: Average cell-level Immune Dictionary cytokine scores across decoded cells in the condition.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - task
@@ -1179,7 +1175,7 @@ protocols:
     - cytokine_code
     - st_pert_config
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1189,11 +1185,10 @@ protocols:
     details: Cytokine activity vectors over Immune Dictionary signatures applicable to the condition's cell type
       (minimum 5 overlapping genes per signature).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cytokine
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1227,8 +1222,8 @@ protocols:
   - pbmc_heldout_donor_type_cytokine
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1245,7 +1240,7 @@ protocols:
       - features
     - operation: embed
       method: ulm
-      target_space: BIO
+      target_space: biological_program
       resource: PROGENy
       fit_scope: pretrained
       evidence:
@@ -1255,8 +1250,8 @@ protocols:
       details: Compute per-cell PROGENy pathway activity scores via univariate linear model (ULM) scoring in decoupler
         (overlap_threshold=5, min_cells=30).
     output:
-      population: SC
-      space: BIO
+      population: single_cell
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - features
@@ -1265,13 +1260,13 @@ protocols:
     - st_pert_config
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
       method: ulm
-      target_space: BIO
+      target_space: biological_program
       resource: PROGENy
       fit_scope: pretrained
       evidence:
@@ -1280,8 +1275,8 @@ protocols:
       - st_pert_config
       details: Compute per-cell PROGENy pathway activity scores on decoded cells via ULM scoring in decoupler.
     output:
-      population: SC
-      space: BIO
+      population: single_cell
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - task
@@ -1290,7 +1285,7 @@ protocols:
     - pathway_code
     - st_pert_config
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1298,11 +1293,10 @@ protocols:
       details: The intervention is a cytokine treatment and features are valid PROGENy pathways.
     details: Valid PROGENy pathways with at least overlap_threshold=5 genes passing min_cells filtering.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: Pathway
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   cell_sample_size:
@@ -1368,8 +1362,8 @@ protocols:
   - pbmc_heldout_donor_type_cytokine
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1386,7 +1380,7 @@ protocols:
       - features
     - operation: embed
       method: scanpy_score_genes
-      target_space: BIO
+      target_space: biological_program
       resource: Tirosh 2016 cell-cycle markers (S and G2/M)
       fit_scope: not_applicable
       evidence:
@@ -1396,8 +1390,8 @@ protocols:
       details: Score S and G2/M gene lists via scanpy.tl.score_genes_cell_cycle and assign each cell a discrete G1,
         S, or G2/M phase label.
     output:
-      population: SC
-      space: BIO
+      population: single_cell
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - features
@@ -1406,13 +1400,13 @@ protocols:
     - st_pert_config
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
       method: scanpy_score_genes
-      target_space: BIO
+      target_space: biological_program
       resource: Tirosh 2016 cell-cycle markers (S and G2/M)
       fit_scope: not_applicable
       evidence:
@@ -1422,8 +1416,8 @@ protocols:
       details: Score S and G2/M gene lists on decoded cells via scanpy.tl.score_genes_cell_cycle and assign each cell
         a discrete G1, S, or G2/M phase label.
     output:
-      population: SC
-      space: BIO
+      population: single_cell
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - task
@@ -1432,7 +1426,7 @@ protocols:
     - cellcycle_code
     - st_pert_config
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1442,11 +1436,10 @@ protocols:
     details: Canonical Tirosh 2016 S-phase and G2/M-phase marker genes mapped to discrete cell-cycle phase labels (G1,
       S, G2/M).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: Cell cycle
-  metric_canonical: cell_label_accuracy
-  ranking_equivalence_family: cell-label-accuracy
+  metric_canonical: accuracy
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   cell_sample_size:
@@ -1519,7 +1512,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1528,7 +1520,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1573,7 +1564,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1582,7 +1572,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1629,7 +1618,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1638,7 +1626,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1685,7 +1672,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1694,7 +1680,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1741,7 +1726,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1750,7 +1734,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1796,7 +1779,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1805,7 +1787,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1851,7 +1832,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit
@@ -1860,7 +1840,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - sampling
     confidence: explicit

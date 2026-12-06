@@ -141,8 +141,8 @@ protocols:
   - norman_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -152,15 +152,15 @@ protocols:
       evidence:
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - implementation
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -170,13 +170,13 @@ protocols:
       evidence:
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - implementation
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top-20 DEG MSE on predicted and observed condition means. The caption describes changes; the released
       implementation uses endpoint values, yielding the same squared error with a shared control.
     target_gene_policy:
@@ -205,11 +205,10 @@ protocols:
         is no p-value cutoff. The evaluator can also read the precomputed ranking in the Norman dataset.
     feature_ranking_basis: significance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -251,7 +250,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - implementation
     confidence: code_backed

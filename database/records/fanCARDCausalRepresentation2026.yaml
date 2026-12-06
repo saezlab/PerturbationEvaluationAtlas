@@ -358,8 +358,8 @@ protocols:
   - pair_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -367,8 +367,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -379,8 +379,8 @@ protocols:
       genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -388,8 +388,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -399,7 +399,7 @@ protocols:
     details: Mean squared error on the 20 non-dropout DE genes divided by error of the unperturbed mean on the same
       genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Mean squared error on the 20 non-dropout DE genes divided by error of the unperturbed mean on the same
       genes.
     target_gene_policy:
@@ -429,13 +429,20 @@ protocols:
       details: Mean squared error on the 20 non-dropout DE genes divided by error of the unperturbed mean on the same
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: NMSE
-  metric_canonical: control_scaled_mse
-  ranking_equivalence_family: control-scaled-squared-error
+  metric_canonical: mse
   comparison_axis: across_features_per_condition
-  reference_population: none
+  reference_population: control
+  reference_construction:
+    matching_policy: no_matching
+    pairing: observed_only
+    confidence: code_backed
+    evidence:
+    - normalization
+    details: One unstratified observed control centroid within each dataset enters the no-change baseline denominator
+      mse_true_ctrl = MSE(y_true, y_ctrl), while observed and predicted perturbation means remain uncentered in mse_true_pred.
   code_review:
     outcome: code_evidence_linked
     evidence:
@@ -448,7 +455,8 @@ protocols:
   - top20
   - normalization
   confidence: code_backed
-  details: Mean squared error on the 20 non-dropout DE genes divided by error of the unperturbed mean on the same genes.
+  details: Mean squared error (MSE) on the 20 non-dropout DE genes, normalized per perturbation by the MSE of the unperturbed
+    control-mean predictor on the same genes in the reporting pipeline.
 - id: raw_all
   contexts:
   - adamson2016
@@ -457,8 +465,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -466,8 +474,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -477,8 +485,8 @@ protocols:
     details: Correlation across all measured coordinates between condition-level expression means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -486,8 +494,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -496,7 +504,7 @@ protocols:
     - full_pearson
     details: Correlation across all measured coordinates between condition-level expression means.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Correlation across all measured coordinates between condition-level expression means.
     target_gene_policy:
       policy: ordinary
@@ -506,11 +514,10 @@ protocols:
       details: The whole-vector Pearson operation uses every supplied expression coordinate without a target-specific
         mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Whole-transcriptome Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -536,8 +543,8 @@ protocols:
   - pair_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -545,8 +552,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -556,8 +563,8 @@ protocols:
     details: Pearson between perturbed expression means on the observed top-20 non-dropout DE genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -565,8 +572,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -575,7 +582,7 @@ protocols:
     - corr20
     details: Pearson between perturbed expression means on the observed top-20 non-dropout DE genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Pearson between perturbed expression means on the observed top-20 non-dropout DE genes.
     target_gene_policy:
       policy: unspecified
@@ -602,11 +609,10 @@ protocols:
       top_k_rule: fixed
       details: Pearson between perturbed expression means on the observed top-20 non-dropout DE genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DE Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -628,8 +634,8 @@ protocols:
   - pair_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -639,8 +645,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -650,8 +656,8 @@ protocols:
     details: Pearson after subtracting the same control-gene means from predicted and measured profiles.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -661,8 +667,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -671,7 +677,7 @@ protocols:
     - corr20
     details: Pearson after subtracting the same control-gene means from predicted and measured profiles.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Pearson after subtracting the same control-gene means from predicted and measured profiles.
     target_gene_policy:
       policy: unspecified
@@ -698,11 +704,10 @@ protocols:
       top_k_rule: fixed
       details: Pearson after subtracting the same control-gene means from predicted and measured profiles.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -735,8 +740,8 @@ protocols:
   - pair_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -746,8 +751,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -758,8 +763,8 @@ protocols:
       and zero-versus-nonzero cases; the plotted combination is unspecified.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -769,8 +774,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig2
@@ -780,7 +785,7 @@ protocols:
     details: Fraction of genes assigned an incorrect direction relative to the control. The code exposes both opposite-sign
       and zero-versus-nonzero cases; the plotted combination is unspecified.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Fraction of genes assigned an incorrect direction relative to the control. The code exposes both opposite-sign
       and zero-versus-nonzero cases; the plotted combination is unspecified.
     target_gene_policy:
@@ -810,11 +815,10 @@ protocols:
       details: Fraction of genes assigned an incorrect direction relative to the control. The code exposes both opposite-sign
         and zero-versus-nonzero cases; the plotted combination is unspecified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Fraction of incorrect directions
   metric_canonical: direction_error
-  ranking_equivalence_family: opposite-direction-fraction
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -843,8 +847,8 @@ protocols:
   - adamson2016
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -855,8 +859,8 @@ protocols:
       details: Observed positive genes satisfy differential expression and concordant regulatory direction across G0/G1,
         S and G2/M. Among the 20 largest predicted changes, count correct identity and direction.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - stable
@@ -864,8 +868,8 @@ protocols:
       S and G2/M. Among the 20 largest predicted changes, count correct identity and direction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -876,15 +880,15 @@ protocols:
       details: Observed positive genes satisfy differential expression and concordant regulatory direction across G0/G1,
         S and G2/M. Among the 20 largest predicted changes, count correct identity and direction.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - stable
     details: Observed positive genes satisfy differential expression and concordant regulatory direction across G0/G1,
       S and G2/M. Among the 20 largest predicted changes, count correct identity and direction.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Observed positive genes satisfy differential expression and concordant regulatory direction across G0/G1,
       S and G2/M. Among the 20 largest predicted changes, count correct identity and direction.
     target_gene_policy:
@@ -897,11 +901,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: CCIRG precision@20
   metric_canonical: precision
-  ranking_equivalence_family: deg-set-precision
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -930,8 +933,8 @@ protocols:
   - adamson2016
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -943,8 +946,8 @@ protocols:
         S and G2/M. Among stable experimental response genes, count predicted calls passing the same threshold and recovering
         the true direction.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - stable
@@ -953,8 +956,8 @@ protocols:
       the true direction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -966,8 +969,8 @@ protocols:
         S and G2/M. Among stable experimental response genes, count predicted calls passing the same threshold and recovering
         the true direction.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - stable
@@ -975,7 +978,7 @@ protocols:
       S and G2/M. Among stable experimental response genes, count predicted calls passing the same threshold and recovering
       the true direction.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Observed positive genes satisfy differential expression and concordant regulatory direction across G0/G1,
       S and G2/M. Among stable experimental response genes, count predicted calls passing the same threshold and recovering
       the true direction.
@@ -990,11 +993,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction-aware CCIRG capture rate
   metric_canonical: recall
-  ranking_equivalence_family: three-class-down-recall
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1025,8 +1027,8 @@ protocols:
   - islets_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1036,8 +1038,8 @@ protocols:
     - operation: other
       details: Compute log2 fold change against the ND baseline; pseudocount is unspecified.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - islets
@@ -1045,8 +1047,8 @@ protocols:
     details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1056,15 +1058,15 @@ protocols:
     - operation: other
       details: Compute log2 fold change against the ND baseline; pseudocount is unspecified.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - islets
     - islet_scores
     details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
     target_gene_policy:
       policy: unspecified
@@ -1076,11 +1078,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: log₂FC Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1099,8 +1100,8 @@ protocols:
   - islets_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1110,8 +1111,8 @@ protocols:
     - operation: other
       details: Compute log2 fold change against the ND baseline; pseudocount is unspecified.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - islets
@@ -1119,8 +1120,8 @@ protocols:
     details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1130,15 +1131,15 @@ protocols:
     - operation: other
       details: Compute log2 fold change against the ND baseline; pseudocount is unspecified.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - islets
     - islet_scores
     details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
     target_gene_policy:
       policy: unspecified
@@ -1163,11 +1164,10 @@ protocols:
       top_k_rule: fixed
       details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: log₂FC Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1186,8 +1186,8 @@ protocols:
   - islets_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1197,8 +1197,8 @@ protocols:
     - operation: compute_differential_expression
       details: Top-50 DEG overlap
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - islets
@@ -1206,8 +1206,8 @@ protocols:
     details: Overlap of the predicted and measured DEG rankings at 50 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1217,15 +1217,15 @@ protocols:
     - operation: compute_differential_expression
       details: Top-50 DEG overlap
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - islets
     - islet_scores
     details: Overlap of the predicted and measured DEG rankings at 50 genes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Overlap of the predicted and measured DEG rankings at 50 genes.
     target_gene_policy:
       policy: unspecified
@@ -1237,11 +1237,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-50 DEG overlap
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1272,8 +1271,8 @@ protocols:
   - islets_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1283,8 +1282,8 @@ protocols:
     - operation: other
       details: Compute log2 fold change against the ND baseline; pseudocount is unspecified.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - islets
@@ -1292,8 +1291,8 @@ protocols:
     details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1303,15 +1302,15 @@ protocols:
     - operation: other
       details: Compute log2 fold change against the ND baseline; pseudocount is unspecified.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - islets
     - islet_scores
     details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
     target_gene_policy:
       policy: unspecified
@@ -1336,11 +1335,10 @@ protocols:
       top_k_rule: fixed
       details: Pearson correlation of observed and predicted log2 fold changes relative to the non-diabetic baseline.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: log₂FC Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1359,8 +1357,8 @@ protocols:
   - islets_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1370,8 +1368,8 @@ protocols:
     - operation: compute_differential_expression
       details: Top-100 DEG overlap
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - islets
@@ -1379,8 +1377,8 @@ protocols:
     details: Overlap of the predicted and measured DEG rankings at 100 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1390,15 +1388,15 @@ protocols:
     - operation: compute_differential_expression
       details: Top-100 DEG overlap
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - islets
     - islet_scores
     details: Overlap of the predicted and measured DEG rankings at 100 genes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Overlap of the predicted and measured DEG rankings at 100 genes.
     target_gene_policy:
       policy: unspecified
@@ -1410,11 +1408,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-100 DEG overlap
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1444,8 +1441,8 @@ protocols:
   - drug_proxy
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1453,8 +1450,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -1462,8 +1459,8 @@ protocols:
     details: Compare predicted and observed drug-responsive expression on DE genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1471,15 +1468,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
     - drug_scores
     details: Compare predicted and observed drug-responsive expression on DE genes.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Reported drug DEG panel. Its size is unspecified.
     target_gene_policy:
       policy: not_applicable
@@ -1489,11 +1486,10 @@ protocols:
       - drug_scores
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DE Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1512,8 +1508,8 @@ protocols:
   - drug_proxy
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1523,8 +1519,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -1532,8 +1528,8 @@ protocols:
     details: Agreement of response direction on the top 20 DE genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1543,15 +1539,15 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
     - drug_scores
     details: Agreement of response direction on the top 20 DE genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 20 differential genes.
     target_gene_policy:
       policy: not_applicable
@@ -1574,11 +1570,10 @@ protocols:
       top_k_rule: fixed
       details: Top 20 differential genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-20 directional accuracy
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1607,8 +1602,8 @@ protocols:
   - bosutinib
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1618,16 +1613,16 @@ protocols:
     - operation: compute_differential_expression
       details: Identify Bosutinib-responsive genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - bosutinib
     details: Count 27 recovered genes among 47 experimentally shared responders.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1637,14 +1632,14 @@ protocols:
     - operation: compute_differential_expression
       details: Identify Bosutinib-responsive genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - bosutinib
     details: Count 27 recovered genes among 47 experimentally shared responders.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Count 27 recovered genes among 47 experimentally shared responders.
     target_gene_policy:
       policy: not_applicable
@@ -1653,11 +1648,10 @@ protocols:
       - bosutinib
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Recovery of shared Bosutinib DEGs
   metric_canonical: recall
-  ranking_equivalence_family: three-class-down-recall
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1679,4 +1673,28 @@ protocols:
     thresholds: []
     applies_to: both
     details: Intersection of the two observed DEG sets defines the denominator. The calling rules are unspecified.
-reporting_pipelines: []
+reporting_pipelines:
+- id: scaled_mse__reported
+  label: Reported NMSE
+  inputs:
+  - scaled_mse
+  status: encoded
+  steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - perturbation
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: other
+    evidence:
+    - normalization
+    confidence: code_backed
+    details: For each perturbation, divide mse_true_pred = MSE(y_true, y_pred) on the top-20 non-dropout DE genes by
+      the control-mean no-change MSE mse_true_ctrl = MSE(y_true, y_ctrl); a zero denominator maps to +inf.
+  evidence:
+  - fig2
+  - single_results
+  - normalization
+  confidence: code_backed

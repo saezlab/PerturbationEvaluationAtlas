@@ -246,8 +246,8 @@ protocols:
   - replogle_k562_essential_target_held_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -265,7 +265,7 @@ protocols:
       - matched_mean_code
       - measure_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: controls_only
@@ -274,8 +274,8 @@ protocols:
       - screen_inputs
       - released_feature_construction
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - screen_inputs
@@ -287,13 +287,13 @@ protocols:
       control-fitted PCA basis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: controls_only
@@ -304,8 +304,8 @@ protocols:
       - released_forward_metrics
       - learned_forward_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - screen_inputs
@@ -316,7 +316,7 @@ protocols:
       subtract_reference step; partial reflects the mixed pathway between direct 30D PCA predictions (fixed/footprint)
       and GEX-to-PCA projection (learned).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3142
     details: 3,000 highest-variance genes on Replogle K562 essential plus forced target genes (3,142 total genes).
     target_gene_policy:
@@ -329,11 +329,10 @@ protocols:
       details: The 3,142-gene union (3,000 highest-variance genes plus forced target genes) is the actual evaluated
         feature matrix, not only a model-input vocabulary.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho_fwd (program space)
-  metric_canonical: normalized_frobenius_error
-  ranking_equivalence_family: squared-error
+  metric_canonical: rmse
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -372,17 +371,17 @@ protocols:
   - measure_response_code
   - learned_forward_code
   confidence: code_backed
-  details: 'One score pools all held-out perturbations on Replogle K562 essential. It divides the total prediction-error
-    magnitude by the observed-response magnitude after projection into 30 control-derived principal components.
-    Lower is better: 0 is perfect, 1 matches predicting no response, and values above 1 are worse than predicting
-    no response.'
+  details: 'Pooled RMSE (Frobenius error up to 1/sqrt(n * d)) across all held-out perturbations on Replogle K562 essential
+    after projection into 30 control-derived principal components, normalized at the dataset level by the no-change
+    (predict-zero) response RMSE in the reporting pipeline. Lower is better: 0 is perfect, 1 matches predicting no
+    response, and values above 1 are worse than predicting no response.'
 - id: normalized_frobenius_gene
   contexts:
   - replogle_k562_essential_target_held_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -398,8 +397,8 @@ protocols:
       - released_pseudobulk_response
       - matched_mean_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - screen_inputs
@@ -409,14 +408,14 @@ protocols:
       per perturbation and centered by the global non-targeting control mean across the 3,142 evaluated genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - screen_inputs
@@ -426,7 +425,7 @@ protocols:
     details: Learned linear encoding directly predicts control-relative gene-space deltas (Y_pred_test_targets =
       te_embed @ B_gene + b_out) with no post-prediction subtract_reference step.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3142
     details: 3,000 highest-variance genes on Replogle K562 essential plus forced target genes (3,142 total genes).
     target_gene_policy:
@@ -439,11 +438,10 @@ protocols:
       details: The 3,142-gene union (3,000 highest-variance genes plus forced target genes) is the actual evaluated
         gene-space feature matrix.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho_fwd (gene space)
-  metric_canonical: normalized_frobenius_error
-  ranking_equivalence_family: squared-error
+  metric_canonical: rmse
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -478,16 +476,17 @@ protocols:
   - matched_mean_code
   - learned_forward_code
   confidence: code_backed
-  details: 'Reported for the learned encoding on Replogle K562 essential. One score pools all held-out perturbations
-    and 3,142 genes by dividing the total prediction-error magnitude by the observed-response magnitude. Lower is
-    better: 0 is perfect, 1 matches predicting no response, and values above 1 are worse than predicting no response.'
+  details: 'Reported for the learned encoding on Replogle K562 essential. Pooled RMSE (Frobenius error up to 1/sqrt(n
+    * d)) across all held-out perturbations and 3,142 genes, normalized at the dataset level by the no-change (predict-zero)
+    response RMSE in the reporting pipeline. Lower is better: 0 is perfect, 1 matches predicting no response, and values
+    above 1 are worse than predicting no response.'
 - id: normalized_frobenius_program_rpe1
   contexts:
   - replogle_rpe1_essential_target_held_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -505,7 +504,7 @@ protocols:
       - matched_mean_code
       - measure_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: controls_only
@@ -514,8 +513,8 @@ protocols:
       - screen_inputs
       - rpe1_feature_construction_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - screen_inputs
@@ -527,13 +526,13 @@ protocols:
       control-fitted PCA basis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: controls_only
@@ -544,8 +543,8 @@ protocols:
       - released_forward_metrics
       - learned_forward_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - screen_inputs
@@ -556,7 +555,7 @@ protocols:
       subtract_reference step; partial reflects the mixed pathway between direct 30D PCA predictions (fixed/footprint)
       and GEX-to-PCA projection (learned).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3114
     details: 3,000 highest-variance genes on Replogle RPE1 essential plus forced target genes (3,114 total genes).
     target_gene_policy:
@@ -569,11 +568,10 @@ protocols:
       details: The 3,114-gene union (3,000 highest-variance genes plus forced target genes) is the actual evaluated
         feature matrix.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho_fwd (program space)
-  metric_canonical: normalized_frobenius_error
-  ranking_equivalence_family: squared-error
+  metric_canonical: rmse
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -613,17 +611,17 @@ protocols:
   - measure_response_code
   - learned_forward_code
   confidence: code_backed
-  details: 'One score pools all held-out perturbations on Replogle RPE1 essential. It divides the total prediction-error
-    magnitude by the observed-response magnitude after projection into 30 control-derived principal components.
-    Lower is better: 0 is perfect, 1 matches predicting no response, and values above 1 are worse than predicting
-    no response.'
+  details: 'Pooled RMSE (Frobenius error up to 1/sqrt(n * d)) across all held-out perturbations on Replogle RPE1 essential
+    after projection into 30 control-derived principal components, normalized at the dataset level by the no-change
+    (predict-zero) response RMSE in the reporting pipeline. Lower is better: 0 is perfect, 1 matches predicting no
+    response, and values above 1 are worse than predicting no response.'
 - id: normalized_frobenius_gene_rpe1
   contexts:
   - replogle_rpe1_essential_target_held_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -639,8 +637,8 @@ protocols:
       - released_pseudobulk_response
       - matched_mean_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - screen_inputs
@@ -650,14 +648,14 @@ protocols:
       per perturbation and centered by the global non-targeting control mean across the 3,114 evaluated genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - screen_inputs
@@ -667,7 +665,7 @@ protocols:
     details: Learned linear encoding directly predicts control-relative gene-space deltas (Y_pred_test_targets =
       te_embed @ B_gene + b_out) with no post-prediction subtract_reference step.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3114
     details: 3,000 highest-variance genes on Replogle RPE1 essential plus forced target genes (3,114 total genes).
     target_gene_policy:
@@ -680,11 +678,10 @@ protocols:
       details: The 3,114-gene union (3,000 highest-variance genes plus forced target genes) is the actual evaluated
         gene-space feature matrix.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho_fwd (gene space)
-  metric_canonical: normalized_frobenius_error
-  ranking_equivalence_family: squared-error
+  metric_canonical: rmse
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -719,16 +716,17 @@ protocols:
   - matched_mean_code
   - learned_forward_code
   confidence: code_backed
-  details: 'Reported for the learned encoding on Replogle RPE1 essential. One score pools all held-out perturbations
-    and 3,114 genes by dividing the total prediction-error magnitude by the observed-response magnitude. Lower is
-    better: 0 is perfect, 1 matches predicting no response, and values above 1 are worse than predicting no response.'
+  details: 'Reported for the learned encoding on Replogle RPE1 essential. Pooled RMSE (Frobenius error up to 1/sqrt(n
+    * d)) across all held-out perturbations and 3,114 genes, normalized at the dataset level by the no-change (predict-zero)
+    response RMSE in the reporting pipeline. Lower is better: 0 is perfect, 1 matches predicting no response, and values
+    above 1 are worse than predicting no response.'
 - id: normalized_frobenius_program_jost
   contexts:
   - jost2020_target_held_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -760,7 +758,7 @@ protocols:
       - matched_mean_code
       - measure_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: controls_only
@@ -769,8 +767,8 @@ protocols:
       - screen_inputs
       - jost_measurement_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - screen_inputs
@@ -783,13 +781,13 @@ protocols:
       and projected into the 30-dimensional control-fitted PCA basis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: controls_only
@@ -800,8 +798,8 @@ protocols:
       - released_forward_metrics
       - learned_forward_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - screen_inputs
@@ -812,7 +810,7 @@ protocols:
       subtract_reference step; partial reflects the mixed pathway between direct 30D PCA predictions (fixed/footprint)
       and GEX-to-PCA projection (learned).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3018
     details: 3,000 highest-variance Seurat HVGs on Jost 2020 plus forced target genes (3,018 total genes).
     target_gene_policy:
@@ -824,11 +822,10 @@ protocols:
       - jost_measurement_code
       details: The 3,018-gene union (3,000 Seurat HVGs plus forced target genes) is the actual evaluated feature matrix.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho_fwd (program space)
-  metric_canonical: normalized_frobenius_error
-  ranking_equivalence_family: squared-error
+  metric_canonical: rmse
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -871,17 +868,18 @@ protocols:
   - measure_response_code
   - learned_forward_code
   confidence: code_backed
-  details: 'One score pools all 122 held-out sgRNA columns across 25 targets on Jost 2020 (for the learned encoding,
-    51_comparator_panel.py#L389-L405 broadcasts per-target predictions to per-guide columns in Y_pred_full, weighting
-    multi-guide targets by retained sgRNA count). Lower is better: 0 is perfect, 1 matches predicting no response,
-    and values above 1 are worse than predicting no response.'
+  details: 'Pooled RMSE (Frobenius error up to 1/sqrt(n * d)) across all 122 held-out sgRNA columns across 25 targets
+    on Jost 2020 (for the learned encoding, 51_comparator_panel.py#L389-L405 broadcasts per-target predictions to per-guide
+    columns in Y_pred_full, weighting multi-guide targets by retained sgRNA count), normalized at the dataset level
+    by the no-change (predict-zero) response RMSE in the reporting pipeline. Lower is better: 0 is perfect, 1 matches
+    predicting no response, and values above 1 are worse than predicting no response.'
 - id: normalized_frobenius_gene_jost
   contexts:
   - jost2020_target_held_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -911,8 +909,8 @@ protocols:
       - released_pseudobulk_response
       - matched_mean_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - screen_inputs
@@ -923,14 +921,14 @@ protocols:
       per target perturbation, and centered by the global non-targeting control mean across the 3,018 evaluated genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - screen_inputs
@@ -940,7 +938,7 @@ protocols:
     details: Learned linear encoding directly predicts control-relative gene-space deltas (Y_pred_test_targets =
       te_embed @ B_gene + b_out) with no post-prediction subtract_reference step.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3018
     details: 3,000 highest-variance Seurat HVGs on Jost 2020 plus forced target genes (3,018 total genes).
     target_gene_policy:
@@ -953,11 +951,10 @@ protocols:
       details: The 3,018-gene union (3,000 Seurat HVGs plus forced target genes) is the actual evaluated gene-space
         feature matrix.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho_fwd (gene space)
-  metric_canonical: normalized_frobenius_error
-  ranking_equivalence_family: squared-error
+  metric_canonical: rmse
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -994,8 +991,182 @@ protocols:
   - matched_mean_code
   - learned_forward_code
   confidence: code_backed
-  details: 'Reported for the learned encoding on Jost 2020. One score pools all 122 held-out guide columns and
-    3,018 genes (Y_pred_full and Y_test_full in 51_comparator_panel.py#L389-L405 broadcast per-target profiles across
-    each target''s retained sgRNAs, weighting multi-guide targets by sgRNA count). Lower is better: 0 is perfect,
-    1 matches predicting no response, and values above 1 are worse than predicting no response.'
-reporting_pipelines: []
+  details: 'Reported for the learned encoding on Jost 2020. Pooled RMSE (Frobenius error up to 1/sqrt(n * d)) across
+    all 122 held-out guide columns and 3,018 genes (Y_pred_full and Y_test_full in 51_comparator_panel.py#L389-L405
+    broadcast per-target profiles across each target''s retained sgRNAs, weighting multi-guide targets by sgRNA count),
+    normalized at the dataset level by the no-change (predict-zero) response RMSE in the reporting pipeline. Lower
+    is better: 0 is perfect, 1 matches predicting no response, and values above 1 are worse than predicting no response.'
+reporting_pipelines:
+- id: normalized_frobenius_program__reported
+  label: Reported rho_fwd (program space, Replogle K562 essential)
+  inputs:
+  - normalized_frobenius_program
+  status: encoded
+  steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - dataset
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - response_representation
+    - comparator_results
+    - target_grouped_cv
+    - released_forward_metrics
+    confidence: code_backed
+    details: Across all 5 target-grouped outer CV folds on Replogle K562 essential, divide pooled prediction RMSE in
+      30D control-PCA program space by pooled no-change (predict-zero) RMSE ||S_test||_F / sqrt(n * d) (sqrt(num_p /
+      max(den_p, 1e-30)) in 51_comparator_panel.py#L385-L428).
+  evidence:
+  - response_representation
+  - comparator_results
+  - target_grouped_cv
+  - released_forward_metrics
+  confidence: code_backed
+- id: normalized_frobenius_gene__reported
+  label: Reported rho_fwd (gene space, Replogle K562 essential)
+  inputs:
+  - normalized_frobenius_gene
+  status: encoded
+  steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - dataset
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - response_representation
+    - comparator_results
+    - target_grouped_cv
+    - released_forward_metrics
+    confidence: code_backed
+    details: Across all 5 target-grouped outer CV folds on Replogle K562 essential, divide pooled prediction RMSE in
+      gene space by pooled no-change (predict-zero) RMSE ||Y_test||_F / sqrt(n * d) (sqrt(num_g / max(den_g, 1e-30))
+      in 51_comparator_panel.py#L385-L428).
+  evidence:
+  - response_representation
+  - comparator_results
+  - target_grouped_cv
+  - released_forward_metrics
+  confidence: code_backed
+- id: normalized_frobenius_program_rpe1__reported
+  label: Reported rho_fwd (program space, Replogle RPE1 essential)
+  inputs:
+  - normalized_frobenius_program_rpe1
+  status: encoded
+  steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - dataset
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - response_representation
+    - comparator_results
+    - target_grouped_cv
+    - released_forward_metrics
+    confidence: code_backed
+    details: Across all 5 target-grouped outer CV folds on Replogle RPE1 essential, divide pooled prediction RMSE in
+      30D control-PCA program space by pooled no-change (predict-zero) RMSE ||S_test||_F / sqrt(n * d) (sqrt(num_p /
+      max(den_p, 1e-30)) in 51_comparator_panel.py#L385-L428).
+  evidence:
+  - response_representation
+  - comparator_results
+  - target_grouped_cv
+  - released_forward_metrics
+  confidence: code_backed
+- id: normalized_frobenius_gene_rpe1__reported
+  label: Reported rho_fwd (gene space, Replogle RPE1 essential)
+  inputs:
+  - normalized_frobenius_gene_rpe1
+  status: encoded
+  steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - dataset
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - response_representation
+    - comparator_results
+    - target_grouped_cv
+    - released_forward_metrics
+    confidence: code_backed
+    details: Across all 5 target-grouped outer CV folds on Replogle RPE1 essential, divide pooled prediction RMSE in
+      gene space by pooled no-change (predict-zero) RMSE ||Y_test||_F / sqrt(n * d) (sqrt(num_g / max(den_g, 1e-30))
+      in 51_comparator_panel.py#L385-L428).
+  evidence:
+  - response_representation
+  - comparator_results
+  - target_grouped_cv
+  - released_forward_metrics
+  confidence: code_backed
+- id: normalized_frobenius_program_jost__reported
+  label: Reported rho_fwd (program space, Jost 2020)
+  inputs:
+  - normalized_frobenius_program_jost
+  status: encoded
+  steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - dataset
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - response_representation
+    - comparator_results
+    - target_grouped_cv
+    - released_forward_metrics
+    confidence: code_backed
+    details: Across all 5 target-grouped outer CV folds on Jost 2020, divide pooled prediction RMSE in 30D control-PCA
+      program space by pooled no-change (predict-zero) RMSE ||S_test||_F / sqrt(n * d) (sqrt(num_p / max(den_p, 1e-30))
+      in 51_comparator_panel.py#L385-L428).
+  evidence:
+  - response_representation
+  - comparator_results
+  - target_grouped_cv
+  - released_forward_metrics
+  confidence: code_backed
+- id: normalized_frobenius_gene_jost__reported
+  label: Reported rho_fwd (gene space, Jost 2020)
+  inputs:
+  - normalized_frobenius_gene_jost
+  status: encoded
+  steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - dataset
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - response_representation
+    - comparator_results
+    - target_grouped_cv
+    - released_forward_metrics
+    confidence: code_backed
+    details: Across all 5 target-grouped outer CV folds on Jost 2020, divide pooled prediction RMSE in gene space by
+      pooled no-change (predict-zero) RMSE ||Y_test||_F / sqrt(n * d) (sqrt(num_g / max(den_g, 1e-30)) in 51_comparator_panel.py#L385-L428).
+  evidence:
+  - response_representation
+  - comparator_results
+  - target_grouped_cv
+  - released_forward_metrics
+  confidence: code_backed

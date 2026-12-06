@@ -104,23 +104,23 @@ protocols:
   - heldout_drug_in_target_line
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
       details: Average observed expression over cells with the query treatment in the target line.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The text defines the condition mean. The scored expression scale is unspecified.
     evidence:
     - mean
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -128,8 +128,8 @@ protocols:
     - operation: other
       details: Average these drug means uniformly over the nearest neighbors.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Euclidean nearest neighbors are selected in drug-embedding space. The number of neighbors for Figure
       3 is unspecified.
@@ -137,7 +137,7 @@ protocols:
     - split
     - prediction
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: The evaluated expression coordinates are not enumerated. The top-DEG filter is used in reference-line
       embeddings, not specified as the Figure 3 scoring panel.
     target_gene_policy:
@@ -146,10 +146,9 @@ protocols:
       evidence: []
       details: Small-molecule treatment. The comparison has no genetically targeted transcript.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   metric_reported: Mean absolute error on post-treatment mean expression
   reference_population: none
@@ -175,7 +174,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: other
-    weight_source: uniform
     evidence:
     - fig3
     confidence: explicit
@@ -193,7 +191,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: other
-    weight_source: uniform
     evidence:
     - fig3
     - mean

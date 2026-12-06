@@ -480,8 +480,8 @@ protocols:
   - pbmc_limited_cytokine_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_differential_expression
@@ -492,8 +492,8 @@ protocols:
       - deg_mann_whitney_code
       - spaces_projection_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - direct_metric_definitions
@@ -504,8 +504,8 @@ protocols:
       of matched control cells using a two-sided tie-corrected Mann-Whitney U test (raw_int_rgs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -521,8 +521,8 @@ protocols:
       - deg_mann_whitney_code
       - spaces_projection_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -531,7 +531,7 @@ protocols:
     details: Compared models output on heterogeneous scales and undergo model-specific inverse normalization before
       snapping to non-negative integer counts and running Mann-Whitney U DE against the disjoint control half.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: separately called observed and predicted DEGs passing BH q < 0.001, |log2FC| >= 0.1, and matched-control
       detection >= 10%, ranked by ascending Benjamini-Hochberg q-value (top k = min(100, n_obs)) with direction
@@ -566,11 +566,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: direction-matched top-100 DEG overlap
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -648,8 +647,8 @@ protocols:
   - pbmc_limited_cytokine_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -682,8 +681,8 @@ protocols:
       - direct_metric_definitions
       - pearson_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -693,8 +692,8 @@ protocols:
       targets differ across the pooled contexts.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -732,8 +731,8 @@ protocols:
       - direct_metric_definitions
       - pearson_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -742,7 +741,7 @@ protocols:
     details: Pools Tahoe-100M (S = 182.9) and PBMCs (S = 332.0) and spans heterogeneous model inverse transformations
       before integer snapping.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: fixed dataset-specific 2,000-gene panel
     k: 2000
     target_gene_policy:
@@ -751,11 +750,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -800,8 +798,8 @@ protocols:
   - pbmc_limited_cytokine_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -821,8 +819,8 @@ protocols:
       - depth_scaled_log_space_paper
       - spaces_projection_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -832,8 +830,8 @@ protocols:
       targets differ across the pooled contexts.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -858,8 +856,8 @@ protocols:
       - depth_scaled_log_space_paper
       - spaces_projection_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -868,7 +866,7 @@ protocols:
     details: Pools Tahoe-100M (S = 182.9) and PBMCs (S = 332.0) and spans heterogeneous model inverse transformations
       before integer snapping.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: fixed dataset-specific 2,000-gene panel
     k: 2000
     target_gene_policy:
@@ -877,7 +875,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2048
@@ -894,7 +892,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -932,8 +929,8 @@ protocols:
   - tahoe_limited_compound_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_differential_expression
@@ -944,8 +941,8 @@ protocols:
       - deg_mann_whitney_code
       - spaces_projection_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - direct_metric_definitions
@@ -956,8 +953,8 @@ protocols:
       (plate, cell_line)-matched DMSO control pool using a two-sided tie-corrected Mann-Whitney U test (raw_int_rgs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -973,8 +970,8 @@ protocols:
       - deg_mann_whitney_code
       - spaces_projection_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -984,7 +981,7 @@ protocols:
       snapping to non-negative integer counts and running Mann-Whitney U DE against plate j's disjoint full
       (plate, cell_line)-matched DMSO control pool.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: separately called observed and predicted DEGs passing BH q < 0.001, |log2FC| >= 0.1, and matched-control
       detection >= 10%, ranked by ascending Benjamini-Hochberg q-value (top k = min(100, n_obs)) with direction
@@ -1019,11 +1016,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: direction-matched DEG-overlap ratio to experimental reproducibility
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1100,8 +1096,8 @@ protocols:
   - tahoe_limited_compound_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1134,8 +1130,8 @@ protocols:
       - pearson_delta_code
       - replicate_pair_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - direct_metric_definitions
@@ -1147,8 +1143,8 @@ protocols:
       DMSO control mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1185,8 +1181,8 @@ protocols:
       - pearson_delta_code
       - replicate_pair_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -1196,7 +1192,7 @@ protocols:
       to S = 182.9, log1p, condition averaging, and centering by subtracting plate j's disjoint matched-control
       mean.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: fixed dataset-specific 2,000-gene panel
     k: 2000
     target_gene_policy:
@@ -1205,11 +1201,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta ratio to experimental reproducibility
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1252,8 +1247,8 @@ protocols:
   - tahoe_limited_compound_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1272,8 +1267,8 @@ protocols:
       - depth_scaled_log_space_paper
       - spaces_projection_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - direct_metric_definitions
@@ -1284,8 +1279,8 @@ protocols:
       before single-cell unbiased energy distance comparison.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1308,8 +1303,8 @@ protocols:
       - depth_scaled_log_space_paper
       - spaces_projection_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -1318,7 +1313,7 @@ protocols:
     details: Compared models undergo model-specific inverse transformations before snapping to integer counts, scaling
       to S = 182.9, and log1p.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: fixed dataset-specific 2,000-gene panel
     k: 2000
     target_gene_policy:
@@ -1327,7 +1322,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Main Figure 2a and Extended Data Figure 4a-b plate-pair evaluations pass --energy-all-cells (energy_all_cells=True),
@@ -1344,7 +1339,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: energy-distance ratio to experimental reproducibility
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1390,8 +1384,8 @@ protocols:
   - tahoe_limited_compound_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_differential_expression
@@ -1402,8 +1396,8 @@ protocols:
       - deg_mann_whitney_code
       - spaces_projection_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - direct_metric_definitions
@@ -1414,8 +1408,8 @@ protocols:
       (plate, cell_line)-matched DMSO control pool using a two-sided tie-corrected Mann-Whitney U test (raw_int_rgs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1431,8 +1425,8 @@ protocols:
       - deg_mann_whitney_code
       - spaces_projection_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -1442,7 +1436,7 @@ protocols:
       snapping to non-negative integer counts and running Mann-Whitney U DE against plate j's disjoint full
       (plate, cell_line)-matched DMSO control pool.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: separately called observed and predicted DEGs passing BH q < 0.001, |log2FC| >= 0.1, and matched-control
       detection >= 10%, ranked by ascending Benjamini-Hochberg q-value (top k = min(100, n_obs)) with direction
@@ -1477,11 +1471,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: direction-matched DEG-overlap experimental-reproducibility win rate
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1557,8 +1550,8 @@ protocols:
   - tahoe_limited_compound_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1591,8 +1584,8 @@ protocols:
       - pearson_delta_code
       - replicate_pair_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - direct_metric_definitions
@@ -1604,8 +1597,8 @@ protocols:
       DMSO control mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1642,8 +1635,8 @@ protocols:
       - pearson_delta_code
       - replicate_pair_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -1653,7 +1646,7 @@ protocols:
       to S = 182.9, log1p, condition averaging, and centering by subtracting plate j's disjoint matched-control
       mean.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: fixed dataset-specific 2,000-gene panel
     k: 2000
     target_gene_policy:
@@ -1662,11 +1655,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta experimental-reproducibility win rate
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1709,8 +1701,8 @@ protocols:
   - tahoe_limited_compound_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1729,8 +1721,8 @@ protocols:
       - depth_scaled_log_space_paper
       - spaces_projection_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - direct_metric_definitions
@@ -1741,8 +1733,8 @@ protocols:
       before single-cell unbiased energy distance comparison.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1765,8 +1757,8 @@ protocols:
       - depth_scaled_log_space_paper
       - spaces_projection_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - direct_metric_definitions
@@ -1775,7 +1767,7 @@ protocols:
     details: Compared models undergo model-specific inverse transformations before snapping to integer counts, scaling
       to S = 182.9, and log1p.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: fixed dataset-specific 2,000-gene panel
     k: 2000
     target_gene_policy:
@@ -1784,7 +1776,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Main Figure 2a and Extended Data Figure 4a-b plate-pair evaluations pass --energy-all-cells (energy_all_cells=True),
@@ -1801,7 +1793,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: energy-distance experimental-reproducibility win rate
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1846,8 +1837,8 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1866,7 +1857,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: waggr
       resource: PROGENy
       dimensions: 14
@@ -1877,8 +1868,8 @@ protocols:
       - pathway_construction
       - progeny_score_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pathway_construction
@@ -1889,8 +1880,8 @@ protocols:
       pathway scores.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1912,7 +1903,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: waggr
       resource: PROGENy
       dimensions: 14
@@ -1923,8 +1914,8 @@ protocols:
       - pathway_construction
       - progeny_score_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_construction
@@ -1934,7 +1925,7 @@ protocols:
     details: Compared models undergo model-specific inverse transformations before integer snapping, plate-matched
       depth-adjusted pseudobulk log2FC computation, and 14-pathway PROGENy projection.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 14 PROGENy pathways scored with signed footprint weights over the top 100 footprint genes passing the
       measured-control detection filter
     target_gene_policy:
@@ -1943,11 +1934,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PROGENy Pearson across pathways
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1986,8 +1976,8 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -2006,7 +1996,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: waggr
       resource: PROGENy
       dimensions: 14
@@ -2017,8 +2007,8 @@ protocols:
       - pathway_construction
       - progeny_score_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pathway_construction
@@ -2029,8 +2019,8 @@ protocols:
       pathway scores.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2052,7 +2042,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: waggr
       resource: PROGENy
       dimensions: 14
@@ -2063,8 +2053,8 @@ protocols:
       - pathway_construction
       - progeny_score_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_construction
@@ -2074,7 +2064,7 @@ protocols:
     details: Compared models undergo model-specific inverse transformations before integer snapping, plate-matched
       depth-adjusted pseudobulk log2FC computation, and 14-pathway PROGENy projection.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 14 PROGENy pathways scored with signed footprint weights over the top 100 footprint genes passing the
       measured-control detection filter
     target_gene_policy:
@@ -2083,11 +2073,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PROGENy Pearson across compounds
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -2126,8 +2115,8 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -2146,7 +2135,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: waggr
       resource: PROGENy
       dimensions: 14
@@ -2157,8 +2146,8 @@ protocols:
       - pathway_construction
       - progeny_score_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pathway_construction
@@ -2169,8 +2158,8 @@ protocols:
       pathway scores.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2192,7 +2181,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: waggr
       resource: PROGENy
       dimensions: 14
@@ -2203,8 +2192,8 @@ protocols:
       - pathway_construction
       - progeny_score_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_construction
@@ -2214,7 +2203,7 @@ protocols:
     details: Compared models undergo model-specific inverse transformations before integer snapping, plate-matched
       depth-adjusted pseudobulk log2FC computation, and 14-pathway PROGENy projection.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 14 PROGENy pathways scored with signed footprint weights over the top 100 footprint genes passing the
       measured-control detection filter
     target_gene_policy:
@@ -2223,11 +2212,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PROGENy Pearson across cell lines
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2267,8 +2255,8 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -2287,7 +2275,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark
       dimensions: 50
@@ -2298,8 +2286,8 @@ protocols:
       - hallmark_reporting
       - hallmark_gsea_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pathway_construction
@@ -2311,8 +2299,8 @@ protocols:
       GSEA NES across 50 gene sets.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2334,7 +2322,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark
       dimensions: 50
@@ -2345,8 +2333,8 @@ protocols:
       - hallmark_reporting
       - hallmark_gsea_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_construction
@@ -2357,7 +2345,7 @@ protocols:
     details: Compared models undergo model-specific inverse transformations before integer snapping, plate-matched
       depth-adjusted pseudobulk log2FC computation, and 50-set Hallmark preranked GSEA NES.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 50 MSigDB Hallmark v2026.1 normalized enrichment scores from preranked GSEA on measured-control-filtered
       adjusted log-fold changes
     target_gene_policy:
@@ -2366,11 +2354,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Hallmark NES Pearson across gene sets
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2409,8 +2396,8 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -2429,7 +2416,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark
       dimensions: 50
@@ -2440,8 +2427,8 @@ protocols:
       - hallmark_reporting
       - hallmark_gsea_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pathway_construction
@@ -2453,8 +2440,8 @@ protocols:
       GSEA NES across 50 gene sets.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2476,7 +2463,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark
       dimensions: 50
@@ -2487,8 +2474,8 @@ protocols:
       - hallmark_reporting
       - hallmark_gsea_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_construction
@@ -2499,7 +2486,7 @@ protocols:
     details: Compared models undergo model-specific inverse transformations before integer snapping, plate-matched
       depth-adjusted pseudobulk log2FC computation, and 50-set Hallmark preranked GSEA NES.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 50 MSigDB Hallmark v2026.1 normalized enrichment scores from preranked GSEA on measured-control-filtered
       adjusted log-fold changes
     target_gene_policy:
@@ -2508,11 +2495,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Hallmark NES Pearson across compounds
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -2551,8 +2537,8 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -2571,7 +2557,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark
       dimensions: 50
@@ -2582,8 +2568,8 @@ protocols:
       - hallmark_reporting
       - hallmark_gsea_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pathway_construction
@@ -2595,8 +2581,8 @@ protocols:
       GSEA NES across 50 gene sets.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2618,7 +2604,7 @@ protocols:
       - pathway_construction
       - progeny_lfc_depth_paper
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: MSigDB Hallmark
       dimensions: 50
@@ -2629,8 +2615,8 @@ protocols:
       - hallmark_reporting
       - hallmark_gsea_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_construction
@@ -2641,7 +2627,7 @@ protocols:
     details: Compared models undergo model-specific inverse transformations before integer snapping, plate-matched
       depth-adjusted pseudobulk log2FC computation, and 50-set Hallmark preranked GSEA NES.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 50 MSigDB Hallmark v2026.1 normalized enrichment scores from preranked GSEA on measured-control-filtered
       adjusted log-fold changes
     target_gene_policy:
@@ -2650,11 +2636,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Hallmark NES Pearson across cell lines
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2693,8 +2678,8 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2713,8 +2698,8 @@ protocols:
       - depth_scaled_log_space_paper
       - spaces_projection_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - ed_objective_mmd_paper
@@ -2726,8 +2711,8 @@ protocols:
       (log1p_slice_med_rgs) before single-cell unbiased Gaussian-kernel MMD^2 comparison.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2750,8 +2735,8 @@ protocols:
       - depth_scaled_log_space_paper
       - spaces_projection_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ed_objective_mmd_paper
@@ -2762,7 +2747,7 @@ protocols:
     details: Compared models (GENESIS energy+variogram vs multiscale-MMD training objectives) undergo model-specific
       inverse transformations before snapping to integer counts, scaling to S = 182.9, and log1p.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: fixed Tahoe-100M 2,000-gene panel
     k: 2000
     target_gene_policy:
@@ -2771,7 +2756,7 @@ protocols:
       evidence: []
       details: Chemical compound perturbations; no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2048
@@ -2788,7 +2773,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Gaussian-kernel MMD^2
   metric_canonical: unbiased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -2821,7 +2805,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     - direct_results
@@ -2841,7 +2824,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     - direct_results
@@ -2861,7 +2843,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     - direct_results
@@ -2881,7 +2862,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -2890,7 +2870,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -2924,7 +2903,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -2933,7 +2911,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -2967,7 +2944,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -2976,7 +2952,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -3010,7 +2985,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -3035,7 +3009,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -3053,7 +3026,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -3078,7 +3050,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -3096,7 +3067,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -3121,7 +3091,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reproducibility_reporting
     confidence: explicit
@@ -3139,7 +3108,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - progeny_reporting
     confidence: explicit
@@ -3147,7 +3115,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - progeny_reporting
     confidence: explicit
@@ -3165,7 +3132,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - progeny_reporting
     - pathway_axis_code
@@ -3174,7 +3140,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - progeny_reporting
     - pathway_axis_code
@@ -3194,7 +3159,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - progeny_reporting
     - pathway_axis_code
@@ -3203,7 +3167,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - progeny_reporting
     - pathway_axis_code
@@ -3222,7 +3185,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - hallmark_reporting
     - hallmark_gsea_script_code
@@ -3232,7 +3194,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - hallmark_reporting
     - hallmark_gsea_script_code
@@ -3252,7 +3213,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - hallmark_reporting
     - hallmark_gsea_script_code
@@ -3262,7 +3222,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - hallmark_reporting
     - hallmark_gsea_script_code
@@ -3282,7 +3241,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - hallmark_reporting
     - hallmark_gsea_script_code
@@ -3292,7 +3250,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - hallmark_reporting
     - hallmark_gsea_script_code
@@ -3311,7 +3268,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - ed_objective_mmd_paper
     - ed_objective_score_sh

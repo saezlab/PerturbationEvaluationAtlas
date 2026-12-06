@@ -430,8 +430,8 @@ protocols:
   - sciplex3_unseen_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -457,8 +457,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_splits
@@ -470,15 +470,15 @@ protocols:
       (per-perturbation Mann-Whitney U + Benjamini-Hochberg FDR).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_splits
@@ -490,7 +490,7 @@ protocols:
       N_SAMPLES_EVAL=512 while inference.py defaults --n_samples=500); cell-eval v0.8.2 leaves log1p inputs unchanged
       and invokes pdex.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted PDEX DE genes with FDR-adjusted q<0.05, independently ranked by absolute log
       fold change
@@ -521,11 +521,10 @@ protocols:
       - cell_eval_v082_overlap_code
       details: Pinned implementation retains all HVG/DE genes without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -625,8 +624,8 @@ protocols:
   - sciplex3_unseen_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -652,8 +651,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_splits
@@ -665,15 +664,15 @@ protocols:
       (per-perturbation Mann-Whitney U + Benjamini-Hochberg FDR).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_splits
@@ -685,7 +684,7 @@ protocols:
       N_SAMPLES_EVAL=512 while inference.py defaults --n_samples=500); cell-eval v0.8.2 leaves log1p inputs unchanged
       and invokes pdex.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted PDEX DE genes with FDR-adjusted q<0.05, independently ranked by absolute log
       fold change
@@ -716,11 +715,10 @@ protocols:
       - cell_eval_v082_overlap_code
       details: Pinned implementation retains all HVG/DE genes without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@200
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -818,8 +816,8 @@ protocols:
   - sciplex3_unseen_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -845,8 +843,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_splits
@@ -858,15 +856,15 @@ protocols:
       (per-perturbation Mann-Whitney U + Benjamini-Hochberg FDR).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_splits
@@ -878,7 +876,7 @@ protocols:
       N_SAMPLES_EVAL=512 while inference.py defaults --n_samples=500); cell-eval v0.8.2 leaves log1p inputs unchanged
       and invokes pdex.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed PDEX DE binary calls at FDR-adjusted q<0.05 evaluated against continuous predicted -log10(clipped
       q) scores across all retained genes
@@ -906,11 +904,10 @@ protocols:
       - cell_eval_v082_prauc_code
       details: Pinned implementation retains all HVG/DE genes without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR-AUC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1006,8 +1003,8 @@ protocols:
   - sciplex3_unseen_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1038,8 +1035,8 @@ protocols:
       reference_population: control
       details: subtracts observed control pseudobulk from observed perturbation pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_splits
@@ -1051,8 +1048,8 @@ protocols:
       subtraction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1064,8 +1061,8 @@ protocols:
       details: for PopPert itself, subtracts the shared observed control pool written into inference_pred.h5ad;
         third-party baselines that output generated controls subtract their own predicted control pseudobulks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_splits
@@ -1077,7 +1074,7 @@ protocols:
       N_SAMPLES_EVAL=512 while inference.py defaults --n_samples=500); cell-eval v0.8.2 skips normalization and computes
       pseudobulk control deltas.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: fixed training-preprocessed panel of 5,000 genes for Adamson/Norman and 2,000 genes for the combined-screen/sci-Plex3
       benchmarks
     k: dataset-specific 2000 or 5000
@@ -1089,11 +1086,10 @@ protocols:
       - cell_eval_v082_expression_code
       details: Pinned implementation retains all HVG/DE genes without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson-Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1164,8 +1160,8 @@ protocols:
   - sciplex3_unseen_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1192,8 +1188,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_splits
@@ -1205,8 +1201,8 @@ protocols:
       averaging.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1214,8 +1210,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_splits
@@ -1227,7 +1223,7 @@ protocols:
       N_SAMPLES_EVAL=512 while inference.py defaults --n_samples=500); cell-eval v0.8.2 skips normalization and averages
       across predicted cells per perturbation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: fixed training-preprocessed panel of 5,000 genes for Adamson/Norman and 2,000 genes for the combined-screen/sci-Plex3
       benchmarks
     k: dataset-specific 2000 or 5000
@@ -1239,11 +1235,10 @@ protocols:
       - cell_eval_v082_expression_code
       details: Pinned implementation retains all HVG/DE genes without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1273,8 +1268,8 @@ protocols:
   - sciplex3_unseen_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1301,8 +1296,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_splits
@@ -1314,8 +1309,8 @@ protocols:
       averaging.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1323,8 +1318,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_splits
@@ -1336,7 +1331,7 @@ protocols:
       N_SAMPLES_EVAL=512 while inference.py defaults --n_samples=500); cell-eval v0.8.2 skips normalization and averages
       across predicted cells per perturbation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: fixed training-preprocessed panel of 5,000 genes for Adamson/Norman and 2,000 genes for the combined-screen/sci-Plex3
       benchmarks
     k: dataset-specific 2000 or 5000
@@ -1348,11 +1343,10 @@ protocols:
       - cell_eval_v082_expression_code
       details: Pinned implementation retains all HVG/DE genes without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1382,8 +1376,8 @@ protocols:
   - sciplex3_unseen_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1404,8 +1398,8 @@ protocols:
       - dataset_splits
       - metric_definitions
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_splits
@@ -1415,13 +1409,13 @@ protocols:
       tools/compute_de_emd.py operates directly on inference_real.h5ad log1p matrices.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_splits
@@ -1433,7 +1427,7 @@ protocols:
       N_SAMPLES_EVAL=512 while inference.py defaults --n_samples=500); tools/compute_de_emd.py reads
       inference_pred.h5ad directly without additional normalization.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: fixed training-preprocessed panel of 5,000 genes for Adamson/Norman and 2,000 genes for the combined-screen/sci-Plex3
       benchmarks
     k: dataset-specific 2000 or 5000
@@ -1445,7 +1439,7 @@ protocols:
       - poppert_emd_edist_code
       details: Pinned implementation retains all HVG/DE genes without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: tools/compute_de_emd.py passes full predicted and observed cell matrices per perturbation (for groups
@@ -1458,8 +1452,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: gene-averaged Earth Mover's Distance
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1483,8 +1476,8 @@ protocols:
   - sciplex3_unseen_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1505,7 +1498,7 @@ protocols:
       - dataset_splits
       - metric_definitions
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: pooled_observed_and_predicted
       details: Perturbation-specific up-to-100-component PCA (min(100, n_cells - 1, n_genes)) jointly fitted to
@@ -1513,8 +1506,8 @@ protocols:
       evidence:
       - poppert_emd_edist_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - dataset_splits
@@ -1524,12 +1517,12 @@ protocols:
       tools/compute_de_emd.py operates directly on inference_real.h5ad log1p matrices before PCA fitting.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: pooled_observed_and_predicted
       details: Perturbation-specific up-to-100-component PCA (min(100, n_cells - 1, n_genes)) jointly fitted to
@@ -1537,8 +1530,8 @@ protocols:
       evidence:
       - poppert_emd_edist_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - dataset_splits
@@ -1550,7 +1543,7 @@ protocols:
       N_SAMPLES_EVAL=512 while inference.py defaults --n_samples=500); tools/compute_de_emd.py reads
       inference_pred.h5ad directly without additional normalization before PCA fitting.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: fixed training-preprocessed panel of 5,000 genes for Adamson/Norman and 2,000 genes for the combined-screen/sci-Plex3
       benchmarks
     k: dataset-specific 2000 or 5000
@@ -1562,7 +1555,7 @@ protocols:
       - poppert_emd_edist_code
       details: Pinned implementation retains all HVG/DE genes without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -1576,7 +1569,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Energy Distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1602,7 +1594,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_panel
     - metric_definitions
@@ -1624,7 +1615,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_panel
     - metric_definitions
@@ -1646,7 +1636,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_panel
     - metric_definitions
@@ -1668,7 +1657,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_panel
     - metric_definitions
@@ -1690,7 +1678,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_panel
     - metric_definitions
@@ -1712,7 +1699,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_panel
     - metric_definitions
@@ -1734,7 +1720,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_panel
     - metric_definitions
@@ -1756,7 +1741,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_panel
     - metric_definitions

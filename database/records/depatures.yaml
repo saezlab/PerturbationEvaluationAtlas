@@ -315,8 +315,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -325,8 +325,8 @@ protocols:
       evidence:
       - preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -336,8 +336,8 @@ protocols:
       HVGs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -346,8 +346,8 @@ protocols:
       evidence:
       - departures_adamson_pred_clip_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -355,8 +355,8 @@ protocols:
     details: Generated cells across the 5,000 Adamson genes are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -367,7 +367,7 @@ protocols:
       details: Dataset/Preprocess.py#L246-L259 extracts all perturbed target genes and constructs target = list(pert_gene_id)
         + list(top_hvg_id) up to 5,000 genes, force-including target genes prior to evaluation on all retained genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Predicts sample_num = specific_type_cell.shape[0] cells per Adamson perturbation-celltype condition (skipping
@@ -383,7 +383,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance (All)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -410,13 +409,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -425,8 +424,8 @@ protocols:
       pre-H5AD normalization is undocumented in the repository and canonical manuscript.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -435,8 +434,8 @@ protocols:
       evidence:
       - distribution_sciplex_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -444,8 +443,8 @@ protocols:
     details: Generated cells across the 2,000 sci-Plex3 genes are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
     target_gene_policy:
@@ -457,7 +456,7 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: In the active pred_ood=False sci-Plex3 branch, predict() samples sample_num = specific_type_dosage_cell.shape[0]
@@ -474,7 +473,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance (All)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -500,8 +498,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -510,8 +508,8 @@ protocols:
       evidence:
       - preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -520,8 +518,8 @@ protocols:
       retains 5,000 genes prior to slicing top 20 DEGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -530,8 +528,8 @@ protocols:
       evidence:
       - departures_adamson_pred_clip_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -539,9 +537,9 @@ protocols:
     details: Generated Adamson single-cell predictions are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: Top 20 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] filtered to the 5,000-gene
@@ -569,7 +567,7 @@ protocols:
       details: Pinned test_OT.py filters rank_genes_groups_cov_all to the retained gene list and slices the first
         20 entries without excluding or force-including perturbed target genes at DE evaluation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Predicts sample_num = specific_type_cell.shape[0] cells per Adamson perturbation-celltype condition (skipping
@@ -585,7 +583,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance (DE20)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -611,13 +608,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -626,8 +623,8 @@ protocols:
       pre-H5AD normalization is undocumented.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -636,8 +633,8 @@ protocols:
       evidence:
       - distribution_sciplex_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -645,9 +642,9 @@ protocols:
     details: Generated sci-Plex3 single-cell predictions are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
     details: Top 20 precomputed DEGs sliced from adata.uns['lincs_DEGs'] within the 2,000-gene sci-Plex3 HVG universe;
@@ -675,7 +672,7 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: In the active pred_ood=False sci-Plex3 branch, predict() samples sample_num = specific_type_dosage_cell.shape[0]
@@ -692,7 +689,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance (DE20)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -719,8 +715,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -729,8 +725,8 @@ protocols:
       evidence:
       - preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -739,8 +735,8 @@ protocols:
       retains 5,000 genes prior to slicing top 40 DEGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -749,8 +745,8 @@ protocols:
       evidence:
       - departures_adamson_pred_clip_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -758,9 +754,9 @@ protocols:
     details: Generated Adamson single-cell predictions are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: Top 40 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] filtered to the 5,000-gene
@@ -788,7 +784,7 @@ protocols:
       details: Pinned test_OT.py filters rank_genes_groups_cov_all to the retained gene list and slices the first
         40 entries without excluding or force-including perturbed target genes at DE evaluation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Predicts sample_num = specific_type_cell.shape[0] cells per Adamson perturbation-celltype condition (skipping
@@ -804,7 +800,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance (DE40)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -830,13 +825,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -845,8 +840,8 @@ protocols:
       pre-H5AD normalization is undocumented.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -855,8 +850,8 @@ protocols:
       evidence:
       - distribution_sciplex_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -864,9 +859,9 @@ protocols:
     details: Generated sci-Plex3 single-cell predictions are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
     details: Top 40 precomputed DEGs sliced from adata.uns['lincs_DEGs'] within the 2,000-gene sci-Plex3 HVG universe;
@@ -894,7 +889,7 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: In the active pred_ood=False sci-Plex3 branch, predict() samples sample_num = specific_type_dosage_cell.shape[0]
@@ -911,7 +906,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance (DE40)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -938,8 +932,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -948,8 +942,8 @@ protocols:
       evidence:
       - preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -958,8 +952,8 @@ protocols:
       retains 5,000 genes (target genes force-included with highest-variance HVGs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -968,8 +962,8 @@ protocols:
       evidence:
       - departures_adamson_pred_clip_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -977,8 +971,8 @@ protocols:
     details: Generated Adamson single-cell predictions are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -989,7 +983,7 @@ protocols:
       details: Dataset/Preprocess.py#L246-L259 constructs target = list(pert_gene_id) + list(top_hvg_id) up to 5,000
         genes, force-including perturbed target genes prior to evaluating all retained genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Adamson EMD compares exact matched cell counts (n_pred == n_obs = specific_type_cell.shape[0], skipping
@@ -1003,8 +997,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: Earth Mover's squared Distance (All)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1040,13 +1033,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -1055,8 +1048,8 @@ protocols:
       normalization is undocumented.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1065,8 +1058,8 @@ protocols:
       evidence:
       - distribution_sciplex_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -1074,8 +1067,8 @@ protocols:
     details: Generated sci-Plex3 single-cell predictions are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
     target_gene_policy:
@@ -1087,7 +1080,7 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     details: In test_OT.py#L152 (active pred_ood=False branch), dose-matched predictions (n_pred = specific_type_dosage_cell.shape[0])
@@ -1103,8 +1096,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: Earth Mover's squared Distance (All)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1143,8 +1135,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -1153,8 +1145,8 @@ protocols:
       evidence:
       - preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -1163,8 +1155,8 @@ protocols:
       retains 5,000 genes prior to slicing top 20 DEGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1173,8 +1165,8 @@ protocols:
       evidence:
       - departures_adamson_pred_clip_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -1182,9 +1174,9 @@ protocols:
     details: Generated Adamson single-cell predictions are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: Top 20 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] filtered to the 5,000-gene
@@ -1212,7 +1204,7 @@ protocols:
       details: Pinned test_OT.py filters rank_genes_groups_cov_all to the retained gene list and slices the first
         20 entries without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Adamson EMD compares exact matched cell counts (n_pred == n_obs = specific_type_cell.shape[0], skipping
@@ -1226,8 +1218,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: Earth Mover's squared Distance (DE20)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1260,13 +1251,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -1275,8 +1266,8 @@ protocols:
       normalization is undocumented.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1285,8 +1276,8 @@ protocols:
       evidence:
       - distribution_sciplex_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -1294,9 +1285,9 @@ protocols:
     details: Generated sci-Plex3 single-cell predictions are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
     details: Top 20 precomputed DEGs sliced from adata.uns['lincs_DEGs'] within the 2,000-gene sci-Plex3 HVG universe;
@@ -1324,7 +1315,7 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     details: In test_OT.py#L152,L161-L164 (active pred_ood=False branch), dose-matched predictions (n_pred = specific_type_dosage_cell.shape[0])
@@ -1339,8 +1330,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: Earth Mover's squared Distance (DE20)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1377,8 +1367,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -1387,8 +1377,8 @@ protocols:
       evidence:
       - preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -1397,8 +1387,8 @@ protocols:
       retains 5,000 genes prior to slicing top 40 DEGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1407,8 +1397,8 @@ protocols:
       evidence:
       - departures_adamson_pred_clip_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -1416,9 +1406,9 @@ protocols:
     details: Generated Adamson single-cell predictions are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: Top 40 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] filtered to the 5,000-gene
@@ -1446,7 +1436,7 @@ protocols:
       details: Pinned test_OT.py filters rank_genes_groups_cov_all to the retained gene list and slices the first
         40 entries without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Adamson EMD compares exact matched cell counts (n_pred == n_obs = specific_type_cell.shape[0], skipping
@@ -1460,8 +1450,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: Earth Mover's squared Distance (DE40)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1494,13 +1483,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -1509,8 +1498,8 @@ protocols:
       normalization is undocumented.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1519,8 +1508,8 @@ protocols:
       evidence:
       - distribution_sciplex_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -1528,9 +1517,9 @@ protocols:
     details: Generated sci-Plex3 single-cell predictions are clipped at zero for negative values; pre-H5AD training
       normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
     details: Top 40 precomputed DEGs sliced from adata.uns['lincs_DEGs'] within the 2,000-gene sci-Plex3 HVG universe;
@@ -1558,7 +1547,7 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     details: In test_OT.py#L152,L167-L170 (active pred_ood=False branch), dose-matched predictions (n_pred = specific_type_dosage_cell.shape[0])
@@ -1573,8 +1562,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: Earth Mover's squared Distance (DE40)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1611,8 +1599,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -1627,8 +1615,8 @@ protocols:
       - activation_genetic_code
       - departures_adamson_pred_clip_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1637,8 +1625,8 @@ protocols:
       the released H5AD remains partial.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1651,8 +1639,8 @@ protocols:
       evidence:
       - activation_genetic_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1661,8 +1649,8 @@ protocols:
     details: Code establishes negative clipping and binary-activation aggregation across generated cells, while upstream
       pre-H5AD normalization remains partial.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -1674,11 +1662,10 @@ protocols:
       details: Dataset/Preprocess.py#L246-L259 constructs target = list(pert_gene_id) + list(top_hvg_id) up to 5,000
         genes, force-including perturbed target genes before test_OT_mask.py evaluates all retained genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_all of gene activation probabilities
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1702,8 +1689,8 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1712,8 +1699,8 @@ protocols:
       evidence:
       - activation_sciplex_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1722,8 +1709,8 @@ protocols:
       while preprocessing before the released 2,000-HVG H5AD remains partial.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1736,8 +1723,8 @@ protocols:
       evidence:
       - activation_sciplex_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1745,8 +1732,8 @@ protocols:
     details: Code establishes negative clipping and binary-activation aggregation across generated cells, while upstream
       pre-H5AD normalization remains partial.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
     target_gene_policy:
@@ -1758,11 +1745,10 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_all of gene activation probabilities
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1784,8 +1770,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -1800,8 +1786,8 @@ protocols:
       - activation_genetic_code
       - departures_adamson_pred_clip_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1810,8 +1796,8 @@ protocols:
       comparison_features and pre-H5AD normalization remains partial.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1824,8 +1810,8 @@ protocols:
       evidence:
       - activation_genetic_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1834,9 +1820,9 @@ protocols:
     details: Code establishes negative clipping and binary-activation aggregation across generated cells; upstream
       pre-H5AD normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: Top 20 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] filtered to the 5,000-gene
@@ -1864,11 +1850,10 @@ protocols:
       details: Pinned test_OT_mask.py filters rank_genes_groups_cov_all to the retained gene list and slices the
         first 20 entries without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_DE20 of gene activation probabilities
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1891,8 +1876,8 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1901,8 +1886,8 @@ protocols:
       evidence:
       - activation_sciplex_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1911,8 +1896,8 @@ protocols:
       under comparison_features and pre-H5AD normalization remains partial.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1925,8 +1910,8 @@ protocols:
       evidence:
       - activation_sciplex_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1934,9 +1919,9 @@ protocols:
     details: Code establishes negative clipping and binary-activation aggregation across generated cells; upstream
       pre-H5AD normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
     details: Top 20 precomputed DEGs sliced from adata.uns['lincs_DEGs'] within the 2,000-gene sci-Plex3 HVG universe;
@@ -1964,11 +1949,10 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_DE20 of gene activation probabilities
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1991,8 +1975,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -2007,8 +1991,8 @@ protocols:
       - activation_genetic_code
       - departures_adamson_pred_clip_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -2017,8 +2001,8 @@ protocols:
       comparison_features and pre-H5AD normalization remains partial.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2031,8 +2015,8 @@ protocols:
       evidence:
       - activation_genetic_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -2041,9 +2025,9 @@ protocols:
     details: Code establishes negative clipping and binary-activation aggregation across generated cells; upstream
       pre-H5AD normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: Top 40 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] filtered to the 5,000-gene
@@ -2071,11 +2055,10 @@ protocols:
       details: Pinned test_OT_mask.py filters rank_genes_groups_cov_all to the retained gene list and slices the
         first 40 entries without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_DE40 of gene activation probabilities
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2098,8 +2081,8 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2108,8 +2091,8 @@ protocols:
       evidence:
       - activation_sciplex_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -2118,8 +2101,8 @@ protocols:
       under comparison_features and pre-H5AD normalization remains partial.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2132,8 +2115,8 @@ protocols:
       evidence:
       - activation_sciplex_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -2141,9 +2124,9 @@ protocols:
     details: Code establishes negative clipping and binary-activation aggregation across generated cells; upstream
       pre-H5AD normalization remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
     details: Top 40 precomputed DEGs sliced from adata.uns['lincs_DEGs'] within the 2,000-gene sci-Plex3 HVG universe;
@@ -2171,11 +2154,10 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_DE40 of gene activation probabilities
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2203,7 +2185,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2221,7 +2202,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2239,7 +2219,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2257,7 +2236,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2275,7 +2253,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2293,7 +2270,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2311,7 +2287,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2330,7 +2305,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2350,7 +2324,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2368,7 +2341,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2386,7 +2358,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2404,7 +2375,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_reporting_code
     confidence: code_backed
@@ -2422,7 +2392,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - activation_reporting_code
     confidence: code_backed
@@ -2440,7 +2409,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - activation_reporting_code
     confidence: code_backed
@@ -2458,7 +2426,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - activation_reporting_code
     confidence: code_backed
@@ -2476,7 +2443,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - activation_reporting_code
     confidence: code_backed
@@ -2494,7 +2460,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - activation_reporting_code
     confidence: code_backed
@@ -2512,7 +2477,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - activation_reporting_code
     confidence: code_backed

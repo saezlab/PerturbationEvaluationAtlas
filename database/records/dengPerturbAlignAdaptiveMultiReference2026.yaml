@@ -1,0 +1,464 @@
+paper:
+  work_id: lit_01M95ZJDV7TX93VTWF6T6TWT1P
+  citekey: dengPerturbAlignAdaptiveMultiReference2026
+  role: model_paper
+  record_type: paper
+coverage: Table 1 sci-Plex3 single-cell chemical-response panel, both condition-level splits and five metrics. LINCS
+  L1000 is a bulk readout. Training rewards and matching losses are separate from the reported test metrics.
+contexts:
+- id: unseen_drug
+  datasets:
+  - srivatsan2020_sciplex3
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  split_provenance: Hold out the complete drug identity.
+  dataset_selections:
+    srivatsan2020_sciplex3:
+      subset_scope: selected
+      subset_details: 1,984 expanded sci-Plex3 test examples using eight control states per condition.
+  evidence:
+  - split
+  - table
+- id: unseen_drug_context_pair
+  datasets:
+  - srivatsan2020_sciplex3
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  split_provenance: Withhold the test drug in the test cell context. Other drugs may be observed in that cell context.
+  dataset_selections:
+    srivatsan2020_sciplex3:
+      subset_scope: selected
+      subset_details: 1,888 expanded sci-Plex3 test examples using eight control states per condition.
+  evidence:
+  - split
+  - table
+evidence:
+- id: split
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.01864v1
+  document_sha256: 4c72bed2540b379bb83162138e35553c2a025677e850b8d9a87a0d9edd8b404c
+  line_start: 165
+  line_end: 165
+  locator: Section 4.1, Datasets
+  excerpt: holds out entire perturbation identities
+  interpretation: OOD-pert holds out entire drugs. OOD-cell holds out a cell-context and drug pairing while allowing
+    other drugs from that context.
+- id: ranks
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.01864v1
+  document_sha256: 4c72bed2540b379bb83162138e35553c2a025677e850b8d9a87a0d9edd8b404c
+  line_start: 41
+  line_end: 41
+  locator: Section 2 and Section 4.1
+  excerpt: we encode the cell
+  interpretation: Responses are ordered gene identifiers. Section 4.1 specifies the 200 most highly expressed genes
+    per profile.
+- id: scoring
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.01864v1
+  document_sha256: 4c72bed2540b379bb83162138e35553c2a025677e850b8d9a87a0d9edd8b404c
+  line_start: 178
+  line_end: 183
+  locator: Section 4.1, Metrics and Table 1
+  excerpt: P@50 measures top-gene retrieval
+  interpretation: Kendall τ-a and Pearson measure ordering, and P@50 measures retrieval. MMD and Wasserstein-1 measure
+    distributional fidelity.
+- id: table
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.01864v1
+  document_sha256: 4c72bed2540b379bb83162138e35553c2a025677e850b8d9a87a0d9edd8b404c
+  line_start: 111
+  line_end: 116
+  locator: Table 1
+  excerpt: Ordering (Kendall, Pearson) and retrieval (P@50) are reported as percentages
+  interpretation: Reported evaluation panel on the two splits.
+protocols:
+- id: kendall_tau_a
+  contexts:
+  - unseen_drug
+  - unseen_drug_context_pair
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: Ordered, top-200-gene response profiles. The scoring representation for the expression-model baselines
+      and the treatment of absent genes during evaluation are not fully specified.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: Ordered, top-200-gene response profiles. The scoring representation for the expression-model baselines
+      and the treatment of absent genes during evaluation are not fully specified.
+  comparison_features:
+    feature_set: heg
+    details: Most highly expressed genes selected per profile. Top-200 response sequence, with the final alignment
+      of distinct gene lists unspecified.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: The intervention is chemical and the score has no directly targeted gene to mask.
+    k: 200
+  feature_weighting:
+    scheme: unweighted
+  metric_family: joint_distribution
+  metric_reported: Kendall
+  metric_canonical: kendall_tau_a
+  reference_population: none
+  comparison_axis: across_features_per_cell
+  code_review:
+    outcome: no_verifiable_code
+    details: The authors do not identify a public scoring implementation. The similarly named data-cleaning toolkit
+      describes a different method.
+  evidence:
+  - split
+  - ranks
+  - scoring
+  - table
+  confidence: explicit
+  details: Measure concordance of the gene ordering for a response. Map the correlation to [0,1] and report as a
+    percentage.
+  cell_sample_size:
+    policy: not_applicable
+    confidence: explicit
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: The paper supplies eight control prompts per condition. Response ordering is scored for individual
+      sequences.
+- id: pearson
+  contexts:
+  - unseen_drug
+  - unseen_drug_context_pair
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: Ordered, top-200-gene response profiles. The scoring representation for the expression-model baselines
+      and the treatment of absent genes during evaluation are not fully specified.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: Ordered, top-200-gene response profiles. The scoring representation for the expression-model baselines
+      and the treatment of absent genes during evaluation are not fully specified.
+  comparison_features:
+    feature_set: heg
+    details: Most highly expressed genes selected per profile. Top-200 response sequence, with the final alignment
+      of distinct gene lists unspecified.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: The intervention is chemical and the score has no directly targeted gene to mask.
+    k: 200
+  feature_weighting:
+    scheme: unweighted
+  metric_family: joint_distribution
+  metric_reported: Pearson
+  metric_canonical: pearson
+  reference_population: none
+  comparison_axis: across_features_per_cell
+  code_review:
+    outcome: no_verifiable_code
+    details: The authors do not identify a public scoring implementation. The similarly named data-cleaning toolkit
+      describes a different method.
+  evidence:
+  - split
+  - ranks
+  - scoring
+  - table
+  confidence: explicit
+  details: Correlate the gene orderings of individual responses. Map the correlation to [0,1] and report as a percentage.
+  cell_sample_size:
+    policy: not_applicable
+    confidence: explicit
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: The paper supplies eight control prompts per condition. Response ordering is scored for individual
+      sequences.
+- id: topk_precision
+  contexts:
+  - unseen_drug
+  - unseen_drug_context_pair
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: Ordered, top-200-gene response profiles. The scoring representation for the expression-model baselines
+      and the treatment of absent genes during evaluation are not fully specified.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: Ordered, top-200-gene response profiles. The scoring representation for the expression-model baselines
+      and the treatment of absent genes during evaluation are not fully specified.
+  comparison_features:
+    feature_set: heg
+    details: Most highly expressed genes selected per profile. Use the first 50 entries of the 200-gene response
+      sequence.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: The intervention is chemical and the score has no directly targeted gene to mask.
+    k: 50
+  feature_weighting:
+    scheme: unweighted
+  metric_family: joint_distribution
+  metric_reported: P@50
+  metric_canonical: topk_precision
+  reference_population: none
+  comparison_axis: across_features_per_cell
+  code_review:
+    outcome: no_verifiable_code
+    details: The authors do not identify a public scoring implementation. The similarly named data-cleaning toolkit
+      describes a different method.
+  evidence:
+  - split
+  - ranks
+  - scoring
+  - table
+  confidence: explicit
+  details: Compute precision at 50 as the fraction of the top 50 predicted genes recovered among the observed top
+    50, reported as a percentage.
+  cell_sample_size:
+    policy: not_applicable
+    confidence: explicit
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: The paper supplies eight control prompts per condition. Response ordering is scored for individual
+      sequences.
+- id: mmd
+  contexts:
+  - unseen_drug
+  - unseen_drug_context_pair
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: Ordered, top-200-gene response profiles. The scoring representation for the expression-model baselines
+      and the treatment of absent genes during evaluation are not fully specified.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: Ordered, top-200-gene response profiles. The scoring representation for the expression-model baselines
+      and the treatment of absent genes during evaluation are not fully specified.
+  comparison_features:
+    feature_set: heg
+    details: Most highly expressed genes selected per profile. Top-200 response sequence, with the final alignment
+      of distinct gene lists unspecified.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: The intervention is chemical and the score has no directly targeted gene to mask.
+    k: 200
+  feature_weighting:
+    scheme: unweighted
+  metric_family: joint_distribution
+  metric_reported: MMD
+  metric_canonical: mmd
+  reference_population: none
+  comparison_axis: across_cells_and_features_per_condition
+  code_review:
+    outcome: no_verifiable_code
+    details: The authors do not identify a public scoring implementation. The similarly named data-cleaning toolkit
+      describes a different method.
+  evidence:
+  - split
+  - ranks
+  - scoring
+  - table
+  confidence: uncertain
+  details: Compare predicted and observed response distributions. Kernel, bandwidth, estimator and feature encoding
+    used for this score are unspecified.
+  cell_sample_size:
+    policy: unspecified
+    confidence: uncertain
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: The paper supplies eight control prompts per condition. The numbers of observed and generated responses
+      entering each distributional distance are unresolved.
+    unresolved_reason: The number of evaluation prompts does not establish the two sample sizes used by the evaluator.
+- id: wasserstein_1
+  contexts:
+  - unseen_drug
+  - unseen_drug_context_pair
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: Ordered, top-200-gene response profiles. The scoring representation for the expression-model baselines
+      and the treatment of absent genes during evaluation are not fully specified.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: Ordered, top-200-gene response profiles. The scoring representation for the expression-model baselines
+      and the treatment of absent genes during evaluation are not fully specified.
+  comparison_features:
+    feature_set: heg
+    details: Most highly expressed genes selected per profile. Top-200 response sequence, with the final alignment
+      of distinct gene lists unspecified.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: The intervention is chemical and the score has no directly targeted gene to mask.
+    k: 200
+  feature_weighting:
+    scheme: unweighted
+  metric_family: joint_distribution
+  metric_reported: Wass
+  metric_canonical: wasserstein_1
+  reference_population: none
+  comparison_axis: across_cells_and_features_per_condition
+  code_review:
+    outcome: no_verifiable_code
+    details: The authors do not identify a public scoring implementation. The similarly named data-cleaning toolkit
+      describes a different method.
+  evidence:
+  - split
+  - ranks
+  - scoring
+  - table
+  confidence: uncertain
+  details: Compare predicted and observed response distributions. The ground metric, projection and numerical estimator
+    are unspecified.
+  cell_sample_size:
+    policy: unspecified
+    confidence: uncertain
+    evidence:
+    - split
+    - ranks
+    - scoring
+    - table
+    details: The paper supplies eight control prompts per condition. The numbers of observed and generated responses
+      entering each distributional distance are unresolved.
+    unresolved_reason: The number of evaluation prompts does not establish the two sample sizes used by the evaluator.
+reporting_pipelines: []

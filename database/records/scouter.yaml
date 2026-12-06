@@ -396,8 +396,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -407,8 +407,8 @@ protocols:
       evidence:
       - pseudobulk_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_design
@@ -419,8 +419,8 @@ protocols:
       single cells per condition (Scouter.py#L355).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -430,8 +430,8 @@ protocols:
       evidence:
       - pseudobulk_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_design
@@ -439,7 +439,7 @@ protocols:
     details: Scouter generates 300 predicted single-cell profiles in the same GEARS log-normalized expression
       space and averages across predicted cells per condition inside evaluate() (Scouter.py#L353).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute Scanpy t-test z-score versus controls; non-dropout filter; perturbation-target genes removed
     k: 20
@@ -468,11 +468,10 @@ protocols:
       details: The evaluator first retrieves the precomputed top-20 non-dropout DE panel and then removes the current
         perturbation target or targets with no replacement, so the final panel can contain fewer than 20 genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: normalized MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -510,8 +509,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -527,8 +526,8 @@ protocols:
       - scouter_ctrl_pool_code
       - pseudobulk_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_design
@@ -539,8 +538,8 @@ protocols:
       single cells per condition and subtracts the global observed control centroid (Scouter.py#L354-L358).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -556,8 +555,8 @@ protocols:
       - scouter_ctrl_pool_code
       - pseudobulk_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_design
@@ -565,7 +564,7 @@ protocols:
     details: Scouter generates 300 predicted single-cell profiles in the same GEARS log-normalized expression
       space, averages across predicted cells, and subtracts the shared observed control centroid (Scouter.py#L353-L358).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute Scanpy t-test z-score versus controls; non-dropout filter; perturbation-target genes removed
     k: 20
@@ -594,11 +593,10 @@ protocols:
       details: The evaluator first retrieves the precomputed top-20 non-dropout DE panel and then removes the current
         perturbation target or targets with no replacement, so the final panel can contain fewer than 20 genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: 1 - normalized PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -646,8 +644,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -658,8 +656,8 @@ protocols:
       - scouter_raw_mse_code
       - pseudobulk_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_design
@@ -669,8 +667,8 @@ protocols:
       the Norman 2019 dataset (Fig2_o.ipynb#L37).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -681,8 +679,8 @@ protocols:
       - scouter_raw_mse_code
       - pseudobulk_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_design
@@ -690,7 +688,7 @@ protocols:
     details: Scouter generates 300 predicted single-cell profiles in the same GEARS log-normalized expression
       space and averages across predicted cells per condition (Fig2_o.ipynb#L36).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute Scanpy t-test z-score versus controls; non-dropout filter; perturbation-target genes removed
     k: 20
@@ -719,11 +717,10 @@ protocols:
       details: The evaluator first retrieves the precomputed top-20 non-dropout DE panel and then removes the current
         perturbation target or targets with no replacement before computing raw MSE.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: raw (not normalized) MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -816,7 +813,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - reported_metrics
     - scouter_raw_mse_code

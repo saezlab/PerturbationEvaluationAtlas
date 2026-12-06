@@ -408,8 +408,8 @@ protocols:
   - vcc2026_multicontext_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -444,8 +444,8 @@ protocols:
       - pds_definition
       - vcc_pds_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -458,8 +458,8 @@ protocols:
       pseudobulk.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -494,8 +494,8 @@ protocols:
       - pds_definition
       - vcc_pds_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -507,7 +507,7 @@ protocols:
       normalized to total 50,000, log1p-transformed, and centered by subtracting the measured context-specific non-targeting-control
       pseudobulk.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: all 18,533 genes except the fixed panel of 300 perturbation-target genes
     k: 18233
     target_gene_policy:
@@ -522,11 +522,10 @@ protocols:
       details: The fixed 300-gene perturbation panel is removed from all 18,533 assayed genes before cosine distances,
         ranking, and averaging (no subset selection step precedes panel removal).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: pds_cosine
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -561,9 +560,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: n_minus_1
   details: Cosine-distance predicted-query retrieval with midrank tie handling. Removing the complete 300-gene target
     panel prevents target-identity leakage.
@@ -572,8 +571,8 @@ protocols:
   - vcc2026_multicontext_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -601,8 +600,8 @@ protocols:
       - vcc2026_config_code
       - vcc_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -613,8 +612,8 @@ protocols:
       normalized to total 50,000, and log1p-transformed via bulk_lognorm_means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -642,8 +641,8 @@ protocols:
       - vcc2026_config_code
       - vcc_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -653,7 +652,7 @@ protocols:
     details: Raw single-cell counts (reference and required raw-count submissions) are summed per perturbation group,
       normalized to total 50,000, and log1p-transformed via bulk_lognorm_means.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: not_applicable
@@ -666,11 +665,10 @@ protocols:
       details: The current perturbation's own target gene squared difference is subtracted from the all-gene sum
         and divided by G - 1 in delta.py::_drop_on_target (no feature-subset selection step).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: expr_mse_unbiased_capped_norm
   metric_canonical: sampling_corrected_panel_mse_ratio
-  ranking_equivalence_family: sampling-corrected-panel-MSE-ratio
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -713,8 +711,8 @@ protocols:
   - vcc2026_multicontext_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -738,8 +736,8 @@ protocols:
       - vcc_de_compute_code
       - vcc_de_bh_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -751,8 +749,8 @@ protocols:
       comparison with the measured context-specific control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -776,8 +774,8 @@ protocols:
       - vcc_de_compute_code
       - vcc_de_bh_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -788,7 +786,7 @@ protocols:
     details: Raw single-cell counts are normalized to 1,000,000 per cell and log1p transformed before the Wilcoxon
       comparison with the measured context-specific control.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: adjusted p-value below 0.05 after control-cell mean CPM > 5.0 filtering (filter_gene_min_cpm_cell 5.0,
       de_compute.py:1252-1259) and arithmetic-mean log2FC (epsilon=1e-9); target gene excluded
@@ -819,11 +817,10 @@ protocols:
         pre-threshold DE frame (with p_adj precomputed over all tested genes) before applying the p_adj < 0.05 significance
         filter; the resulting set size is threshold-determined with no fixed K.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: de_wilcoxon_direction_fidelity_yield_raw
   metric_canonical: direction_fidelity_yield
-  ranking_equivalence_family: direction-fidelity-yield
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -884,8 +881,8 @@ protocols:
   - vcc2026_multicontext_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -909,8 +906,8 @@ protocols:
       - vcc_de_compute_code
       - vcc_de_bh_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -922,8 +919,8 @@ protocols:
       comparison with the measured context-specific control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -947,8 +944,8 @@ protocols:
       - vcc_de_compute_code
       - vcc_de_bh_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -959,7 +956,7 @@ protocols:
     details: Raw single-cell counts are normalized to 1,000,000 per cell and log1p transformed before the Wilcoxon
       comparison with the measured context-specific control.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: reference-significant genes (p_adj < 0.05 after control-cell mean CPM > 5.0 filtering, de_compute.py:1252-1259,
       and arithmetic-mean log2FC with epsilon=1e-9) ordered by predicted significance, adjusted p-value, p-value,
@@ -993,11 +990,10 @@ protocols:
         the p_adj < 0.05 significance filter and ranking; the resulting set size is threshold-determined with no
         fixed K.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: de_wilcoxon_direction_reach_raw
-  metric_canonical: direction_reach_at_90_percent_purity
-  ranking_equivalence_family: direction-reach-at-90-percent-purity
+  metric_canonical: direction_reach_at_fixed_purity
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1061,8 +1057,8 @@ protocols:
   - vcc2026_multicontext_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1086,8 +1082,8 @@ protocols:
       - vcc_de_compute_code
       - vcc_de_bh_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -1099,8 +1095,8 @@ protocols:
       comparison with the measured context-specific control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1124,8 +1120,8 @@ protocols:
       - vcc_de_compute_code
       - vcc_de_bh_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -1136,7 +1132,7 @@ protocols:
     details: Raw single-cell counts are normalized to 1,000,000 per cell and log1p transformed before the Wilcoxon
       comparison with the measured context-specific control.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: adjusted p-value below 0.05 after control-cell mean CPM > 5.0 filtering (filter_gene_min_cpm_cell 5.0,
       de_compute.py:1252-1259) and arithmetic-mean log2FC (epsilon=1e-9); target gene excluded
@@ -1167,11 +1163,10 @@ protocols:
         deduplicated, and _exclude_own_gene then removes each resolved perturbation's own target gene from both
         significant sets; set size is threshold-determined with no fixed K.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: de_wilcoxon_sig_jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1232,8 +1227,8 @@ protocols:
   - vcc2026_multicontext_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1257,8 +1252,8 @@ protocols:
       - vcc_de_compute_code
       - vcc_de_bh_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -1270,8 +1265,8 @@ protocols:
       comparison with the measured context-specific control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1295,8 +1290,8 @@ protocols:
       - vcc_de_compute_code
       - vcc_de_bh_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprint_task
@@ -1307,7 +1302,7 @@ protocols:
     details: Raw single-cell counts are normalized to 1,000,000 per cell and log1p transformed before the Wilcoxon
       comparison with the measured context-specific control.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed adjusted p-value below 0.05 after control-cell mean CPM > 5.0 filtering (filter_gene_min_cpm_cell
       5.0, de_compute.py:1252-1259) and arithmetic-mean log2FC (epsilon=1e-9), at least 10 eligible genes; target
@@ -1339,11 +1334,10 @@ protocols:
         _exclude_own_gene then removes each resolved perturbation's own target gene from the observed significance
         gate without backfill; gate size is threshold-determined with no fixed K.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: de_wilcoxon_lfc_nmae
-  metric_canonical: normalized_mae
-  ranking_equivalence_family: normalized-absolute-error
+  metric_canonical: mae
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1381,8 +1375,9 @@ protocols:
   - vcc_de_bh_code
   - vcc_nmae_code
   confidence: code_backed
-  details: Truth-gated LFC error divided by the observed absolute-LFC magnitude; missing predicted LFCs are set
-    to zero.
+  details: Truth-gated LFC MAE over observed-significant DEGs (at least 10 eligible genes, target gene excluded; missing
+    predicted LFCs are set to zero), normalized per perturbation by the observed absolute-LFC magnitude (no-change MAE)
+    in the reporting pipeline.
   de_definition:
     method: wilcoxon_mann_whitney
     reference_population: control
@@ -1400,8 +1395,8 @@ protocols:
       gene excluded
     details: observed adjusted p-value below 0.05 after control-cell mean CPM > 5.0 filtering (filter_gene_min_cpm_cell
       5.0, de_compute.py:1252-1259) and arithmetic-mean log2FC (epsilon=1e-9), at least 10 eligible genes; target
-      gene excluded. Truth-gated LFC error divided by the observed absolute-LFC magnitude; missing predicted LFCs
-      are set to zero.
+      gene excluded. Truth-gated LFC MAE normalized per perturbation by observed absolute-LFC magnitude in the reporting
+      pipeline; missing predicted LFCs are set to zero.
 reporting_pipelines:
 - id: pds_cosine__reported
   label: Reported pds_cosine
@@ -1412,7 +1407,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pds_definition
     confidence: explicit
@@ -1481,7 +1475,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - de_definition
     confidence: explicit
@@ -1517,7 +1510,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - direction_reach_definition
     confidence: explicit
@@ -1553,7 +1545,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - jaccard_definition
     confidence: explicit
@@ -1586,10 +1577,24 @@ reporting_pipelines:
   - de_lfc_nmae
   status: encoded
   steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - perturbation
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: exclude
+    evidence:
+    - nmae_definition
+    - vcc_nmae_code
+    confidence: code_backed
+    details: For each perturbation with at least 10 observed-significant gate genes, divide the gate LFC MAE by the
+      no-change (predict-zero-LFC) gate MAE (mean |log2FC_real|); perturbations failing the >=10-gene gate or with
+      zero denominator are excluded.
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - nmae_definition
     confidence: explicit
@@ -1614,9 +1619,10 @@ reporting_pipelines:
       training set), then floored at -6.
   evidence:
   - nmae_definition
+  - vcc_nmae_code
   - suite_overview
   - preprint_scoring
-  confidence: explicit
+  confidence: code_backed
 - id: vcc2026_context_score
   label: VCC2026 context score
   inputs:
@@ -1631,7 +1637,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean
-    weight_source: uniform
     evidence:
     - suite_overview
     - preprint_scoring
@@ -1661,7 +1666,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean
-    weight_source: uniform
     evidence:
     - suite_overview
     - preprint_scoring
@@ -1671,7 +1675,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - preprint_task
     - preprint_scoring

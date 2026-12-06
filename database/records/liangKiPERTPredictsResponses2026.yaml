@@ -292,13 +292,13 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -306,20 +306,20 @@ protocols:
     details: Compare absolute mean expression profiles.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
     - single_scorer
     details: Compare absolute mean expression profiles.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -329,11 +329,10 @@ protocols:
       - single_scorer
       details: The target is treated like other genes on this metric’s scored axis.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Expression MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -351,13 +350,13 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -365,20 +364,20 @@ protocols:
     details: Compare absolute mean expression profiles.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
     - single_scorer
     details: Compare absolute mean expression profiles.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -388,11 +387,10 @@ protocols:
       - single_scorer
       details: The target is treated like other genes on this metric’s scored axis.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Expression PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -410,8 +408,8 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -420,8 +418,8 @@ protocols:
       - single
       - single_scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -429,8 +427,8 @@ protocols:
     details: Subtract the same context-specific control mean from observed and predicted profiles.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -439,15 +437,15 @@ protocols:
       - single
       - single_scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
     - single_scorer
     details: Subtract the same context-specific control mean from observed and predicted profiles.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -457,11 +455,10 @@ protocols:
       - single_scorer
       details: The target is treated like other genes on this metric’s scored axis.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -489,8 +486,8 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -500,8 +497,8 @@ protocols:
       - single_scorer
       - fig2_panel
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -511,8 +508,8 @@ protocols:
       by cell count.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -522,8 +519,8 @@ protocols:
       - single_scorer
       - fig2_panel
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -532,7 +529,7 @@ protocols:
     details: Subtract the shared mean of all retained training perturbation cells in this context, weighting perturbations
       by cell count.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -543,11 +540,10 @@ protocols:
       - fig2_panel
       details: The target is treated like other genes on this metric’s scored axis.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Shared-response Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   code_review:
@@ -579,13 +575,13 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -593,20 +589,20 @@ protocols:
     details: Compare mean-profile errors or response correlations on the observed Welch-ranked panel.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
     - single_scorer
     details: Compare mean-profile errors or response correlations on the observed Welch-ranked panel.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -630,11 +626,10 @@ protocols:
       top_k_rule: fixed
       details: Rank by the absolute observed Welch t statistic.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-100 MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -652,8 +647,8 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -661,16 +656,16 @@ protocols:
       evidence:
       - single
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
     details: Compare mean-profile errors or response correlations on the observed Welch-ranked panel.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -678,14 +673,14 @@ protocols:
       evidence:
       - single
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
     details: Compare mean-profile errors or response correlations on the observed Welch-ranked panel.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -708,11 +703,10 @@ protocols:
       top_k_rule: fixed
       details: Rank by the absolute observed Welch t statistic.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-100 PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -737,8 +731,8 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -748,8 +742,8 @@ protocols:
       - single_scorer
       details: Calculate the condition-level effect for each gene by subtracting the context-matched control mean.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -758,8 +752,8 @@ protocols:
       changes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -769,8 +763,8 @@ protocols:
       - single_scorer
       details: Calculate the condition-level effect for each gene by subtracting the context-matched control mean.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -778,7 +772,7 @@ protocols:
     details: Evaluate the observed Welch-ranked panel. Sign agreement compares the signs of the control-relative
       changes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -802,11 +796,10 @@ protocols:
       top_k_rule: fixed
       details: Rank by the absolute observed Welch t statistic.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Sign@100
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -848,8 +841,8 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -857,8 +850,8 @@ protocols:
       evidence:
       - ranking
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ranking
@@ -866,8 +859,8 @@ protocols:
       1 − (closer + half the other ties)/(N − 1).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -875,15 +868,15 @@ protocols:
       evidence:
       - ranking
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ranking
     details: Rank the matched held-out observation per predicted response; ties receive half credit, with score
       1 − (closer + half the other ties)/(N − 1).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: exclude_own_target
@@ -894,11 +887,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS (squared euclidean)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -923,9 +915,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: n_minus_1
     details: Rank the matched held-out observation per predicted response; ties receive half credit, with score
       1 − (closer + half the other ties)/(N − 1).
@@ -934,8 +926,8 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -943,8 +935,8 @@ protocols:
       evidence:
       - ranking
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ranking
@@ -952,8 +944,8 @@ protocols:
       1 − (closer + half the other ties)/(N − 1).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -961,15 +953,15 @@ protocols:
       evidence:
       - ranking
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ranking
     details: Rank the matched held-out observation per predicted response; ties receive half credit, with score
       1 − (closer + half the other ties)/(N − 1).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: exclude_own_target
@@ -980,11 +972,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS (cosine)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -1009,9 +1000,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: n_minus_1
     details: Rank the matched held-out observation per predicted response; ties receive half credit, with score
       1 − (closer + half the other ties)/(N − 1).
@@ -1025,8 +1016,8 @@ protocols:
   - seen2_direction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1035,8 +1026,8 @@ protocols:
       - double
       details: Calculate the condition-level effect for each gene by subtracting the context-matched control mean.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - double
@@ -1044,8 +1035,8 @@ protocols:
       × predicted effect; zero effects do not count.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1054,15 +1045,15 @@ protocols:
       - double
       details: Calculate the condition-level effect for each gene by subtracting the context-matched control mean.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - double
     details: Subtract independent scoring controls from both centroids. Count genes with strictly negative observed
       × predicted effect; zero effects do not count.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -1087,11 +1078,10 @@ protocols:
       top_k_rule: fixed
       details: Rank by absolute observed mean change.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Opposite-direction fraction
   metric_canonical: opposite_direction_fraction
-  ranking_equivalence_family: opposite-direction-fraction
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1132,8 +1122,8 @@ protocols:
   - seen2_nmse
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1141,8 +1131,8 @@ protocols:
       evidence:
       - double
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - double
@@ -1150,8 +1140,8 @@ protocols:
       denominator calculated on the same genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1159,15 +1149,15 @@ protocols:
       evidence:
       - double
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - double
     details: Compute model squared error on the top 20 observed absolute control-relative changes, with a no-change
       denominator calculated on the same genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -1192,11 +1182,10 @@ protocols:
       top_k_rule: fixed
       details: Rank by absolute observed mean change.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-20 MSE underlying normalized MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1223,8 +1212,8 @@ protocols:
   - line_transfer
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1233,8 +1222,8 @@ protocols:
       - transfer
       - line_scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -1243,8 +1232,8 @@ protocols:
       using the corresponding control means.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1253,8 +1242,8 @@ protocols:
       - transfer
       - line_scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -1262,7 +1251,7 @@ protocols:
     details: Compute row-wise similarity or error on the 6,642-dimensional observed and predicted expression changes,
       using the corresponding control means.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -1272,11 +1261,10 @@ protocols:
       - line_scorer
       details: The target is treated like other genes on this metric’s scored axis.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1308,8 +1296,8 @@ protocols:
   - line_transfer
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1318,8 +1306,8 @@ protocols:
       - transfer
       - line_scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -1328,8 +1316,8 @@ protocols:
       using the corresponding control means.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1338,8 +1326,8 @@ protocols:
       - transfer
       - line_scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -1347,7 +1335,7 @@ protocols:
     details: Compute row-wise similarity or error on the 6,642-dimensional observed and predicted expression changes,
       using the corresponding control means.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -1359,11 +1347,10 @@ protocols:
       unresolved_reason: The cited source does not establish whether the directly targeted feature is separately
         removed from this score.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE Δ
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1394,8 +1381,8 @@ protocols:
   - line_transfer
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1403,8 +1390,8 @@ protocols:
       evidence:
       - transfer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -1412,8 +1399,8 @@ protocols:
       line by L1 distance, and use 1 − ordinal rank/N. Candidate order follows perturbation name.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1421,15 +1408,15 @@ protocols:
       evidence:
       - transfer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
     details: Remove the query target, rank the matched observed response among observations in the same held-out
       line by L1 distance, and use 1 − ordinal rank/N. Candidate order follows perturbation name.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: exclude_own_target
@@ -1440,11 +1427,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L1 PDS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -1469,9 +1455,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
     details: Remove the query target, rank the matched observed response among observations in the same held-out
       line by L1 distance, and use 1 − ordinal rank/N. Candidate order follows perturbation name.
@@ -1480,14 +1466,14 @@ protocols:
   - line_transfer
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -1495,21 +1481,21 @@ protocols:
       control, including gene-level log-fold changes.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
     details: Begin with the predicted per-condition differential-expression table relative to the query-context
       control, including gene-level log-fold changes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -1532,11 +1518,10 @@ protocols:
       applies_to: observed
       details: Observed adjusted P below 0.05; the threshold applies to the transfer comparison.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG direction agreement
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1576,14 +1561,14 @@ protocols:
   - line_transfer
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -1591,21 +1576,21 @@ protocols:
       control, including gene-level log-fold changes.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
     details: Begin with the predicted per-condition differential-expression table relative to the query-context
       control, including gene-level log-fold changes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -1628,11 +1613,10 @@ protocols:
       applies_to: observed
       details: Observed adjusted P below 0.05; the threshold applies to the transfer comparison.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG log-fold-change Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1670,14 +1654,14 @@ protocols:
   - line_transfer
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -1685,21 +1669,21 @@ protocols:
       control, including gene-level log-fold changes.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
     details: Begin with the predicted per-condition differential-expression table relative to the query-context
       control, including gene-level log-fold changes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -1726,11 +1710,10 @@ protocols:
       ranking_direction: descending
       top_k_rule: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG overlap
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1774,8 +1757,8 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1786,8 +1769,8 @@ protocols:
       - pr_curve
       details: Calculate the condition-level effect for each gene by subtracting the context-matched control mean.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -1797,8 +1780,8 @@ protocols:
       and absolute mean log1p shift > 0.1. Integrate with Davis–Goadrich interpolation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1809,8 +1792,8 @@ protocols:
       - pr_curve
       details: Calculate the condition-level effect for each gene by subtracting the context-matched control mean.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -1819,7 +1802,7 @@ protocols:
     details: Rank genes by absolute predicted change. Observed positives satisfy both BH-adjusted Welch P < 0.05
       and absolute mean log1p shift > 0.1. Integrate with Davis–Goadrich interpolation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -1830,11 +1813,10 @@ protocols:
       - pr_curve
       details: The target is treated like other genes on this metric’s scored axis.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG AUPRC (Davis–Goadrich)
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1885,8 +1867,8 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1897,8 +1879,8 @@ protocols:
       - single_scorer
       details: Calculate the condition-level effect for each gene by subtracting the context-matched control mean.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -1908,8 +1890,8 @@ protocols:
       and absolute mean log1p shift > 0.1. Use the top 100 predictions and divide true positives by 100.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1920,8 +1902,8 @@ protocols:
       - single_scorer
       details: Calculate the condition-level effect for each gene by subtracting the context-matched control mean.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -1930,7 +1912,7 @@ protocols:
     details: Rank genes by absolute predicted change. Observed positives satisfy both BH-adjusted Welch P < 0.05
       and absolute mean log1p shift > 0.1. Use the top 100 predictions and divide true positives by 100.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -1941,11 +1923,10 @@ protocols:
       - single_scorer
       details: The target is treated like other genes on this metric’s scored axis.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG precision@100
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1998,8 +1979,8 @@ protocols:
   - singles
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -2010,8 +1991,8 @@ protocols:
       - single_scorer
       details: Calculate the condition-level effect for each gene by subtracting the context-matched control mean.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -2022,8 +2003,8 @@ protocols:
       of observed positives.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -2034,8 +2015,8 @@ protocols:
       - single_scorer
       details: Calculate the condition-level effect for each gene by subtracting the context-matched control mean.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single
@@ -2045,7 +2026,7 @@ protocols:
       and absolute mean log1p shift > 0.1. Use the top 100 predictions and divide true positives by the number
       of observed positives.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: ordinary
@@ -2056,11 +2037,10 @@ protocols:
       - single_scorer
       details: The target is treated like other genes on this metric’s scored axis.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG recall@100
   metric_canonical: recall_at_k
-  ranking_equivalence_family: recall-at-k
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -2121,7 +2101,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     details: Average contexts within pair.
     evidence:
     - double
@@ -2129,7 +2108,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     details: Average pairs within split.
     evidence:
     - double
@@ -2164,7 +2142,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     details: Give the four cell-line scores equal weight. Figure 4 also gives their sample standard deviation.
     evidence:
     - transfer
@@ -2182,7 +2159,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     details: Average contexts within each target and split.
     evidence:
     - ranking
@@ -2190,7 +2166,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     details: Average splits within each target.
     evidence:
     - ranking
@@ -2198,7 +2173,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     details: Give unique targets equal weight within dataset.
     evidence:
     - ranking

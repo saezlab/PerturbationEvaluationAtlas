@@ -154,8 +154,8 @@ protocols:
   - cook_emt_unseen_time
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: z_score_features
@@ -166,21 +166,21 @@ protocols:
       - emt_preprocessing_code
       details: The released notebook fits StandardScaler independently to the held-out time-point dataframe.
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: The input CSV is already normalized. The paper describes depth scaling followed by log1p and 2,000
       training-derived HVGs; released code then fits a separate z-score transform to the held-out observations.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: standardized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -189,7 +189,7 @@ protocols:
     details: Generated cells are decoded directly in the standardized feature space learned from separately z-scored
       training data; no second log or z-score operation is applied before W2 evaluation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -197,7 +197,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 2000
@@ -214,8 +214,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: average Wasserstein distance
-  metric_canonical: wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -229,10 +228,10 @@ protocols:
   - wasserstein_implementation_code
   - emt_reporting_code
   confidence: code_backed
-  details: Released code computes multivariate W2 between the generated and held-out cell clouds, then reports its
-    mean and standard deviation over five generated trajectory simulations. The notebook fits z-score transforms
-    separately to training and held-out observations; this code behavior is recorded rather than inferred as a shared
-    training-fitted transform.
+  details: Released code computes the square root of un-debiased OTT-JAX Sinkhorn transport cost with squared-Euclidean
+    ground distance between the generated and held-out cell clouds, then reports its mean and standard deviation over
+    five generated trajectory simulations. The notebook fits z-score transforms separately to training and held-out
+    observations; this code behavior is recorded rather than inferred as a shared training-fitted transform.
 reporting_pipelines:
 - id: average_wasserstein_hvg__reported
   label: Reported average Wasserstein distance
@@ -243,7 +242,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - emt_reporting_code
     confidence: code_backed

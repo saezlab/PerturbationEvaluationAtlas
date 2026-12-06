@@ -135,7 +135,7 @@ class TaskTaxonomyResolutionTests(unittest.TestCase):
     def test_protocol_override_preserves_unaffected_nested_fields(self):
         source = legacy_record()
         source["protocols"][0]["comparison_features"] = {
-            "feature_set": "All",
+            "feature_set": "all",
             "target_gene_policy": {
                 "policy": "unspecified",
                 "confidence": "uncertain",
@@ -157,7 +157,7 @@ class TaskTaxonomyResolutionTests(unittest.TestCase):
                 },
                 "protocol_overrides": {
                     "example/pearson": {
-                        "comparison_features": {"feature_set": "DEG"}
+                        "comparison_features": {"feature_set": "deg"}
                     }
                 },
             },
@@ -167,7 +167,7 @@ class TaskTaxonomyResolutionTests(unittest.TestCase):
         self.assertEqual(
             migrated["protocols"][0]["comparison_features"],
             {
-                "feature_set": "DEG",
+                "feature_set": "deg",
                 "target_gene_policy": {
                     "policy": "unspecified",
                     "confidence": "uncertain",

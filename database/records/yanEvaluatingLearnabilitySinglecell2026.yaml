@@ -297,8 +297,8 @@ protocols:
   - norman_unseen_perturbation_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -315,8 +315,8 @@ protocols:
       - score
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - score
@@ -327,8 +327,8 @@ protocols:
       mean across all non-control conditions.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -338,8 +338,8 @@ protocols:
       - score
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - split
@@ -350,7 +350,7 @@ protocols:
     details: Ridge regression fit on Geneformer perturbation embeddings directly predicts post-perturbation
       log-expression condition vectors (train['obs_mean']), from which the shared observed control mean is subtracted.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Full matched gene expression vector exported in gene_names.json from GEARS PertData (adata.var['gene_name']).
     target_gene_policy:
       policy: ordinary
@@ -363,11 +363,10 @@ protocols:
         np.corrcoef(prediction - baseline, observed - baseline)[0, 1] across the full matched gene vector without
         excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson Correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -429,8 +428,8 @@ protocols:
   - norman_unseen_perturbation_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -447,8 +446,8 @@ protocols:
       - score
       - scgpt_perturb_eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - score
@@ -459,8 +458,8 @@ protocols:
       condition and control-centered using the real control population.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -476,8 +475,8 @@ protocols:
       - score
       - scgpt_perturb_eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - split
@@ -487,7 +486,7 @@ protocols:
     details: scGPT evaluates test_loader via eval_perturb and compute_perturbation_metrics, averaging predicted
       single-cell log-expression profiles per held-out condition and subtracting the shared real control mean.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Full GEARS gene universe retained in PertData across Adamson and Norman test_loader evaluations.
     target_gene_policy:
       policy: ordinary
@@ -497,11 +496,10 @@ protocols:
       details: src/perturb.py passes all genes in test_loader into compute_perturbation_metrics without excluding
         or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson Correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -550,8 +548,8 @@ protocols:
   - norman_unseen_perturbation_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -566,8 +564,8 @@ protocols:
       - celleval_de_setup
       - celleval_de_eval
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - de_pr_auc_method
@@ -579,8 +577,8 @@ protocols:
       FDR < 0.05 ground-truth labels.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -596,8 +594,8 @@ protocols:
       - celleval_de_setup
       - celleval_de_eval
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - de_pr_auc_method
@@ -608,7 +606,7 @@ protocols:
       0.0)) paired with the identical real control cell matrix ctrl_X and passed to cell_eval MetricsEvaluator.compute(profile="de")
       to obtain predicted -log10(FDR) scores.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All genes present in the paired AnnData var index (gene_names) from the GEARS Adamson and Norman
       datasets.
     target_gene_policy:
@@ -620,11 +618,10 @@ protocols:
       details: eval_de_celleval.py supplies all genes in gene_names to cell_eval MetricsEvaluator without excluding
         or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR AUC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -698,8 +695,8 @@ protocols:
   - norman_unseen_perturbation_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -708,8 +705,8 @@ protocols:
       - de_pr_auc_method
       - geneformer_log_scale
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_pr_auc_method
@@ -720,8 +717,8 @@ protocols:
       is absent from pinned yuyanislearning/scfmeval.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -735,8 +732,8 @@ protocols:
       - geneformer_prediction_panel
       - de_pr_auc_inputs
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_pr_auc_method
@@ -747,7 +744,7 @@ protocols:
       script exists in pinned yuyanislearning/scfmeval, and plots/Figure2_pert_de.R#L25 reads an external results_mean_geneformer.csv
       file.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Full matched gene expression vector exported in gene_names.json from GEARS PertData (adata.var['gene_name'])
       for Adamson and Norman perturbations.
     target_gene_policy:
@@ -760,11 +757,10 @@ protocols:
         and Methods (1e53854f:L189) describe ranking all tested genes by -log10(predicted FDR) without excluding
         or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR AUC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -823,7 +819,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - implementation
     - reductions
@@ -834,7 +829,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - reductions
@@ -859,7 +853,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - scgpt_perturb_eval
     confidence: code_backed
@@ -867,7 +860,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - plot
@@ -889,7 +881,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - de_pr_auc_method
     - celleval_de_eval
@@ -899,7 +890,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - de_pr_auc_supp
     - de_pr_auc_inputs
@@ -924,7 +914,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - de_pr_auc_method
     - de_pr_auc_inputs
@@ -934,7 +923,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - de_pr_auc_supp
     - de_pr_auc_inputs

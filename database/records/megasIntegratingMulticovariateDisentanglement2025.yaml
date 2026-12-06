@@ -263,8 +263,8 @@ protocols:
   - haber2017_salmonella_infection
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -275,8 +275,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -292,8 +292,8 @@ protocols:
     details: Log1p applied to each cell before gene summaries.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -304,8 +304,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -320,7 +320,7 @@ protocols:
     - intestine_pearson
     details: Log1p applied to each cell before gene summaries.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 'All retained highly variable genes: 5,000 in Kang and 7,000 in Haber.'
     target_gene_policy:
       policy: not_applicable
@@ -338,11 +338,10 @@ protocols:
       - intestine_pearson
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -375,8 +374,8 @@ protocols:
   - haber2017_salmonella_infection
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -387,8 +386,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -404,8 +403,8 @@ protocols:
     details: Log1p applied to each cell before gene summaries.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -416,8 +415,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -432,7 +431,7 @@ protocols:
     - intestine_pearson
     details: Log1p applied to each cell before gene summaries.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 20 observed response genes in the stored cell-type-specific ranking.
     target_gene_policy:
       policy: not_applicable
@@ -463,11 +462,10 @@ protocols:
       top_k_rule: fixed
       details: Top 20 observed response genes in the stored cell-type-specific ranking.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -500,8 +498,8 @@ protocols:
   - haber2017_salmonella_infection
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -514,8 +512,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -531,8 +529,8 @@ protocols:
     details: Log1p applied to each cell before gene summaries.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -545,8 +543,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -561,7 +559,7 @@ protocols:
     - intestine_delta
     details: Log1p applied to each cell before gene summaries.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 'All retained highly variable genes: 5,000 in Kang and 7,000 in Haber.'
     target_gene_policy:
       policy: not_applicable
@@ -579,11 +577,10 @@ protocols:
       - intestine_delta
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -634,8 +631,8 @@ protocols:
   - haber2017_salmonella_infection
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -648,8 +645,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -665,8 +662,8 @@ protocols:
     details: Log1p applied to each cell before gene summaries.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
@@ -679,8 +676,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -695,7 +692,7 @@ protocols:
     - intestine_delta
     details: Log1p applied to each cell before gene summaries.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 20 observed response genes in the stored cell-type-specific ranking.
     target_gene_policy:
       policy: not_applicable
@@ -726,11 +723,10 @@ protocols:
       top_k_rule: fixed
       details: Top 20 observed response genes in the stored cell-type-specific ranking.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -781,16 +777,16 @@ protocols:
   - haber2017_salmonella_infection
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
       base: e
       pseudocount: 1
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -806,16 +802,16 @@ protocols:
     details: Log1p applied to each cell before gene summaries.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
       base: e
       pseudocount: 1
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -830,7 +826,7 @@ protocols:
     - intestine_w1
     details: Log1p applied to each cell before gene summaries.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 'All retained highly variable genes: 5,000 in Kang and 7,000 in Haber.'
     target_gene_policy:
       policy: not_applicable
@@ -852,11 +848,10 @@ protocols:
       - intestine_size
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: EMD
   metric_canonical: wasserstein_1
-  ranking_equivalence_family: wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -907,16 +902,16 @@ protocols:
   - haber2017_salmonella_infection
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
       base: e
       pseudocount: 1
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -932,16 +927,16 @@ protocols:
     details: Log1p applied to each cell before gene summaries.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: log_transform
       base: e
       pseudocount: 1
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - blood_hvg
@@ -956,7 +951,7 @@ protocols:
     - intestine_w1
     details: Log1p applied to each cell before gene summaries.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 20 observed response genes in the stored cell-type-specific ranking.
     target_gene_policy:
       policy: not_applicable
@@ -991,11 +986,10 @@ protocols:
       top_k_rule: fixed
       details: Top 20 observed response genes in the stored cell-type-specific ranking.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: EMD
   metric_canonical: wasserstein_1
-  ranking_equivalence_family: wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1058,7 +1052,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - intestine
     - blood_panel

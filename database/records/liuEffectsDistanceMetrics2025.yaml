@@ -88,8 +88,8 @@ protocols:
   - hesc_shared_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -99,8 +99,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control
@@ -109,14 +109,14 @@ protocols:
       parameters for Figure 1 are unreported.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - holdout
@@ -125,7 +125,7 @@ protocols:
     details: Predicted effect vector from GEARS, the mean training perturbation effect, or the matched K562 perturbation
       minus K562 control mean. Figure 1 starts from these effects.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: The 7,581-gene intersection between hESC and K562 before condition-specific target exclusion.
     target_gene_policy:
       policy: exclude_own_target
@@ -138,11 +138,10 @@ protocols:
       details: Figure 1 excludes the target gene. The paper does not specify which coordinate is masked when ranking
         a different candidate, or whether an absent target is replaced.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS (L1)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -176,7 +175,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: n_minus_1
@@ -185,8 +184,8 @@ protocols:
   - hesc_shared_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -196,8 +195,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control
@@ -206,14 +205,14 @@ protocols:
       parameters for Figure 1 are unreported.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - holdout
@@ -222,7 +221,7 @@ protocols:
     details: Predicted effect vector from GEARS, the mean training perturbation effect, or the matched K562 perturbation
       minus K562 control mean. Figure 1 starts from these effects.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: The 7,581-gene intersection between hESC and K562 before condition-specific target exclusion.
     target_gene_policy:
       policy: exclude_own_target
@@ -235,11 +234,10 @@ protocols:
       details: Figure 1 excludes the target gene. The paper does not specify which coordinate is masked when ranking
         a different candidate, or whether an absent target is replaced.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS (L2)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -273,7 +271,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: n_minus_1
@@ -282,8 +280,8 @@ protocols:
   - hesc_shared_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -293,8 +291,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control
@@ -303,14 +301,14 @@ protocols:
       parameters for Figure 1 are unreported.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - holdout
@@ -319,7 +317,7 @@ protocols:
     details: Predicted effect vector from GEARS, the mean training perturbation effect, or the matched K562 perturbation
       minus K562 control mean. Figure 1 starts from these effects.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: The 7,581-gene intersection between hESC and K562 before condition-specific target exclusion.
     target_gene_policy:
       policy: exclude_own_target
@@ -332,11 +330,10 @@ protocols:
       details: Figure 1 excludes the target gene. The paper does not specify which coordinate is masked when ranking
         a different candidate, or whether an absent target is replaced.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS (cosine)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -370,7 +367,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: n_minus_1
@@ -379,8 +376,8 @@ protocols:
   - hesc_shared_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -394,8 +391,8 @@ protocols:
       evidence:
       - distances
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control
@@ -404,8 +401,8 @@ protocols:
       parameters for Figure 1 are unreported.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
@@ -414,8 +411,8 @@ protocols:
       evidence:
       - distances
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - holdout
@@ -424,7 +421,7 @@ protocols:
     details: Predicted effect vector from GEARS, the mean training perturbation effect, or the matched K562 perturbation
       minus K562 control mean. Figure 1 starts from these effects.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: The 7,581-gene intersection between hESC and K562 before condition-specific target exclusion.
     target_gene_policy:
       policy: exclude_own_target
@@ -437,11 +434,10 @@ protocols:
       details: Figure 1 excludes the target gene. The paper does not specify which coordinate is masked when ranking
         a different candidate, or whether an absent target is replaced.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS (cosine on gene-wise signs)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -475,7 +471,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: n_minus_1

@@ -109,13 +109,13 @@ protocols:
   - tfatlas_unseen_tf_overexpression
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tfatlas_design
@@ -124,13 +124,13 @@ protocols:
       genes and differentially expressed experimentally intervened genes, totaling 812 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tfatlas_design
@@ -138,7 +138,7 @@ protocols:
     details: The evaluator consumes already-log1p TF Atlas expression; it uses the union of the top 500 highly variable
       genes and differentially expressed experimentally intervened genes, totaling 812 genes.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of top 500 HVGs and differentially expressed experimentally intervened genes
     k: 812
     target_gene_policy:
@@ -150,7 +150,7 @@ protocols:
         genes and the differentially expressed, experimentally intervened genes (812 genes total), so intervened
         target genes are force-included in the scored expression matrix.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Reviewed paper and public repository do not specify whether observed and predicted cell counts are
@@ -168,8 +168,7 @@ protocols:
       are subsampled or count-matched to observed perturbed cell counts before Sinkhorn W2 evaluation.
   metric_family: joint_distribution
   metric_reported: W2
-  metric_canonical: sinkhorn_wasserstein_2
-  ranking_equivalence_family: sinkhorn-wasserstein-2
+  metric_canonical: sinkhorn_divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -185,27 +184,27 @@ protocols:
   - sinkhorn_regularization
   - code_availability
   confidence: explicit
-  details: GeomLoss Sinkhorn approximation to W2 with squared Euclidean transport cost and entropic regularization
-    0.05.
+  details: Debiased GeomLoss Sinkhorn divergence approximation to W2 with squared Euclidean transport cost and entropic
+    regularization 0.05.
 - id: cell_type_l1
   contexts:
   - tfatlas_unseen_tf_overexpression
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: unknown
       details: 50-dimensional PCA followed by k-nearest-neighbor classification (k=10); source does not specify
         which cells were used to fit the PCA basis.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - tfatlas_design
@@ -214,20 +213,20 @@ protocols:
       genes and differentially expressed experimentally intervened genes, totaling 812 genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: unknown
       details: 50-dimensional PCA followed by k-nearest-neighbor classification (k=10); source does not specify
         which cells were used to fit the PCA basis.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - tfatlas_design
@@ -235,7 +234,7 @@ protocols:
     details: The evaluator consumes already-log1p TF Atlas expression; it uses the union of the top 500 highly variable
       genes and differentially expressed experimentally intervened genes, totaling 812 genes.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of top 500 HVGs and differentially expressed experimentally intervened genes
     k: 812
     target_gene_policy:
@@ -246,11 +245,10 @@ protocols:
         by k-NN (k=10) classification in 50-dimensional PCA space rather than gene-expression coordinates; gene-level
         target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cell Type Dist.
-  metric_canonical: l1
-  ranking_equivalence_family: absolute-error
+  metric_canonical: l1_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -271,15 +269,15 @@ protocols:
   - tfatlas_unseen_tf_overexpression
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tfatlas_design
@@ -288,15 +286,15 @@ protocols:
       genes and differentially expressed experimentally intervened genes, totaling 812 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tfatlas_design
@@ -304,7 +302,7 @@ protocols:
     details: The evaluator consumes already-log1p TF Atlas expression; it uses the union of the top 500 highly variable
       genes and differentially expressed experimentally intervened genes, totaling 812 genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
     details: top 50 upregulated genes identified by the Wilcoxon test; the source does not establish whether the
       top-50 ordering uses test statistic, p-value, adjusted p-value, or another Wilcoxon-derived quantity.
@@ -333,11 +331,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: F1 (top 50 Wilcoxon DEGs)
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -376,15 +373,15 @@ protocols:
   - tfatlas_unseen_tf_overexpression
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tfatlas_design
@@ -393,15 +390,15 @@ protocols:
       genes and differentially expressed experimentally intervened genes, totaling 812 genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tfatlas_design
@@ -409,7 +406,7 @@ protocols:
     details: The evaluator consumes already-log1p TF Atlas expression; it uses the union of the top 500 highly variable
       genes and differentially expressed experimentally intervened genes, totaling 812 genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: top 50 upregulated genes ranked by pseudobulk log-fold change
     k: 50
@@ -439,11 +436,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: F1 (top 50 delta-gene rankings)
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -490,7 +486,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - held_out_metrics
     confidence: explicit
@@ -506,7 +501,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - held_out_metrics
     confidence: explicit
@@ -522,7 +516,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - held_out_metrics
     confidence: explicit
@@ -538,7 +531,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - held_out_metrics
     confidence: explicit

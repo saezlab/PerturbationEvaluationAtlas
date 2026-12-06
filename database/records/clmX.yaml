@@ -103,8 +103,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -128,8 +128,8 @@ protocols:
       reference_population: control
       details: mean control profile in the same dataset
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -137,8 +137,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -162,15 +162,15 @@ protocols:
       reference_population: control
       details: mean control profile in the same dataset
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 5,000 HVGs, plus perturbation target genes in Adamson
     k: dataset-specific 5000 or 5060
     target_gene_policy:
@@ -182,11 +182,10 @@ protocols:
       details: 5,000 HVGs, plus perturbation target genes in Adamson; the union is the actual evaluated feature
         matrix, not only a model-input vocabulary.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -218,8 +217,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -243,8 +242,8 @@ protocols:
       reference_population: control
       details: mean control profile in the same dataset
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -252,8 +251,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -277,15 +276,15 @@ protocols:
       reference_population: control
       details: mean control profile in the same dataset
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: paper-supplied observed top_non_zero_de_20 list; exact upstream DE statistic is not exposed in the
       pinned repository
@@ -316,11 +315,10 @@ protocols:
         224-242) without evaluation-time masking, but omits the upstream script that constructs those DE lists,
         so upstream target-gene handling cannot be verified from pinned code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DE20 Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -349,8 +347,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -369,8 +367,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -378,8 +376,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -398,15 +396,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: independently rank observed and predicted genes by perturbation-induced differential-expression magnitude;
       exact ranking statistic is not documented
@@ -437,11 +435,10 @@ protocols:
         6a's top-k DE overlap or truth-gene-rank protocols, and the manuscript does not specify whether perturbed
         target genes are excluded or retained in those top-k DE lists.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-20 DE gene overlap ratio
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -487,8 +484,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -507,8 +504,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -516,8 +513,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -536,15 +533,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: independently rank observed and predicted genes by perturbation-induced differential-expression magnitude;
       exact ranking statistic is not documented
@@ -575,11 +572,10 @@ protocols:
         6a's top-k DE overlap or truth-gene-rank protocols, and the manuscript does not specify whether perturbed
         target genes are excluded or retained in those top-k DE lists.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-50 DE gene overlap ratio
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -625,8 +621,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -645,8 +641,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -654,8 +650,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -674,15 +670,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: independently rank observed and predicted genes by perturbation-induced differential-expression magnitude;
       exact ranking statistic is not documented
@@ -713,11 +709,10 @@ protocols:
         6a's top-k DE overlap or truth-gene-rank protocols, and the manuscript does not specify whether perturbed
         target genes are excluded or retained in those top-k DE lists.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-100 DE gene overlap ratio
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -763,8 +758,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -783,8 +778,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -792,8 +787,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -812,15 +807,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: independently rank observed and predicted genes by perturbation-induced differential-expression magnitude;
       exact ranking statistic is not documented
@@ -851,11 +846,10 @@ protocols:
         6a's top-k DE overlap or truth-gene-rank protocols, and the manuscript does not specify whether perturbed
         target genes are excluded or retained in those top-k DE lists.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-150 DE gene overlap ratio
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -901,8 +895,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -921,8 +915,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -930,8 +924,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -950,15 +944,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: independently rank observed and predicted genes by perturbation-induced differential-expression magnitude;
       exact ranking statistic is not documented
@@ -989,11 +983,10 @@ protocols:
         6a's top-k DE overlap or truth-gene-rank protocols, and the manuscript does not specify whether perturbed
         target genes are excluded or retained in those top-k DE lists.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-200 DE gene overlap ratio
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1039,8 +1032,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1059,8 +1052,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1068,8 +1061,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1088,15 +1081,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed top-k genes located in the complete predicted differential-expression ranking; exact ranking
       statistic and within-list reduction are not documented
@@ -1127,11 +1120,10 @@ protocols:
         6a's top-k DE overlap or truth-gene-rank protocols, and the manuscript does not specify whether perturbed
         target genes are excluded or retained in those top-k DE lists.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Rank of observed Top-20 genes in predicted data
   metric_canonical: predicted_rank_of_observed_topk
-  ranking_equivalence_family: truth-topk-predicted-rank
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1179,8 +1171,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1199,8 +1191,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1208,8 +1200,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1228,15 +1220,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed top-k genes located in the complete predicted differential-expression ranking; exact ranking
       statistic and within-list reduction are not documented
@@ -1267,11 +1259,10 @@ protocols:
         6a's top-k DE overlap or truth-gene-rank protocols, and the manuscript does not specify whether perturbed
         target genes are excluded or retained in those top-k DE lists.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Rank of observed Top-50 genes in predicted data
   metric_canonical: predicted_rank_of_observed_topk
-  ranking_equivalence_family: truth-topk-predicted-rank
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1319,8 +1310,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1339,8 +1330,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1348,8 +1339,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1368,15 +1359,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed top-k genes located in the complete predicted differential-expression ranking; exact ranking
       statistic and within-list reduction are not documented
@@ -1407,11 +1398,10 @@ protocols:
         6a's top-k DE overlap or truth-gene-rank protocols, and the manuscript does not specify whether perturbed
         target genes are excluded or retained in those top-k DE lists.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Rank of observed Top-100 genes in predicted data
   metric_canonical: predicted_rank_of_observed_topk
-  ranking_equivalence_family: truth-topk-predicted-rank
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1459,8 +1449,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1479,8 +1469,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1488,8 +1478,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1508,15 +1498,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed top-k genes located in the complete predicted differential-expression ranking; exact ranking
       statistic and within-list reduction are not documented
@@ -1547,11 +1537,10 @@ protocols:
         6a's top-k DE overlap or truth-gene-rank protocols, and the manuscript does not specify whether perturbed
         target genes are excluded or retained in those top-k DE lists.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Rank of observed Top-150 genes in predicted data
   metric_canonical: predicted_rank_of_observed_topk
-  ranking_equivalence_family: truth-topk-predicted-rank
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1599,8 +1588,8 @@ protocols:
   - rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1619,8 +1608,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1628,8 +1617,8 @@ protocols:
       additionally retaining perturbation target genes for 5,060 total features
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1648,15 +1637,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
     details: standard library-size normalization and log transformation; evaluation uses 5,000 HVGs, with Adamson
       additionally retaining perturbation target genes for 5,060 total features
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed top-k genes located in the complete predicted differential-expression ranking; exact ranking
       statistic and within-list reduction are not documented
@@ -1687,11 +1676,10 @@ protocols:
         6a's top-k DE overlap or truth-gene-rank protocols, and the manuscript does not specify whether perturbed
         target genes are excluded or retained in those top-k DE lists.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Rank of observed Top-200 genes in predicted data
   metric_canonical: predicted_rank_of_observed_topk
-  ranking_equivalence_family: truth-topk-predicted-rank
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1742,7 +1730,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_code
     confidence: code_backed
@@ -1759,7 +1746,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_code
     confidence: code_backed

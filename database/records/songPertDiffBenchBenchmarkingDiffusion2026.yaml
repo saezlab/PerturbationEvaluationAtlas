@@ -318,8 +318,8 @@ protocols:
   - cao_a549_unseen_time
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -337,8 +337,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -351,8 +351,8 @@ protocols:
       plus ln(1+x), whereas Fig 4 cao_a549_unseen_time uses log2-normalized 3,000 HVGs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -370,8 +370,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -383,18 +383,17 @@ protocols:
       observed control centroid. In Fig 4 cao_a549_unseen_time, AE/VAE/Squidiff pipelines clip generated log2-normalized
       3,000-HVG outputs to [-1, 1], whereas Fig 1/Fig 2 operate on Scanpy normalize_total(1e4) plus ln(1+x).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -450,8 +449,8 @@ protocols:
   - cao_a549_unseen_time
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -470,8 +469,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -484,8 +483,8 @@ protocols:
       plus ln(1+x), whereas Fig 4 cao_a549_unseen_time uses log2-normalized 3,000 HVGs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -503,8 +502,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -516,7 +515,7 @@ protocols:
       observed control centroid. In Fig 4 cao_a549_unseen_time, AE/VAE/Squidiff pipelines clip generated log2-normalized
       3,000-HVG outputs to [-1, 1], whereas Fig 1/Fig 2 operate on Scanpy normalize_total(1e4) plus ln(1+x).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: absolute observed control-centered effect
     k: 20
@@ -539,11 +538,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-Delta on top 20 DE genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -600,8 +598,8 @@ protocols:
   - cao_a549_unseen_time
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -620,8 +618,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -634,8 +632,8 @@ protocols:
       plus ln(1+x), whereas Fig 4 cao_a549_unseen_time uses log2-normalized 3,000 HVGs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -653,8 +651,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -666,7 +664,7 @@ protocols:
       observed control centroid. In Fig 4 cao_a549_unseen_time, AE/VAE/Squidiff pipelines clip generated log2-normalized
       3,000-HVG outputs to [-1, 1], whereas Fig 1/Fig 2 operate on Scanpy normalize_total(1e4) plus ln(1+x).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: absolute observed control-centered effect
     k: 50
@@ -689,11 +687,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-Delta on top 50 DE genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -751,8 +748,8 @@ protocols:
   - cao_a549_unseen_time
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -771,8 +768,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -785,8 +782,8 @@ protocols:
       plus ln(1+x), whereas Fig 4 cao_a549_unseen_time uses log2-normalized 3,000 HVGs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -804,8 +801,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -817,7 +814,7 @@ protocols:
       observed control centroid. In Fig 4 cao_a549_unseen_time, AE/VAE/Squidiff pipelines clip generated log2-normalized
       3,000-HVG outputs to [-1, 1], whereas Fig 1/Fig 2 operate on Scanpy normalize_total(1e4) plus ln(1+x).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: absolute observed control-centered effect
     k: 100
@@ -840,11 +837,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-Delta on top 100 DE genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -902,8 +898,8 @@ protocols:
   - cao_a549_unseen_time
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -913,8 +909,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -926,8 +922,8 @@ protocols:
       uses log2-normalized 3,000 HVGs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -937,8 +933,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -949,18 +945,17 @@ protocols:
       4 cao_a549_unseen_time, AE/VAE/Squidiff pipelines clip generated log2-normalized 3,000-HVG outputs to [-1, 1],
       whereas Fig 1/Fig 2 operate on Scanpy normalize_total(1e4) plus ln(1+x).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -986,8 +981,8 @@ protocols:
   - cao_a549_unseen_time
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -997,8 +992,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -1010,8 +1005,8 @@ protocols:
       uses log2-normalized 3,000 HVGs).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1021,8 +1016,8 @@ protocols:
       - reported_metric_calls_code
       - fig4_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -1033,18 +1028,17 @@ protocols:
       4 cao_a549_unseen_time, AE/VAE/Squidiff pipelines clip generated log2-normalized 3,000-HVG outputs to [-1, 1],
       whereas Fig 1/Fig 2 operate on Scanpy normalize_total(1e4) plus ln(1+x).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1070,13 +1064,13 @@ protocols:
   - cao_a549_unseen_time
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -1086,13 +1080,13 @@ protocols:
       vary by benchmark setting.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -1101,14 +1095,14 @@ protocols:
       to [-1, 1], whereas Fig 1/Fig 2 operate on Scanpy normalize_total(1e4) plus ln(1+x); exact gene counts and task-specific
       transformations vary by benchmark setting.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 8000
@@ -1128,7 +1122,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: biased_singlebandwidth_rbf_mmd
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1159,13 +1152,13 @@ protocols:
   - cao_a549_unseen_time
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -1175,13 +1168,13 @@ protocols:
       vary by benchmark setting.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task_design
@@ -1190,14 +1183,14 @@ protocols:
       to [-1, 1], whereas Fig 1/Fig 2 operate on Scanpy normalize_total(1e4) plus ln(1+x); exact gene counts and task-specific
       transformations vary by benchmark setting.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 8000
@@ -1218,7 +1211,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1266,7 +1258,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - reported_metric_reduction_code
@@ -1276,7 +1267,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - seed_aggregation_script_code
@@ -1297,7 +1287,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - reported_metric_reduction_code
@@ -1307,7 +1296,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - seed_aggregation_script_code
@@ -1328,7 +1316,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - reported_metric_reduction_code
@@ -1338,7 +1325,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - seed_aggregation_script_code
@@ -1359,7 +1345,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - reported_metric_reduction_code
@@ -1369,7 +1354,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - seed_aggregation_script_code
@@ -1390,7 +1374,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - reported_metric_reduction_code
@@ -1400,7 +1383,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - seed_aggregation_script_code
@@ -1421,7 +1403,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - reported_metric_reduction_code
@@ -1431,7 +1412,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - seed_aggregation_script_code
@@ -1452,7 +1432,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - reported_metric_reduction_code
@@ -1462,7 +1441,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - seed_aggregation_script_code
@@ -1483,7 +1461,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - reported_metric_reduction_code
@@ -1493,7 +1470,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_and_aggregation
     - seed_aggregation_script_code

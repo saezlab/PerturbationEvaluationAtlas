@@ -250,8 +250,8 @@ protocols:
   - cardiac
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -259,8 +259,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -269,8 +269,8 @@ protocols:
     details: Average expression within genetic intervention and timepoint.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -278,8 +278,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -287,7 +287,7 @@ protocols:
     - ips2_table
     details: Average expression within genetic intervention and timepoint.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Table 2 and Table 5 all-gene evaluation view. The primary screen also has a training-HVG pipeline; the
       scored all-gene dimension is not stated for Table 2.
     target_gene_policy:
@@ -302,11 +302,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: rmse-unspecified-reduction
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -319,16 +318,16 @@ protocols:
   - table2
   - ips2_table
   confidence: uncertain
-  details: Root mean squared error between the observed and predicted condition–time expression means; the order of
-    the outer root and pooling is unspecified.
+  details: Root mean squared error (RMSE) between the observed and predicted condition–time expression means; the order
+    of the outer root and pooling is unspecified.
 - id: r2
   contexts:
   - hipsc
   - cardiac
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -336,8 +335,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -347,8 +346,8 @@ protocols:
     details: Average expression within genetic intervention and timepoint.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -356,8 +355,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -366,7 +365,7 @@ protocols:
     - variance
     details: Average expression within genetic intervention and timepoint.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Table 2 and Table 5 all-gene evaluation view. The primary screen also has a training-HVG pipeline; the
       scored all-gene dimension is not stated for Table 2.
     target_gene_policy:
@@ -382,11 +381,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R²
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -408,8 +406,8 @@ protocols:
   - cardiac
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -419,8 +417,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -431,8 +429,8 @@ protocols:
     details: Average expression within genetic intervention and timepoint.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -442,8 +440,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -453,7 +451,7 @@ protocols:
     - timecontrol
     details: Average expression within genetic intervention and timepoint.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Table 2 and Table 5 all-gene evaluation view. The primary screen also has a training-HVG pipeline; the
       scored all-gene dimension is not stated for Table 2.
     target_gene_policy:
@@ -470,11 +468,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -508,15 +505,15 @@ protocols:
   - hipsc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - train_genes
@@ -527,15 +524,15 @@ protocols:
     details: Individual-cell means are not taken before the correlation in the explicit Appendix C.3 formula.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - train_genes
@@ -545,7 +542,7 @@ protocols:
     - coravg
     details: Individual-cell means are not taken before the correlation in the explicit Appendix C.3 formula.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Fold-specific training-only top-100 DE evaluation panel.
     target_gene_policy:
       policy: unspecified
@@ -573,11 +570,10 @@ protocols:
       top_k_rule: fixed
       details: Fold-specific training-only top-100 DE evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: Δ Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_cell
   reference_population: control
   code_review:
@@ -622,8 +618,8 @@ protocols:
   - hipsc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -636,8 +632,8 @@ protocols:
       details: Label the top K absolute measured shifts as positive. K for the positive class is unspecified separately
         from the feature-panel size.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - train_genes
@@ -650,8 +646,8 @@ protocols:
     details: Compare absolute shifts of condition–time pseudobulks from the time-matched observed control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -663,8 +659,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank by absolute predicted mean shift.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - train_genes
@@ -676,7 +672,7 @@ protocols:
     - roc_area
     details: Compare absolute shifts of condition–time pseudobulks from the time-matched observed control.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Fold-specific training-only top-100 DE evaluation panel.
     target_gene_policy:
       policy: unspecified
@@ -706,11 +702,10 @@ protocols:
       top_k_rule: fixed
       details: Fold-specific training-only top-100 DE evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUC-ROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -761,8 +756,8 @@ protocols:
   - hipsc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -775,8 +770,8 @@ protocols:
       details: Label the top K absolute measured shifts as positive. K for the positive class is unspecified separately
         from the feature-panel size.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - train_genes
@@ -789,8 +784,8 @@ protocols:
     details: Compare absolute shifts of condition–time pseudobulks from the time-matched observed control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -802,8 +797,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank by absolute predicted mean shift.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - train_genes
@@ -815,7 +810,7 @@ protocols:
     - pr_area
     details: Compare absolute shifts of condition–time pseudobulks from the time-matched observed control.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Fold-specific training-only top-100 DE evaluation panel.
     target_gene_policy:
       policy: unspecified
@@ -845,11 +840,10 @@ protocols:
       top_k_rule: fixed
       details: Fold-specific training-only top-100 DE evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -900,15 +894,15 @@ protocols:
   - cardiac
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ips2_gene
@@ -920,15 +914,15 @@ protocols:
     details: Individual-cell means are not taken before the correlation in the explicit Appendix C.3 formula.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ips2_gene
@@ -939,7 +933,7 @@ protocols:
     - coravg
     details: Individual-cell means are not taken before the correlation in the explicit Appendix C.3 formula.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Time-matched cardiac DE reference sets against SCR, selected under a top-100 rule; the reported union contains
       729 genes.
     target_gene_policy:
@@ -971,11 +965,10 @@ protocols:
       details: Time-matched cardiac DE reference sets against SCR, selected under a top-100 rule; the reported union
         contains 729 genes. The cardinality of the eligible set for each condition is unspecified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: Δ Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_cell
   reference_population: control
   code_review:
@@ -1023,8 +1016,8 @@ protocols:
   - cardiac
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1037,8 +1030,8 @@ protocols:
       details: Label the top K absolute measured shifts as positive. K for the positive class is unspecified separately
         from the feature-panel size.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ips2_gene
@@ -1052,8 +1045,8 @@ protocols:
     details: Compare absolute shifts of condition–time pseudobulks from the time-matched observed control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1065,8 +1058,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank by absolute predicted mean shift.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ips2_gene
@@ -1079,7 +1072,7 @@ protocols:
     - roc_area
     details: Compare absolute shifts of condition–time pseudobulks from the time-matched observed control.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Time-matched cardiac DE reference sets against SCR, selected under a top-100 rule; the reported union contains
       729 genes.
     target_gene_policy:
@@ -1113,11 +1106,10 @@ protocols:
       details: Time-matched cardiac DE reference sets against SCR, selected under a top-100 rule; the reported union
         contains 729 genes. The cardinality of the eligible set for each condition is unspecified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUC-ROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1170,8 +1162,8 @@ protocols:
   - cardiac
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1184,8 +1176,8 @@ protocols:
       details: Label the top K absolute measured shifts as positive. K for the positive class is unspecified separately
         from the feature-panel size.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ips2_gene
@@ -1199,8 +1191,8 @@ protocols:
     details: Compare absolute shifts of condition–time pseudobulks from the time-matched observed control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1212,8 +1204,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank by absolute predicted mean shift.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - ips2_gene
@@ -1226,7 +1218,7 @@ protocols:
     - pr_area
     details: Compare absolute shifts of condition–time pseudobulks from the time-matched observed control.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Time-matched cardiac DE reference sets against SCR, selected under a top-100 rule; the reported union contains
       729 genes.
     target_gene_policy:
@@ -1260,11 +1252,10 @@ protocols:
       details: Time-matched cardiac DE reference sets against SCR, selected under a top-100 rule; the reported union
         contains 729 genes. The cardinality of the eligible set for each condition is unspecified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1332,7 +1323,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mean_auc
     - mae
@@ -1341,7 +1331,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_summary
     - ips2_table
@@ -1363,7 +1352,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - cellcorr
     - coravg
@@ -1372,7 +1360,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - coravg
     confidence: explicit
@@ -1380,7 +1367,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_summary
     - ips2_table
@@ -1400,7 +1386,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_summary
     - ips2_table

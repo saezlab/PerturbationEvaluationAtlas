@@ -84,16 +84,16 @@ protocols:
   - four_cell_lines_heldout_tf_knockdown
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control pseudobulk for the same cell-line experiment
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - zero_shot_definition
@@ -102,16 +102,16 @@ protocols:
       contrasts restricted to genes represented in the regulatory model
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control pseudobulk for the same cell-line experiment
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - zero_shot_definition
@@ -119,7 +119,7 @@ protocols:
     details: paper-provided pseudobulk z-normalized expression matrices; responses are matched knockdown-minus-control
       contrasts restricted to genes represented in the regulatory model
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -132,11 +132,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Correlation between predicted and observed mRNA expression changes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -173,32 +172,32 @@ protocols:
   - four_cell_lines_heldout_tf_knockdown
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control pseudobulk for the same cell-line experiment
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: paper-provided pseudobulk z-normalized expression matrices; responses are matched knockdown-minus-control
       contrasts restricted to genes represented in the regulatory model
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control pseudobulk for the same cell-line experiment
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - zero_shot_definition
@@ -206,7 +205,7 @@ protocols:
     details: paper-provided pseudobulk z-normalized expression matrices; responses are matched knockdown-minus-control
       contrasts restricted to genes represented in the regulatory model
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -219,11 +218,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: log2-transformed MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

@@ -103,8 +103,8 @@ protocols:
   - zhu_cd4_donor_timepoint_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -114,8 +114,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -124,8 +124,8 @@ protocols:
       scale is not specified independently of visualization and feature selection.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -135,8 +135,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -144,7 +144,7 @@ protocols:
     details: Subtract a donor- and time-matched control mean from the condition mean. The score-input expression
       scale is not specified independently of visualization and feature selection.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3699
     details: Union of three timepoint-specific HVG panels, comprising 3,699 genes for downstream analysis.
     target_gene_policy:
@@ -157,11 +157,10 @@ protocols:
         is reported.
       unresolved_reason: No figure-generating scorer establishes whether a target coordinate was masked at evaluation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Corr-Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -202,8 +201,8 @@ protocols:
   - zhu_cd4_donor_timepoint_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -213,8 +212,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -223,8 +222,8 @@ protocols:
       scale is not specified independently of visualization and feature selection.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -234,8 +233,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -243,7 +242,7 @@ protocols:
     details: Subtract a donor- and time-matched control mean from the condition mean. The score-input expression
       scale is not specified independently of visualization and feature selection.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3699
     details: Union of three timepoint-specific HVG panels, comprising 3,699 genes for downstream analysis.
     target_gene_policy:
@@ -256,11 +255,10 @@ protocols:
         is reported.
       unresolved_reason: No figure-generating scorer establishes whether a target coordinate was masked at evaluation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine Distance-Δ
   metric_canonical: cosine_distance
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -301,8 +299,8 @@ protocols:
   - zhu_cd4_donor_timepoint_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -312,8 +310,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -322,8 +320,8 @@ protocols:
       scale is not specified independently of visualization and feature selection.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -333,8 +331,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -342,7 +340,7 @@ protocols:
     details: Subtract a donor- and time-matched control mean from the condition mean. The score-input expression
       scale is not specified independently of visualization and feature selection.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3699
     details: Union of three timepoint-specific HVG panels, comprising 3,699 genes for downstream analysis.
     target_gene_policy:
@@ -355,11 +353,10 @@ protocols:
         is reported.
       unresolved_reason: No figure-generating scorer establishes whether a target coordinate was masked at evaluation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2-Δ
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -400,15 +397,15 @@ protocols:
   - zhu_cd4_donor_timepoint_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - deg
@@ -417,15 +414,15 @@ protocols:
       expression scale is not specified independently of visualization and feature selection.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - deg
@@ -433,7 +430,7 @@ protocols:
     details: Separate Wilcoxon calls on real and generated cells against donor- and time-matched controls. The score-input
       expression scale is not specified independently of visualization and feature selection.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3699
     details: Union of three timepoint-specific HVG panels, comprising 3,699 genes for downstream analysis. For F1,
       positive labels are the DEG calls on this analysis panel.
@@ -447,11 +444,10 @@ protocols:
         is reported.
       unresolved_reason: No figure-generating scorer establishes whether a target coordinate was masked at evaluation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG-F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -514,7 +510,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - figure3
     - delta
@@ -533,7 +528,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - figure3
     - delta
@@ -552,7 +546,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - figure3
     - delta

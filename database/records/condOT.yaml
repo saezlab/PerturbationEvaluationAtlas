@@ -169,8 +169,8 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -189,8 +189,8 @@ protocols:
       - sciplex_preprocessing
       - norman_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - sciplex_preprocessing
@@ -199,13 +199,13 @@ protocols:
       for Norman; evaluation is restricted to perturbation-specific top-50 observed marker genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - sciplex_preprocessing
@@ -217,7 +217,7 @@ protocols:
       or 1,500-HVG (Norman) expression space without post-prediction normalization or log transformation; remains
       partial because baseline CPA's exact output scale is not established in the condot repository.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-specific Scanpy rank_genes_groups against unperturbed controls; exact test not
       reported
@@ -250,7 +250,7 @@ protocols:
         rank_genes_groups to select each perturbation's top-50 marker gene panel on Norman, so whether perturbed
         target genes are retained or excluded in the top-50 marker panel cannot be verified from pinned code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Reviewed paper and bunnech/condot repository do not establish cell sample-size handling for the reported
@@ -267,7 +267,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: unbiased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -301,8 +300,8 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -321,8 +320,8 @@ protocols:
       - sciplex_preprocessing
       - norman_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - sciplex_preprocessing
@@ -331,13 +330,13 @@ protocols:
       for Norman; evaluation is restricted to perturbation-specific top-50 observed marker genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - sciplex_preprocessing
@@ -349,7 +348,7 @@ protocols:
       or 1,500-HVG (Norman) expression space without post-prediction normalization or log transformation; remains
       partial because baseline CPA's exact output scale is not established in the condot repository.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-specific Scanpy rank_genes_groups against unperturbed controls; exact test not
       reported
@@ -382,7 +381,7 @@ protocols:
         rank_genes_groups to select each perturbation's top-50 marker gene panel on Norman, so whether perturbed
         target genes are retained or excluded in the top-50 marker panel cannot be verified from pinned code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Reviewed paper and bunnech/condot repository do not establish cell sample-size handling for the reported
@@ -399,7 +398,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: entropy-regularized Wasserstein distance
   metric_canonical: sinkhorn_distance
-  ranking_equivalence_family: sinkhorn-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -433,8 +431,8 @@ protocols:
   - sciplex_givinostat_unseen_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -460,8 +458,8 @@ protocols:
       reference_population: control
       details: observed unperturbed controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - sciplex_preprocessing
@@ -470,8 +468,8 @@ protocols:
       for Norman; evaluation is restricted to perturbation-specific top-50 observed marker genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -482,8 +480,8 @@ protocols:
       reference_population: control
       details: observed unperturbed controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - sciplex_preprocessing
@@ -493,7 +491,7 @@ protocols:
       expression space before condition mean aggregation and subtraction of observed unperturbed controls; remains
       partial because baseline CPA's exact output scale is not established in the condot repository.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-specific Scanpy rank_genes_groups against unperturbed controls; exact test not
       reported
@@ -517,11 +515,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2 (perturbation signature)
-  metric_canonical: l2
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

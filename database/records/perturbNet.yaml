@@ -304,8 +304,8 @@ protocols:
   - norman_unseen_combination__support_1_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -332,8 +332,8 @@ protocols:
       - metric_definitions
       - perturbnet_r2_util_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_preprocessing
@@ -344,8 +344,8 @@ protocols:
       transformed with natural log1p, and averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -367,8 +367,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single_cell_preprocessing
@@ -379,7 +379,7 @@ protocols:
       in calculate_r_square, whereas comparator baselines (chemCPA, Biolord, GEARS, and the linear model) predict
       directly on normalized or log-expression scales.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained Scanpy highly variable genes in each preprocessed matrix (5,087 on sci-Plex 3; 2,279
       on Norman 2019).
     target_gene_policy:
@@ -391,11 +391,10 @@ protocols:
       details: Pinned Benchmark_Norman_Example.ipynb slices all genes, rank_genes_groups_t_test DEGs, and |logFC|>=1
         subsets without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -438,8 +437,8 @@ protocols:
   - norman_unseen_combination__support_1_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -466,8 +465,8 @@ protocols:
       - metric_definitions
       - perturbnet_r2_util_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_preprocessing
@@ -478,8 +477,8 @@ protocols:
       transformed with natural log1p, and averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -501,8 +500,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single_cell_preprocessing
@@ -513,7 +512,7 @@ protocols:
       in calculate_r_square, whereas comparator baselines (chemCPA, Biolord, GEARS, and the linear model) predict
       directly on normalized or log-expression scales.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained Scanpy highly variable genes in each preprocessed matrix (5,087 on sci-Plex 3; 2,279
       on Norman 2019).
     target_gene_policy:
@@ -525,11 +524,10 @@ protocols:
       details: Pinned Benchmark_Norman_Example.ipynb slices all genes, rank_genes_groups_t_test DEGs, and |logFC|>=1
         subsets without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Median R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -574,8 +572,8 @@ protocols:
   - martin_rufino_unseen_gata1_variant
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -602,8 +600,8 @@ protocols:
       - metric_definitions
       - perturbnet_r2_util_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_preprocessing
@@ -614,8 +612,8 @@ protocols:
       transformed with natural log1p, and averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -637,8 +635,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single_cell_preprocessing
@@ -649,7 +647,7 @@ protocols:
       in calculate_r_square, whereas comparator baselines (chemCPA, Biolord, GEARS, and the linear model) predict
       directly on normalized or log-expression scales.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific Scanpy t-test ranking versus control (Benjamini-Hochberg corr_method,
       top 50 by t-test statistic)
@@ -676,11 +674,10 @@ protocols:
       details: Pinned Benchmark_Norman_Example.ipynb slices all genes, rank_genes_groups_t_test DEGs, and |logFC|>=1
         subsets without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean R2 (DEG)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -732,8 +729,8 @@ protocols:
   - martin_rufino_unseen_gata1_variant
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -760,8 +757,8 @@ protocols:
       - metric_definitions
       - perturbnet_r2_util_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_preprocessing
@@ -772,8 +769,8 @@ protocols:
       transformed with natural log1p, and averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -795,8 +792,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single_cell_preprocessing
@@ -807,7 +804,7 @@ protocols:
       in calculate_r_square, whereas comparator baselines (chemCPA, Biolord, GEARS, and the linear model) predict
       directly on normalized or log-expression scales.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific Scanpy t-test ranking versus control (Benjamini-Hochberg corr_method,
       top 50 by t-test statistic)
@@ -834,11 +831,10 @@ protocols:
       details: Pinned Benchmark_Norman_Example.ipynb slices all genes, rank_genes_groups_t_test DEGs, and |logFC|>=1
         subsets without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Median R2 (DEG)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -889,8 +885,8 @@ protocols:
   - martin_rufino_unseen_gata1_variant
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -917,8 +913,8 @@ protocols:
       - metric_definitions
       - perturbnet_r2_util_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_preprocessing
@@ -929,8 +925,8 @@ protocols:
       transformed with natural log1p, and averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -952,8 +948,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single_cell_preprocessing
@@ -964,7 +960,7 @@ protocols:
       in calculate_r_square, whereas comparator baselines (chemCPA, Biolord, GEARS, and the linear model) predict
       directly on normalized or log-expression scales.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed top-50 Scanpy t-test DEGs filtered to absolute log-fold change greater than or equal to 1
     de_definition:
@@ -992,11 +988,10 @@ protocols:
       details: Pinned Benchmark_Norman_Example.ipynb slices all genes, rank_genes_groups_t_test DEGs, and |logFC|>=1
         subsets without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean R2 (large-effect genes)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1049,8 +1044,8 @@ protocols:
   - martin_rufino_unseen_gata1_variant
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1077,8 +1072,8 @@ protocols:
       - metric_definitions
       - perturbnet_r2_util_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_preprocessing
@@ -1089,8 +1084,8 @@ protocols:
       transformed with natural log1p, and averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1112,8 +1107,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - single_cell_preprocessing
@@ -1124,7 +1119,7 @@ protocols:
       in calculate_r_square, whereas comparator baselines (chemCPA, Biolord, GEARS, and the linear model) predict
       directly on normalized or log-expression scales.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed top-50 Scanpy t-test DEGs filtered to absolute log-fold change greater than or equal to 1
     de_definition:
@@ -1152,11 +1147,10 @@ protocols:
       details: Pinned Benchmark_Norman_Example.ipynb slices all genes, rank_genes_groups_t_test DEGs, and |logFC|>=1
         subsets without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Median R2 (large-effect genes)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1210,7 +1204,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex_results
     - norman_results
@@ -1230,7 +1223,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - sciplex_results
     - norman_results
@@ -1250,7 +1242,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex_results
     - norman_results
@@ -1272,7 +1263,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - sciplex_results
     - norman_results
@@ -1294,7 +1284,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - norman_results
     - coding_variant_results
@@ -1314,7 +1303,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - norman_results
     - coding_variant_results

@@ -240,8 +240,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -262,16 +262,16 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
     details: GEARS-preprocessed library-size-normalized and log-transformed expression
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -292,14 +292,14 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
     details: GEARS-preprocessed library-size-normalized and log-transformed expression
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific Scanpy DE ranking
     k: 20
@@ -326,11 +326,10 @@ protocols:
         (lines 212-228, 275-286), top-20 DE genes per perturbation are selected from Scanpy t-test rankings (rank_genes_groups_cov_all[:20]
         / top_non_dropout_de_20) and scored without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE(DE) and rel-MSE(DE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -361,8 +360,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -386,16 +385,16 @@ protocols:
       reference_population: control
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
     details: GEARS-preprocessed library-size-normalized and log-transformed expression
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -419,14 +418,14 @@ protocols:
       reference_population: control
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
     details: GEARS-preprocessed library-size-normalized and log-transformed expression
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -435,11 +434,10 @@ protocols:
       details: In attnpert/inference.py (lines 191-228, 587-602), pearson_delta is computed across all panel genes
         in adata without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho_Delta (all)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -477,8 +475,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -497,16 +495,16 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
     details: GEARS-preprocessed library-size-normalized and log-transformed expression
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -525,14 +523,14 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
     details: GEARS-preprocessed library-size-normalized and log-transformed expression
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific Scanpy DE ranking
     k: 20
@@ -559,11 +557,10 @@ protocols:
         (lines 212-228, 275-286), top-20 DE genes per perturbation are selected from Scanpy t-test rankings (rank_genes_groups_cov_all[:20]
         / top_non_dropout_de_20) and scored without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: proportion of top-20 DE genes with opposite direction
   metric_canonical: opposite_direction_fraction
-  ranking_equivalence_family: opposite-direction-fraction
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -623,7 +620,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - primary_metric_aggregation_code
     confidence: code_backed
@@ -647,7 +643,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation_design
     - norman_results
@@ -670,7 +665,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - delta_overall_aggregation_code
     - delta_subgroup_aggregation_code
@@ -678,7 +672,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation_design
     - norman_results
@@ -700,7 +693,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - delta_overall_aggregation_code
     - delta_subgroup_aggregation_code
@@ -708,7 +700,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation_design
     - norman_results

@@ -1,0 +1,872 @@
+paper:
+  work_id: lit_01M95ZJDYPP8RCCASFCWCTBR69
+  citekey: sharmaRightLookWrong2026
+  role: independent_benchmark
+  record_type: paper
+coverage: CellFlow benchmarks on zebrafish and Parse PBMCs. The registered scores cover intended-condition error,
+  top-1 retrieval, median rank and descriptor swaps. D1 and descriptor–outcome correlations are data-only diagnostics.
+  CellFlux imaging, ProteinTalks proteomics and NAVIGO direction or factor-set classification are outside these
+  RNA-response comparisons.
+contexts:
+- id: deletion_age
+  datasets:
+  - saunders2023_zebrafish_embryo
+  intervention_compositions:
+  - genetic: 1
+  - genetic: 2
+  target_context_data: perturbation_responses_available
+  split_provenance: Withhold the exact gene deletion at one age. Retain other measured ages for that deletion and
+    alternative deletions at the evaluated age.
+  dataset_selections:
+    saunders2023_zebrafish_embryo:
+      subset_scope: selected
+      subset_details: Nine pooled one- and two-gene deletion-by-age cases. Three tutorial-recipe models contribute
+        descriptor-swap results.
+  evidence:
+  - fish
+  - table
+  - zspace
+  time_generalization: position_unspecified
+  composition_reporting: pooled
+- id: cytokine_unseen
+  datasets:
+  - parse2024_pbmc_cytokines
+  intervention_compositions:
+  - biological: 1
+  target_context_data: perturbation_responses_available
+  split_provenance: Hold out the test cytokine across all donors. Other cytokines are available within each donor.
+  dataset_selections:
+    parse2024_pbmc_cytokines:
+      subset_scope: selected
+      subset_details: Four cytokines × twelve donors, 48 conditions.
+  evidence:
+  - immune
+  - table
+- id: cytokine_one_donor
+  datasets:
+  - parse2024_pbmc_cytokines
+  intervention_compositions:
+  - biological: 1
+  target_context_data: perturbation_responses_available
+  split_provenance: Expose the cytokine in one other donor. Withhold its response in the eleven scored donors. Other
+    cytokines are available within each scored donor.
+  dataset_selections:
+    parse2024_pbmc_cytokines:
+      subset_scope: selected
+      subset_details: Four cytokines × eleven evaluation donors, 44 conditions.
+  evidence:
+  - immune
+  - table
+evidence:
+- id: fish
+  source_type: paper
+  source_url: https://arxiv.org/abs/2611.39907v1
+  document_sha256: b7844b054afa7d265aa1dead36c79a81ca29d34e618bd87eb9f743f39b7bb4d9
+  line_start: 118
+  line_end: 127
+  locator: Section 5.1, CellFlow
+  excerpt: while retaining the same deletions at other ages
+  interpretation: Hold out a deletion-by-age condition, retain other ages for the same deletion and use age-matched
+    alternative conditions.
+- id: immune
+  source_type: paper
+  source_url: https://arxiv.org/abs/2611.39907v1
+  document_sha256: b7844b054afa7d265aa1dead36c79a81ca29d34e618bd87eb9f743f39b7bb4d9
+  line_start: 129
+  line_end: 131
+  locator: Section 5.1, second dataset
+  excerpt: it is observed in one other donor
+  interpretation: Four target cytokines across twelve donors. K=0 holds the cytokine out globally. K=1 observes
+    it in one other donor.
+- id: diagnostics
+  source_type: paper
+  source_url: https://arxiv.org/abs/2611.39907v1
+  document_sha256: b7844b054afa7d265aa1dead36c79a81ca29d34e618bd87eb9f743f39b7bb4d9
+  line_start: 80
+  line_end: 104
+  locator: Section 4, Diagnostics 1–3
+  excerpt: We rank the real condition distributions
+  interpretation: Rank predictions only on conditions distinguishable by a split-half positive control. D3 compares
+    the effect of a descriptor swap to the measured separation.
+- id: table
+  source_type: paper
+  source_url: https://arxiv.org/abs/2611.39907v1
+  document_sha256: b7844b054afa7d265aa1dead36c79a81ca29d34e618bd87eb9f743f39b7bb4d9
+  line_start: 125
+  line_end: 139
+  locator: Table 2 and Section 5.1
+  excerpt: CellFlow, immune, unseen
+  interpretation: Nine zebrafish cases and two immune panels of 48 and 44 donor–cytokine cases.
+- id: distance
+  source_type: code
+  repo_url: https://github.com/bach-zouk/FlowsToWhere
+  commit: 324fbc32b7ab636f8c3f6ac867d6be8412a140da
+  file_path: 01_cellflow.ipynb
+  permalink: https://github.com/bach-zouk/FlowsToWhere/blob/324fbc32b7ab636f8c3f6ac867d6be8412a140da/01_cellflow.ipynb#L59-L63
+  excerpt: return float(2 * d @ d)
+  interpretation: Compute twice the squared Euclidean distance between sample means. This implementation only uses
+    the first moment of the cell distribution.
+- id: zspace
+  source_type: code
+  repo_url: https://github.com/bach-zouk/FlowsToWhere
+  commit: 324fbc32b7ab636f8c3f6ac867d6be8412a140da
+  file_path: 01_cellflow.ipynb
+  permalink: https://github.com/bach-zouk/FlowsToWhere/blob/324fbc32b7ab636f8c3f6ac867d6be8412a140da/01_cellflow.ipynb#L124-L130
+  excerpt: X_aligned
+  interpretation: The zebrafish model uses the authors’ 100-dimensional aligned representation.
+- id: pspace
+  source_type: code
+  repo_url: https://github.com/bach-zouk/FlowsToWhere
+  commit: 324fbc32b7ab636f8c3f6ac867d6be8412a140da
+  file_path: 01_cellflow.ipynb
+  permalink: https://github.com/bach-zouk/FlowsToWhere/blob/324fbc32b7ab636f8c3f6ac867d6be8412a140da/01_cellflow.ipynb#L1125-L1131
+  excerpt: centred PCA
+  interpretation: Thirty PCs fitted on all normalized Parse data define the evaluation basis.
+- id: zrank
+  source_type: code
+  repo_url: https://github.com/bach-zouk/FlowsToWhere
+  commit: 324fbc32b7ab636f8c3f6ac867d6be8412a140da
+  file_path: 01_cellflow.ipynb
+  permalink: https://github.com/bach-zouk/FlowsToWhere/blob/324fbc32b7ab636f8c3f6ac867d6be8412a140da/01_cellflow.ipynb#L564-L579
+  excerpt: nearest_wrong=min(wrong.values())
+  interpretation: Independently cap predicted and observed samples at 10,000 cells. Compare with all non-control
+    deletion conditions at the same age.
+- id: prank
+  source_type: code
+  repo_url: https://github.com/bach-zouk/FlowsToWhere
+  commit: 324fbc32b7ab636f8c3f6ac867d6be8412a140da
+  file_path: 01_cellflow.ipynb
+  permalink: https://github.com/bach-zouk/FlowsToWhere/blob/324fbc32b7ab636f8c3f6ac867d6be8412a140da/01_cellflow.ipynb#L1357-L1370
+  excerpt: own_rank=1 + sum(v < own
+  interpretation: For each donor, compare the prediction with all 90 cytokine centroids. Include the true cytokine,
+    exclude PBS and give tied distances best rank.
+- id: zswap
+  source_type: code
+  repo_url: https://github.com/bach-zouk/FlowsToWhere
+  commit: 324fbc32b7ab636f8c3f6ac867d6be8412a140da
+  file_path: 01_cellflow.ipynb
+  permalink: https://github.com/bach-zouk/FlowsToWhere/blob/324fbc32b7ab636f8c3f6ac867d6be8412a140da/01_cellflow.ipynb#L917-L925
+  excerpt: 's = {b: ed(P[C], P[b]) / ed(R[C], R[b])'
+  interpretation: Compare the predictions under two labels with the real separation at the same age, using up to
+    5,000 cells per sample.
+- id: pswap
+  source_type: code
+  repo_url: https://github.com/bach-zouk/FlowsToWhere
+  commit: 324fbc32b7ab636f8c3f6ac867d6be8412a140da
+  file_path: 01_cellflow.ipynb
+  permalink: https://github.com/bach-zouk/FlowsToWhere/blob/324fbc32b7ab636f8c3f6ac867d6be8412a140da/01_cellflow.ipynb#L1369-L1381
+  excerpt: r = np.concatenate
+  interpretation: Per swap, compare predicted shifts with real shifts within donor and take the pooled median per
+    K setting.
+protocols:
+- id: error_zebrafish
+  contexts:
+  - deletion_age
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: other
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: other
+    pipeline_completeness: partial
+    evidence:
+    - fish
+    - table
+    - diagnostics
+    - distance
+    - zspace
+    - zrank
+    details: Mean of 100-dimensional aligned cell vectors.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: other
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: other
+    pipeline_completeness: partial
+    evidence:
+    - fish
+    - table
+    - diagnostics
+    - distance
+    - zspace
+    - zrank
+    details: Mean of 100-dimensional aligned cell vectors.
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: Distances use embedded coordinates rather than individual genes.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Energy distance
+  metric_canonical: squared_euclidean_distance
+  reference_population: none
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - distance
+    - zspace
+    - zrank
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - fish
+  - table
+  - diagnostics
+  - distance
+  - zspace
+  - zrank
+  confidence: explicit
+  details: The released reproduction computes 2 × squared Euclidean distance between response centroids.
+- id: own_nearest_zebrafish
+  contexts:
+  - deletion_age
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: other
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: other
+    pipeline_completeness: partial
+    evidence:
+    - fish
+    - table
+    - diagnostics
+    - distance
+    - zspace
+    - zrank
+    details: Mean of 100-dimensional aligned cell vectors.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: other
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: other
+    pipeline_completeness: partial
+    evidence:
+    - fish
+    - table
+    - diagnostics
+    - distance
+    - zspace
+    - zrank
+    details: Mean of 100-dimensional aligned cell vectors.
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: Distances use embedded coordinates rather than individual genes.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Own condition nearest (D2)
+  metric_canonical: topk_retrieval_accuracy
+  reference_population: none
+  comparison_axis: across_conditions
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - distance
+    - zspace
+    - zrank
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - fish
+  - table
+  - diagnostics
+  - distance
+  - zspace
+  - zrank
+  confidence: explicit
+  details: Score one plus the number of alternative real conditions strictly closer to the prediction, restricted
+    to cases passing D1. Report the count at rank one and the median rank separately.
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: predicted_query_rank
+  perturbation_discrimination:
+    distance_metric: squared_euclidean_distance
+    candidate_pool: held_out_plus_training
+    tie_handling: best_rank
+    rank_denominator: not_applicable
+    details: Consider all non-control alternatives at the same age or from the same donor. Count only strictly closer
+      alternatives ahead of the correct condition.
+    top_k: 1
+- id: median_rank_zebrafish
+  contexts:
+  - deletion_age
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: other
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: other
+    pipeline_completeness: partial
+    evidence:
+    - fish
+    - table
+    - diagnostics
+    - distance
+    - zspace
+    - zrank
+    details: Mean of 100-dimensional aligned cell vectors.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: other
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: other
+    pipeline_completeness: partial
+    evidence:
+    - fish
+    - table
+    - diagnostics
+    - distance
+    - zspace
+    - zrank
+    details: Mean of 100-dimensional aligned cell vectors.
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: Distances use embedded coordinates rather than individual genes.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Median rank (D2)
+  metric_canonical: retrieval_median_rank
+  reference_population: none
+  comparison_axis: across_conditions
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - distance
+    - zspace
+    - zrank
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - fish
+  - table
+  - diagnostics
+  - distance
+  - zspace
+  - zrank
+  confidence: explicit
+  details: Score one plus the number of alternative real conditions strictly closer to the prediction, restricted
+    to cases passing D1. Report the count at rank one and the median rank separately.
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: predicted_query_rank
+  perturbation_discrimination:
+    distance_metric: squared_euclidean_distance
+    candidate_pool: held_out_plus_training
+    tie_handling: best_rank
+    rank_denominator: not_applicable
+    details: Consider all non-control alternatives at the same age or from the same donor. Count only strictly closer
+      alternatives ahead of the correct condition.
+- id: swap_zebrafish
+  contexts:
+  - deletion_age
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: other
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: other
+    pipeline_completeness: partial
+    evidence:
+    - fish
+    - table
+    - diagnostics
+    - distance
+    - zspace
+    - zrank
+    details: Mean of 100-dimensional aligned cell vectors.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: other
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: other
+    pipeline_completeness: partial
+    evidence:
+    - fish
+    - table
+    - diagnostics
+    - distance
+    - zspace
+    - zrank
+    details: Mean of 100-dimensional aligned cell vectors.
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: Distances use embedded coordinates rather than individual genes.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Swap ratio (D3)
+  metric_canonical: descriptor_swap_distance_ratio
+  reference_population: none
+  comparison_axis: other
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - distance
+    - zspace
+    - zswap
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - fish
+  - table
+  - diagnostics
+  - distance
+  - zspace
+  - zswap
+  confidence: explicit
+  details: For each held-out query A and alternate label B compare the distance between predictions under A and
+    B (fixed source and noise) to the measured distance between A and B. A ratio near one indicates a shift of the
+    observed magnitude.
+- id: error_pbmc
+  contexts:
+  - cytokine_unseen
+  - cytokine_one_donor
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: pca
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: pca
+    pipeline_completeness: partial
+    evidence:
+    - immune
+    - table
+    - diagnostics
+    - distance
+    - pspace
+    - prank
+    details: Mean of 30-dimensional cell vectors in the full-data evaluation PCA.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: pca
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: pca
+    pipeline_completeness: partial
+    evidence:
+    - immune
+    - table
+    - diagnostics
+    - distance
+    - pspace
+    - prank
+    details: Mean of 30-dimensional cell vectors in the full-data evaluation PCA.
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: Distances use embedded coordinates rather than individual genes.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Energy distance
+  metric_canonical: squared_euclidean_distance
+  reference_population: none
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - distance
+    - pspace
+    - prank
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - immune
+  - table
+  - diagnostics
+  - distance
+  - pspace
+  - prank
+  confidence: explicit
+  details: The released reproduction computes 2 × squared Euclidean distance between response centroids.
+- id: own_nearest_pbmc
+  contexts:
+  - cytokine_unseen
+  - cytokine_one_donor
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: pca
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: pca
+    pipeline_completeness: partial
+    evidence:
+    - immune
+    - table
+    - diagnostics
+    - distance
+    - pspace
+    - prank
+    details: Mean of 30-dimensional cell vectors in the full-data evaluation PCA.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: pca
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: pca
+    pipeline_completeness: partial
+    evidence:
+    - immune
+    - table
+    - diagnostics
+    - distance
+    - pspace
+    - prank
+    details: Mean of 30-dimensional cell vectors in the full-data evaluation PCA.
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: Distances use embedded coordinates rather than individual genes.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Own condition nearest (D2)
+  metric_canonical: topk_retrieval_accuracy
+  reference_population: none
+  comparison_axis: across_conditions
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - distance
+    - pspace
+    - prank
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - immune
+  - table
+  - diagnostics
+  - distance
+  - pspace
+  - prank
+  confidence: explicit
+  details: Score one plus the number of alternative real conditions strictly closer to the prediction, restricted
+    to cases passing D1. Report the count at rank one and the median rank separately.
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: predicted_query_rank
+  perturbation_discrimination:
+    distance_metric: squared_euclidean_distance
+    candidate_pool: held_out_plus_training
+    tie_handling: best_rank
+    rank_denominator: not_applicable
+    details: Consider all non-control alternatives at the same age or from the same donor. Count only strictly closer
+      alternatives ahead of the correct condition.
+    top_k: 1
+- id: median_rank_pbmc
+  contexts:
+  - cytokine_unseen
+  - cytokine_one_donor
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: pca
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: pca
+    pipeline_completeness: partial
+    evidence:
+    - immune
+    - table
+    - diagnostics
+    - distance
+    - pspace
+    - prank
+    details: Mean of 30-dimensional cell vectors in the full-data evaluation PCA.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: pca
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: pca
+    pipeline_completeness: partial
+    evidence:
+    - immune
+    - table
+    - diagnostics
+    - distance
+    - pspace
+    - prank
+    details: Mean of 30-dimensional cell vectors in the full-data evaluation PCA.
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: Distances use embedded coordinates rather than individual genes.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Median rank (D2)
+  metric_canonical: retrieval_median_rank
+  reference_population: none
+  comparison_axis: across_conditions
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - distance
+    - pspace
+    - prank
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - immune
+  - table
+  - diagnostics
+  - distance
+  - pspace
+  - prank
+  confidence: explicit
+  details: Score one plus the number of alternative real conditions strictly closer to the prediction, restricted
+    to cases passing D1. Report the count at rank one and the median rank separately.
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: predicted_query_rank
+  perturbation_discrimination:
+    distance_metric: squared_euclidean_distance
+    candidate_pool: held_out_plus_training
+    tie_handling: best_rank
+    rank_denominator: not_applicable
+    details: Consider all non-control alternatives at the same age or from the same donor. Count only strictly closer
+      alternatives ahead of the correct condition.
+- id: swap_pbmc
+  contexts:
+  - cytokine_unseen
+  - cytokine_one_donor
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: pca
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: pca
+    pipeline_completeness: partial
+    evidence:
+    - immune
+    - table
+    - diagnostics
+    - distance
+    - pspace
+    - prank
+    details: Mean of 30-dimensional cell vectors in the full-data evaluation PCA.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: pca
+      expression_scale: not_applicable
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: pca
+    pipeline_completeness: partial
+    evidence:
+    - immune
+    - table
+    - diagnostics
+    - distance
+    - pspace
+    - prank
+    details: Mean of 30-dimensional cell vectors in the full-data evaluation PCA.
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: Distances use embedded coordinates rather than individual genes.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Swap ratio (D3)
+  metric_canonical: descriptor_swap_distance_ratio
+  reference_population: none
+  comparison_axis: other
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - distance
+    - pspace
+    - pswap
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - immune
+  - table
+  - diagnostics
+  - distance
+  - pspace
+  - pswap
+  confidence: explicit
+  details: For each held-out query A and alternate label B compare the distance between predictions under A and
+    B (fixed source and noise) to the measured distance between A and B. A ratio near one indicates a shift of the
+    observed magnitude.
+reporting_pipelines:
+- id: swap_summary_zebrafish
+  label: Median descriptor-swap ratio
+  inputs:
+  - swap_zebrafish
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: other
+    function: median
+    evidence:
+    - diagnostics
+    - zswap
+    confidence: explicit
+    details: Take the median across alternative labels for each of three zebrafish models, then report their range.
+  evidence:
+  - diagnostics
+  - zswap
+  confidence: explicit
+- id: swap_summary_pbmc
+  label: Median descriptor-swap ratio
+  inputs:
+  - swap_pbmc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: other
+    function: median
+    evidence:
+    - diagnostics
+    - pswap
+    confidence: explicit
+    details: Pool swap ratios across donor/cytokine cases and report their median separately for K=0 and K=1.
+  evidence:
+  - diagnostics
+  - pswap
+  confidence: explicit

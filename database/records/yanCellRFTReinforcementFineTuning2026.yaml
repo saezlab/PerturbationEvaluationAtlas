@@ -57,8 +57,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -79,8 +79,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -88,8 +88,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -110,15 +110,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: benchmark-provided highly variable genes; exact selection scope inherited from Yuan et al.
     k: 2000
     target_gene_policy:
@@ -132,11 +132,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -154,8 +153,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -176,8 +175,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -185,8 +184,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -207,15 +206,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: benchmark-provided highly variable genes; exact selection scope inherited from Yuan et al.
     k: 2000
     target_gene_policy:
@@ -229,11 +228,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -251,8 +249,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -276,8 +274,8 @@ protocols:
       reference_population: control
       details: matched control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -285,8 +283,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -310,15 +308,15 @@ protocols:
       reference_population: control
       details: matched control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: benchmark-provided highly variable genes; exact selection scope inherited from Yuan et al.
     k: 2000
     target_gene_policy:
@@ -332,11 +330,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDCorr
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -365,8 +362,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -385,8 +382,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -394,8 +391,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -414,15 +411,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Cell-Eval observed and predicted significant-DE results; exact evaluator revision and defaults are
       not pinned
@@ -448,11 +445,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEOver
   metric_canonical: set_overlap
-  ranking_equivalence_family: deg-set-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -496,8 +492,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -516,8 +512,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -525,8 +521,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -545,15 +541,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Cell-Eval observed and predicted significant-DE results; exact evaluator revision and defaults are
       not pinned
@@ -579,11 +575,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEPrec
   metric_canonical: precision
-  ranking_equivalence_family: deg-set-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -627,8 +622,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -647,8 +642,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -656,8 +651,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -676,15 +671,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Cell-Eval observed and predicted significant-DE results; exact evaluator revision and defaults are
       not pinned
@@ -710,11 +705,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DirAgr
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -756,8 +750,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -776,8 +770,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -785,8 +779,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -805,15 +799,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Cell-Eval observed and predicted significant-DE results; exact evaluator revision and defaults are
       not pinned
@@ -839,11 +833,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: LFCSpear
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -886,8 +879,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -906,8 +899,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -915,8 +908,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -935,15 +928,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Cell-Eval observed and predicted significant-DE results; exact evaluator revision and defaults are
       not pinned
@@ -969,11 +962,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1004,7 +996,7 @@ protocols:
     reference_population: control
     multiple_testing: unknown
     evidence_basis: adjusted_p_value
-    evaluated_object: signed_classes
+    evaluated_object: binary_calls
     thresholds: []
     applies_to: both
     ranking_details: Cell-Eval observed and predicted significant-DE results; exact evaluator revision and defaults
@@ -1017,8 +1009,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1037,8 +1029,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -1046,8 +1038,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1066,15 +1058,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Cell-Eval observed and predicted significant-DE results; exact evaluator revision and defaults are
       not pinned
@@ -1100,11 +1092,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1135,7 +1126,7 @@ protocols:
     reference_population: control
     multiple_testing: unknown
     evidence_basis: adjusted_p_value
-    evaluated_object: signed_classes
+    evaluated_object: binary_calls
     thresholds: []
     applies_to: both
     ranking_details: Cell-Eval observed and predicted significant-DE results; exact evaluator revision and defaults
@@ -1148,8 +1139,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1168,8 +1159,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -1177,8 +1168,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1197,15 +1188,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Cell-Eval observed and predicted significant-DE results; exact evaluator revision and defaults are
       not pinned
@@ -1231,11 +1222,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ES
-  metric_canonical: deg_count_spearman
-  ranking_equivalence_family: cross-perturbation-effect-size-agreement
+  metric_canonical: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1280,8 +1270,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1305,8 +1295,8 @@ protocols:
       reference_population: control
       details: matched control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -1314,8 +1304,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1339,15 +1329,15 @@ protocols:
       reference_population: control
       details: matched control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: benchmark-provided highly variable genes; exact selection scope inherited from Yuan et al.
     k: 2000
     target_gene_policy:
@@ -1361,11 +1351,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS_L1
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1391,7 +1380,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -1402,8 +1391,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1427,8 +1416,8 @@ protocols:
       reference_population: control
       details: matched control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -1436,8 +1425,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1461,15 +1450,15 @@ protocols:
       reference_population: control
       details: matched control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: benchmark-provided highly variable genes; exact selection scope inherited from Yuan et al.
     k: 2000
     target_gene_policy:
@@ -1483,11 +1472,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS_L2
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1513,7 +1501,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -1523,8 +1511,8 @@ protocols:
   - hepg2_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1548,8 +1536,8 @@ protocols:
       reference_population: control
       details: matched control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -1557,8 +1545,8 @@ protocols:
       evaluation uses 2,000 HVGs
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1582,15 +1570,15 @@ protocols:
       reference_population: control
       details: matched control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
     details: library-size normalization, log transformation, and division by 10 after knockdown-efficacy filtering;
       evaluation uses 2,000 HVGs
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: benchmark-provided highly variable genes; exact selection scope inherited from Yuan et al.
     k: 2000
     target_gene_policy:
@@ -1604,11 +1592,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS_cos
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1634,7 +1621,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -1649,7 +1636,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1668,7 +1654,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1687,7 +1672,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1706,7 +1690,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1725,7 +1708,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1744,7 +1726,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1763,7 +1744,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1782,7 +1762,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1801,7 +1780,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1820,7 +1798,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1839,7 +1816,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1858,7 +1834,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit

@@ -294,8 +294,8 @@ protocols:
   - dong_novel_donor_single_and_combination_cytokines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -306,8 +306,8 @@ protocols:
       reference_population: control
       details: synthetic controls generated from unperturbed prompt cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -315,8 +315,8 @@ protocols:
       library-size normalization target for evaluation inputs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -327,15 +327,15 @@ protocols:
       reference_population: control
       details: synthetic controls generated from unperturbed prompt cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Compares heterogeneous predictors (Stack, State, scVI, PerturbMean/DonorMean, prompt-cell baselines) evaluated
       on top 2,000 log-normalized HVGs via cell-eval v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs selected from concatenated measured target and input-query cells
     k: 2000
     target_gene_policy:
@@ -344,11 +344,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -407,15 +406,15 @@ protocols:
   - dong_novel_donor_single_and_combination_cytokines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -423,22 +422,22 @@ protocols:
       library-size normalization target for evaluation inputs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Compares heterogeneous predictors (Stack, State, scVI, PerturbMean/DonorMean, prompt-cell baselines) evaluated
       on top 2,000 log-normalized HVGs via cell-eval v0.6.6.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed Wilcoxon rank-sum BH-FDR < 0.05 genes (no top_k cap) within the 2,000-HVG universe.
     de_definition:
@@ -461,15 +460,14 @@ protocols:
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Spearman LFC
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -531,15 +529,15 @@ protocols:
   - dong_novel_donor_single_and_combination_cytokines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -547,22 +545,22 @@ protocols:
       library-size normalization target for evaluation inputs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Compares heterogeneous predictors (Stack, State, scVI, PerturbMean/DonorMean, prompt-cell baselines) evaluated
       on top 2,000 log-normalized HVGs via cell-eval v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs selected from concatenated measured target and input-query cells
     k: 2000
     target_gene_policy:
@@ -571,11 +569,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR-AUC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -647,15 +644,15 @@ protocols:
   - op3_novel_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -663,22 +660,22 @@ protocols:
       library-size normalization target for evaluation inputs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Compares heterogeneous predictors (Stack, State, scVI, PerturbMean/DonorMean, prompt-cell baselines) evaluated
       on top 2,000 log-normalized HVGs via cell-eval v0.6.6.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: BH-adjusted p < 0.05 defines observed and predicted DEG sets within the 2,000-HVG universe.
     target_gene_policy:
       policy: not_applicable
@@ -686,7 +683,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: other
     de_definition:
@@ -703,11 +700,10 @@ protocols:
       applies_to: both
       details: Wilcoxon rank-sum BH-FDR < 0.05 defines both observed and predicted DEG counts.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman effect size
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -770,15 +766,15 @@ protocols:
   - dong_novel_donor_single_and_combination_cytokines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -786,22 +782,22 @@ protocols:
       library-size normalization target for evaluation inputs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Compares heterogeneous predictors (Stack, State, scVI, PerturbMean/DonorMean, prompt-cell baselines) evaluated
       on top 2,000 log-normalized HVGs via cell-eval v0.6.6.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p < 0.05, then are sorted by descending |log2FC|
       (DESortBy.ABS_FOLD_CHANGE) and truncated to k_eff = |R| within the 2,000-HVG universe.
@@ -827,15 +823,14 @@ protocols:
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Overlap Accuracy
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -904,15 +899,15 @@ protocols:
   - dong_novel_donor_single_and_combination_cytokines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -920,22 +915,22 @@ protocols:
       library-size normalization target for evaluation inputs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Compares heterogeneous predictors (Stack, State, scVI, PerturbMean/DonorMean, prompt-cell baselines) evaluated
       on top 2,000 log-normalized HVGs via cell-eval v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs selected from concatenated measured target and input-query cells
     k: 2000
     target_gene_policy:
@@ -944,11 +939,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Jaccard similarity
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -999,15 +993,15 @@ protocols:
   - dong_novel_donor_single_and_combination_cytokines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1015,22 +1009,22 @@ protocols:
       library-size normalization target for evaluation inputs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Compares heterogeneous predictors (Stack, State, scVI, PerturbMean/DonorMean, prompt-cell baselines) evaluated
       on top 2,000 log-normalized HVGs via cell-eval v0.6.6.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p < 0.05, then are sorted by descending |log2FC|
       (DESortBy.ABS_FOLD_CHANGE) and truncated to k_eff = |P| within the 2,000-HVG universe.
@@ -1056,15 +1050,14 @@ protocols:
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Precision-at-N
   metric_canonical: precision
-  ranking_equivalence_family: deg-set-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1132,8 +1125,8 @@ protocols:
   - perturb_sapiens_op3_drug_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1145,8 +1138,8 @@ protocols:
       details: unperturbed Tabula Sapiens query cells (predicted) or biological-replicate control cells (observed), matched
         by immune cell class
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1154,8 +1147,8 @@ protocols:
       HVGs (upstream library-size target sum unstated).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1167,8 +1160,8 @@ protocols:
       details: unperturbed Tabula Sapiens query cells (predicted) or biological-replicate control cells (observed), matched
         by immune cell class
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1176,7 +1169,7 @@ protocols:
       HVGs (upstream library-size target sum unstated). Perturb Sapiens predictions exclude cells with classifier logit >
       2.5.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 4,000 Pearson-residual HVGs identified in the example ADSF Perturb Sapiens dataset (Lause et al., 2021)
     k: 4000
     target_gene_policy:
@@ -1185,11 +1178,10 @@ protocols:
       evidence: []
       details: No evaluated Perturb Sapiens immune replicate context has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1239,15 +1231,15 @@ protocols:
   - perturb_sapiens_parse_cytokine_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1255,15 +1247,15 @@ protocols:
       HVGs (upstream library-size target sum unstated).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1271,9 +1263,9 @@ protocols:
       HVGs (upstream library-size target sum unstated). Perturb Sapiens predictions exclude cells with classifier logit >
       2.5.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 4000
     feature_universe_ranking: other
     details: Observed Wilcoxon/BH FDR < 0.05 and |log2FC| > 0.25 genes within the 4,000 ADSF HVG universe.
@@ -1299,11 +1291,10 @@ protocols:
       evidence: []
       details: No evaluated context has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Spearman LFC
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1350,15 +1341,15 @@ protocols:
   - perturb_sapiens_parse_cytokine_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1366,15 +1357,15 @@ protocols:
       HVGs (upstream library-size target sum unstated).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1382,9 +1373,9 @@ protocols:
       HVGs (upstream library-size target sum unstated). Perturb Sapiens predictions exclude cells with classifier logit >
       2.5.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 4000
     feature_universe_ranking: other
     details: Observed Wilcoxon/BH FDR < 0.05 and |log2FC| > 0.25 genes within the 4,000 ADSF HVG universe.
@@ -1411,11 +1402,10 @@ protocols:
       evidence: []
       details: No evaluated context has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Direction Match
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1471,15 +1461,15 @@ protocols:
   - perturb_sapiens_parse_cytokine_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1487,15 +1477,15 @@ protocols:
       HVGs (upstream library-size target sum unstated).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1503,7 +1493,7 @@ protocols:
       HVGs (upstream library-size target sum unstated). Perturb Sapiens predictions exclude cells with classifier logit >
       2.5.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 4,000 Pearson-residual HVGs from example ADSF Perturb Sapiens
     k: 4000
     target_gene_policy:
@@ -1512,11 +1502,10 @@ protocols:
       evidence: []
       details: No evaluated context has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR AUC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1579,15 +1568,15 @@ protocols:
   - perturb_sapiens_parse_cytokine_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1595,15 +1584,15 @@ protocols:
       HVGs (upstream library-size target sum unstated).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1611,9 +1600,9 @@ protocols:
       HVGs (upstream library-size target sum unstated). Perturb Sapiens predictions exclude cells with classifier logit >
       2.5.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 4000
     feature_universe_ranking: other
     details: Observed and predicted DEGs passing FDR < 0.05 and |log2FC| > 0.25 ranked by |log2FC| within 4,000 ADSF HVGs,
@@ -1644,11 +1633,10 @@ protocols:
       evidence: []
       details: No evaluated context has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Overlap Accuracy
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1706,15 +1694,15 @@ protocols:
   - perturb_sapiens_op3_drug_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1722,15 +1710,15 @@ protocols:
       HVGs (upstream library-size target sum unstated).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1738,9 +1726,9 @@ protocols:
       HVGs (upstream library-size target sum unstated). Perturb Sapiens predictions exclude cells with classifier logit >
       2.5.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 4000
     feature_universe_ranking: other
     details: Observed Wilcoxon/BH FDR < 0.05 and |log2FC| > 0.5 genes within the 4,000 ADSF HVG universe.
@@ -1766,11 +1754,10 @@ protocols:
       evidence: []
       details: No evaluated context has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Spearman LFC
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1817,15 +1804,15 @@ protocols:
   - perturb_sapiens_op3_drug_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1833,15 +1820,15 @@ protocols:
       HVGs (upstream library-size target sum unstated).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1849,9 +1836,9 @@ protocols:
       HVGs (upstream library-size target sum unstated). Perturb Sapiens predictions exclude cells with classifier logit >
       2.5.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 4000
     feature_universe_ranking: other
     details: Observed Wilcoxon/BH FDR < 0.05 and |log2FC| > 0.5 genes within the 4,000 ADSF HVG universe.
@@ -1878,11 +1865,10 @@ protocols:
       evidence: []
       details: No evaluated context has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Direction Match
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1938,15 +1924,15 @@ protocols:
   - perturb_sapiens_op3_drug_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1954,15 +1940,15 @@ protocols:
       HVGs (upstream library-size target sum unstated).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -1970,7 +1956,7 @@ protocols:
       HVGs (upstream library-size target sum unstated). Perturb Sapiens predictions exclude cells with classifier logit >
       2.5.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 4,000 Pearson-residual HVGs from example ADSF Perturb Sapiens
     k: 4000
     target_gene_policy:
@@ -1979,11 +1965,10 @@ protocols:
       evidence: []
       details: No evaluated context has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR AUC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2046,15 +2031,15 @@ protocols:
   - perturb_sapiens_op3_drug_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -2062,15 +2047,15 @@ protocols:
       HVGs (upstream library-size target sum unstated).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturb_sapiens_methods
@@ -2078,9 +2063,9 @@ protocols:
       HVGs (upstream library-size target sum unstated). Perturb Sapiens predictions exclude cells with classifier logit >
       2.5.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 4000
     feature_universe_ranking: other
     details: Observed and predicted DEGs passing FDR < 0.05 and |log2FC| > 0.5 ranked by |log2FC| within 4,000 ADSF HVGs,
@@ -2111,11 +2096,10 @@ protocols:
       evidence: []
       details: No evaluated context has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Overlap Accuracy
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2260,7 +2244,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation_design
     - fig3_caption_aggregation

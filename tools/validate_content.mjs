@@ -129,7 +129,10 @@ for (const band of ontologyReference.matrix_bands ?? []) {
     fail(`content/ontology_reference.json matrix band '${band.key}' links to unknown vocabulary '${band.vocabulary_id}'`)
   }
 }
-for (const [vocabId, vocab] of Object.entries(ontologyReference.vocabularies ?? {})) {
+for (const [vocabId, vocab] of Object.entries({
+  ...(ontologyReference.vocabularies ?? {}),
+  ...(ontologyReference.display_vocabularies ?? {}),
+})) {
   if (vocab.framework_page && !nodePages.has(vocab.framework_page)) {
     fail(`content/ontology_reference.json vocabulary '${vocabId}' links to unknown framework page '${vocab.framework_page}'`)
   }
@@ -137,6 +140,11 @@ for (const [vocabId, vocab] of Object.entries(ontologyReference.vocabularies ?? 
     if (term.framework_page && !nodePages.has(term.framework_page)) {
       fail(`content/ontology_reference.json term '${vocabId}.${termKey}' links to unknown framework page '${term.framework_page}'`)
     }
+  }
+}
+for (const band of ontologyReference.matrix_bands ?? []) {
+  if (band.framework_page && !nodePages.has(band.framework_page)) {
+    fail(`content/ontology_reference.json matrix band '${band.key}' links to unknown framework page '${band.framework_page}'`)
   }
 }
 for (const [metricId, slug] of Object.entries(ontologyReference.framework_metric_links ?? {})) {

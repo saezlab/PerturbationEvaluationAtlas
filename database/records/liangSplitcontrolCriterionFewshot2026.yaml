@@ -134,8 +134,8 @@ protocols:
   - tahoe_deep_plate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -163,8 +163,8 @@ protocols:
       - heldout
       - independent_scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Tahoe deep-plate raw single-cell counts are normalized to 10,000 per cell, log1p-transformed, averaged
       within each condition, and centered by subtracting the disjoint control half B.
@@ -176,14 +176,14 @@ protocols:
     - weightrule2_workflow_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: In paper/legacy_sources/weightrule2.py#L21-L25,L69-L94, both the shared predictor base[L] = (S - d_build[L])
       / (nL - 1) and all fitted/fixed adapters (b + corr) are constructed directly from d_build = A - C[:, 0:1,
@@ -195,7 +195,7 @@ protocols:
     - independent_scorer
     - weightrule2_workflow_code
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 7,007 genes on the deep plate matched to the study’s cross-screen panel.
     k: 7007
     target_gene_policy:
@@ -204,11 +204,10 @@ protocols:
       evidence: []
       details: There is no perturbed gene for this intervention.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Independent-control PCC
-  metric_canonical: pearson_correlation
-  ranking_equivalence_family: pearson
+  metric_canonical: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -277,7 +276,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     details: Average paired gains over drugs outside the calibration set within each trial.
     evidence:
     - heldout

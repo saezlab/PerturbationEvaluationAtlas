@@ -55,16 +55,16 @@ protocols:
   - k562_rpe1_unseen_gene
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
@@ -72,23 +72,23 @@ protocols:
       log transform is applied.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
     details: The evaluator consumes already log-transformed expression over 2,000 HVGs; no additional metric-layer
       log transform is applied.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: unspecified
@@ -102,11 +102,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -137,16 +136,16 @@ protocols:
   - k562_rpe1_unseen_gene
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
@@ -154,23 +153,23 @@ protocols:
       log transform is applied.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
     details: The evaluator consumes already log-transformed expression over 2,000 HVGs; no additional metric-layer
       log transform is applied.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
     details: observed perturbation-specific differential expression relative to control; the source does not establish
       whether the top-20 ranking uses effect size, a test statistic, significance, or a combination.
@@ -200,11 +199,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation (top 20 DE genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -234,16 +232,16 @@ protocols:
   - k562_rpe1_unseen_gene
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
@@ -251,23 +249,23 @@ protocols:
       log transform is applied.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
     details: The evaluator consumes already log-transformed expression over 2,000 HVGs; no additional metric-layer
       log transform is applied.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: unspecified
@@ -281,11 +279,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -316,16 +313,16 @@ protocols:
   - k562_rpe1_unseen_gene
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
@@ -333,23 +330,23 @@ protocols:
       log transform is applied.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_design
     details: The evaluator consumes already log-transformed expression over 2,000 HVGs; no additional metric-layer
       log transform is applied.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
     details: observed perturbation-specific differential expression relative to control; the source does not establish
       whether the top-20 ranking uses effect size, a test statistic, significance, or a combination.
@@ -379,11 +376,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE (top 20 DE genes)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

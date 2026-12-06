@@ -260,14 +260,14 @@ protocols:
   - leave_line_out
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -278,13 +278,13 @@ protocols:
     details: Reuse the experimental PerturbQA DE label for the perturbation–downstream-gene question.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -292,7 +292,7 @@ protocols:
     - inference_answers
     details: Binary answer to whether the downstream gene responds to the specified genetic perturbation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 'Per-perturbation question pool: up to 20 selected DE positives and 100 sampled non-DE negatives, subject
       to line-specific eligibility and self-pair exclusion.'
     target_gene_policy:
@@ -306,11 +306,10 @@ protocols:
       details: The released single-gene PerturbQA DE benchmark tables omit self-pairs. Label-generation code does not
         establish when they were removed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Recall (TPR)
   metric_canonical: recall
-  ranking_equivalence_family: three-class-down-recall
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -357,14 +356,14 @@ protocols:
   - leave_line_out
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -375,13 +374,13 @@ protocols:
     details: Reuse the experimental PerturbQA DE label for the perturbation–downstream-gene question.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -389,7 +388,7 @@ protocols:
     - inference_answers
     details: Binary answer to whether the downstream gene responds to the specified genetic perturbation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 'Per-perturbation question pool: up to 20 selected DE positives and 100 sampled non-DE negatives, subject
       to line-specific eligibility and self-pair exclusion.'
     target_gene_policy:
@@ -403,11 +402,10 @@ protocols:
       details: The released single-gene PerturbQA DE benchmark tables omit self-pairs. Label-generation code does not
         establish when they were removed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: TNR
   metric_canonical: specificity
-  ranking_equivalence_family: specificity
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -454,14 +452,14 @@ protocols:
   - leave_line_out
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -472,13 +470,13 @@ protocols:
     details: Reuse the experimental PerturbQA DE label for the perturbation–downstream-gene question.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -486,7 +484,7 @@ protocols:
     - inference_answers
     details: Binary answer to whether the downstream gene responds to the specified genetic perturbation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 'Per-perturbation question pool: up to 20 selected DE positives and 100 sampled non-DE negatives, subject
       to line-specific eligibility and self-pair exclusion.'
     target_gene_policy:
@@ -500,11 +498,10 @@ protocols:
       details: The released single-gene PerturbQA DE benchmark tables omit self-pairs. Label-generation code does not
         establish when they were removed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision
   metric_canonical: precision
-  ranking_equivalence_family: deg-set-precision
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -551,14 +548,14 @@ protocols:
   - leave_line_out
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -569,13 +566,13 @@ protocols:
     details: Reuse the experimental PerturbQA DE label for the perturbation–downstream-gene question.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -583,7 +580,7 @@ protocols:
     - inference_answers
     details: Binary answer to whether the downstream gene responds to the specified genetic perturbation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 'Per-perturbation question pool: up to 20 selected DE positives and 100 sampled non-DE negatives, subject
       to line-specific eligibility and self-pair exclusion.'
     target_gene_policy:
@@ -597,11 +594,10 @@ protocols:
       details: The released single-gene PerturbQA DE benchmark tables omit self-pairs. Label-generation code does not
         establish when they were removed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -648,14 +644,14 @@ protocols:
   - leave_line_out
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -666,13 +662,13 @@ protocols:
     details: Reuse the experimental PerturbQA DE label for the perturbation–downstream-gene question.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -680,7 +676,7 @@ protocols:
     - inference_answers
     details: Binary answer to whether the downstream gene responds to the specified genetic perturbation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 'Per-perturbation question pool: up to 20 selected DE positives and 100 sampled non-DE negatives, subject
       to line-specific eligibility and self-pair exclusion.'
     target_gene_policy:
@@ -694,11 +690,10 @@ protocols:
       details: The released single-gene PerturbQA DE benchmark tables omit self-pairs. Label-generation code does not
         establish when they were removed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Balanced accuracy
   metric_canonical: balanced_accuracy
-  ranking_equivalence_family: balanced-accuracy
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -745,14 +740,14 @@ protocols:
   - leave_line_out
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -763,13 +758,13 @@ protocols:
     details: Reuse the experimental PerturbQA DE label for the perturbation–downstream-gene question.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -777,7 +772,7 @@ protocols:
     - inference_answers
     details: Binary answer to whether the downstream gene responds to the specified genetic perturbation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 'Per-perturbation question pool: up to 20 selected DE positives and 100 sampled non-DE negatives, subject
       to line-specific eligibility and self-pair exclusion.'
     target_gene_policy:
@@ -791,11 +786,10 @@ protocols:
       details: The released single-gene PerturbQA DE benchmark tables omit self-pairs. Label-generation code does not
         establish when they were removed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: MCC
   metric_canonical: matthews_correlation_coefficient
-  ranking_equivalence_family: matthews-correlation-coefficient
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -842,14 +836,14 @@ protocols:
   - leave_line_out
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -862,13 +856,13 @@ protocols:
     details: Reuse the experimental PerturbQA DE label for the perturbation–downstream-gene question.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -876,7 +870,7 @@ protocols:
     - inference_answers
     details: Binary answer to whether the downstream gene responds to the specified genetic perturbation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 'Per-perturbation question pool: up to 20 selected DE positives and 100 sampled non-DE negatives, subject
       to line-specific eligibility and self-pair exclusion.'
     target_gene_policy:
@@ -890,11 +884,10 @@ protocols:
       details: The released single-gene PerturbQA DE benchmark tables omit self-pairs. Label-generation code does not
         establish when they were removed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Accuracy
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -943,14 +936,14 @@ protocols:
   - leave_line_out
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -963,13 +956,13 @@ protocols:
     details: Reuse the experimental PerturbQA DE label for the perturbation–downstream-gene question.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -978,7 +971,7 @@ protocols:
     details: The manuscript reports ROC AUC. The inference driver writes a text answer; the continuous score, handling
       of ties or use of hard labels for the ROC is unresolved.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 'Per-perturbation question pool: up to 20 selected DE positives and 100 sampled non-DE negatives, subject
       to line-specific eligibility and self-pair exclusion.'
     target_gene_policy:
@@ -992,11 +985,10 @@ protocols:
       details: The released single-gene PerturbQA DE benchmark tables omit self-pairs. Label-generation code does not
         establish when they were removed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUC-ROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -1059,7 +1051,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit
@@ -1067,7 +1058,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit

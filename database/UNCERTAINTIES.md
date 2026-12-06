@@ -49,9 +49,9 @@ The public challenge page establishes the adipocyte CRISPR resource but does not
 
 ## Record-level uncertainty index
 
-Generated from **181 records** containing **1448 flagged objects**:
+Generated from **183 records** containing **1467 flagged objects**:
 
-- `confidence=uncertain`: 1373
+- `confidence=uncertain`: 1392
 - `status=not_publicly_documented`: 39
 - `status=unresolved`: 99
 
@@ -471,6 +471,13 @@ labels describe documentation coverage, not a discrete unresolved claim.
 - `protocols[2].reference_construction` — **confidence=uncertain** — matched control bag by cell line and treatment time
 - `protocols[3].reference_construction` — **confidence=uncertain** — matched control bag by cell line and treatment time
 
+### [dengPerturbAlignAdaptiveMultiReference2026.yaml](records/dengPerturbAlignAdaptiveMultiReference2026.yaml)
+
+- `protocols[3]` — **confidence=uncertain** — Compare predicted and observed response distributions. Kernel, bandwidth, estimator and feature encoding used for this score are unspecified.
+- `protocols[3].cell_sample_size` — **confidence=uncertain** — The paper supplies eight control prompts per condition. The numbers of observed and generated responses entering each distributional distance are unresolved.
+- `protocols[4]` — **confidence=uncertain** — Compare predicted and observed response distributions. The ground metric, projection and numerical estimator are unspecified.
+- `protocols[4].cell_sample_size` — **confidence=uncertain** — The paper supplies eight control prompts per condition. The numbers of observed and generated responses entering each distributional distance are unresolved.
+
 ### [devarakondaScDEFTDeepLearning2026.yaml](records/devarakondaScDEFTDeepLearning2026.yaml)
 
 - `protocols[0].reference_construction` — **confidence=uncertain** — matched pre-treatment donor-neighborhood mean
@@ -519,6 +526,18 @@ labels describe documentation coverage, not a discrete unresolved claim.
 - `protocols[12].reference_construction` — **confidence=uncertain** — matched control cells in the target cell line
 - `protocols[13].comparison_features.target_gene_policy` — **confidence=uncertain** — The available sources identify the comparison feature construction but do not resolve a target-specific inclusion or exclusion operation.
 - `protocols[13].reference_construction` — **confidence=uncertain** — matched control cells in the target cell line
+
+### [dongCausallyStructuredDifferential2026.yaml](records/dongCausallyStructuredDifferential2026.yaml)
+
+- `protocols[0].comparison_features.target_gene_policy` — **confidence=uncertain** — The paper does not establish how directly targeted genes enter the final score in this arm.
+- `protocols[3].comparison_features.target_gene_policy` — **confidence=uncertain** — The paper does not establish how directly targeted genes enter the final score in this arm.
+- `protocols[5].comparison_features.target_gene_policy` — **confidence=uncertain** — The paper does not establish how directly targeted genes enter the final score in this arm.
+- `protocols[7].comparison_features.target_gene_policy` — **confidence=uncertain** — The paper does not establish how directly targeted genes enter the final score in this arm.
+- `protocols[8].comparison_features.target_gene_policy` — **confidence=uncertain** — The paper does not establish how directly targeted genes enter the final score in this arm.
+- `protocols[10].comparison_features.target_gene_policy` — **confidence=uncertain** — The paper does not establish how directly targeted genes enter the final score in this arm.
+- `protocols[11].comparison_features.target_gene_policy` — **confidence=uncertain** — The paper does not establish how directly targeted genes enter the final score in this arm.
+- `protocols[13].comparison_features.target_gene_policy` — **confidence=uncertain** — The paper does not establish how directly targeted genes enter the final score in this arm.
+- `protocols[14].comparison_features.target_gene_policy` — **confidence=uncertain** — The paper does not establish how directly targeted genes enter the final score in this arm.
 
 ### [dynamo.yaml](records/dynamo.yaml)
 
@@ -703,7 +722,7 @@ labels describe documentation coverage, not a discrete unresolved claim.
 
 ### [jiangLearningLatentDynamical2026.yaml](records/jiangLearningLatentDynamical2026.yaml)
 
-- `protocols[0]` — **confidence=uncertain** — Root mean squared error between the observed and predicted condition–time expression means; the order of the outer root and pooling is unspecified.
+- `protocols[0]` — **confidence=uncertain** — Root mean squared error (RMSE) between the observed and predicted condition–time expression means; the order of the outer root and pooling is unspecified.
 - `protocols[0].comparison_features.target_gene_policy` — **confidence=uncertain** — Table 2 and Table 5 all-gene evaluation view. The primary screen also has a training-HVG pipeline; the scored all-gene dimension is not stated for Table 2.
 - `protocols[1].comparison_features.target_gene_policy` — **confidence=uncertain** — Table 2 and Table 5 all-gene evaluation view. The primary screen also has a training-HVG pipeline; the scored all-gene dimension is not stated for Table 2.
 - `protocols[2].comparison_features.target_gene_policy` — **confidence=uncertain** — Table 2 and Table 5 all-gene evaluation view. The primary screen also has a training-HVG pipeline; the scored all-gene dimension is not stated for Table 2.
@@ -720,8 +739,8 @@ labels describe documentation coverage, not a discrete unresolved claim.
 - `protocols[1]` — **confidence=uncertain** — Per-condition weighted Pearson correlation over the full evaluation panel; higher is better. Appendix A.1 (line 336) states the first half supplies DEG masks, directions, and weights whereas Appendix C.1 (line 654) states DEGs and t-scores are computed from the second-half single-cell split; with no author code released, split-half weight provenance, numerical epsilon, and all-zero-weight behavior remain unresolved. Headline Table 1 reports the median over reliability-filtered conditions pooled across datasets within scenario; Figure 4 reports the mean on jiang24 and replogle22 UnseenPert.
 - `protocols[2]` — **confidence=uncertain** — Per-condition Lin concordance correlation coefficient with weighted covariance, weighted variances, and weighted means; higher is better. Appendix A.1 (line 336) states the first half supplies DEG masks, directions, and weights whereas Appendix C.1 (line 654) states DEGs and t-scores are computed from the second-half single-cell split; with no author code released, split-half weight provenance, numerical epsilon, and all-zero-weight behavior remain unresolved. Headline Table 1 reports the median over reliability-filtered conditions pooled across datasets within scenario; Figure 4 reports the mean on jiang24 and replogle22 UnseenPert.
 - `protocols[3]` — **confidence=uncertain** — For observed significant DEGs, compare the sign of the predicted control-centered response with the observed DEG direction. Appendix A.1 (line 336) assigns DEG masks and directions to the first half whereas Appendix C.1 (line 654) computes DEGs from the second-half single-cell split; additionally, Appendix B.6.4 says rows with fewer than five signed genes return NaN, while Table 1 says perturbations with no reproducible DEGs contribute zero (behavior for one to four DEGs and split-half DEG provenance remain unresolved without released code). Headline Table 1 reports the median over reliability-filtered conditions pooled across datasets within scenario; Figure 4 reports the mean on jiang24 and replogle22 UnseenPert.
-- `protocols[4]` — **confidence=uncertain** — The observed positive-direction DEG set is evaluated by an unweighted GSEA running sum over all genes ranked by predicted control-centered response in descending order. Appendix A.1 (line 336) vs Appendix C.1 (line 654) conflict on whether DEGs come from the first or second split-half, Appendix B.6.6 (y_{k,g} > 0) vs C.1 (positive t-score) differ on sign definition, and sets with fewer than five genes return NaN without stating the subsequent NaN reduction behavior. Headline Table 1 takes the median over the fixed reliability-filtered conditions pooled across datasets within scenario.
-- `protocols[5]` — **confidence=uncertain** — The observed negative-direction DEG set is evaluated by an unweighted GSEA running sum over all genes ranked by predicted control-centered response in ascending order. Appendix A.1 (line 336) vs Appendix C.1 (line 654) conflict on whether DEGs come from the first or second split-half, Appendix B.6.6 (y_{k,g} < 0) vs C.1 (negative t-score) differ on sign definition, and sets with fewer than five genes return NaN without stating the subsequent NaN reduction behavior. Headline Table 1 takes the median over the fixed reliability-filtered conditions pooled across datasets within scenario.
+- `protocols[4]` — **confidence=uncertain** — The observed positive-direction DEG set is evaluated by an unweighted GSEA running-sum enrichment score (one-sided KS deviation) over all G panel genes ranked by predicted control-centered response in descending order. Appendix A.1 (line 336) vs Appendix C.1 (line 654) conflict on whether DEGs come from the first or second split-half, Appendix B.6.6 (y_{k,g} > 0) vs C.1 (positive t-score) differ on sign definition, and sets with fewer than five genes return NaN without stating the subsequent NaN reduction behavior. Headline Table 1 takes the median over the fixed reliability-filtered conditions pooled across datasets within scenario.
+- `protocols[5]` — **confidence=uncertain** — The observed negative-direction DEG set is evaluated by an unweighted GSEA running-sum enrichment score (one-sided KS deviation) over all G panel genes ranked by predicted control-centered response in ascending order. Appendix A.1 (line 336) vs Appendix C.1 (line 654) conflict on whether DEGs come from the first or second split-half, Appendix B.6.6 (y_{k,g} < 0) vs C.1 (negative t-score) differ on sign definition, and sets with fewer than five genes return NaN without stating the subsequent NaN reduction behavior. Headline Table 1 takes the median over the fixed reliability-filtered conditions pooled across datasets within scenario.
 - `protocols[6]` — **confidence=uncertain** — The headline panel and raw tables report a lower-is-better cosine rank, but the submission's metric appendix defines cosine-distance PDS rather than cosine rank. Candidate direction, rank normalization, tie handling, and per-row reduction therefore remain unresolved. Headline reporting is nevertheless explicit: median over the fixed reliability-filtered conditions pooled across datasets within scenario.
 - `protocols[7]` — **confidence=uncertain** — Figure 2A and Appendix D apply the control-bounded Baseline Saturation construction to DEG-weighted Pearson. The per-condition metric uses observed absolute-t min-max-square weights (split-half provenance unresolved between Appendix A.1 line 336 and Appendix C.1 line 654, and all-zero-weight denominator handling unstated); Baseline Saturation selects the positive control by metric-wide median, selects the best simple baseline by mean saturation, clips each value to [0,1], and reports the median over retained perturbations.
 - `reporting_pipelines[0]` — **confidence=uncertain** — Table 1 reports the median raw per-condition metric pooled across datasets separately within each scenario; however, Appendix G Tables 5-13 report per-dataset raw scores without explicitly stating whether per-dataset entries are medians or means.
@@ -1201,7 +1220,7 @@ labels describe documentation coverage, not a discrete unresolved claim.
 
 ### [sadriaScVAEDerIntegratingDeep2025.yaml](records/sadriaScVAEDerIntegratingDeep2025.yaml)
 
-- `protocols[0]` — **confidence=uncertain** — The reported correlation compares condition means across genes. Its mathematical definition is unresolved: the figures do not identify Pearson, squared Pearson or predictive R².
+- `protocols[0]` — **confidence=uncertain** — Best-guess Pearson correlation between predicted and observed cell-type mean expression across genes, inferred from the literal "correlation" / "Correlation Value" wording in Figs. 3c, 4b, 5d, and S3b; uncertain because the scoring function is omitted from MehrshadSD/scVAEDer and squared Pearson (R², used in adapted scGen/scPreGAN baselines) cannot be ruled out.
 
 ### [saltPeper.yaml](records/saltPeper.yaml)
 
@@ -1279,7 +1298,7 @@ labels describe documentation coverage, not a discrete unresolved claim.
 - `protocols[10].cell_sample_size` — **confidence=uncertain** — While released inference code generates one conditional cell per test cell (n_pred == n_obs in the generated AnnData), the Table 3 and Table 22 evaluation scoring script is omitted from the repository, so downstream per-condition subsampling or baseline count handling cannot be verified.
 - `protocols[11].comparison_features.target_gene_policy` — **confidence=uncertain** — Table 22 and Appendix K.7 evaluate per-perturbation Scanpy Wilcoxon DEGs directly in gene space without stating whether perturbed target genes are retained, excluded, or force-included.
 - `protocols[11].cell_sample_size` — **confidence=uncertain** — While released inference code generates one conditional cell per test cell (n_pred == n_obs in the generated AnnData), the Table 3 and Table 22 evaluation scoring script is omitted from the repository, so downstream per-condition subsampling or baseline count handling cannot be verified.
-- `protocols[12]` — **confidence=uncertain** — Overlap of DE sets. Figure 16 does not identify the overlap key, cutoff, list size or denominator.
+- `protocols[12]` — **confidence=uncertain** — Best-guess DEG set overlap (matching cell-eval's default overlap_at_N significant-DEG overlap), with uncertain confidence because Figure 16 does not pin the cell-eval revision, cutoff, or denominator.
 - `protocols[12].comparison_features.target_gene_policy` — **confidence=uncertain** — Figure 16 and Appendices I.8/K.6 invoke cell-eval on the 2,000-HVG test sets, but neither the exact cell-eval revision nor the Figure 16 invocation script is pinned.
 - `protocols[12].reference_construction` — **confidence=uncertain** — Uses control cells as the reference population. While public cell-eval@1164b792 (PerturbationAnndataPair / MetricsEvaluator) contrasts perturbation and control cells separately on real and predicted AnnData objects, neither the Figure 16 invocation script nor the exact cell-eval release or control-cell stratification/construction passed for adata_pred is documented.
 - `protocols[13].comparison_features.target_gene_policy` — **confidence=uncertain** — Figure 16 and Appendices I.8/K.6 invoke cell-eval on the 2,000-HVG test sets, but neither the exact cell-eval revision nor the Figure 16 invocation script is pinned.
@@ -1392,10 +1411,10 @@ labels describe documentation coverage, not a discrete unresolved claim.
 - `protocols[0].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
 - `protocols[1].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
 - `protocols[2].reference_construction` — **confidence=uncertain** — Full control pool for residual-code recovery.
-- `protocols[3]` — **confidence=uncertain** — GenePert unseen-condition agreement after removing the mean perturbation effect. Figure S3a specifies correlation but gives no formula.
+- `protocols[3]` — **confidence=uncertain** — Best-guess Pearson correlation for GenePert unseen-condition agreement after removing the mean perturbation effect (inferred from Figure S3a's correlation wording and pearson_rows in BiPert_transfer.ipynb; exact formula and script are unreported).
 - `protocols[3].comparison_features.target_gene_policy` — **confidence=uncertain** — Appendix D (Figure S3a) reports mean-centered knockdown-effect agreement using model-specific gene sets without documenting whether perturbed target genes are retained, excluded, or force-included.
 - `protocols[3].reference_construction` — **confidence=uncertain** — Knockdown effects are centered across knockdowns. The exact pool for each side is unreported.
-- `protocols[4]` — **confidence=uncertain** — State unseen-condition agreement after removing the mean perturbation effect. Figure S3a specifies correlation but gives no formula.
+- `protocols[4]` — **confidence=uncertain** — Best-guess Pearson correlation for State unseen-condition agreement after removing the mean perturbation effect (inferred from Figure S3a's correlation wording and pearson_rows in BiPert_transfer.ipynb; exact formula and script are unreported).
 - `protocols[4].comparison_features.target_gene_policy` — **confidence=uncertain** — Appendix D (Figure S3a) reports mean-centered knockdown-effect agreement using model-specific gene sets without documenting whether perturbed target genes are retained, excluded, or force-included.
 - `protocols[4].reference_construction` — **confidence=uncertain** — Knockdown effects are centered across knockdowns. The exact pool for each side is unreported.
 - `reporting_pipelines[2]` — **status=unresolved, confidence=uncertain** — One value is plotted per model and seen/unseen stratum. The order and weighting across target knockdowns and lines are not documented.
@@ -1407,6 +1426,12 @@ labels describe documentation coverage, not a discrete unresolved claim.
 - `protocols[2].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
 - `protocols[3].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
 - `protocols[4].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
+- `protocols[5].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
+- `protocols[6].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
+- `protocols[7].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
+- `protocols[8].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
+- `protocols[9].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
+- `protocols[10].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
 
 ### [slim.yaml](records/slim.yaml)
 
@@ -1992,7 +2017,7 @@ labels describe documentation coverage, not a discrete unresolved claim.
 - `protocols[3].cell_sample_size` — **confidence=uncertain** — No DELPHAI evaluation code is released, and the paper pools scPerturBench and scArchon contexts without specifying the executed cell sample-size rule.
 - `protocols[4].cell_sample_size` — **confidence=uncertain** — No DELPHAI evaluation code is released, and the paper pools scPerturBench and scArchon contexts without specifying the executed cell sample-size rule.
 - `protocols[5].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
-- `protocols[6].reference_construction` — **confidence=uncertain** — Uses control as the reference population; exact stratification factors and observed-versus-predicted pairing are not specified in the migrated protocol summary.
+- `protocols[6].cell_sample_size` — **confidence=uncertain** — No DELPHAI evaluation code is released, and the paper pools scPerturBench and scArchon contexts without specifying the executed cell sample-size rule.
 
 ### [zhangDeepGenerativeFramework2026.yaml](records/zhangDeepGenerativeFramework2026.yaml)
 

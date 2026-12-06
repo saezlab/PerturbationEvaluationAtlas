@@ -4,11 +4,7 @@
 }
 
 .onto-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.85fr);
-  gap: 28px;
-  align-items: end;
-  padding: 12px 0 26px;
+  padding: 12px 0 24px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -46,47 +42,10 @@
 
 .onto-hero p {
   margin: 0;
-  max-width: 68ch;
+  max-width: 72ch;
   color: var(--body-text);
   font-size: 15px;
   line-height: 1.65;
-}
-
-.onto-hero-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-}
-
-.onto-hero-stats div {
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-}
-
-.onto-hero-stats dt {
-  margin: 0 0 4px;
-  color: var(--soft-text);
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.onto-hero-stats dd {
-  margin: 0;
-  color: var(--heading);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 22px;
-  font-weight: 500;
-}
-
-.onto-hero-stats dd small {
-  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 11px;
-  color: var(--soft-text);
 }
 
 .onto-tabs {
@@ -435,6 +394,11 @@
   text-underline-offset: 2px;
 }
 
+.onto-inline-jump-flush {
+  margin-left: 0;
+  font-size: inherit;
+}
+
 /* Matrix band map */
 .onto-band-map {
   border: 1px solid var(--line);
@@ -751,6 +715,133 @@
   color: var(--heading);
 }
 
+.onto-side-counts {
+  display: block;
+  margin-top: 2px;
+  color: var(--soft-text);
+  font-size: 11px;
+}
+
+.onto-unused-terms {
+  border-top: 1px solid var(--line);
+  background: var(--surface-subtle);
+}
+
+.onto-unused-terms summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  color: var(--soft-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.onto-unused-token-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.onto-vocab-table-unused td {
+  background: var(--surface);
+}
+
+.onto-vocab-table-unused tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Matrix projection section */
+.onto-projection-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.onto-projection-flow > div {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+}
+
+.onto-projection-flow strong {
+  color: var(--heading);
+  font-size: 13px;
+}
+
+.onto-projection-flow small {
+  color: var(--soft-text);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.onto-projection-tag,
+.onto-collapse-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.onto-projection-tag {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  color: var(--body-text);
+}
+
+.onto-projection-tag.is-transformed {
+  background: var(--accent-light);
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+  color: var(--accent-dark);
+}
+
+.onto-collapse-chip {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
+
+.onto-band-head-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.onto-metric-band-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.onto-metric-band-summary p {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--body-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .onto-actions-cell {
   white-space: nowrap;
 }
@@ -793,8 +884,8 @@
 /* Metric hierarchy */
 .onto-metric-flow {
   display: grid;
-  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-  align-items: center;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: stretch;
   gap: 10px;
   padding: 14px 16px;
   border: 1px solid var(--line);
@@ -804,11 +895,37 @@
 
 .onto-metric-flow > div {
   display: grid;
-  gap: 2px;
-  padding: 10px 12px;
+  align-content: center;
+  gap: 3px;
+  padding: 11px 13px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-subtle);
+}
+
+.onto-metric-flow > .onto-flow-provenance {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--soft-text) 45%, var(--line));
+  background: color-mix(in srgb, var(--surface-subtle) 50%, var(--surface));
+}
+
+.onto-metric-flow > .onto-flow-controlled {
+  border-left: 3px solid var(--accent);
+}
+
+.onto-provenance-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--soft-text) !important;
+  font-size: 9.5px !important;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .onto-metric-flow span {
@@ -830,6 +947,7 @@
 }
 
 .onto-flow-arrow {
+  align-self: center;
   color: var(--soft-text);
   font-size: 18px !important;
   font-weight: 400 !important;
@@ -839,6 +957,108 @@
 .onto-wide-list {
   display: grid;
   gap: 10px;
+}
+
+.onto-scope-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.onto-toolbar-label {
+  color: var(--soft-text);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.onto-scope-sections {
+  display: grid;
+  gap: 28px;
+}
+
+.onto-metric-scope-section {
+  display: grid;
+  gap: 12px;
+}
+
+.onto-metric-scope-head {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.onto-metric-scope-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.onto-metric-scope-head h3 {
+  margin: 0;
+  color: var(--heading);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.onto-metric-scope-head p {
+  margin: 0;
+  color: var(--soft-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.onto-cross-breakdown-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--soft-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.onto-also-cross-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, #8b74a8 38%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, #8b74a8 11%, var(--surface));
+  color: var(--heading);
+  font-size: 11.5px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.onto-also-cross-link:hover {
+  border-color: #8b74a8;
+  background: color-mix(in srgb, #8b74a8 20%, var(--surface));
+}
+
+.onto-also-cross-inline {
+  margin-top: 4px;
+  font-size: 11px;
+  padding: 2px 7px;
+}
+
+.onto-usage-subrow {
+  margin-top: 2px;
+}
+
+.onto-canonical-def {
+  margin: 4px 0 2px;
+  color: var(--body-text);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .onto-wide-card {
@@ -984,8 +1204,37 @@
 }
 
 .onto-canonical-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   color: var(--soft-text);
   font-size: 11px;
+}
+
+.onto-derivation-note {
+  display: inline-block;
+  color: var(--soft-text);
+  font-size: 11px;
+  font-style: italic;
+}
+
+.onto-mapping-cell {
+  display: grid;
+  gap: 4px;
+}
+
+.onto-mapping-families {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 12px;
+}
+
+.onto-mapping-family {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .onto-orient {
@@ -1329,7 +1578,8 @@ html[data-theme="dark"] .framework-ontology-callout a:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .onto-metric-flow {
+  .onto-metric-flow,
+  .onto-projection-flow {
     grid-template-columns: 1fr;
   }
 

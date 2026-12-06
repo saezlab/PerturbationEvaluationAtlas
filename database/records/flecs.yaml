@@ -157,8 +157,8 @@ protocols:
   - sciplex_a549_unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -172,7 +172,7 @@ protocols:
       evidence:
       - metric_input_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: pooled_observed_and_predicted
@@ -180,8 +180,8 @@ protocols:
       evidence:
       - drug_evaluation_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - emd_definition
@@ -194,12 +194,12 @@ protocols:
       behavior depends on runtime AnnData slicing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: pooled_observed_and_predicted
@@ -207,8 +207,8 @@ protocols:
       evidence:
       - drug_evaluation_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - emd_definition
@@ -217,7 +217,7 @@ protocols:
     details: FLeCS generates cells in the MAGIC-imputed, per-cell-normalized 4,000-gene space used for training;
       the generated and target cells are then projected through the same joint 50-component PCA.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Cell Ranger highly variable genes selected after per-cell normalization and log1p
     k: 4000
     target_gene_policy:
@@ -226,7 +226,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: For each drug, trajectory timepoint, and 10 random seeds, resamples generated cells with replacement
@@ -239,8 +239,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: Earth Mover's distance
-  metric_canonical: earth_movers_distance
-  ranking_equivalence_family: earth-movers-distance
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -305,7 +304,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - drug_evaluation_code
     confidence: code_backed

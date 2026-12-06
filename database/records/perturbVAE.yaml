@@ -62,8 +62,8 @@ protocols:
   - norman_unseen_double_gene
   observed_representation: &id001
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -73,14 +73,14 @@ protocols:
       evidence:
       - norman_protocol
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The Norman experiment represents each cell with the complete retained 5,000-gene expression vector.
   predicted_representation: &id002
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -90,12 +90,12 @@ protocols:
       evidence:
       - norman_protocol
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The Norman experiment represents each cell with the complete retained 5,000-gene expression vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 5000
     target_gene_policy:
       policy: unspecified
@@ -111,11 +111,10 @@ protocols:
         1,000-HVG embedding-collapse utilities (collapse/core_utils.py), so target-gene handling in the final 5,000-gene
         Norman evaluation panel cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -134,7 +133,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 5000
     target_gene_policy:
       policy: unspecified
@@ -150,11 +149,10 @@ protocols:
         1,000-HVG embedding-collapse utilities (collapse/core_utils.py), so target-gene handling in the final 5,000-gene
         Norman evaluation panel cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Population-Level R2
-  metric_canonical: linear_regression_r2
-  ranking_equivalence_family: squared-pearson
+  metric_canonical: squared_pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -182,14 +180,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - norman_protocol
     confidence: explicit
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_reporting
     confidence: explicit
@@ -206,14 +202,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - norman_protocol
     confidence: explicit
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_reporting
     confidence: explicit

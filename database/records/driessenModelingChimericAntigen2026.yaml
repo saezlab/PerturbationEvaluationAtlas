@@ -212,8 +212,8 @@ protocols:
   - car_variant_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -239,8 +239,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_r2
@@ -250,8 +250,8 @@ protocols:
       256-cell draw.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -259,8 +259,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - code_carot_logcounts_82
@@ -269,7 +269,7 @@ protocols:
     details: Transported cells are generated directly on the logcounts scale over the 82 functional genes and
       averaged per gene.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 82
     details: 82 established CAR-T functional and signature genes (functional_and_score_genes.txt); note chemCPA
       baseline script slices degs_idx instead.
@@ -282,11 +282,10 @@ protocols:
       details: Evaluates all 82 curated genes without excluding or force-including any endogenous target gene
         (CAR constructs are exogenous transgenes).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (squared Pearson correlation)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -338,8 +337,8 @@ protocols:
   - car_variant_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -361,8 +360,8 @@ protocols:
       - metric_mmd
       - code_carot_logcounts_82
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_mmd
@@ -371,13 +370,13 @@ protocols:
     details: Loaded from adata.layers['logcounts'] across 82 functional genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - code_carot_logcounts_82
@@ -385,7 +384,7 @@ protocols:
     - code_cmonge011_scalar_mmd
     details: Transported cells are generated directly on the logcounts scale over the 82 functional genes.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 82
     details: 82 established CAR-T functional and signature genes (functional_and_score_genes.txt); note chemCPA
       baseline script slices degs_idx instead.
@@ -398,7 +397,7 @@ protocols:
       details: Evaluates all 82 curated genes without excluding or force-including any endogenous target gene
         (CAR constructs are exogenous transgenes).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 256
@@ -417,7 +416,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Maximum mean discrepancy
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -468,7 +466,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - code_cmonge_log_mean_metrics
     - code_cmonge_trainer_evaluate
@@ -491,7 +488,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - code_cmonge_log_mean_metrics
     - code_cmonge_trainer_evaluate

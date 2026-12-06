@@ -227,8 +227,8 @@ protocols:
   - norman_unseen_combo
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -256,8 +256,8 @@ protocols:
       - executed_metrics
       - split_half_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - real_data_design
@@ -268,13 +268,13 @@ protocols:
       log1p-transformed, and subset to 8,192 HVGs before split-half condition averaging.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - real_data_design
@@ -282,7 +282,7 @@ protocols:
     details: Evaluates predicted mean log1p-CP10K profiles from GEARS loss variants alongside split-half, data-mean,
       control-mean, and (on Norman19) additive baselines.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8192
     target_gene_policy:
       policy: ordinary
@@ -292,11 +292,10 @@ protocols:
       details: analyses/modeling_metrics/plotting.py#L207 computes mse(pred_mean, second_half_mean) across all 8,192
         modeled genes without target-gene filtering.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -321,8 +320,8 @@ protocols:
   - norman_unseen_combo
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -350,8 +349,8 @@ protocols:
       - executed_metrics
       - split_half_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - real_data_design
@@ -362,13 +361,13 @@ protocols:
       log1p-transformed, and subset to 8,192 HVGs before split-half condition averaging.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - real_data_design
@@ -376,7 +375,7 @@ protocols:
     details: Evaluates predicted mean log1p-CP10K profiles from GEARS loss variants alongside split-half, data-mean,
       control-mean, and (on Norman19) additive baselines.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8192
     target_gene_policy:
       policy: ordinary
@@ -388,15 +387,14 @@ protocols:
         199-246), the evaluated gene panel and min-max normalized squared t-statistic weights span all 8,192 highly
         variable genes without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: pert-rest
     data: observed
     transform: abs-minmax-square-sum-normalize
   metric_family: centroid
   metric_reported: DEG score-weighted MSE (WMSE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -422,8 +420,8 @@ protocols:
   - norman_unseen_combo
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -458,8 +456,8 @@ protocols:
       - executed_metrics
       - split_half_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - real_data_design
@@ -470,8 +468,8 @@ protocols:
       log1p-transformed, and subset to 8,192 HVGs before split-half condition averaging and delta computation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -481,8 +479,8 @@ protocols:
       - executed_metrics
       - split_half_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - real_data_design
@@ -490,7 +488,7 @@ protocols:
     details: Evaluates predicted mean log1p-CP10K profiles from GEARS loss variants alongside split-half, data-mean,
       control-mean, and (on Norman19) additive baselines.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8192
     target_gene_policy:
       policy: ordinary
@@ -502,11 +500,10 @@ protocols:
         199-246), the evaluated gene panel spans all 8,192 highly variable genes without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: delta R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -541,8 +538,8 @@ protocols:
   - norman_unseen_combo
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -577,8 +574,8 @@ protocols:
       - executed_metrics
       - split_half_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - real_data_design
@@ -589,8 +586,8 @@ protocols:
       log1p-transformed, and subset to 8,192 HVGs before split-half condition averaging and delta computation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -600,8 +597,8 @@ protocols:
       - executed_metrics
       - split_half_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - real_data_design
@@ -609,7 +606,7 @@ protocols:
     details: Evaluates predicted mean log1p-CP10K profiles from GEARS loss variants alongside split-half, data-mean,
       control-mean, and (on Norman19) additive baselines.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8192
     target_gene_policy:
       policy: ordinary
@@ -621,15 +618,14 @@ protocols:
         199-246), the evaluated gene panel and min-max normalized squared t-statistic weights span all 8,192 highly
         variable genes without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: pert-rest
     data: observed
     transform: abs-minmax-square
   metric_family: centroid
   metric_reported: DEG score-weighted delta R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -670,8 +666,8 @@ protocols:
   - norman_unseen_combo
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -706,8 +702,8 @@ protocols:
       - executed_metrics
       - split_half_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - real_data_design
@@ -718,8 +714,8 @@ protocols:
       log1p-transformed, and subset to 8,192 HVGs before split-half condition averaging and delta computation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -729,8 +725,8 @@ protocols:
       - executed_metrics
       - split_half_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - real_data_design
@@ -738,7 +734,7 @@ protocols:
     details: Evaluates predicted mean log1p-CP10K profiles from GEARS loss variants alongside split-half, data-mean,
       control-mean, and (on Norman19) additive baselines (datamean is assigned NaN via special_pearson_handling=True).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8192
     target_gene_policy:
       policy: ordinary
@@ -750,11 +746,10 @@ protocols:
         199-246), the evaluated gene panel spans all 8,192 highly variable genes without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -789,8 +784,8 @@ protocols:
   - norman_unseen_combo
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -825,8 +820,8 @@ protocols:
       - executed_metrics
       - split_half_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - real_data_design
@@ -838,8 +833,8 @@ protocols:
       log1p-transformed, and subset to 8,192 HVGs before split-half condition averaging and delta computation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -849,8 +844,8 @@ protocols:
       - executed_metrics
       - split_half_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - real_data_design
@@ -859,9 +854,9 @@ protocols:
     details: Evaluates predicted mean log1p-CP10K profiles from GEARS loss variants alongside split-half, data-mean,
       control-mean, and (on Norman19) additive baselines (datamean is assigned NaN via special_pearson_handling=True).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 8192
     feature_universe_ranking: expression_variance
     details: observed perturbation-versus-rest Scanpy t-test_overestim_var significance within the 8,192-HVG panel
@@ -893,11 +888,10 @@ protocols:
         p-value < 0.05 against the rest of the dataset without excluding or force-including the perturbed target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation on perturbation-specific DEGs
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -950,7 +944,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     details: Summarizes per-perturbation scores using the sample median across perturbations with finite values (Med
       annotations in Figs. 4, 6, 8, and 9; NaN values from 0-DEG perturbations or the datamean baseline on Pearson
       are omitted).

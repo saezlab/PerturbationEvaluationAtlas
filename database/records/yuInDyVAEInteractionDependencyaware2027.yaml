@@ -79,8 +79,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -90,16 +90,16 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -109,14 +109,14 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: ordinary
@@ -127,11 +127,10 @@ protocols:
         treatment effect matrices (data_ate.X.flatten(), model_ate.X.flatten()) across all panel genes without excluding
         the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ATE-rho
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -160,8 +159,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -171,16 +170,16 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -190,14 +189,14 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: ordinary
@@ -208,11 +207,10 @@ protocols:
         treatment effect matrices (data_ate.X.flatten(), model_ate.X.flatten()) across all panel genes without excluding
         the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ATE-R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -241,36 +239,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 50
     de_definition:
@@ -297,11 +295,10 @@ protocols:
         by absolute ATE magnitude (np.argpartition(np.abs(data_ate.X.copy()), data_ate.shape[1] - 50)[:, -50:])
         without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Jaccard@50
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -344,8 +341,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -355,16 +352,16 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -374,14 +371,14 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: unspecified
@@ -395,11 +392,10 @@ protocols:
         direction concordance, and non-additive signature evaluation scripts, and the manuscript does not state
         target-gene handling for these analyses.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman by response-strength stratum
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -426,36 +422,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 50
     de_definition:
@@ -482,11 +478,10 @@ protocols:
         direction concordance, and non-additive signature evaluation scripts, and the manuscript does not state
         target-gene handling for these analyses.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-50 direction concordance
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -524,8 +519,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -537,16 +532,16 @@ protocols:
     - operation: other
       method: subtract constituent single-perturbation treatment effects
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -558,14 +553,14 @@ protocols:
     - operation: other
       method: subtract constituent single-perturbation treatment effects
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: unspecified
@@ -579,11 +574,10 @@ protocols:
         direction concordance, and non-additive signature evaluation scripts, and the manuscript does not state
         target-gene handling for these analyses.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: non-additive signature Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -610,8 +604,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -623,16 +617,16 @@ protocols:
     - operation: other
       method: subtract constituent single-perturbation treatment effects
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -644,14 +638,14 @@ protocols:
     - operation: other
       method: subtract constituent single-perturbation treatment effects
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: unspecified
@@ -665,11 +659,10 @@ protocols:
         direction concordance, and non-additive signature evaluation scripts, and the manuscript does not state
         target-gene handling for these analyses.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: non-additive signature Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -696,8 +689,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -709,16 +702,16 @@ protocols:
     - operation: other
       method: subtract constituent single-perturbation treatment effects
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -730,14 +723,14 @@ protocols:
     - operation: other
       method: subtract constituent single-perturbation treatment effects
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: unspecified
@@ -751,11 +744,10 @@ protocols:
         direction concordance, and non-additive signature evaluation scripts, and the manuscript does not state
         target-gene handling for these analyses.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: non-additive signature R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -782,36 +774,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 50
     de_definition:
@@ -838,11 +830,10 @@ protocols:
         direction concordance, and non-additive signature evaluation scripts, and the manuscript does not state
         target-gene handling for these analyses.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: non-additive Jaccard@50
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -880,36 +871,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_metrics
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 50
     de_definition:
@@ -936,11 +927,10 @@ protocols:
         direction concordance, and non-additive signature evaluation scripts, and the manuscript does not state
         target-gene handling for these analyses.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: non-additive Top-50 direction concordance
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

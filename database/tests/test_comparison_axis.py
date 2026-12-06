@@ -18,10 +18,9 @@ RECORDS_DIR = ROOT / "records"
 
 def _minimal_protocol(
     *,
-    population: str = "PBULK",
+    population: str = "pseudobulk",
     metric_family: str = "centroid",
     metric_canonical: str = "pearson",
-    ranking_equivalence_family: str = "pearson",
     comparison_axis: str = "across_features_per_condition",
     cross_perturbation_group: str | None = None,
     cross_perturbation_method: str | None = None,
@@ -30,11 +29,11 @@ def _minimal_protocol(
     rep = {
         "input_state": {
             "population": population,
-            "space": "GEX",
+            "space": "gene_expression",
             "expression_scale": "log_expression",
         },
         "steps": [],
-        "output": {"population": population, "space": "GEX"},
+        "output": {"population": population, "space": "gene_expression"},
         "pipeline_completeness": "partial",
         "evidence": ["ev1"],
     }
@@ -44,7 +43,7 @@ def _minimal_protocol(
         "observed_representation": deepcopy(rep),
         "predicted_representation": deepcopy(rep),
         "comparison_features": {
-            "feature_set": "All",
+            "feature_set": "all",
             "target_gene_policy": {
                 "policy": "ordinary",
                 "confidence": "explicit",
@@ -52,11 +51,10 @@ def _minimal_protocol(
                 "details": "All genes scored ordinarily.",
             },
         },
-        "feature_weighting": {"weighting": "uniform"},
+        "feature_weighting": {"scheme": "unweighted"},
         "metric_family": metric_family,
         "metric_reported": "Pearson",
         "metric_canonical": metric_canonical,
-        "ranking_equivalence_family": ranking_equivalence_family,
         "comparison_axis": comparison_axis,
         "reference_population": "none",
         "code_review": {
@@ -66,9 +64,9 @@ def _minimal_protocol(
         "evidence": ["ev1"],
         "confidence": "explicit",
     }
-    if population == "SC":
+    if population == "single_cell":
         proto["cell_sample_size"] = {
-            "policy": "all_cells",
+            "policy": "no_subsampling",
             "confidence": "explicit",
             "evidence": ["ev1"],
             "details": "All cells used.",
@@ -85,7 +83,7 @@ def _minimal_protocol(
 class ComparisonAxisValidationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.metrics, cls.equivalences = db_build.v3_load_registries()
+        cls.metrics = db_build.v3_load_registries()
 
     def _validate(self, proto: dict) -> None:
         db_build.v3_validate_protocol(
@@ -94,7 +92,6 @@ class ComparisonAxisValidationTests(unittest.TestCase):
             context_ids={"ctx1"},
             evidence_ids={"ev1"},
             metrics=self.metrics,
-            equivalences=self.equivalences,
         )
 
     def test_valid_default_and_cross_condition_axes_pass(self) -> None:
@@ -187,6 +184,10 @@ class ComparisonAxisValidationTests(unittest.TestCase):
         col_per_feat = db_build.v3_matrix_column(pbulk_per_feat, pearson)
         col_unresolved = db_build.v3_matrix_column(pbulk_unresolved, pearson)
 
+        self.assertEqual(
+            col_default,
+            "pseudobulk__gene_expression__uncentered__all__target-ordinary__unweighted__pearson",
+        )
         self.assertNotIn("axis-", col_default)
         self.assertTrue(col_pooled.endswith("__axis-across_conditions_and_features"))
         self.assertTrue(col_per_feat.endswith("__axis-across_conditions_per_feature"))
@@ -194,19 +195,21 @@ class ComparisonAxisValidationTests(unittest.TestCase):
         self.assertEqual(len({col_default, col_pooled, col_per_feat, col_unresolved}), 4)
 
         sc_default = _minimal_protocol(
-            population="SC",
+            population="single_cell",
             metric_family="joint_distribution",
             metric_canonical="unbiased_singlebandwidth_rbf_mmd_squared",
-            ranking_equivalence_family="mmd-rbf",
             comparison_axis="across_cells_and_features_per_condition",
         )
         sc_other = _minimal_protocol(
-            population="SC",
+            population="single_cell",
             metric_family="joint_distribution",
             metric_canonical="unbiased_singlebandwidth_rbf_mmd_squared",
-            ranking_equivalence_family="mmd-rbf",
             comparison_axis="other",
             details="Cells pooled across perturbations.",
+        )
+        self.assertEqual(
+            db_build.v3_matrix_column(sc_default, mmd),
+            "single_cell__joint__gene_expression__uncentered__all__target-ordinary__unweighted__mmd-rbf",
         )
         self.assertNotIn("axis-", db_build.v3_matrix_column(sc_default, mmd))
         self.assertTrue(db_build.v3_matrix_column(sc_other, mmd).endswith("__axis-other"))
@@ -236,18 +239,18 @@ class ComparisonAxisCorpusTests(unittest.TestCase):
             )
             counts[axis] += 1
 
-        self.assertEqual(sum(counts.values()), 2312)
+        self.assertEqual(sum(counts.values()), 2378)
         self.assertEqual(
             dict(counts),
             {
-                "across_features_per_condition": 1522,
+                "across_features_per_condition": 1536,
                 "across_cells_and_features_per_condition": 254,
-                "across_features_per_cell": 24,
-                "unresolved": 45,
-                "across_conditions": 165,
-                "across_conditions_and_features": 214,
+                "across_features_per_cell": 27,
+                "unresolved": 44,
+                "across_conditions": 175,
+                "across_conditions_and_features": 252,
                 "across_conditions_per_feature": 51,
-                "other": 37,
+                "other": 39,
             },
         )
 

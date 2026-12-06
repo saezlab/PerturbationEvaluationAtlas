@@ -23,13 +23,31 @@ export interface OntologyEntitySpec {
   fields: OntologyEntityField[]
 }
 
+export interface MatrixBandValue {
+  value: string
+  compact_label: string
+  expanded_label: string
+  source_rule: string
+  definition: string
+  is_collapsed: boolean
+  protocol_count: number
+  paper_count: number
+  atlas_filter_value: string
+}
+
 export interface MatrixBandMapping {
   key: string
   label: string
   source_field: string
   vocabulary_id: string | null
+  projection_kind: 'direct' | 'many_to_one'
+  projection_badge: string
+  atlas_filter_key: string | null
+  palette_key: string | null
+  framework_page: string | null
   derivation: string
   grouping_note: string
+  values: MatrixBandValue[]
 }
 
 export interface VocabularyTerm {
@@ -39,6 +57,8 @@ export interface VocabularyTerm {
   definition: string
   item_count: number
   paper_count: number
+  observed_count?: number | null
+  predicted_count?: number | null
   atlas_filter_value: string | null
   framework_page: string | null
 }
@@ -53,48 +73,50 @@ export interface VocabularyGroup {
   palette_key: string | null
   framework_page: string | null
   description: string
-  count_unit: 'sources' | 'protocols' | 'contexts' | 'pipelines' | 'evidence records'
+  count_unit: 'sources' | 'datasets' | 'protocols' | 'contexts' | 'pipelines' | 'evidence records' | 'records'
   values: VocabularyTerm[]
 }
+
+export type MetricScopeKind = 'within_or_general' | 'cross_perturbation'
 
 export interface CanonicalMetricEntry {
   id: string
   label: string
   definition: string
   default_orientation: string
-  allowed_ranking_equivalence_families: string[]
+  scope_kind: MetricScopeKind
+  wide_display_derivation: 'registry' | 'perturbation_discrimination'
   wide_display_families: string[]
   protocol_count: number
   paper_count: number
+  per_condition_protocol_count: number
+  per_condition_paper_count: number
+  cross_condition_protocol_count: number
+  cross_condition_paper_count: number
+  cross_condition_modes: string[]
   cross_perturbation_only: boolean
   reported_names: string[]
   framework_page: string | null
 }
 
-export interface RankingEquivalenceEntry {
-  id: string
-  label: string
-  rationale: string
-  wide_display_family: string
-  canonical_metrics: string[]
-  protocol_count: number
-  paper_count: number
-}
-
 export interface WideDisplayFamilyEntry {
   id: string
   label: string
+  scope_kind: MetricScopeKind
   framework_page: string | null
-  ranking_equivalence_families: string[]
   canonical_metrics: string[]
   protocol_count: number
   paper_count: number
+  per_condition_protocol_count: number
+  per_condition_paper_count: number
+  cross_condition_protocol_count: number
+  cross_condition_paper_count: number
+  cross_condition_modes: string[]
   cross_perturbation_only: boolean
 }
 
 export interface MetricHierarchyData {
   wide_display_families: WideDisplayFamilyEntry[]
-  ranking_equivalence_families: RankingEquivalenceEntry[]
   canonical_metrics: CanonicalMetricEntry[]
 }
 
@@ -116,7 +138,6 @@ export interface OntologyExampleRecord {
   protocol_id: string
   metric_reported: string
   metric_canonical: string
-  ranking_equivalence_family: string
   wide_display_family: string
   yaml_snippet: string
   matrix_bands: Record<string, string>
@@ -131,8 +152,9 @@ export interface OntologyReferenceData {
     entities: number
     vocabulary_groups: number
     vocabulary_terms: number
+    matrix_bands?: number
+    reported_metric_names: number
     canonical_metrics: number
-    ranking_equivalence_families: number
     wide_display_families: number
   }
   entities: OntologyEntitySpec[]

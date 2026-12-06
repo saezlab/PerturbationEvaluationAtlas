@@ -418,8 +418,8 @@ protocols:
   - rpe1_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -429,8 +429,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Pearson correlation of predicted and measured shifts from the control mean.
     evidence:
@@ -438,8 +438,8 @@ protocols:
     - gene_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -449,15 +449,15 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Pearson correlation of predicted and measured shifts from the control mean.
     evidence:
     - genetic_metrics
     - gene_scores
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -466,11 +466,10 @@ protocols:
       details: The evaluator scores the supplied features without a target-specific operation.
     details: 2,051 genes in Norman and 3,754 in RPE1.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ρΔ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -504,8 +503,8 @@ protocols:
   - rpe1_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -515,8 +514,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Fraction of equal signs (including zero) of predicted and measured shifts from the control mean.
     evidence:
@@ -524,8 +523,8 @@ protocols:
     - gene_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -535,15 +534,15 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Fraction of equal signs (including zero) of predicted and measured shifts from the control mean.
     evidence:
     - genetic_metrics
     - gene_scores
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -552,11 +551,10 @@ protocols:
       details: The evaluator scores the supplied features without a target-specific operation.
     details: 2,051 genes in Norman and 3,754 in RPE1.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ACCΔ
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -590,8 +588,8 @@ protocols:
   - rpe1_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -601,8 +599,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Pearson correlation of predicted and measured shifts from the control mean.
     evidence:
@@ -610,8 +608,8 @@ protocols:
     - gene_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -621,15 +619,15 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Pearson correlation of predicted and measured shifts from the control mean.
     evidence:
     - genetic_metrics
     - gene_scores
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -653,11 +651,10 @@ protocols:
       details: Deterministic top-20 observed genes ranked by absolute pseudobulk mean difference from control (np.argsort(np.abs(dr))[-top_de:]);
         no statistical hypothesis test or multiple-testing correction.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ρΔᴰ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -691,8 +688,8 @@ protocols:
   - rpe1_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -702,8 +699,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Fraction of equal signs (including zero) of predicted and measured shifts from the control mean.
     evidence:
@@ -711,8 +708,8 @@ protocols:
     - gene_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -722,15 +719,15 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Fraction of equal signs (including zero) of predicted and measured shifts from the control mean.
     evidence:
     - genetic_metrics
     - gene_scores
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -754,11 +751,10 @@ protocols:
       details: Deterministic top-20 observed genes ranked by absolute pseudobulk mean difference from control (np.argsort(np.abs(dr))[-top_de:]);
         no statistical hypothesis test or multiple-testing correction.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ACCΔᴰ
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -792,8 +788,8 @@ protocols:
   - rpe1_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -801,8 +797,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Euclidean norm of predicted and observed condition means.
     evidence:
@@ -810,8 +806,8 @@ protocols:
     - gene_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -819,15 +815,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Euclidean norm of predicted and observed condition means.
     evidence:
     - genetic_metrics
     - gene_scores
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -836,11 +832,10 @@ protocols:
       details: The evaluator scores the supplied features without a target-specific operation.
     details: 2,051 genes in Norman and 3,754 in RPE1.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2
-  metric_canonical: l2
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -862,8 +857,8 @@ protocols:
   - rpe1_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -871,8 +866,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean squared difference of predicted and observed condition means.
     evidence:
@@ -880,8 +875,8 @@ protocols:
     - gene_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -889,15 +884,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean squared difference of predicted and observed condition means.
     evidence:
     - genetic_metrics
     - gene_scores
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -906,11 +901,10 @@ protocols:
       details: The evaluator scores the supplied features without a target-specific operation.
     details: 2,051 genes in Norman and 3,754 in RPE1.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -932,8 +926,8 @@ protocols:
   - rpe1_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -941,8 +935,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean absolute difference of predicted and observed condition means.
     evidence:
@@ -950,8 +944,8 @@ protocols:
     - gene_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -959,15 +953,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean absolute difference of predicted and observed condition means.
     evidence:
     - genetic_metrics
     - gene_scores
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -976,11 +970,10 @@ protocols:
       details: The evaluator scores the supplied features without a target-specific operation.
     details: 2,051 genes in Norman and 3,754 in RPE1.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1002,8 +995,8 @@ protocols:
   - rpe1_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1015,8 +1008,8 @@ protocols:
     - operation: compute_differential_expression
       details: Return the selected condition-versus-control fold-change vector.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Spearman correlation of log ratios over the observed significant genes.
     evidence:
@@ -1024,8 +1017,8 @@ protocols:
     - gene_des
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1037,15 +1030,15 @@ protocols:
     - operation: compute_differential_expression
       details: Return the selected condition-versus-control fold-change vector.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Spearman correlation of log ratios over the observed significant genes.
     evidence:
     - genetic_metrics
     - gene_des
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1069,11 +1062,10 @@ protocols:
     details: Rank-sum test on observed perturbation versus controls, Bonferroni-adjusted p < 0.05; at least five
       valid genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DES
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1115,8 +1107,8 @@ protocols:
   - rpe1_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1124,8 +1116,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Rank all observed test pseudobulks by L1 distance to each prediction after dropping its own targets.
       Score 1 − (rank − 1)/(N − 1).
@@ -1134,8 +1126,8 @@ protocols:
     - gene_retrieval
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1143,8 +1135,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Rank all observed test pseudobulks by L1 distance to each prediction after dropping its own targets.
       Score 1 − (rank − 1)/(N − 1).
@@ -1152,7 +1144,7 @@ protocols:
     - genetic_metrics
     - gene_retrieval
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: after_feature_selection
@@ -1163,11 +1155,10 @@ protocols:
       details: The query target genes are removed from the scoring panel for every candidate comparison.
     details: 2,051 genes in Norman and 3,754 in RPE1.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1185,28 +1176,28 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n_minus_1
 - id: energy_distance
   contexts:
   - norman_additive
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: observed_data
       details: Up to 50 PCs fitted on observed real cells; both observed and predicted samples are projected with
         the same loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Subsample at most 600 cells per condition and population.
     evidence:
@@ -1214,26 +1205,26 @@ protocols:
     - distribution_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: observed_data
       details: Up to 50 PCs fitted on observed real cells; both observed and predicted samples are projected with
         the same loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Subsample at most 600 cells per condition and population.
     evidence:
     - distributional_metrics
     - distribution_scores
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1242,7 +1233,7 @@ protocols:
       details: The evaluator scores the supplied features without a target-specific operation.
     details: 2,051 genes in Norman and 3,754 in RPE1.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 600
@@ -1258,7 +1249,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-Dist
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1279,19 +1269,19 @@ protocols:
   - norman_additive
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: observed_data
       details: Up to 50 PCs fitted on observed real cells; both observed and predicted samples are projected with
         the same loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Subsample at most 600 cells per condition and population.
     evidence:
@@ -1299,26 +1289,26 @@ protocols:
     - distribution_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: observed_data
       details: Up to 50 PCs fitted on observed real cells; both observed and predicted samples are projected with
         the same loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Subsample at most 600 cells per condition and population.
     evidence:
     - distributional_metrics
     - distribution_scores
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1327,7 +1317,7 @@ protocols:
       details: The evaluator scores the supplied features without a target-specific operation.
     details: 2,051 genes in Norman and 3,754 in RPE1.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 600
@@ -1342,8 +1332,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: Wasserstein
-  metric_canonical: entropy_regularized_wasserstein
-  ranking_equivalence_family: entropy-regularized-wasserstein
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1365,8 +1354,8 @@ protocols:
   - norman_additive
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1376,8 +1365,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Gene-space mean control shifts.
     evidence:
@@ -1385,8 +1374,8 @@ protocols:
     - distribution_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1396,15 +1385,15 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Gene-space mean control shifts.
     evidence:
     - distributional_metrics
     - distribution_scores
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1413,11 +1402,10 @@ protocols:
       details: The evaluator scores the supplied features without a target-specific operation.
     details: 2,051 genes in Norman and 3,754 in RPE1.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Discr. Cos
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1451,8 +1439,8 @@ protocols:
   - combosciplex_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1473,8 +1461,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw ComboSciPlex counts are total-count normalized to median input total and log1p-transformed (drift/data.py),
       then scored on 1,000 test HVGs.
@@ -1483,8 +1471,8 @@ protocols:
     - drug_scorer
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1494,15 +1482,15 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Pearson correlation of control-relative pseudobulks. Predicted outputs are compared across heterogeneous
       baselines whose internal scales and inverse transforms are not uniformly documented.
     evidence:
     - drug_scorer
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1511,11 +1499,10 @@ protocols:
     k: 1000
     details: 1,000 test-selected HVGs out of the 5,000 retained in preprocessing.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ρΔ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1554,8 +1541,8 @@ protocols:
   - combosciplex_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1574,8 +1561,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw ComboSciPlex counts are total-count normalized to median input total and log1p-transformed (drift/data.py),
       then scored on 1,000 test HVGs.
@@ -1584,8 +1571,8 @@ protocols:
     - drug_scorer
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1593,15 +1580,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Euclidean norm of the difference in mean profiles. Predicted outputs are compared across heterogeneous
       baselines whose internal scales and inverse transforms are not uniformly documented.
     evidence:
     - drug_scorer
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1610,11 +1597,10 @@ protocols:
     k: 1000
     details: 1,000 test-selected HVGs out of the 5,000 retained in preprocessing.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2
-  metric_canonical: l2
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1636,8 +1622,8 @@ protocols:
   - combosciplex_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1656,8 +1642,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw ComboSciPlex counts are total-count normalized to median input total and log1p-transformed (drift/data.py),
       then scored on 1,000 test HVGs.
@@ -1666,8 +1652,8 @@ protocols:
     - drug_scorer
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1675,15 +1661,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean squared error across mean-expression features. Predicted outputs are compared across heterogeneous
       baselines whose internal scales and inverse transforms are not uniformly documented.
     evidence:
     - drug_scorer
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1692,11 +1678,10 @@ protocols:
     k: 1000
     details: 1,000 test-selected HVGs out of the 5,000 retained in preprocessing.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1720,8 +1705,8 @@ protocols:
   - combosciplex_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1740,8 +1725,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw ComboSciPlex counts are total-count normalized to median input total and log1p-transformed (drift/data.py),
       then scored on 1,000 test HVGs.
@@ -1750,8 +1735,8 @@ protocols:
     - drug_scorer
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1759,15 +1744,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean absolute error across mean-expression features. Predicted outputs are compared across heterogeneous
       baselines whose internal scales and inverse transforms are not uniformly documented.
     evidence:
     - drug_scorer
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1776,11 +1761,10 @@ protocols:
     k: 1000
     details: 1,000 test-selected HVGs out of the 5,000 retained in preprocessing.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1804,8 +1788,8 @@ protocols:
   - combosciplex_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1823,8 +1807,8 @@ protocols:
       details: Read per-gene fold changes supplied by cell-eval, with significance selection based on the observed
         comparison.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw ComboSciPlex counts are total-count normalized to median input total and log1p-transformed (drift/data.py),
       then scored on 1,000 test HVGs.
@@ -1834,16 +1818,16 @@ protocols:
     - drug_lfc_spearman
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       details: Read per-gene fold changes supplied by cell-eval, with significance selection based on the observed
         comparison.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Condition/control fold changes on the observed significant panel. Predicted outputs are compared across
       heterogeneous baselines whose internal scales and inverse transforms are not uniformly documented.
@@ -1851,14 +1835,14 @@ protocols:
     - drug_scorer
     - drug_lfc_spearman
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: The evaluated interventions have no genetic target in the comparison panel.
     details: Significant observed genes at FDR 0.05 within 1,000 test-selected HVGs.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 1000
     feature_universe_ranking: expression_variance
     feature_ranking_basis: significance
@@ -1876,11 +1860,10 @@ protocols:
       threshold_combination: all
       ranking_basis: significance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE-Spearman ρ
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1935,8 +1918,8 @@ protocols:
   - combosciplex_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1959,8 +1942,8 @@ protocols:
     - operation: other
       details: Absolute value of each control-relative feature.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw ComboSciPlex counts are total-count normalized to median input total and log1p-transformed (drift/data.py),
       then scored on 1,000 test HVGs.
@@ -1970,8 +1953,8 @@ protocols:
     - drug_rank
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1983,8 +1966,8 @@ protocols:
     - operation: other
       details: Absolute value of each control-relative feature.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Predicted-query normalized rank, L1 on absolute control-relative perturbation effects. Predicted outputs
       are compared across heterogeneous baselines whose internal scales and inverse transforms are not uniformly
@@ -1993,7 +1976,7 @@ protocols:
     - drug_scorer
     - drug_rank
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -2002,11 +1985,10 @@ protocols:
     k: 1000
     details: 1,000 test-selected HVGs out of the 5,000 retained in preprocessing.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -2043,9 +2025,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
 reporting_pipelines:
 - id: condition_seed_mean
@@ -2074,7 +2056,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - gene_scores
     - distribution_scores
@@ -2085,7 +2066,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_summary
     confidence: explicit

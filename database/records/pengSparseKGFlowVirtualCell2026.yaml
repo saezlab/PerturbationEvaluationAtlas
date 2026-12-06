@@ -377,8 +377,8 @@ protocols:
   - high_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -407,8 +407,8 @@ protocols:
       - matched
       - error
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -418,15 +418,15 @@ protocols:
       condition-level cell mean minus matched DMSO control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -434,7 +434,7 @@ protocols:
     - error
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -443,11 +443,10 @@ protocols:
       details: All interventions are single compounds.
     details: 5,000 HVGs selected on the Tahoe training corpus.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson r (Δ)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -488,8 +487,8 @@ protocols:
   - high_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -518,8 +517,8 @@ protocols:
       - matched
       - error
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -529,15 +528,15 @@ protocols:
       condition-level cell mean minus matched DMSO control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -545,7 +544,7 @@ protocols:
     - error
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -554,11 +553,10 @@ protocols:
       details: All interventions are single compounds.
     details: 5,000 HVGs selected on the Tahoe training corpus.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE-Δ
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -595,8 +593,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -625,8 +623,8 @@ protocols:
       - matched
       - error
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -636,15 +634,15 @@ protocols:
       condition-level cell mean minus matched DMSO control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -652,7 +650,7 @@ protocols:
     - direction
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -661,11 +659,10 @@ protocols:
       details: All interventions are single compounds.
     details: 5,000 HVGs selected on the Tahoe training corpus.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Direction Match
-  metric_canonical: direction_agreement
-  ranking_equivalence_family: direction-agreement
+  metric_canonical: direction_accuracy
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -699,8 +696,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -733,8 +730,8 @@ protocols:
       evidence:
       - top
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -744,8 +741,8 @@ protocols:
       condition-level cell mean minus matched DMSO control mean, ranked by absolute delta for top-K set extraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -753,8 +750,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute deltas and retain the top K genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -762,7 +759,7 @@ protocols:
     - top
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 50
     target_gene_policy:
       policy: not_applicable
@@ -785,15 +782,14 @@ protocols:
       top_k_rule: fixed
       ranking_basis: effect_size
       ranking_direction: descending
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -841,8 +837,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -861,8 +857,8 @@ protocols:
     - operation: compute_differential_expression
       details: Call observed DE genes using log2 fold change and adjusted P.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -872,8 +868,8 @@ protocols:
       exact DE test and scale of the means entering that ratio are unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -881,8 +877,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute deltas and retain the top K genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -890,7 +886,7 @@ protocols:
     - top
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 50
     target_gene_policy:
       policy: not_applicable
@@ -913,15 +909,14 @@ protocols:
       top_k_rule: fixed
       ranking_basis: effect_size
       ranking_direction: descending
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@50
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -979,8 +974,8 @@ protocols:
   - high_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1013,8 +1008,8 @@ protocols:
       evidence:
       - top
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -1024,8 +1019,8 @@ protocols:
       condition-level cell mean minus matched DMSO control mean, ranked by absolute delta for top-K set extraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1033,8 +1028,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute deltas and retain the top K genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -1042,7 +1037,7 @@ protocols:
     - top
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 100
     target_gene_policy:
       policy: not_applicable
@@ -1065,15 +1060,14 @@ protocols:
       top_k_rule: fixed
       ranking_basis: effect_size
       ranking_direction: descending
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1121,8 +1115,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1141,8 +1135,8 @@ protocols:
     - operation: compute_differential_expression
       details: Call observed DE genes using log2 fold change and adjusted P.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -1152,8 +1146,8 @@ protocols:
       exact DE test and scale of the means entering that ratio are unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1161,8 +1155,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute deltas and retain the top K genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -1170,7 +1164,7 @@ protocols:
     - top
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 100
     target_gene_policy:
       policy: not_applicable
@@ -1193,15 +1187,14 @@ protocols:
       top_k_rule: fixed
       ranking_basis: effect_size
       ranking_direction: descending
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@100
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1254,8 +1247,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1288,8 +1281,8 @@ protocols:
       evidence:
       - top
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -1299,8 +1292,8 @@ protocols:
       condition-level cell mean minus matched DMSO control mean, ranked by absolute delta for top-K set extraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1308,8 +1301,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute deltas and retain the top K genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -1317,7 +1310,7 @@ protocols:
     - top
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 200
     target_gene_policy:
       policy: not_applicable
@@ -1340,15 +1333,14 @@ protocols:
       top_k_rule: fixed
       ranking_basis: effect_size
       ranking_direction: descending
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@200
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1396,8 +1388,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1416,8 +1408,8 @@ protocols:
     - operation: compute_differential_expression
       details: Call observed DE genes using log2 fold change and adjusted P.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -1427,8 +1419,8 @@ protocols:
       exact DE test and scale of the means entering that ratio are unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1436,8 +1428,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute deltas and retain the top K genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -1445,7 +1437,7 @@ protocols:
     - top
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 200
     target_gene_policy:
       policy: not_applicable
@@ -1468,15 +1460,14 @@ protocols:
       top_k_rule: fixed
       ranking_basis: effect_size
       ranking_direction: descending
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@200
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1529,8 +1520,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1563,8 +1554,8 @@ protocols:
       evidence:
       - top
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -1574,8 +1565,8 @@ protocols:
       condition-level cell mean minus matched DMSO control mean, ranked by absolute delta for top-K set extraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1583,8 +1574,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute deltas and retain the top K genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -1592,7 +1583,7 @@ protocols:
     - top
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 500
     target_gene_policy:
       policy: not_applicable
@@ -1615,15 +1606,14 @@ protocols:
       top_k_rule: fixed
       ranking_basis: effect_size
       ranking_direction: descending
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@500
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1671,8 +1661,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1691,8 +1681,8 @@ protocols:
     - operation: compute_differential_expression
       details: Call observed DE genes using log2 fold change and adjusted P.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -1702,8 +1692,8 @@ protocols:
       exact DE test and scale of the means entering that ratio are unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1711,8 +1701,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute deltas and retain the top K genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -1720,7 +1710,7 @@ protocols:
     - top
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 500
     target_gene_policy:
       policy: not_applicable
@@ -1743,15 +1733,14 @@ protocols:
       top_k_rule: fixed
       ranking_basis: effect_size
       ranking_direction: descending
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@500
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1803,8 +1792,8 @@ protocols:
   - external_hgsoc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1828,8 +1817,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - external
@@ -1837,22 +1826,22 @@ protocols:
     details: Condition-level mean from measured cells. External library-size normalization target is unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - external
     - error
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 3115
     target_gene_policy:
       policy: not_applicable
@@ -1861,11 +1850,10 @@ protocols:
       details: All interventions are single compounds.
     details: 3,115 jointly observed checkpoint genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson r (Δ)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1902,8 +1890,8 @@ protocols:
   - external_hgsoc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1927,8 +1915,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - external
@@ -1936,22 +1924,22 @@ protocols:
     details: Condition-level mean from measured cells. External library-size normalization target is unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - external
     - error
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 3115
     target_gene_policy:
       policy: not_applicable
@@ -1960,11 +1948,10 @@ protocols:
       details: All interventions are single compounds.
     details: 3,115 jointly observed checkpoint genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE-Δ
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2002,8 +1989,8 @@ protocols:
   - external_hgsoc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -2027,8 +2014,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - external
@@ -2036,22 +2023,22 @@ protocols:
     details: Condition-level mean from measured cells. External library-size normalization target is unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - external
     - direction
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 3115
     target_gene_policy:
       policy: not_applicable
@@ -2060,11 +2047,10 @@ protocols:
       details: All interventions are single compounds.
     details: 3,115 jointly observed checkpoint genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Direction Match
-  metric_canonical: direction_agreement
-  ranking_equivalence_family: direction-agreement
+  metric_canonical: direction_accuracy
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2098,8 +2084,8 @@ protocols:
   - external_hgsoc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -2125,8 +2111,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute deltas and retain the top K genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - external
@@ -2134,8 +2120,8 @@ protocols:
     details: Condition-level mean from measured cells. External library-size normalization target is unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -2143,15 +2129,15 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute deltas and retain the top K genes.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - external
     - top
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: unspecified
     target_gene_policy:
       policy: not_applicable
@@ -2174,15 +2160,14 @@ protocols:
       top_k_rule: unknown
       ranking_basis: effect_size
       ranking_direction: descending
-    feature_universe_set: Curated
+    feature_universe_set: curated
     feature_universe_k: 3115
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@K
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2231,8 +2216,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2256,8 +2241,8 @@ protocols:
       - controls
       - matched
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -2267,13 +2252,13 @@ protocols:
       condition-level cell mean
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -2281,7 +2266,7 @@ protocols:
     - error
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -2290,11 +2275,10 @@ protocols:
       details: All interventions are single compounds.
     details: 5,000 HVGs selected on the Tahoe training corpus.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2318,8 +2302,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2343,8 +2327,8 @@ protocols:
       - controls
       - matched
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -2354,13 +2338,13 @@ protocols:
       condition-level cell mean
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -2368,7 +2352,7 @@ protocols:
     - error
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -2377,11 +2361,10 @@ protocols:
       details: All interventions are single compounds.
     details: 5,000 HVGs selected on the Tahoe training corpus.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2405,8 +2388,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2435,8 +2418,8 @@ protocols:
       - matched
       - error
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -2446,15 +2429,15 @@ protocols:
       condition-level cell mean minus matched DMSO control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -2462,7 +2445,7 @@ protocols:
     - error
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -2471,11 +2454,10 @@ protocols:
       details: All interventions are single compounds.
     details: 5,000 HVGs selected on the Tahoe training corpus.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE–Δ
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2512,8 +2494,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2542,8 +2524,8 @@ protocols:
       - matched
       - error
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -2553,15 +2535,15 @@ protocols:
       condition-level cell mean minus matched DMSO control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -2569,7 +2551,7 @@ protocols:
     - calls
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: significant genes
     target_gene_policy:
       policy: not_applicable
@@ -2594,15 +2576,14 @@ protocols:
         value: 0.05
       details: Observed significance requires both thresholds. The DE test and FDR adjustment algorithm are unspecified.
       threshold_combination: all
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman ρ (DE)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2636,8 +2617,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2656,8 +2637,8 @@ protocols:
     - operation: compute_differential_expression
       details: Make binary DE labels from observed fold change and adjusted P.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -2667,8 +2648,8 @@ protocols:
       exact DE test and scale of the means entering that ratio are unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -2676,8 +2657,8 @@ protocols:
     - operation: compute_differential_expression
       details: Take absolute predicted delta as a continuous score.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -2685,7 +2666,7 @@ protocols:
     - calls
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -2694,11 +2675,10 @@ protocols:
       details: All interventions are single compounds.
     details: 5,000 HVGs selected on the Tahoe training corpus.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ROC-AUC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2749,8 +2729,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2769,8 +2749,8 @@ protocols:
     - operation: compute_differential_expression
       details: Make binary DE labels from observed fold change and adjusted P.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -2780,8 +2760,8 @@ protocols:
       exact DE test and scale of the means entering that ratio are unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -2789,8 +2769,8 @@ protocols:
     - operation: compute_differential_expression
       details: Take absolute predicted delta as a continuous score.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -2798,7 +2778,7 @@ protocols:
     - calls
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -2807,11 +2787,10 @@ protocols:
       details: All interventions are single compounds.
     details: 5,000 HVGs selected on the Tahoe training corpus.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR-AUC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2862,8 +2841,8 @@ protocols:
   - new_cell
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2892,8 +2871,8 @@ protocols:
       - matched
       - error
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -2903,15 +2882,15 @@ protocols:
       condition-level cell mean minus matched DMSO control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -2919,7 +2898,7 @@ protocols:
     - cos
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -2928,11 +2907,10 @@ protocols:
       details: All interventions are single compounds.
     details: 5,000 HVGs selected on the Tahoe training corpus.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cell-state discrimination score (cosine similarity)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2965,8 +2943,8 @@ protocols:
   - new_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2985,8 +2963,8 @@ protocols:
     - operation: other
       details: Compute gene-level log fold changes for the plot.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -2996,15 +2974,15 @@ protocols:
     details: Condition-level mean from measured cells.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
       details: Compute gene-level log fold changes for the plot.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -3013,7 +2991,7 @@ protocols:
     - calls
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -3021,11 +2999,10 @@ protocols:
       details: All interventions are single compounds.
     details: Figure-specific input gene selection is unspecified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson r (gene-level logFC)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -3060,8 +3037,8 @@ protocols:
   - new_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3090,8 +3067,8 @@ protocols:
       - matched
       - error
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - controls
@@ -3102,15 +3079,15 @@ protocols:
       condition-level cell mean minus matched DMSO control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - controls
@@ -3119,7 +3096,7 @@ protocols:
     - calls
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: significant genes
     target_gene_policy:
       policy: not_applicable
@@ -3144,15 +3121,14 @@ protocols:
         value: 0.05
       details: Observed significance requires both thresholds. The DE test and FDR adjustment algorithm are unspecified.
       threshold_combination: all
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson r_sig
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -3185,8 +3161,8 @@ protocols:
   - new_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3203,7 +3179,7 @@ protocols:
       - perturbation
       details: Mean within a drug, dose and biological context.
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: unknown
       details: PCA fitted to A549 expression for scalar TID projection; source does not specify component count
@@ -3212,8 +3188,8 @@ protocols:
       details: Subtract untreated A549 in PC space. Project onto the vehicle direction and subtract the orthogonal
         displacement norm.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - controls
@@ -3222,12 +3198,12 @@ protocols:
     details: Condition-level mean from measured cells.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: unknown
       details: PCA fitted to A549 expression for scalar TID projection; source does not specify component count
@@ -3236,8 +3212,8 @@ protocols:
       details: Subtract untreated A549 in PC space. Project onto the vehicle direction and subtract the orthogonal
         displacement norm.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - controls
@@ -3245,7 +3221,7 @@ protocols:
     - tid
     details: Start with the predicted condition-level expression vector. Model generation precedes evaluation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -3253,11 +3229,10 @@ protocols:
       details: All interventions are single compounds.
     details: A549 principal-component coordinates derived from expression. The retained PC count is unspecified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson r (predicted vs. observed TID)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -3296,7 +3271,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     confidence: explicit
     evidence:
     - cos
@@ -3344,7 +3318,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     confidence: explicit
     evidence:
     - stability
@@ -3364,7 +3337,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     confidence: explicit
     evidence:
     - seeds
@@ -3385,7 +3357,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     confidence: inferred
     evidence:
     - patient_table
@@ -3409,7 +3380,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     confidence: inferred
     evidence:
     - patient_table

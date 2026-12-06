@@ -195,13 +195,13 @@ protocols:
   - single_gene_unseen_suite
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - data_sources
@@ -209,20 +209,20 @@ protocols:
     details: GEARS-derived perturb_processed.h5ad log-expression profiles (models/ProcePertdata.py#L145-L166); upstream count-normalization target is not restated in scPert.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_sources
     - procepertdata_load_code
     details: GEARS-derived perturb_processed.h5ad log-expression scale; upstream count-normalization target is not restated in scPert.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed perturbation-versus-matched-control Scanpy t-test score
     k: 20
@@ -251,11 +251,10 @@ protocols:
         (lines 59-115, 549-564), the top-20 DE panel (de_idx) is selected directly from Scanpy t-test rankings (rank_genes_groups_cov_all[:20])
         and scored without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE_DE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -275,32 +274,32 @@ protocols:
   - single_gene_unseen_suite
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-derived perturb_processed.h5ad log-expression profiles (models/ProcePertdata.py#L145-L166); upstream count-normalization target is not restated in scPert.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_sources
     - procepertdata_load_code
     details: GEARS-derived perturb_processed.h5ad log-expression scale; upstream count-normalization target is not restated in scPert.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed perturbation-versus-matched-control Scanpy t-test score
     k: 20
@@ -329,11 +328,10 @@ protocols:
         (lines 59-115, 549-564), the top-20 DE panel (de_idx) is selected directly from Scanpy t-test rankings (rank_genes_groups_cov_all[:20])
         and scored without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson_DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -355,32 +353,32 @@ protocols:
   - single_gene_unseen_suite
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-derived perturb_processed.h5ad log-expression profiles (models/ProcePertdata.py#L145-L166); upstream count-normalization target is not restated in scPert.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_sources
     - procepertdata_load_code
     details: GEARS-derived perturb_processed.h5ad log-expression scale; upstream count-normalization target is not restated in scPert.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: inferred
@@ -391,11 +389,10 @@ protocols:
         computes pairwise Euclidean distances across all panel gene columns (cdist(agg_post_pred_df, post_gt_all_df,
         metric='euclidean')) without excluding the perturbed target gene; AI4VirtualCell/scPert omits the centroid-accuracy runner.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Centroid Accuracy
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -409,9 +406,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_plus_training
-    tie_handling: strict
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
   details: For each predicted perturbation centroid, compare Euclidean distance to its matching observed centroid
     with distances to every nonmatching observed centroid. A common perturbed-centroid reference translation cancels
@@ -423,32 +420,32 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-derived perturb_processed.h5ad log-expression profiles (models/ProcePertdata.py#L145-L166); upstream count-normalization target is not restated in scPert.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_sources
     - procepertdata_load_code
     details: GEARS-derived perturb_processed.h5ad log-expression scale; upstream count-normalization target is not restated in scPert.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed perturbation-versus-matched-control Scanpy t-test score
     k: 20
@@ -477,11 +474,10 @@ protocols:
         (lines 59-115, 549-564), the top-20 DE panel (de_idx) is selected directly from Scanpy t-test rankings (rank_genes_groups_cov_all[:20])
         and scored without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE_DE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -505,38 +501,38 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: unstratified global Norman K562 control mean across all condition=='ctrl' cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-derived perturb_processed.h5ad log-expression profiles (models/ProcePertdata.py#L145-L166); upstream count-normalization target is not restated in scPert.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: unstratified global Norman K562 control mean across all condition=='ctrl' cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_sources
     - procepertdata_load_code
     details: GEARS-derived perturb_processed.h5ad log-expression scale; upstream count-normalization target is not restated in scPert.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -547,11 +543,10 @@ protocols:
         computes pearson_delta across all panel genes without DE subsetting or excluding perturbed target genes
         (non_zero_analysis lines 549-564 is never invoked).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -602,7 +597,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_code
     confidence: code_backed
@@ -618,7 +612,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_code
     confidence: code_backed
@@ -634,7 +627,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - centroid_results
     confidence: inferred
@@ -652,7 +644,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - combination_reduction_code
     confidence: code_backed
@@ -670,7 +661,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - combination_reduction_code
     confidence: code_backed

@@ -229,8 +229,8 @@ protocols:
   - norman_heldout_double_perturbations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -254,8 +254,8 @@ protocols:
       details: Half-A perturbed means use A controls; measured or predicted half-B means use the complete B-control
         population.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - split_half_scoring
@@ -265,8 +265,8 @@ protocols:
       for the A reference and B comparison.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -278,8 +278,8 @@ protocols:
       details: Predictions are control-centered by the complete measured half-B control population, not only by
         sampled control inputs.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - split_half_scoring
@@ -288,7 +288,7 @@ protocols:
     details: Generated profiles are already in the scorer's CP2000 log1p space and are averaged before subtraction
       of the measured B-control mean.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Dataset-specific measured-gene intersection; 6,640 genes for the full K562 panel and 6,535 for H1,
       with the frozen RHJ and Norman axes recorded by the released benchmark artifacts.
     target_gene_policy:
@@ -301,11 +301,10 @@ protocols:
         (lines 24-52), pearson_delta and mae delegate to _generic_evaluation across all panel genes on the shared
         measured-gene axis without dropping the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -353,8 +352,8 @@ protocols:
   - norman_heldout_double_perturbations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -374,8 +373,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - split_half_scoring
@@ -384,8 +383,8 @@ protocols:
     details: Half-A measured perturbation mean in CP2000 log1p expression.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -393,8 +392,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - split_half_scoring
@@ -402,7 +401,7 @@ protocols:
     - cell_eval_adapter_code
     details: Mean generated profile in the scorer's CP2000 log1p expression space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Dataset-specific measured-gene intersection; 6,640 genes for the full K562 panel and 6,535 for H1,
       with the frozen RHJ and Norman axes recorded by the released benchmark artifacts.
     target_gene_policy:
@@ -415,11 +414,10 @@ protocols:
         (lines 24-52), pearson_delta and mae delegate to _generic_evaluation across all panel genes on the shared
         measured-gene axis without dropping the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean absolute error
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -450,8 +448,8 @@ protocols:
   - norman_heldout_double_perturbations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -475,8 +473,8 @@ protocols:
       details: Half-A perturbed means use A controls; measured or predicted half-B means use the complete B-control
         population.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - split_half_scoring
@@ -486,8 +484,8 @@ protocols:
       for the A reference and B comparison.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -499,8 +497,8 @@ protocols:
       details: Predictions are control-centered by the complete measured half-B control population, not only by
         sampled control inputs.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - split_half_scoring
@@ -509,7 +507,7 @@ protocols:
     details: Generated profiles are already in the scorer's CP2000 log1p space and are averaged before subtraction
       of the measured B-control mean.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Dataset-specific measured genes with each query perturbation's own target gene excluded by gene symbol
       in the released runner.
     target_gene_policy:
@@ -523,11 +521,10 @@ protocols:
       details: Dataset-specific measured genes with each query perturbation's own target gene excluded by gene symbol
         in the released runner.; this is the final per-query comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L1 discrimination
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -568,9 +565,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: Rank all half-A measured perturbation deltas by L1 distance to the predicted B delta and convert the
     correct identity's rank to a discrimination score with chance performance 0.5.
@@ -582,8 +579,8 @@ protocols:
   - norman_heldout_double_perturbations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -601,8 +598,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - split_half_scoring
@@ -612,15 +609,15 @@ protocols:
       define N.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - split_half_scoring
@@ -629,7 +626,7 @@ protocols:
     details: Generated half-B profiles versus the complete measured half-B control population in the same CP2000
       log1p expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Wilcoxon-significant genes at FDR < 0.05, ranked by absolute fold change; N equals the half-A significant-gene
       count for each perturbation.
@@ -660,11 +657,10 @@ protocols:
         (lines 11-28), de_overlap_metric computes truth-sized Wilcoxon FDR < 0.05 DEG overlap across the panel gene
         axis without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@N
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -732,7 +728,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation
@@ -740,7 +735,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit
@@ -748,7 +742,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit
@@ -767,7 +760,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation
@@ -775,7 +767,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit
@@ -783,7 +774,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit
@@ -802,7 +792,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation
@@ -810,7 +799,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit
@@ -818,7 +806,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit
@@ -837,7 +824,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation
@@ -845,7 +831,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit
@@ -853,7 +838,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit

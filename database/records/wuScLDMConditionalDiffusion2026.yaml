@@ -69,8 +69,8 @@ protocols:
   - norman_two_heldout_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -78,8 +78,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean post-perturbation gene expression for a measured or generated cell population in the held-out
       pair. Exact Figure 4g preprocessing is not specified in the main text.
@@ -88,8 +88,8 @@ protocols:
     - r2_definition
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -97,8 +97,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean post-perturbation gene expression for a measured or generated cell population in the held-out
       pair. Exact Figure 4g preprocessing is not specified in the main text.
@@ -106,7 +106,7 @@ protocols:
     - fig4g
     - r2_definition
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Figure 4g specifies HVGs. The 3,000-HVG panel described for the separate Adamson experiment does not
       establish the size of this Norman panel.
     target_gene_policy:
@@ -119,11 +119,10 @@ protocols:
       unresolved_reason: The cited scoring evidence does not establish target-specific handling across preprocessing
         and final feature selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean R² on HVGs
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -148,7 +147,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     details: Figure 4g reports mean R² by pair. The default study setting is ten runs, seeds 42–51, with independent
       noise for diffusion predictions.
     evidence:

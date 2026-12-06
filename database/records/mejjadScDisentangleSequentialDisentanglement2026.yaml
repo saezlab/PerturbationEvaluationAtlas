@@ -204,8 +204,8 @@ protocols:
   - afriat_liver_unseen_zone
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -228,8 +228,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -238,8 +238,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -262,8 +262,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -271,7 +271,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific differential-expression ranking
     de_definition:
@@ -290,11 +290,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (coefficient of determination)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -315,8 +314,8 @@ protocols:
   - afriat_liver_unseen_zone
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -339,8 +338,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -349,8 +348,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -373,8 +372,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -382,7 +381,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific differential-expression ranking
     de_definition:
@@ -401,11 +400,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -427,8 +425,8 @@ protocols:
   - myocarditis_unseen_donor_heart_state
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -454,8 +452,8 @@ protocols:
       reference_population: control
       details: matched control or source-state cells within the evaluated context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -464,8 +462,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -491,8 +489,8 @@ protocols:
       reference_population: control
       details: matched control or source-state cells within the evaluated context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -500,7 +498,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific differential-expression ranking
     de_definition:
@@ -525,11 +523,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 delta
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -563,8 +560,8 @@ protocols:
   - norman_single_only_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -590,8 +587,8 @@ protocols:
       reference_population: control
       details: matched control cells within each held-out context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -600,8 +597,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -627,8 +624,8 @@ protocols:
       reference_population: control
       details: matched control cells within each held-out context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -636,7 +633,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific differential-expression ranking
     de_definition:
@@ -661,11 +658,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -696,8 +692,8 @@ protocols:
   - myocarditis_unseen_donor_heart_state
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -720,8 +716,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -730,8 +726,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -754,8 +750,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -763,7 +759,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific differential-expression ranking
     de_definition:
@@ -788,11 +784,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -813,8 +808,8 @@ protocols:
   - norman_single_only_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -837,8 +832,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -847,8 +842,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -871,8 +866,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -880,7 +875,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific differential-expression ranking
     de_definition:
@@ -905,11 +900,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Normalized RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -927,8 +921,8 @@ protocols:
   - afriat_liver_unseen_zone
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -947,8 +941,8 @@ protocols:
       - model_and_normalization
       - primary_metric_panel
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -957,8 +951,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -977,8 +971,8 @@ protocols:
       - model_and_normalization
       - primary_metric_panel
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -986,7 +980,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific differential-expression ranking
     de_definition:
@@ -1005,7 +999,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: No public code is released and Methods does not specify cell-count matching or subsampling for Wasserstein
@@ -1022,7 +1016,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: Wasserstein
   metric_canonical: wasserstein
-  ranking_equivalence_family: wasserstein
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1048,8 +1041,8 @@ protocols:
   - norman_single_only_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1068,8 +1061,8 @@ protocols:
       - model_and_normalization
       - primary_metric_panel
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -1078,8 +1071,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1098,8 +1091,8 @@ protocols:
       - model_and_normalization
       - primary_metric_panel
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -1107,7 +1100,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific differential-expression ranking
     de_definition:
@@ -1132,7 +1125,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     details: Per-predicted-cell source-control identity retrieval rank; unpaired two-sample cell-count matching
@@ -1143,7 +1136,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Identity preservation / source-cell proximity score
   metric_canonical: source_cell_retrieval_score
-  ranking_equivalence_family: source-cell-retrieval-rank-MSE
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1166,8 +1158,8 @@ protocols:
   - norman_single_only_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1190,8 +1182,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -1200,8 +1192,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1224,8 +1216,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -1233,7 +1225,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control differential-expression ranking
     de_definition:
@@ -1257,11 +1249,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (coefficient of determination)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1278,8 +1269,8 @@ protocols:
   - norman_single_only_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1305,8 +1296,8 @@ protocols:
       reference_population: training_perturbations
       details: mean profile across training perturbations
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -1315,8 +1306,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1342,8 +1333,8 @@ protocols:
       reference_population: training_perturbations
       details: mean profile across training perturbations
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -1351,7 +1342,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control differential-expression ranking
     de_definition:
@@ -1375,11 +1366,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbed-reference Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1409,8 +1399,8 @@ protocols:
   - norman_single_only_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1433,8 +1423,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -1443,8 +1433,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1467,8 +1457,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -1476,7 +1466,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control differential-expression ranking
     de_definition:
@@ -1500,11 +1490,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Centroid accuracy
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1519,7 +1508,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -1534,8 +1523,8 @@ protocols:
   - norman_single_only_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1558,8 +1547,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -1568,8 +1557,8 @@ protocols:
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1592,8 +1581,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_and_normalization
@@ -1601,7 +1590,7 @@ protocols:
     details: The model encodes log1p counts and decodes a negative-binomial likelihood conditioned on log library
       size; benchmark figures evaluate log-normalized expression, but the exact library-size target is not stated.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control differential-expression ranking
     de_definition:
@@ -1625,11 +1614,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE accuracy
   metric_canonical: topk_retrieval_accuracy
-  ranking_equivalence_family: retrieval-top1-MAE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1645,6 +1633,7 @@ protocols:
   cross_perturbation_method: observed_query_rank
   perturbation_discrimination:
     distance_metric: mae
+    top_k: 1
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: not_applicable
@@ -1698,7 +1687,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - primary_metric_panel
     confidence: explicit
@@ -1716,7 +1704,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mae_accuracy_source_table
     confidence: explicit

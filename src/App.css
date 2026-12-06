@@ -148,6 +148,7 @@ select {
 .more-filter-popover .filter-menu[open] > .filter-popover { position: static; width: 100%; max-height: 220px; margin-top: 6px; box-shadow: none; }
 .atlas-view-options { margin-left: 2px; }
 .column-grouping-control { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding-left: 10px; border-left: 1px solid #d5dde3; }
+.column-grouping-control.atlas-scope-control { margin-left: 0; margin-right: 4px; padding-left: 0; padding-right: 10px; border-left: 0; border-right: 1px solid #d5dde3; }
 .column-grouping-control .protocol-filter-label { margin-right: 0; }
 .segmented-control { display: inline-flex; height: 27px; padding: 2px; border: 1px solid #d5dde3; border-radius: 5px; background: #eef2f5; }
 .segmented-control button { height: 100%; padding: 0 9px; border: 0; border-radius: 3px; background: transparent; color: #536574; font-size: 10px; font-weight: 600; white-space: nowrap; transition: background-color 110ms ease, color 110ms ease; }
@@ -739,6 +740,7 @@ html[data-theme="dark"] .hover-card footer { border-top-color: var(--line); colo
 html[data-theme="dark"] .primary-filter-menu > summary { color: var(--ink); }
 html[data-theme="dark"] .atlas-view-options-popover { border-color: #3b5260; background: var(--surface); }
 html[data-theme="dark"] .column-grouping-control { border-left-color: #2c414e; }
+html[data-theme="dark"] .column-grouping-control.atlas-scope-control { border-right-color: #2c414e; }
 html[data-theme="dark"] .segmented-control { border-color: #38505e; background: #101d25; }
 html[data-theme="dark"] .segmented-control button { color: #8fa4b2; }
 html[data-theme="dark"] .segmented-control button:hover:not(.is-active) { color: #d4e3ec; }
@@ -808,6 +810,7 @@ html[data-theme="dark"] .citation-panel pre { background: #091d2a; }
   .brand-mark { width: 32px; height: 32px; }
   .global-footer { margin-top: 52px; }.global-footer .page-width { display: grid; }
   .column-grouping-control { margin-left: 0; padding-left: 0; border-left: 0; }
+  .column-grouping-control.atlas-scope-control { margin-right: 0; padding-right: 0; border-right: 0; }
   .editorial-page { padding-top: 42px; }
   .editorial-page > h1 + p { font-size: 18px; }
   .editorial-page p, .editorial-page li { font-size: 15px; }

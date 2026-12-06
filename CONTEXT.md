@@ -99,20 +99,27 @@ The controlled operation applied to perturbation targets in the final comparison
 **Reported Metric Name**:
 The source's own wording for a score. It is retained for provenance and may be ambiguous, abbreviated, or historically inconsistent.
 
+**Feature Weighting**:
+Whether an Atomic Protocol scores all included features without unequal importance weights (`unweighted`) or applies explicit unequal numeric weights (`weighted`, derived from differential-expression statistics, effect magnitude, variance ratios, or prespecified importance). Weighted evaluations retain their base Canonical Metric.
+_Avoid_: Uniform weights, continuous weighting
+
+**Gene Dispersion**:
+A per-gene expression-variability vector across cells within a condition (such as sample variance or standard deviation), distinct from a central-tendency pseudobulk vector and from higher-order or zero-count gene statistics.
+
+**Other Gene Statistic**:
+A non-mean, non-dispersion per-gene summary across cells within a condition, such as sample skewness, excess kurtosis, or zero-expression cell count.
+
 **Compact Display Label**:
-The short reader-facing wording used inside the dense matrix. It preserves recognized scientific abbreviations such as PBULK, GEX, and DEG and never exposes a raw database identifier. Its Expanded Display Label remains available through hover text and accessible names.
+The short reader-facing wording used inside the dense matrix. It preserves recognized scientific abbreviations such as PBULK, SC, DE, COMP, VAR, STAT, GEX, HVG, DEG, MSE, and MAE while canonical database values remain uniform lowercase identifiers. Its Expanded Display Label remains available through hover text and accessible names.
 
 **Expanded Display Label**:
 The explanatory reader-facing wording used in protocol titles, details, tooltips, and accessible names. It expands a Compact Display Label while retaining the abbreviation in parentheses where useful, such as “Pseudobulk (PBULK).” Both labels denote the same controlled database value and never change protocol identity.
 
 **Canonical Metric**:
-The evidence-backed mathematical construction assigned to an Atomic Protocol. Scientific synonyms share one canonical name when the evidence resolves them; a generic name is retained when a defining choice such as kernel, estimator, or transport correction is unknown.
+The evidence-backed mathematical comparison operator assigned to an Atomic Protocol, kept orthogonal to upstream representation, axis, feature weighting, and post-metric baseline normalization. Scientific synonyms share one canonical name when the evidence resolves them; a generic name is retained when a defining choice such as kernel, estimator, or transport correction is unknown. Each Canonical Metric is classified by whether it is a general within-condition/profile operator or an intrinsically cross-perturbation discrimination/relational operator.
 
 **Wide Display Family**:
-A reader-facing name used as one matrix column. Every Ranking-Equivalence Family has exactly one Wide Display Family, so the same equivalence family is never shown under different metric names. Several distinct Ranking-Equivalence Families may still share a broad display name when that improves readability.
-
-**Ranking-Equivalence Family**:
-A mathematical family whose members are expected to preserve model ordering under the stated construction. Exact reported and canonical metrics remain visible inside the implementation drawer even when they share this matrix-level name.
+A reader-facing metric group used as one matrix column. Every non-discrimination Canonical Metric maps deterministically to one Wide Display Family (merging rank-equivalent parameterizations such as MSE, RMSE, and L2 distance, or closely related estimators such as AUPRC and average precision), while perturbation-discrimination protocols derive their Wide Display Family from the query direction, inner distance metric, and any Top-K cutoff. Exact reported and canonical metrics remain visible inside the implementation drawer even when they share a matrix heading.
 
 **Top-K Set Overlap**:
 The symmetric intersection construction for independently selected observed and predicted sets that both contain exactly K items. It is usually reported as `|A_K intersection B_K| / K`; a fixed-K intersection count differs only by a constant scale. Source names such as top-K precision or top-K recall belong here when their formulas reduce to this construction.
@@ -126,8 +133,8 @@ The fraction of an observed truth set recovered among the top-K predictions. Its
 **Per-Gene Marginal NLL**:
 Mean negative log predictive density when each expression feature is modeled as an independent marginal distribution. The distribution family and expression scale must be stated by the Atomic Protocol; the name alone does not imply a Poisson or negative-binomial count likelihood.
 
-**Normalized Frobenius Error**:
-The Frobenius norm of a pooled prediction-error matrix divided by the Frobenius norm of the observed response matrix. It is a cross-perturbation score: zero is perfect, one matches predicting no response, and values above one are worse than predicting no response. On a fixed evaluation set it belongs to the Squared Error Ranking-Equivalence Family and therefore appears under the matrix heading “Squared error”; its exact name and formula remain visible in the implementation drawer.
+**Relative L2 / Frobenius Error**:
+The Euclidean or Frobenius norm of prediction error divided by the norm of the uncentered observed signal. Control- or additive-baseline-referenced error ratios belong instead in a Reporting Pipeline's baseline normalization over MSE or RMSE.
 
 **Publication Role**:
 The mutually exclusive public role `benchmark_paper`, `model_paper`,

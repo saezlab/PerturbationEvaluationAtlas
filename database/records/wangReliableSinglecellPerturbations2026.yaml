@@ -537,8 +537,8 @@ protocols:
   - wei_perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -548,8 +548,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - published
@@ -565,8 +565,8 @@ protocols:
       100 genes ranked by absolute t statistic.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -576,8 +576,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - published
@@ -592,7 +592,7 @@ protocols:
       correlation of observed and predicted expression changes against a shared observed control, on the observed top
       100 genes ranked by absolute t statistic.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy t-test score
     k: 100
@@ -623,11 +623,10 @@ protocols:
         (calPerformance.py / calPerformance_genetic.py) slices the top 100 genes (index[:100]) into pertpy Distance
         without dropping or force-including the perturbed target gene; non-genetic contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Wei PCC-Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -682,8 +681,8 @@ protocols:
   - ae_norman_heldout_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -693,8 +692,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - published
@@ -709,8 +708,8 @@ protocols:
       ranked by control expression.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -720,8 +719,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - published
@@ -735,7 +734,7 @@ protocols:
       correlation of observed and predicted expression changes against a shared observed control, on the top 1,000 genes
       ranked by control expression.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: mean expression in control-condition pseudobulk, descending
     k: 1000
     target_gene_policy:
@@ -751,11 +750,10 @@ protocols:
         (expr_rank <= 1000) and joining all predictions and observations on those 1,000 control-HEG genes without excluding
         or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Ahlmann-Eltze PCC-Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -804,8 +802,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -815,8 +813,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - retrain
@@ -827,8 +825,8 @@ protocols:
       train-all are inverted for MSE.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -838,8 +836,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - retrain
@@ -849,7 +847,7 @@ protocols:
     details: Evaluate held-out perturbation profiles. Compare nested training arms on one common test pool; ratios to
       train-all are inverted for MSE.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Observed top 100 DE genes.
     target_gene_policy:
       policy: ordinary
@@ -876,11 +874,10 @@ protocols:
       ranking_direction: descending
     feature_ranking_basis: significance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Wei PCC-Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -918,8 +915,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -929,8 +926,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - retrain
@@ -941,8 +938,8 @@ protocols:
       train-all are inverted for MSE.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -952,8 +949,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - retrain
@@ -963,7 +960,7 @@ protocols:
     details: Evaluate held-out perturbation profiles. Compare nested training arms on one common test pool; ratios to
       train-all are inverted for MSE.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Observed top 100 DE genes.
     target_gene_policy:
       policy: ordinary
@@ -990,11 +987,10 @@ protocols:
       ranking_direction: descending
     feature_ranking_basis: significance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Wei MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1032,8 +1028,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1043,8 +1039,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - retrain
@@ -1054,8 +1050,8 @@ protocols:
       train-all are inverted for MSE.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1065,8 +1061,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - retrain
@@ -1075,7 +1071,7 @@ protocols:
     details: Evaluate held-out perturbation profiles. Compare nested training arms on one common test pool; ratios to
       train-all are inverted for MSE.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: Top 1,000 genes by control expression.
     target_gene_policy:
       policy: ordinary
@@ -1088,11 +1084,10 @@ protocols:
         directly perturbed gene.
     k: 1000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Ahlmann-Eltze PCC-Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1130,8 +1125,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1143,8 +1138,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank genes from each response according to the side-specific rule.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - retrain
@@ -1155,8 +1150,8 @@ protocols:
       train-all are inverted for MSE.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1168,8 +1163,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank genes from each response according to the side-specific rule.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - retrain
@@ -1179,7 +1174,7 @@ protocols:
     details: Evaluate held-out perturbation profiles. Compare nested training arms on one common test pool; ratios to
       train-all are inverted for MSE.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Observed top 100 DE genes.
     target_gene_policy:
       policy: ordinary
@@ -1206,11 +1201,10 @@ protocols:
       ranking_direction: descending
     feature_ranking_basis: significance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Wei common-DEGs
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1269,8 +1263,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1280,8 +1274,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - retrain
@@ -1292,8 +1286,8 @@ protocols:
       train-all are inverted for MSE.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1303,8 +1297,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - retrain
@@ -1314,7 +1308,7 @@ protocols:
     details: Evaluate held-out perturbation profiles. Compare nested training arms on one common test pool; ratios to
       train-all are inverted for MSE.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Gene-expression vectors.
     target_gene_policy:
       policy: ordinary
@@ -1326,11 +1320,10 @@ protocols:
       details: The scorer applies the same panel rule to all retained coordinates. No step excludes or forces in the
         directly perturbed gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Systema centroid accuracy
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -1374,9 +1367,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
     details: Figure 2e uses ca_specific. For each query, candidates are the held-out specific single-gene perturbations
       with valid predictions for that arm and split. Euclidean distances use the full retained gene vectors and ties
@@ -1397,7 +1390,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig
     - equal_dataset
@@ -1407,7 +1399,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - fig
     - equal_dataset
@@ -1441,7 +1432,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - ceiling
     - ceiling_output
@@ -1450,7 +1440,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - ceiling
     - ceiling_output
@@ -1474,7 +1463,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - fig
     - retrain_reporting
@@ -1485,7 +1473,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - fig
     - retrain_reporting
@@ -1519,7 +1506,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - fig
     - retrain_reporting
@@ -1530,7 +1516,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - fig
     - retrain_reporting
@@ -1582,7 +1567,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - fig
     - method_rank
@@ -1593,7 +1577,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - fig
     - method_rank

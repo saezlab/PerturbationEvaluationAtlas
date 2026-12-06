@@ -602,8 +602,8 @@ protocols:
   - cd4_rest_to_stim_same_transduction_answer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -639,8 +639,8 @@ protocols:
       - state_prep_code
       - state_score_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_construction
@@ -653,14 +653,14 @@ protocols:
       control cells.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_settings
@@ -672,7 +672,7 @@ protocols:
       log1p CP10K guide effects; generative models subtract predicted stimulated non-targeting control cells (code/model_eval/pilot_state_score.py#L20-L25)
       while baselines/PIE emit predicted effects directly.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 2,152 evaluation genes in Donor 1 (top 2,000 standardized-variance genes among genes with >=0.05 control
       mean in both states, union measured test target genes; Stack evaluates its 1,672 overlapping genes via gene_mask),
       with the scored target gene excluded per query.
@@ -691,11 +691,10 @@ protocols:
         is applied per query inside score() at metric computation after panel construction without backfill (schema
         V3_TARGET_EXCLUSION_STAGES represents this post-panel masking step as after_feature_selection).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation over genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -754,8 +753,8 @@ protocols:
   - cd4_rest_to_stim_independent_transduction_answer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -792,8 +791,8 @@ protocols:
       - state_prep_code
       - state_score_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_construction
@@ -806,14 +805,14 @@ protocols:
       control cells.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_settings
@@ -825,7 +824,7 @@ protocols:
       log1p CP10K guide effects; generative models subtract predicted stimulated non-targeting control cells (code/model_eval/pilot_state_score.py#L20-L25)
       while baselines/PIE emit predicted effects directly.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 2,152 evaluation genes in Donor 1 (top 2,000 standardized-variance genes among genes with >=0.05 control
       mean in both states, union measured test target genes; Stack evaluates its 1,672 overlapping genes via gene_mask),
       with the scored target gene excluded per query.
@@ -844,11 +843,10 @@ protocols:
         is applied per query inside score() at metric computation after panel construction without backfill (schema
         V3_TARGET_EXCLUSION_STAGES represents this post-panel masking step as after_feature_selection).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation over genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -907,8 +905,8 @@ protocols:
   - cd4_donors2to4_rest_to_stim_same_transduction_answer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -944,8 +942,8 @@ protocols:
       - state_prep_code
       - state_score_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_construction
@@ -958,14 +956,14 @@ protocols:
       mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_settings
@@ -976,7 +974,7 @@ protocols:
       guide effects; STATE subtracts predicted stimulated non-targeting control cells (pilot_state_score.py#L20-L25)
       while baselines emit predicted effects directly.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Donor-specific evaluation gene panels (2,174 genes in D2, 2,166 in D3, 2,148 in D4; top 2,000 standardized-variance
       genes among genes with >=0.05 control mean in both states union measured test targets), with the scored target
       gene excluded per query.
@@ -995,11 +993,10 @@ protocols:
         D4=2,148); target-gene exclusion (keep[gi[t]] = False) is applied per query inside score() after panel construction
         without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation over genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1053,8 +1050,8 @@ protocols:
   - cd4_donors2to4_rest_to_stim_independent_transduction_answer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1090,8 +1087,8 @@ protocols:
       - state_prep_code
       - state_score_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_construction
@@ -1104,14 +1101,14 @@ protocols:
       mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_settings
@@ -1122,7 +1119,7 @@ protocols:
       guide effects; STATE subtracts predicted stimulated non-targeting control cells while baselines emit predicted
       effects directly.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Donor-specific evaluation gene panels (2,174 genes in D2, 2,166 in D3, 2,148 in D4; top 2,000 standardized-variance
       genes among genes with >=0.05 control mean in both states union measured test targets), with the scored target
       gene excluded per query.
@@ -1141,11 +1138,10 @@ protocols:
         D4=2,148); target-gene exclusion (keep[gi[t]] = False) is applied per query inside score() after panel construction
         without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation over genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1198,8 +1194,8 @@ protocols:
   - cd4_cross_donor_same_sgrna_answer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1231,8 +1227,8 @@ protocols:
       - cross_donor_code
       - me_summary_cross_donor_doc
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - cross_donor_code
@@ -1241,14 +1237,14 @@ protocols:
       d, independent transduction) minus all stimulated non-targeting control cells of donor e.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig7_caption
@@ -1258,7 +1254,7 @@ protocols:
       and STATE Transition subtracting source-donor d predicted stimulated non-targeting controls) evaluated over source
       donor d's gene panel.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Source donor d's evaluation gene panel (D1=2,152, D2=2,174, D3=2,166, D4=2,148), with the scored target
       gene excluded per query (keep[gpos[t]] = False).
     k: donor-specific 2148, 2152, 2166, or 2174
@@ -1273,11 +1269,10 @@ protocols:
       details: Target-gene exclusion (keep[gpos[t]] = False) is applied per query inside me_cross_donor.py after source-donor
         gene panel selection without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation over genes (cross-donor A')
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1320,8 +1315,8 @@ protocols:
   - cd4_cross_donor_other_sgrna_answer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1353,8 +1348,8 @@ protocols:
       - cross_donor_code
       - me_summary_cross_donor_doc
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - cross_donor_code
@@ -1363,14 +1358,14 @@ protocols:
       minus all stimulated non-targeting control cells of donor e.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig7_caption
@@ -1378,7 +1373,7 @@ protocols:
     - state_score_code
     details: Source-donor d predictions exported by me_export_preds.py evaluated over source donor d's gene panel.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Source donor d's evaluation gene panel (D1=2,152, D2=2,174, D3=2,166, D4=2,148), with the scored target
       gene excluded per query (keep[gpos[t]] = False).
     k: donor-specific 2148, 2152, 2166, or 2174
@@ -1393,11 +1388,10 @@ protocols:
       details: Target-gene exclusion (keep[gpos[t]] = False) is applied per query inside me_cross_donor.py after source-donor
         gene panel selection without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation over genes (cross-donor B')
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1440,8 +1434,8 @@ protocols:
   - frangieh_control_to_ifng_same_transduction_answer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1474,8 +1468,8 @@ protocols:
       - frangieh_extract_code
       - effect_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - frangieh_params_code
@@ -1486,14 +1480,14 @@ protocols:
       train and test) and 6,000 non-targeting control cells per condition.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig7_melanoma_caption
@@ -1504,7 +1498,7 @@ protocols:
       effects over 2 cross-fit folds; STATE subtracts predicted IFN-gamma non-targeting control cells while baselines
       emit predicted effects directly.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 2,111 evaluation genes (top 2,000 genes by standardized variance of unit means in the source Control
       condition among genes with >=0.05 control mean in both Control and IFN-gamma, union measured test target genes),
       with the scored target gene excluded per query.
@@ -1521,11 +1515,10 @@ protocols:
         both folds; target-gene exclusion (keep[gi[t]] = False) is applied per query inside score() after panel construction
         without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation over genes (Frangieh Control -> IFN-gamma)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1575,8 +1568,8 @@ protocols:
   - frangieh_control_to_ifng_independent_transduction_answer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1609,8 +1602,8 @@ protocols:
       - frangieh_extract_code
       - effect_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - frangieh_params_code
@@ -1621,14 +1614,14 @@ protocols:
       6,000 non-targeting control cells per condition.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig7_melanoma_caption
@@ -1639,7 +1632,7 @@ protocols:
       effects over 2 cross-fit folds; STATE subtracts predicted IFN-gamma non-targeting control cells while baselines
       emit predicted effects directly.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 2,111 evaluation genes (top 2,000 genes by standardized variance of unit means in the source Control
       condition among genes with >=0.05 control mean in both Control and IFN-gamma, union measured test target genes),
       with the scored target gene excluded per query.
@@ -1656,11 +1649,10 @@ protocols:
         both folds; target-gene exclusion (keep[gi[t]] = False) is applied per query inside score() after panel construction
         without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation over genes (Frangieh Control -> IFN-gamma)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1710,8 +1702,8 @@ protocols:
   - cd4_rest_to_stim_same_transduction_answer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1744,8 +1736,8 @@ protocols:
       - effect_code
       - cd4_extract_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_construction
@@ -1757,14 +1749,14 @@ protocols:
       per state; each sgRNA effect is its mean expression minus same-state control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - supp_table_s6_pie_lfc
@@ -1774,7 +1766,7 @@ protocols:
       mapped onto Donor 1's 2,140 overlapping evaluation genes (gene_mask = idx >= 0) without subtracting predicted
       controls.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 2,140 Donor 1 genes overlapping PIE's cd4 gene axis (of Donor 1's 2,152 evaluation genes; 12 unmapped
       genes such as PuroR excluded via gene_mask = idx >= 0), with the scored target gene excluded per query.
     k: 2140
@@ -1790,11 +1782,10 @@ protocols:
       details: PIE's gene_mask retains 2,140 of Donor 1's 2,152 evaluation genes, and score() applies per-query target-gene
         exclusion (keep[gi[t]] = False) after panel construction without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation over genes (PIE log2 fold change)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1837,8 +1828,8 @@ protocols:
   - cd4_rest_to_stim_independent_transduction_answer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1871,8 +1862,8 @@ protocols:
       - effect_code
       - cd4_extract_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_construction
@@ -1884,14 +1875,14 @@ protocols:
       per state; each sgRNA effect is its mean expression minus same-state control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - supp_table_s6_pie_lfc
@@ -1901,7 +1892,7 @@ protocols:
       mapped onto Donor 1's 2,140 overlapping evaluation genes (gene_mask = idx >= 0) without subtracting predicted
       controls.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 2,140 Donor 1 genes overlapping PIE's cd4 gene axis (of Donor 1's 2,152 evaluation genes; 12 unmapped
       genes such as PuroR excluded via gene_mask = idx >= 0), with the scored target gene excluded per query.
     k: 2140
@@ -1917,11 +1908,10 @@ protocols:
       details: PIE's gene_mask retains 2,140 of Donor 1's 2,152 evaluation genes, and score() applies per-query target-gene
         exclusion (keep[gi[t]] = False) after panel construction without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation over genes (PIE log2 fold change)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1969,7 +1959,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_construction
     - reported_comparison
@@ -1996,7 +1985,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_construction
     - reported_comparison
@@ -2023,7 +2011,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_construction
     - fig7_caption
@@ -2048,7 +2035,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_construction
     - fig7_caption
@@ -2073,7 +2059,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cross_donor_score_code
     - me_summary_cross_donor_doc
@@ -2082,7 +2067,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - fig7_caption
     - results_cross_donor_melanoma
@@ -2105,7 +2089,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cross_donor_score_code
     - me_summary_cross_donor_doc
@@ -2114,7 +2097,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - fig7_caption
     - results_cross_donor_melanoma
@@ -2137,7 +2119,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - fig7_melanoma_caption
     - results_cross_donor_melanoma
@@ -2160,7 +2141,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - fig7_melanoma_caption
     - results_cross_donor_melanoma
@@ -2184,7 +2164,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - supp_table_s6_pie_lfc
     - pie_lfc_code
@@ -2207,7 +2186,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - supp_table_s6_pie_lfc
     - pie_lfc_code

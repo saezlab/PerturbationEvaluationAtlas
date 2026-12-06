@@ -456,8 +456,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -467,8 +467,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -478,8 +478,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -489,8 +489,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -498,7 +498,7 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 200-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Nested 200-HVG native evaluation panel selected on training-fold control cells; held-out-condition
       cells are excluded from fitting and the panel is shared by observed and predicted vectors.
     k: 200
@@ -514,11 +514,10 @@ protocols:
         all canonical target genes of the selected 50-condition evaluation panel before filling remaining slots
         by control-only variance.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson r
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -572,8 +571,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -583,8 +582,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -594,8 +593,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -605,8 +604,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -614,7 +613,7 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 500-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Nested 500-HVG native evaluation panel selected on training-fold control cells; held-out-condition
       cells are excluded from fitting and the panel is shared by observed and predicted vectors.
     k: 500
@@ -630,11 +629,10 @@ protocols:
         all canonical target genes of the selected 50-condition evaluation panel before filling remaining slots
         by control-only variance.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson r
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -688,8 +686,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -699,8 +697,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -710,8 +708,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -721,8 +719,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -730,7 +728,7 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 1000-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Nested 1000-HVG native evaluation panel selected on training-fold control cells; held-out-condition
       cells are excluded from fitting and the panel is shared by observed and predicted vectors.
     k: 1000
@@ -746,11 +744,10 @@ protocols:
         all canonical target genes of the selected 50-condition evaluation panel before filling remaining slots
         by control-only variance.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson r
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -804,8 +801,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -815,8 +812,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -826,8 +823,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -837,8 +834,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -846,7 +843,7 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 200-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Nested 200-HVG native evaluation panel selected on training-fold control cells; held-out-condition
       cells are excluded from fitting and the panel is shared by observed and predicted vectors.
     k: 200
@@ -862,11 +859,10 @@ protocols:
         all canonical target genes of the selected 50-condition evaluation panel before filling remaining slots
         by control-only variance.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman rho
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -919,8 +915,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -930,8 +926,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -941,8 +937,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -952,8 +948,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -961,7 +957,7 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 500-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Nested 500-HVG native evaluation panel selected on training-fold control cells; held-out-condition
       cells are excluded from fitting and the panel is shared by observed and predicted vectors.
     k: 500
@@ -977,11 +973,10 @@ protocols:
         all canonical target genes of the selected 50-condition evaluation panel before filling remaining slots
         by control-only variance.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman rho
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1034,8 +1029,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1045,8 +1040,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1056,8 +1051,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1067,8 +1062,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -1076,7 +1071,7 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 1000-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Nested 1000-HVG native evaluation panel selected on training-fold control cells; held-out-condition
       cells are excluded from fitting and the panel is shared by observed and predicted vectors.
     k: 1000
@@ -1092,11 +1087,10 @@ protocols:
         all canonical target genes of the selected 50-condition evaluation panel before filling remaining slots
         by control-only variance.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman rho
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1149,8 +1143,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1160,8 +1154,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1171,8 +1165,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1182,8 +1176,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -1191,7 +1185,7 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 200-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Nested 200-HVG native evaluation panel selected on training-fold control cells; held-out-condition
       cells are excluded from fitting and the panel is shared by observed and predicted vectors.
     k: 200
@@ -1207,11 +1201,10 @@ protocols:
         all canonical target genes of the selected 50-condition evaluation panel before filling remaining slots
         by control-only variance.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1264,8 +1257,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1275,8 +1268,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1286,8 +1279,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1297,8 +1290,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -1306,7 +1299,7 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 500-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Nested 500-HVG native evaluation panel selected on training-fold control cells; held-out-condition
       cells are excluded from fitting and the panel is shared by observed and predicted vectors.
     k: 500
@@ -1322,11 +1315,10 @@ protocols:
         all canonical target genes of the selected 50-condition evaluation panel before filling remaining slots
         by control-only variance.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1379,8 +1371,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1390,8 +1382,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1401,8 +1393,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1412,8 +1404,8 @@ protocols:
       - response_vector_contract
       - shared_control_runner_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -1421,7 +1413,7 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 1000-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Nested 1000-HVG native evaluation panel selected on training-fold control cells; held-out-condition
       cells are excluded from fitting and the panel is shared by observed and predicted vectors.
     k: 1000
@@ -1437,11 +1429,10 @@ protocols:
         all canonical target genes of the selected 50-condition evaluation panel before filling remaining slots
         by control-only variance.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1494,8 +1485,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1510,8 +1501,8 @@ protocols:
       evidence:
       - jaccard_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1521,8 +1512,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1537,8 +1528,8 @@ protocols:
       evidence:
       - jaccard_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -1546,9 +1537,9 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 200-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 200
     feature_universe_ranking: control_variance
     details: Separate observed and predicted top-20 sets selected within the outer 200-HVG panel by descending absolute
@@ -1566,6 +1557,7 @@ protocols:
       ranking_direction: descending
       top_k: 20
       top_k_rule: fixed
+      tie_handling: ordinal
       ranking_details: Descending absolute control-centered effect with ascending gene identifier as the deterministic
         tie-break, applied separately to observed and predicted vectors.
       details: The two independently selected top-20 sets are compared by intersection-over-union within the outer
@@ -1581,11 +1573,10 @@ protocols:
         lines 971-992) selects the top 20 genes by absolute delta magnitude independently for observed and predicted
         vectors without target-specific inclusion or exclusion at the top-20 selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: top-20-gene Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1649,6 +1640,7 @@ protocols:
     ranking_direction: descending
     top_k: 20
     top_k_rule: fixed
+    tie_handling: ordinal
     ranking_details: Descending absolute control-centered effect with ascending gene identifier as the deterministic
       tie-break, applied separately to observed and predicted vectors.
     details: The two independently selected top-20 sets are compared by intersection-over-union within the outer
@@ -1659,8 +1651,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1675,8 +1667,8 @@ protocols:
       evidence:
       - jaccard_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1686,8 +1678,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1702,8 +1694,8 @@ protocols:
       evidence:
       - jaccard_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -1711,9 +1703,9 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 500-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 500
     feature_universe_ranking: control_variance
     details: Separate observed and predicted top-20 sets selected within the outer 500-HVG panel by descending absolute
@@ -1731,6 +1723,7 @@ protocols:
       ranking_direction: descending
       top_k: 20
       top_k_rule: fixed
+      tie_handling: ordinal
       ranking_details: Descending absolute control-centered effect with ascending gene identifier as the deterministic
         tie-break, applied separately to observed and predicted vectors.
       details: The two independently selected top-20 sets are compared by intersection-over-union within the outer
@@ -1746,11 +1739,10 @@ protocols:
         lines 971-992) selects the top 20 genes by absolute delta magnitude independently for observed and predicted
         vectors without target-specific inclusion or exclusion at the top-20 selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: top-20-gene Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1814,6 +1806,7 @@ protocols:
     ranking_direction: descending
     top_k: 20
     top_k_rule: fixed
+    tie_handling: ordinal
     ranking_details: Descending absolute control-centered effect with ascending gene identifier as the deterministic
       tie-break, applied separately to observed and predicted vectors.
     details: The two independently selected top-20 sets are compared by intersection-over-union within the outer
@@ -1824,8 +1817,8 @@ protocols:
   - norman_heldout_condition
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1840,8 +1833,8 @@ protocols:
       evidence:
       - jaccard_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1851,8 +1844,8 @@ protocols:
       subtraction produces the observed response vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -1867,8 +1860,8 @@ protocols:
       evidence:
       - jaccard_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_contract
@@ -1876,9 +1869,9 @@ protocols:
     details: Predicted standardized condition-mean expression restricted to the same nested 1000-HVG panel; matched-control
       subtraction produces the predicted response vector.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 1000
     feature_universe_ranking: control_variance
     details: Separate observed and predicted top-20 sets selected within the outer 1000-HVG panel by descending
@@ -1896,6 +1889,7 @@ protocols:
       ranking_direction: descending
       top_k: 20
       top_k_rule: fixed
+      tie_handling: ordinal
       ranking_details: Descending absolute control-centered effect with ascending gene identifier as the deterministic
         tie-break, applied separately to observed and predicted vectors.
       details: The two independently selected top-20 sets are compared by intersection-over-union within the outer
@@ -1911,11 +1905,10 @@ protocols:
         lines 971-992) selects the top 20 genes by absolute delta magnitude independently for observed and predicted
         vectors without target-specific inclusion or exclusion at the top-20 selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: top-20-gene Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1979,6 +1972,7 @@ protocols:
     ranking_direction: descending
     top_k: 20
     top_k_rule: fixed
+    tie_handling: ordinal
     ranking_details: Descending absolute control-centered effect with ascending gene identifier as the deterministic
       tie-break, applied separately to observed and predicted vectors.
     details: The two independently selected top-20 sets are compared by intersection-over-union within the outer
@@ -1993,7 +1987,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2002,7 +1995,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2011,7 +2003,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2033,7 +2024,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2042,7 +2032,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2051,7 +2040,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2072,7 +2060,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2081,7 +2068,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2090,7 +2076,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2111,7 +2096,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2120,7 +2104,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2129,7 +2112,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2150,7 +2132,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2159,7 +2140,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2168,7 +2148,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2189,7 +2168,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2198,7 +2176,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2207,7 +2184,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2228,7 +2204,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2237,7 +2212,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2246,7 +2220,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2267,7 +2240,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2276,7 +2248,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2285,7 +2256,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2306,7 +2276,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2315,7 +2284,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2324,7 +2292,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2345,7 +2312,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2354,7 +2320,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2363,7 +2328,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2384,7 +2348,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2393,7 +2356,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2402,7 +2364,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2423,7 +2384,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract
@@ -2432,7 +2392,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - secondary_reporting
@@ -2441,7 +2400,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - aggregation_contract

@@ -280,8 +280,8 @@ protocols:
   - kang
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -289,8 +289,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -300,8 +300,8 @@ protocols:
     details: Squared Pearson across genes on observed and predicted expression.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -309,8 +309,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -319,7 +319,7 @@ protocols:
     - kang_r2
     details: Squared Pearson across genes on observed and predicted expression.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Squared Pearson across genes on observed and predicted expression.
     target_gene_policy:
       policy: not_applicable
@@ -331,11 +331,10 @@ protocols:
       - kang_r2
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R²
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -355,8 +354,8 @@ protocols:
   - kang
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -364,8 +363,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -375,8 +374,8 @@ protocols:
     details: Squared Pearson across genes on observed DE genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -384,8 +383,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -394,7 +393,7 @@ protocols:
     - kang_r2
     details: Squared Pearson across genes on observed DE genes.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Squared Pearson across genes on observed DE genes.
     target_gene_policy:
       policy: not_applicable
@@ -406,11 +405,10 @@ protocols:
       - kang_r2
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² on DE genes
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -430,8 +428,8 @@ protocols:
   - kang
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -441,8 +439,8 @@ protocols:
     - operation: other
       details: Log2 of the ratio to matched observed control expression.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -451,8 +449,8 @@ protocols:
     details: Squared Pearson across genes on log2 fold changes from the cell-type-matched control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -462,8 +460,8 @@ protocols:
     - operation: other
       details: Log2 of the ratio to matched observed control expression.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -471,7 +469,7 @@ protocols:
     - lf_metric
     details: Squared Pearson across genes on log2 fold changes from the cell-type-matched control.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Squared Pearson across genes on log2 fold changes from the cell-type-matched control.
     target_gene_policy:
       policy: not_applicable
@@ -482,11 +480,10 @@ protocols:
       - lf_metric
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Log2FC R²
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -518,8 +515,8 @@ protocols:
   - kang
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -529,8 +526,8 @@ protocols:
     - operation: compute_differential_expression
       details: Observed binary labels or continuous predicted DEG-ranking scores.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -540,8 +537,8 @@ protocols:
     details: Experimental binary DE labels assigned to genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -551,8 +548,8 @@ protocols:
     - operation: compute_differential_expression
       details: Observed binary labels or continuous predicted DEG-ranking scores.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -561,7 +558,7 @@ protocols:
     - kang_pr
     details: Model-derived DE ranking over the same gene coordinates.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Area under the precision–recall curve using yardstick pr_auc.
     target_gene_policy:
       policy: not_applicable
@@ -573,11 +570,10 @@ protocols:
       - kang_pr
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: pr_auc_davis_goadrich
-  ranking_equivalence_family: pr-auc-davis-goadrich
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -635,8 +631,8 @@ protocols:
   - kang
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -646,8 +642,8 @@ protocols:
     - operation: compute_differential_expression
       details: Observed binary labels or continuous predicted DEG-ranking scores.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -657,8 +653,8 @@ protocols:
     details: DE classification across genes at recall 25%.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -668,8 +664,8 @@ protocols:
     - operation: compute_differential_expression
       details: Observed binary labels or continuous predicted DEG-ranking scores.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -679,7 +675,7 @@ protocols:
     details: Rank genes by absolute estimated log2 fold change conditional on a significant predicted change; assign
       zero otherwise.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: DE classification across genes at recall 25%.
     target_gene_policy:
       policy: not_applicable
@@ -691,11 +687,10 @@ protocols:
       - precision
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE classification across genes at recall 25%.
   metric_canonical: precision_at_fixed_recall
-  ranking_equivalence_family: precision-at-fixed-recall
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -710,7 +705,9 @@ protocols:
   - precision
   - ranking
   confidence: explicit
-  details: DE classification across genes at recall 25%.
+  details: 'Precision at 25% target recall across all 6,998 Kang PBMC genes: observed truth uses binary DEG calls
+    (|log2FC| > 0.3 and p < 1e-10 relative to cell-type-matched controls), while predicted genes are ranked continuously
+    (|log2FC_hat| * 1[p_hat < p_0]) to evaluate precision at the operating threshold achieving 25% target recall.'
   de_definition:
     method: unknown
     reference_population: control
@@ -725,14 +722,16 @@ protocols:
       operator: lt
       value: 1.0e-10
     applies_to: observed
-    details: Kang log2 fold-change and significance thresholds.
+    details: Observed truth uses binary Kang DEG calls (|log2FC| > 0.3 and p < 1e-10 relative to cell-type-matched
+      controls), whereas predicted genes are ranked continuously by |log2FC_hat| * 1[p_hat < p_0] without fixed binary
+      calling to evaluate precision at the operating threshold achieving 25% target recall.
 - id: kang_precision50
   contexts:
   - kang
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -742,8 +741,8 @@ protocols:
     - operation: compute_differential_expression
       details: Observed binary labels or continuous predicted DEG-ranking scores.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -753,8 +752,8 @@ protocols:
     details: DE classification across genes at recall 50%.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -764,8 +763,8 @@ protocols:
     - operation: compute_differential_expression
       details: Observed binary labels or continuous predicted DEG-ranking scores.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -775,7 +774,7 @@ protocols:
     details: Rank genes by absolute estimated log2 fold change conditional on a significant predicted change; assign
       zero otherwise.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: DE classification across genes at recall 50%.
     target_gene_policy:
       policy: not_applicable
@@ -787,11 +786,10 @@ protocols:
       - precision
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE classification across genes at recall 50%.
   metric_canonical: precision_at_fixed_recall
-  ranking_equivalence_family: precision-at-fixed-recall
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -809,7 +807,11 @@ protocols:
   - precision_example
   - ranking
   confidence: code_backed
-  details: DE classification across genes at recall 50%.
+  details: 'Precision at 50% target recall across all 6,998 Kang PBMC genes: observed truth uses binary DEG calls
+    (|log2FC| > 0.3 and p < 1e-10 relative to cell-type-matched controls), while predicted genes are ranked continuously
+    (|log2FC_hat| * 1[p_hat < p_0]) to evaluate precision at the operating threshold achieving 50% target recall (in
+    pbmc_final_revised.Rmd#L843-L848, the illustrated cell-type curve takes maximal precision over thresholds with
+    rounded recall >= 0.50).'
   de_definition:
     method: unknown
     reference_population: control
@@ -824,14 +826,16 @@ protocols:
       operator: lt
       value: 1.0e-10
     applies_to: observed
-    details: Kang log2 fold-change and significance thresholds.
+    details: Observed truth uses binary Kang DEG calls (|log2FC| > 0.3 and p < 1e-10 relative to cell-type-matched
+      controls), whereas predicted genes are ranked continuously by |log2FC_hat| * 1[p_hat < p_0] without fixed binary
+      calling to evaluate precision at the operating threshold achieving 50% target recall.
 - id: kang_precision75
   contexts:
   - kang
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -841,8 +845,8 @@ protocols:
     - operation: compute_differential_expression
       details: Observed binary labels or continuous predicted DEG-ranking scores.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -852,8 +856,8 @@ protocols:
     details: DE classification across genes at recall 75%.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -863,8 +867,8 @@ protocols:
     - operation: compute_differential_expression
       details: Observed binary labels or continuous predicted DEG-ranking scores.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kang
@@ -874,7 +878,7 @@ protocols:
     details: Rank genes by absolute estimated log2 fold change conditional on a significant predicted change; assign
       zero otherwise.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: DE classification across genes at recall 75%.
     target_gene_policy:
       policy: not_applicable
@@ -886,11 +890,10 @@ protocols:
       - precision
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE classification across genes at recall 75%.
   metric_canonical: precision_at_fixed_recall
-  ranking_equivalence_family: precision-at-fixed-recall
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -905,7 +908,9 @@ protocols:
   - precision
   - ranking
   confidence: explicit
-  details: DE classification across genes at recall 75%.
+  details: 'Precision at 75% target recall across all 6,998 Kang PBMC genes: observed truth uses binary DEG calls
+    (|log2FC| > 0.3 and p < 1e-10 relative to cell-type-matched controls), while predicted genes are ranked continuously
+    (|log2FC_hat| * 1[p_hat < p_0]) to evaluate precision at the operating threshold achieving 75% target recall.'
   de_definition:
     method: unknown
     reference_population: control
@@ -920,14 +925,16 @@ protocols:
       operator: lt
       value: 1.0e-10
     applies_to: observed
-    details: Kang log2 fold-change and significance thresholds.
+    details: Observed truth uses binary Kang DEG calls (|log2FC| > 0.3 and p < 1e-10 relative to cell-type-matched
+      controls), whereas predicted genes are ranked continuously by |log2FC_hat| * 1[p_hat < p_0] without fixed binary
+      calling to evaluate precision at the operating threshold achieving 75% target recall.
 - id: kaggle_all
   contexts:
   - kaggle
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: sum_counts_across_cells
@@ -938,8 +945,8 @@ protocols:
     - operation: other
       details: Use published normalized pseudo-bulk processing.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kaggle
@@ -949,13 +956,13 @@ protocols:
     details: Squared Pearson across genes on observed and predicted expression.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kaggle
@@ -964,7 +971,7 @@ protocols:
     - kaggle_r2
     details: Predicted expression independently within each donor.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Squared Pearson across genes on observed and predicted expression.
     target_gene_policy:
       policy: not_applicable
@@ -976,11 +983,10 @@ protocols:
       - kaggle_r2
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R²
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1000,8 +1006,8 @@ protocols:
   - kaggle
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: sum_counts_across_cells
@@ -1014,8 +1020,8 @@ protocols:
     - operation: compute_differential_expression
       details: Observed binary labels or continuous predicted DEG-ranking scores.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kaggle
@@ -1025,15 +1031,15 @@ protocols:
     details: Experimental binary DE labels assigned to genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       details: Observed binary labels or continuous predicted DEG-ranking scores.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - kaggle
@@ -1042,7 +1048,7 @@ protocols:
     - kaggle_pr
     details: Model-derived DE ranking over the same gene coordinates.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Area under the precision–recall curve using yardstick pr_auc.
     target_gene_policy:
       policy: not_applicable
@@ -1054,11 +1060,10 @@ protocols:
       - kaggle_pr
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: pr_auc_davis_goadrich
-  ranking_equivalence_family: pr-auc-davis-goadrich
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1107,7 +1112,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - kaggle_donor_summary
     confidence: code_backed
@@ -1125,7 +1129,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - kaggle_pr_summary
     confidence: code_backed

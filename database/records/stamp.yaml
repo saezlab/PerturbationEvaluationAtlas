@@ -820,8 +820,8 @@ protocols:
   - schmidt_combo_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -845,8 +845,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -862,13 +862,13 @@ protocols:
       Note 4 (500-cell cap) and Supplementary Table 1 cell counts.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -879,7 +879,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus all perturbation-target genes
     target_gene_policy:
       policy: force_include_target
@@ -892,11 +892,10 @@ protocols:
         stamp/STAMP.py (lines 253-309) scores subtask-1 ROC-AUC and PR-AUC across all columns of that
         union matrix without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 ROC-AUC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -974,8 +973,8 @@ protocols:
   - schmidt_combo_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -999,8 +998,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1016,13 +1015,13 @@ protocols:
       Note 4 (500-cell cap) and Supplementary Table 1 cell counts.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -1033,7 +1032,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus all perturbation-target genes
     target_gene_policy:
       policy: force_include_target
@@ -1046,11 +1045,10 @@ protocols:
         stamp/STAMP.py (lines 253-309) scores subtask-1 ROC-AUC and PR-AUC across all columns of that
         union matrix without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 PR-AUC
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1128,8 +1126,8 @@ protocols:
   - schmidt_combo_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1153,8 +1151,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1170,13 +1168,13 @@ protocols:
       Note 4 (500-cell cap) and Supplementary Table 1 cell counts.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -1188,7 +1186,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -1216,11 +1214,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1300,8 +1297,8 @@ protocols:
   - schmidt_combo_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1325,8 +1322,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1342,13 +1339,13 @@ protocols:
       Note 4 (500-cell cap) and Supplementary Table 1 cell counts.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -1360,7 +1357,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -1388,11 +1385,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1468,8 +1464,8 @@ protocols:
   - schmidt_combo_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1493,8 +1489,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1510,13 +1506,13 @@ protocols:
       Note 4 (500-cell cap) and Supplementary Table 1 cell counts.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -1528,7 +1524,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -1555,11 +1551,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC (top 40 DEGs)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1637,8 +1632,8 @@ protocols:
   - schmidt_combo_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1662,8 +1657,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1679,13 +1674,13 @@ protocols:
       Note 4 (500-cell cap) and Supplementary Table 1 cell counts.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -1697,7 +1692,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -1724,11 +1719,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC (top 40 DEGs)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1802,8 +1796,8 @@ protocols:
   - schmidt_combo_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1827,8 +1821,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1844,13 +1838,13 @@ protocols:
       Note 4 (500-cell cap) and Supplementary Table 1 cell counts.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -1862,7 +1856,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -1890,11 +1884,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1974,8 +1967,8 @@ protocols:
   - schmidt_combo_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1999,8 +1992,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2016,13 +2009,13 @@ protocols:
       Note 4 (500-cell cap) and Supplementary Table 1 cell counts.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -2034,7 +2027,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -2062,11 +2055,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -2145,8 +2137,8 @@ protocols:
   - schmidt_combo_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2170,8 +2162,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2187,13 +2179,13 @@ protocols:
       Note 4 (500-cell cap) and Supplementary Table 1 cell counts.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -2205,7 +2197,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -2232,11 +2224,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson (top 40 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -2310,8 +2301,8 @@ protocols:
   - schmidt_combo_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2335,8 +2326,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2352,13 +2343,13 @@ protocols:
       Note 4 (500-cell cap) and Supplementary Table 1 cell counts.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -2370,7 +2361,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -2397,11 +2388,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE (top 40 DEGs)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -2468,8 +2458,8 @@ protocols:
   - ch3_crispri_frangieh_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2493,8 +2483,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2509,13 +2499,13 @@ protocols:
       in getDEG). Code note: myUtil.py line 225 sets maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -2526,7 +2516,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: 6,508 expressed genes shared across all 3 CRISPRi datasets with scGPT embeddings (Supplementary
       Note 9)
     target_gene_policy:
@@ -2537,15 +2527,14 @@ protocols:
       - code_cross_cell_eval
       details: 6,508 shared expressed genes across the 3 CRISPRi datasets (Supplementary Note 9); evaluation
         scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this 6,508-gene universe.
-    feature_universe_set: All
+    feature_universe_set: all
     feature_universe_k: 6508
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 ROC-AUC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -2612,8 +2601,8 @@ protocols:
   - ch3_crispri_frangieh_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2637,8 +2626,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2653,13 +2642,13 @@ protocols:
       in getDEG). Code note: myUtil.py line 225 sets maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -2670,7 +2659,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: 6,508 expressed genes shared across all 3 CRISPRi datasets with scGPT embeddings (Supplementary
       Note 9)
     target_gene_policy:
@@ -2681,15 +2670,14 @@ protocols:
       - code_cross_cell_eval
       details: 6,508 shared expressed genes across the 3 CRISPRi datasets (Supplementary Note 9); evaluation
         scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this 6,508-gene universe.
-    feature_universe_set: All
+    feature_universe_set: all
     feature_universe_k: 6508
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 PR-AUC
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -2755,8 +2743,8 @@ protocols:
   - ch3_crispri_frangieh_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2780,8 +2768,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2796,13 +2784,13 @@ protocols:
       in getDEG). Code note: myUtil.py line 225 sets maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -2814,7 +2802,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -2839,15 +2827,14 @@ protocols:
       - code_cross_cell_eval
       details: 6,508 shared expressed genes across the 3 CRISPRi datasets (Supplementary Note 9); evaluation
         scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this 6,508-gene universe.
-    feature_universe_set: All
+    feature_universe_set: all
     feature_universe_k: 6508
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -2916,8 +2903,8 @@ protocols:
   - ch3_crispri_frangieh_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2941,8 +2928,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2957,13 +2944,13 @@ protocols:
       in getDEG). Code note: myUtil.py line 225 sets maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -2975,7 +2962,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -3000,15 +2987,14 @@ protocols:
       - code_cross_cell_eval
       details: 6,508 shared expressed genes across the 3 CRISPRi datasets (Supplementary Note 9); evaluation
         scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this 6,508-gene universe.
-    feature_universe_set: All
+    feature_universe_set: all
     feature_universe_k: 6508
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -3073,8 +3059,8 @@ protocols:
   - ch3_crispri_frangieh_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3098,8 +3084,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -3114,13 +3100,13 @@ protocols:
       in getDEG). Code note: myUtil.py line 225 sets maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -3132,7 +3118,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -3156,15 +3142,14 @@ protocols:
       - code_cross_cell_eval
       details: 6,508 shared expressed genes across the 3 CRISPRi datasets (Supplementary Note 9); evaluation
         scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this 6,508-gene universe.
-    feature_universe_set: All
+    feature_universe_set: all
     feature_universe_k: 6508
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC (top 40 DEGs)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -3230,8 +3215,8 @@ protocols:
   - ch3_crispri_frangieh_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3255,8 +3240,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -3271,13 +3256,13 @@ protocols:
       in getDEG). Code note: myUtil.py line 225 sets maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -3289,7 +3274,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -3313,15 +3298,14 @@ protocols:
       - code_cross_cell_eval
       details: 6,508 shared expressed genes across the 3 CRISPRi datasets (Supplementary Note 9); evaluation
         scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this 6,508-gene universe.
-    feature_universe_set: All
+    feature_universe_set: all
     feature_universe_k: 6508
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC (top 40 DEGs)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -3384,8 +3368,8 @@ protocols:
   - ch3_crispri_frangieh_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3409,8 +3393,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -3425,13 +3409,13 @@ protocols:
       in getDEG). Code note: myUtil.py line 225 sets maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -3443,7 +3427,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -3468,15 +3452,14 @@ protocols:
       - code_cross_cell_eval
       details: 6,508 shared expressed genes across the 3 CRISPRi datasets (Supplementary Note 9); evaluation
         scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this 6,508-gene universe.
-    feature_universe_set: All
+    feature_universe_set: all
     feature_universe_k: 6508
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -3545,8 +3528,8 @@ protocols:
   - ch3_crispri_frangieh_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3570,8 +3553,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -3586,13 +3569,13 @@ protocols:
       in getDEG). Code note: myUtil.py line 225 sets maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -3604,7 +3587,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -3629,15 +3612,14 @@ protocols:
       - code_cross_cell_eval
       details: 6,508 shared expressed genes across the 3 CRISPRi datasets (Supplementary Note 9); evaluation
         scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this 6,508-gene universe.
-    feature_universe_set: All
+    feature_universe_set: all
     feature_universe_k: 6508
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -3704,8 +3686,8 @@ protocols:
   - ch3_crispri_frangieh_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3729,8 +3711,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -3745,13 +3727,13 @@ protocols:
       in getDEG). Code note: myUtil.py line 225 sets maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -3763,7 +3745,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -3787,15 +3769,14 @@ protocols:
       - code_cross_cell_eval
       details: 6,508 shared expressed genes across the 3 CRISPRi datasets (Supplementary Note 9); evaluation
         scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this 6,508-gene universe.
-    feature_universe_set: All
+    feature_universe_set: all
     feature_universe_k: 6508
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson (top 40 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -3858,8 +3839,8 @@ protocols:
   - ch3_crispri_frangieh_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3883,8 +3864,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -3899,13 +3880,13 @@ protocols:
       in getDEG). Code note: myUtil.py line 225 sets maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -3917,7 +3898,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -3941,15 +3922,14 @@ protocols:
       - code_cross_cell_eval
       details: 6,508 shared expressed genes across the 3 CRISPRi datasets (Supplementary Note 9); evaluation
         scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this 6,508-gene universe.
-    feature_universe_set: All
+    feature_universe_set: all
     feature_universe_k: 6508
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE (top 40 DEGs)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -4016,8 +3996,8 @@ protocols:
   - ch3_crispra_tian_k562_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4041,8 +4021,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -4058,13 +4038,13 @@ protocols:
       maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -4075,7 +4055,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 6,195 merged genes derived by taking the union of top 1,500 HVGs per dataset across the 5
       CRISPRa-cohort datasets with scGPT embeddings (Supplementary Note 9)
     target_gene_policy:
@@ -4087,15 +4067,14 @@ protocols:
       details: 6,195 merged top-1,500-HVG genes across the 5 CRISPRa-cohort datasets (Supplementary Note
         9); evaluation scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this
         6,195-gene universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 6195
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 ROC-AUC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -4166,8 +4145,8 @@ protocols:
   - ch3_crispra_tian_k562_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4191,8 +4170,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -4208,13 +4187,13 @@ protocols:
       maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -4225,7 +4204,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 6,195 merged genes derived by taking the union of top 1,500 HVGs per dataset across the 5
       CRISPRa-cohort datasets with scGPT embeddings (Supplementary Note 9)
     target_gene_policy:
@@ -4237,15 +4216,14 @@ protocols:
       details: 6,195 merged top-1,500-HVG genes across the 5 CRISPRa-cohort datasets (Supplementary Note
         9); evaluation scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this
         6,195-gene universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 6195
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 PR-AUC
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -4315,8 +4293,8 @@ protocols:
   - ch3_crispra_tian_k562_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4340,8 +4318,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -4357,13 +4335,13 @@ protocols:
       maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -4375,7 +4353,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -4401,15 +4379,14 @@ protocols:
       details: 6,195 merged top-1,500-HVG genes across the 5 CRISPRa-cohort datasets (Supplementary Note
         9); evaluation scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this
         6,195-gene universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 6195
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -4482,8 +4459,8 @@ protocols:
   - ch3_crispra_tian_k562_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4507,8 +4484,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -4524,13 +4501,13 @@ protocols:
       maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -4542,7 +4519,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -4568,15 +4545,14 @@ protocols:
       details: 6,195 merged top-1,500-HVG genes across the 5 CRISPRa-cohort datasets (Supplementary Note
         9); evaluation scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this
         6,195-gene universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 6195
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -4645,8 +4621,8 @@ protocols:
   - ch3_crispra_tian_k562_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4670,8 +4646,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -4687,13 +4663,13 @@ protocols:
       maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -4705,7 +4681,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -4730,15 +4706,14 @@ protocols:
       details: 6,195 merged top-1,500-HVG genes across the 5 CRISPRa-cohort datasets (Supplementary Note
         9); evaluation scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this
         6,195-gene universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 6195
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC (top 40 DEGs)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -4808,8 +4783,8 @@ protocols:
   - ch3_crispra_tian_k562_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4833,8 +4808,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -4850,13 +4825,13 @@ protocols:
       maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -4868,7 +4843,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -4893,15 +4868,14 @@ protocols:
       details: 6,195 merged top-1,500-HVG genes across the 5 CRISPRa-cohort datasets (Supplementary Note
         9); evaluation scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this
         6,195-gene universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 6195
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC (top 40 DEGs)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -4968,8 +4942,8 @@ protocols:
   - ch3_crispra_tian_k562_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4993,8 +4967,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -5010,13 +4984,13 @@ protocols:
       maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -5028,7 +5002,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -5054,15 +5028,14 @@ protocols:
       details: 6,195 merged top-1,500-HVG genes across the 5 CRISPRa-cohort datasets (Supplementary Note
         9); evaluation scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this
         6,195-gene universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 6195
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -5135,8 +5108,8 @@ protocols:
   - ch3_crispra_tian_k562_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5160,8 +5133,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -5177,13 +5150,13 @@ protocols:
       maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -5195,7 +5168,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -5221,15 +5194,14 @@ protocols:
       details: 6,195 merged top-1,500-HVG genes across the 5 CRISPRa-cohort datasets (Supplementary Note
         9); evaluation scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this
         6,195-gene universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 6195
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -5300,8 +5272,8 @@ protocols:
   - ch3_crispra_tian_k562_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5325,8 +5297,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -5342,13 +5314,13 @@ protocols:
       maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -5360,7 +5332,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -5385,15 +5357,14 @@ protocols:
       details: 6,195 merged top-1,500-HVG genes across the 5 CRISPRa-cohort datasets (Supplementary Note
         9); evaluation scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this
         6,195-gene universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 6195
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson (top 40 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -5460,8 +5431,8 @@ protocols:
   - ch3_crispra_tian_k562_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5485,8 +5456,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -5502,13 +5473,13 @@ protocols:
       maxNums = 50 when domaxNums is truthy.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -5520,7 +5491,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -5545,15 +5516,14 @@ protocols:
       details: 6,195 merged top-1,500-HVG genes across the 5 CRISPRa-cohort datasets (Supplementary Note
         9); evaluation scores across all columns (subtask 1), observed DEGs, or top-40 DEGs within this
         6,195-gene universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 6195
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE (top 40 DEGs)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -5611,8 +5581,8 @@ protocols:
   - papalexi_thp1_pdl1_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5636,8 +5606,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -5649,13 +5619,13 @@ protocols:
       dataset; evaluation scores accuracy on the single target gene PD-L1 (CD274) across 7 known regulators.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id009
     - papalexi_pdl1_results
@@ -5663,7 +5633,7 @@ protocols:
     details: Continuous STAMP/GEARS/Random subtask 1 predictions for PD-L1 are binarized using the 80th
       percentile threshold across predicted gene scores.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 1
     details: Single curated downstream readout gene PD-L1 (CD274) within the 2,020-gene preprocessed PRJNA641353
       matrix (Supplementary Table 1).
@@ -5676,11 +5646,10 @@ protocols:
       details: Evaluation restricts solely to the curated downstream immune-checkpoint gene PD-L1 across
         7 held-out regulatory perturbations (IFNGR1, IFNGR2, IRF1, JAK2, STAT1, BRD4, CUL3).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PD-L1 subtask 1 accuracy (80th percentile cutoff)
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -5723,8 +5692,8 @@ protocols:
   - papalexi_thp1_pdl1_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5748,8 +5717,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -5761,13 +5730,13 @@ protocols:
       dataset; evaluation scores accuracy on the single target gene PD-L1 (CD274) across 7 known regulators.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id010
     - papalexi_pdl1_results
@@ -5776,7 +5745,7 @@ protocols:
     details: Continuous STAMP/GEARS/Random subtask 1 predictions for PD-L1 are binarized using the 85th
       percentile threshold across predicted gene scores.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 1
     details: Single curated downstream readout gene PD-L1 (CD274) within the 2,020-gene preprocessed PRJNA641353
       matrix (Supplementary Table 1).
@@ -5789,11 +5758,10 @@ protocols:
       details: Evaluation restricts solely to the curated downstream immune-checkpoint gene PD-L1 across
         7 held-out regulatory perturbations (IFNGR1, IFNGR2, IRF1, JAK2, STAT1, BRD4, CUL3).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PD-L1 subtask 1 accuracy (85th percentile cutoff)
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -5836,8 +5804,8 @@ protocols:
   - papalexi_thp1_pdl1_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5861,8 +5829,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -5874,13 +5842,13 @@ protocols:
       dataset; evaluation scores accuracy on the single target gene PD-L1 (CD274) across 7 known regulators.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id011
     - papalexi_pdl1_results
@@ -5889,7 +5857,7 @@ protocols:
     details: Continuous STAMP/GEARS/Random subtask 1 predictions for PD-L1 are binarized using the 90th
       percentile threshold across predicted gene scores.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 1
     details: Single curated downstream readout gene PD-L1 (CD274) within the 2,020-gene preprocessed PRJNA641353
       matrix (Supplementary Table 1).
@@ -5902,11 +5870,10 @@ protocols:
       details: Evaluation restricts solely to the curated downstream immune-checkpoint gene PD-L1 across
         7 held-out regulatory perturbations (IFNGR1, IFNGR2, IRF1, JAK2, STAT1, BRD4, CUL3).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PD-L1 subtask 1 accuracy (90th percentile cutoff)
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -5949,8 +5916,8 @@ protocols:
   - papalexi_thp1_pdl1_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5974,8 +5941,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -5987,13 +5954,13 @@ protocols:
       dataset; evaluation scores accuracy on the single target gene PD-L1 (CD274) across 7 known regulators.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id012
     - papalexi_pdl1_results
@@ -6002,7 +5969,7 @@ protocols:
     details: Continuous STAMP/GEARS/Random subtask 1 predictions for PD-L1 are binarized using the 95th
       percentile threshold across predicted gene scores.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 1
     details: Single curated downstream readout gene PD-L1 (CD274) within the 2,020-gene preprocessed PRJNA641353
       matrix (Supplementary Table 1).
@@ -6015,11 +5982,10 @@ protocols:
       details: Evaluation restricts solely to the curated downstream immune-checkpoint gene PD-L1 across
         7 held-out regulatory perturbations (IFNGR1, IFNGR2, IRF1, JAK2, STAT1, BRD4, CUL3).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PD-L1 subtask 1 accuracy (95th percentile cutoff)
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -6062,8 +6028,8 @@ protocols:
   - papalexi_thp1_pdl1_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6087,8 +6053,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -6100,13 +6066,13 @@ protocols:
       dataset; evaluation scores accuracy on the single target gene PD-L1 (CD274) across 7 known regulators.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id013
     - papalexi_pdl1_results
@@ -6115,7 +6081,7 @@ protocols:
     details: Continuous STAMP/GEARS/Random subtask 2 predictions for PD-L1 are binarized using the 50th
       percentile threshold across predicted gene scores.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 1
     details: Single curated downstream readout gene PD-L1 (CD274) within the 2,020-gene preprocessed PRJNA641353
       matrix (Supplementary Table 1).
@@ -6128,11 +6094,10 @@ protocols:
       details: Evaluation restricts solely to the curated downstream immune-checkpoint gene PD-L1 across
         7 held-out regulatory perturbations (IFNGR1, IFNGR2, IRF1, JAK2, STAT1, BRD4, CUL3).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PD-L1 subtask 2 direction accuracy (50th percentile cutoff)
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -6175,8 +6140,8 @@ protocols:
   - papalexi_thp1_pdl1_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6200,8 +6165,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -6213,13 +6178,13 @@ protocols:
       dataset; evaluation scores accuracy on the single target gene PD-L1 (CD274) across 7 known regulators.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id014
     - papalexi_pdl1_results
@@ -6229,7 +6194,7 @@ protocols:
       using the 80th/85th/90th/95th percentile for subtask 1 and 50th percentile for subtask 2 (Fig. 4g
       reports 80th+50th) threshold across predicted gene scores.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 1
     details: Single curated downstream readout gene PD-L1 (CD274) within the 2,020-gene preprocessed PRJNA641353
       matrix (Supplementary Table 1).
@@ -6242,11 +6207,10 @@ protocols:
       details: Evaluation restricts solely to the curated downstream immune-checkpoint gene PD-L1 across
         7 held-out regulatory perturbations (IFNGR1, IFNGR2, IRF1, JAK2, STAT1, BRD4, CUL3).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PD-L1 joint subtask 1 and subtask 2 accuracy
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -6294,8 +6258,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6319,8 +6283,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -6337,13 +6301,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -6354,7 +6318,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus all perturbation-target genes
     target_gene_policy:
       policy: force_include_target
@@ -6368,11 +6332,10 @@ protocols:
         stamp/STAMP.py (lines 253-309) scores subtask-1 ROC-AUC and PR-AUC across all columns of that
         union matrix without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 ROC-AUC (wilcoxon DE)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -6436,8 +6399,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6461,8 +6424,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -6479,13 +6442,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -6496,7 +6459,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus all perturbation-target genes
     target_gene_policy:
       policy: force_include_target
@@ -6510,11 +6473,10 @@ protocols:
         stamp/STAMP.py (lines 253-309) scores subtask-1 ROC-AUC and PR-AUC across all columns of that
         union matrix without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 PR-AUC (wilcoxon DE)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -6578,8 +6540,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6603,8 +6565,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -6621,13 +6583,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -6639,7 +6601,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -6670,11 +6632,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC (wilcoxon DE)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -6751,8 +6712,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6776,8 +6737,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -6794,13 +6755,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -6812,7 +6773,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -6843,11 +6804,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC (wilcoxon DE)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -6923,8 +6883,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6948,8 +6908,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -6966,13 +6926,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -6984,7 +6944,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -7013,11 +6973,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC (top 40 DEGs) (wilcoxon DE)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -7092,8 +7051,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7117,8 +7076,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -7135,13 +7094,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -7153,7 +7112,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -7182,11 +7141,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC (top 40 DEGs) (wilcoxon DE)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -7260,8 +7218,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7285,8 +7243,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -7303,13 +7261,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -7321,7 +7279,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -7352,11 +7310,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson (wilcoxon DE)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -7433,8 +7390,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7458,8 +7415,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -7476,13 +7433,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -7494,7 +7451,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -7525,11 +7482,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE (wilcoxon DE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -7606,8 +7562,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7631,8 +7587,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -7649,13 +7605,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -7667,7 +7623,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -7696,11 +7652,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson (top 40 DEGs) (wilcoxon DE)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -7774,8 +7729,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7799,8 +7754,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -7817,13 +7772,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -7835,7 +7790,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -7864,11 +7819,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE (top 40 DEGs) (wilcoxon DE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -7942,8 +7896,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7967,8 +7921,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -7985,13 +7939,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -8002,7 +7956,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus all perturbation-target genes
     target_gene_policy:
       policy: force_include_target
@@ -8016,11 +7970,10 @@ protocols:
         stamp/STAMP.py (lines 253-309) scores subtask-1 ROC-AUC and PR-AUC across all columns of that
         union matrix without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 ROC-AUC (edger DE)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -8082,8 +8035,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8107,8 +8060,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -8125,13 +8078,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -8142,7 +8095,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus all perturbation-target genes
     target_gene_policy:
       policy: force_include_target
@@ -8156,11 +8109,10 @@ protocols:
         stamp/STAMP.py (lines 253-309) scores subtask-1 ROC-AUC and PR-AUC across all columns of that
         union matrix without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 PR-AUC (edger DE)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -8222,8 +8174,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8247,8 +8199,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -8265,13 +8217,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -8283,7 +8235,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -8314,11 +8266,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC (edger DE)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -8394,8 +8345,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8419,8 +8370,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -8437,13 +8388,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -8455,7 +8406,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -8486,11 +8437,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC (edger DE)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -8565,8 +8515,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8590,8 +8540,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -8608,13 +8558,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -8626,7 +8576,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -8655,11 +8605,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC (top 40 DEGs) (edger DE)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -8732,8 +8681,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8757,8 +8706,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -8775,13 +8724,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -8793,7 +8742,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -8822,11 +8771,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC (top 40 DEGs) (edger DE)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -8899,8 +8847,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8924,8 +8872,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -8942,13 +8890,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -8960,7 +8908,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -8991,11 +8939,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson (edger DE)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -9071,8 +9018,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9096,8 +9043,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -9114,13 +9061,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -9132,7 +9079,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -9163,11 +9110,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE (edger DE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -9243,8 +9189,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9268,8 +9214,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -9286,13 +9232,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -9304,7 +9250,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -9333,11 +9279,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson (top 40 DEGs) (edger DE)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -9410,8 +9355,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9435,8 +9380,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -9453,13 +9398,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -9471,7 +9416,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -9500,11 +9445,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE (top 40 DEGs) (edger DE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -9577,8 +9521,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9602,8 +9546,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -9620,13 +9564,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -9637,7 +9581,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus all perturbation-target genes
     target_gene_policy:
       policy: force_include_target
@@ -9651,11 +9595,10 @@ protocols:
         stamp/STAMP.py (lines 253-309) scores subtask-1 ROC-AUC and PR-AUC across all columns of that
         union matrix without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 ROC-AUC (sceptre DE)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -9717,8 +9660,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9742,8 +9685,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -9760,13 +9703,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -9777,7 +9720,7 @@ protocols:
       Note: stamp/Modules.py (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across
       target gene embeddings rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus all perturbation-target genes
     target_gene_policy:
       policy: force_include_target
@@ -9791,11 +9734,10 @@ protocols:
         stamp/STAMP.py (lines 253-309) scores subtask-1 ROC-AUC and PR-AUC across all columns of that
         union matrix without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 1 PR-AUC (sceptre DE)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -9857,8 +9799,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9882,8 +9824,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -9900,13 +9842,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -9918,7 +9860,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -9949,11 +9891,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC (sceptre DE)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -10029,8 +9970,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -10054,8 +9995,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -10072,13 +10013,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -10090,7 +10031,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -10121,11 +10062,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC (sceptre DE)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -10200,8 +10140,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -10225,8 +10165,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -10243,13 +10183,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -10261,7 +10201,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -10290,11 +10230,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 ROC-AUC (top 40 DEGs) (sceptre DE)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -10368,8 +10307,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -10393,8 +10332,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -10411,13 +10350,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -10429,7 +10368,7 @@ protocols:
       mapping3_head) across target gene embeddings rather than gene-specific parameters w_u, b_u as written
       in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -10458,11 +10397,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 2 PR-AUC (top 40 DEGs) (sceptre DE)
   metric_canonical: pr_auc_trapezoidal
-  ranking_equivalence_family: pr-auc-trapezoidal
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -10535,8 +10473,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -10560,8 +10498,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -10578,13 +10516,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -10596,7 +10534,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -10627,11 +10565,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson (sceptre DE)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -10707,8 +10644,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -10732,8 +10669,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -10750,13 +10687,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -10768,7 +10705,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test adjusted p <= 0.01
     de_definition:
@@ -10799,11 +10736,10 @@ protocols:
         evaluates those entries (labels1 == 1) without target-specific inclusion or exclusion at the DEG
         selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE (sceptre DE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -10879,8 +10815,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -10904,8 +10840,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -10922,13 +10858,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -10940,7 +10876,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -10969,11 +10905,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 Pearson (top 40 DEGs) (sceptre DE)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -11046,8 +10981,8 @@ protocols:
   - joung_tf_atlas_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -11071,8 +11006,8 @@ protocols:
       - stamp_ttest_code
       - ground_truth_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -11089,13 +11024,13 @@ protocols:
       1 uses an alternative DE method.'
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_suite
@@ -11107,7 +11042,7 @@ protocols:
       (lines 96-133) uses shared linear heads (mapping2_head, mapping3_head) across target gene embeddings
       rather than gene-specific parameters w_u, b_u as written in Methods.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 20 most upregulated plus 20 most downregulated genes by observed Scanpy t-test ordering
     k: 40
@@ -11136,11 +11071,10 @@ protocols:
         t-test ordering and stamp/STAMP.py (lines 289-298) evaluates those entries (labels1 == 1) without
         target-specific inclusion or exclusion at the top-40 DEG selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: subtask 3 MSE (top 40 DEGs) (sceptre DE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -11216,7 +11150,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - reported_anchor_results
@@ -11237,7 +11170,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - reported_anchor_results
@@ -11258,7 +11190,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - reported_anchor_results
@@ -11279,7 +11210,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - reported_anchor_results
@@ -11300,7 +11230,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - reported_anchor_results
@@ -11321,7 +11250,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - reported_anchor_results
@@ -11342,7 +11270,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - reported_anchor_results
@@ -11363,7 +11290,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - reported_anchor_results
@@ -11384,7 +11310,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - reported_anchor_results
@@ -11405,7 +11330,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - reported_anchor_results
@@ -11426,7 +11350,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11448,7 +11371,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11470,7 +11392,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11492,7 +11413,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11514,7 +11434,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11536,7 +11455,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11558,7 +11476,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11580,7 +11497,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11602,7 +11518,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11624,7 +11539,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11646,7 +11560,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11668,7 +11581,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11690,7 +11602,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11712,7 +11623,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11734,7 +11644,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11756,7 +11665,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11778,7 +11686,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11800,7 +11707,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11822,7 +11728,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11844,7 +11749,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - supp_ch3_prep_and_splits
     - challenge3_cross_cell_design
@@ -11926,7 +11830,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -11948,7 +11851,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -11970,7 +11872,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -11992,7 +11893,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12014,7 +11914,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12036,7 +11935,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12058,7 +11956,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12080,7 +11977,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12102,7 +11998,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12124,7 +12019,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12146,7 +12040,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12168,7 +12061,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12190,7 +12082,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12212,7 +12103,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12234,7 +12124,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12256,7 +12145,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12278,7 +12166,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12300,7 +12187,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12322,7 +12208,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12344,7 +12229,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12366,7 +12250,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12388,7 +12271,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12410,7 +12292,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12432,7 +12313,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12454,7 +12334,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12476,7 +12355,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12498,7 +12376,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12520,7 +12397,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12542,7 +12418,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity
@@ -12564,7 +12439,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_design
     - supp_de_sensitivity

@@ -210,8 +210,8 @@ protocols:
   - genetic_hard_perturbations_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -239,8 +239,8 @@ protocols:
       - metric_and_aggregation
       - code_metric_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_and_aggregation
@@ -252,8 +252,8 @@ protocols:
       The evaluator averages observed cells within each covariate-by-perturbation condition before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -264,8 +264,8 @@ protocols:
       - metric_and_aggregation
       - code_metric_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_and_aggregation
@@ -274,7 +274,7 @@ protocols:
     details: With --outcome_dist normal (main.sh#L16), the model predicts single-cell profiles directly in log-expression
       space and averages them within each covariate-by-perturbation condition before scoring.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -289,11 +289,10 @@ protocols:
         (lines 199-202) scores r2_score(yt_m, yp_m) over that complete panel. The sciPlex3 chemical context has
         no genetic target gene and uses 2,000 HVGs.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on all genes
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -322,8 +321,8 @@ protocols:
   - genetic_hard_perturbations_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -351,8 +350,8 @@ protocols:
       - metric_and_aggregation
       - code_metric_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_and_aggregation
@@ -365,8 +364,8 @@ protocols:
       DE mask.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -377,8 +376,8 @@ protocols:
       - metric_and_aggregation
       - code_metric_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_and_aggregation
@@ -387,7 +386,7 @@ protocols:
     details: With --outcome_dist normal (main.sh#L16), the model predicts single-cell profiles directly in log-expression
       space and averages them within each covariate-by-perturbation condition before applying the DE mask.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Covariate-specific observed top-50 genes ranked by the absolute Scanpy t-test statistic against the
       matched control condition.
@@ -416,11 +415,10 @@ protocols:
         (lines 168-203) evaluates r2_score(yt_m[de_idx], yp_m[de_idx]) directly without excluding or force-including
         perturbed target genes in the DEG list. The sciPlex3 chemical context has no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on DE genes
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -456,7 +454,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - code_run_configuration
@@ -467,7 +464,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     confidence: explicit
@@ -486,7 +482,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     - code_run_configuration
@@ -497,7 +492,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_aggregation
     confidence: explicit

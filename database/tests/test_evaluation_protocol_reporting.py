@@ -26,6 +26,13 @@ class EvaluationProtocolReportingTest(unittest.TestCase):
             "truth-set-sized",
         )
         self.assertIsNone(feature_k_bin({"feature_set": "All", "feature_k": 8561}))
+        self.assertIsNone(
+            feature_k_bin({"comparison_features": {"feature_set": "all", "k": 8561}})
+        )
+        self.assertEqual(
+            feature_k_bin({"comparison_features": {"feature_set": "hvg", "k": 2000}}),
+            ">1000",
+        )
 
     def test_k562_reporting_rules_use_only_two_tiers(self) -> None:
         rules = load_reporting_tier_rules()

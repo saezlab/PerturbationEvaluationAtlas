@@ -234,8 +234,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -246,8 +246,8 @@ protocols:
       - pearson_summary_code
       - pearson_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -257,8 +257,8 @@ protocols:
       averaged per perturbation inside compute_perturbation_metrics and get_condition_performance_breakdown.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -269,8 +269,8 @@ protocols:
       - pearson_summary_code
       - pearson_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -279,7 +279,7 @@ protocols:
     details: Single-cell predicted expression matrices in GEARS log-transformed space, averaged per perturbation inside
       compute_perturbation_metrics and get_condition_performance_breakdown.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -290,11 +290,10 @@ protocols:
       details: The metric uses all genes or the source-defined top-DE panel without target removal. The CRISPR-informed
         mean changes the predictor's target coordinate; it is not an evaluation-feature exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -316,8 +315,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -328,8 +327,8 @@ protocols:
       - pearson_summary_code
       - pearson_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -339,8 +338,8 @@ protocols:
       averaged per perturbation inside compute_perturbation_metrics and get_condition_performance_breakdown.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -351,8 +350,8 @@ protocols:
       - pearson_summary_code
       - pearson_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -361,7 +360,7 @@ protocols:
     details: Single-cell predicted expression matrices in GEARS log-transformed space, averaged per perturbation inside
       compute_perturbation_metrics and get_condition_performance_breakdown.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test score against all controls
     k: 20
@@ -391,11 +390,10 @@ protocols:
       details: The metric uses all genes or the source-defined top-DE panel without target removal. The CRISPR-informed
         mean changes the predictor's target coordinate; it is not an evaluation-feature exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -420,8 +418,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -438,8 +436,8 @@ protocols:
       - pearson_code
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -449,8 +447,8 @@ protocols:
       averaged per perturbation and centered by the global control mean inside compute_perturbation_metrics.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -467,8 +465,8 @@ protocols:
       - pearson_code
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -477,7 +475,7 @@ protocols:
     details: Single-cell predicted expression matrices in GEARS log-transformed space, averaged per perturbation and
       centered by the shared observed global control mean inside compute_perturbation_metrics.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -488,11 +486,10 @@ protocols:
       details: The metric uses all genes or the source-defined top-DE panel without target removal. The CRISPR-informed
         mean changes the predictor's target coordinate; it is not an evaluation-feature exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -526,8 +523,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -544,8 +541,8 @@ protocols:
       - pearson_code
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -555,8 +552,8 @@ protocols:
       averaged per perturbation and centered by the global control mean inside compute_perturbation_metrics.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -573,8 +570,8 @@ protocols:
       - pearson_code
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -583,7 +580,7 @@ protocols:
     details: Single-cell predicted expression matrices in GEARS log-transformed space, averaged per perturbation and
       centered by the shared observed global control mean inside compute_perturbation_metrics.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Scanpy t-test score against all controls
     k: 20
@@ -613,11 +610,10 @@ protocols:
       details: The metric uses all genes or the source-defined top-DE panel without target removal. The CRISPR-informed
         mean changes the predictor's target coordinate; it is not an evaluation-feature exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson DE Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -656,8 +652,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -667,8 +663,8 @@ protocols:
       evidence:
       - rank_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -677,8 +673,8 @@ protocols:
       averaged per perturbation in get_rank and get_gears_rank prior to cosine-similarity ranking.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -688,8 +684,8 @@ protocols:
       evidence:
       - rank_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -697,7 +693,7 @@ protocols:
     details: Single-cell predicted expression matrices in GEARS log-transformed space, averaged per perturbation in
       get_rank and get_gears_rank prior to cosine-similarity ranking.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -708,11 +704,10 @@ protocols:
       details: The metric uses all genes or the source-defined top-DE panel without target removal. The CRISPR-informed
         mean changes the predictor's target coordinate; it is not an evaluation-feature exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -728,9 +723,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: observed_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: For each observed held-out perturbation pseudobulk, rank its matching prediction among all predicted
     held-out perturbation pseudobulks by descending cosine similarity; report zero-based index divided by candidate
@@ -746,7 +741,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_definitions
     - pearson_summary_code
@@ -754,7 +748,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_seed_aggregation_code
     confidence: code_backed
@@ -775,7 +768,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_definitions
     - pearson_summary_code
@@ -783,7 +775,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_seed_aggregation_code
     confidence: code_backed
@@ -804,7 +795,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_definitions
     - pearson_summary_code
@@ -812,7 +802,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_seed_aggregation_code
     confidence: code_backed
@@ -833,7 +822,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_definitions
     - pearson_summary_code
@@ -841,7 +829,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_seed_aggregation_code
     confidence: code_backed
@@ -862,7 +849,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - rank_aggregation_code
     - rank_best_run_code

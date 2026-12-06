@@ -166,16 +166,16 @@ protocols:
   - sciplex3_unseen_compound
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control bag by cell line and treatment time
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -183,23 +183,23 @@ protocols:
       then retain 2,000 HVGs.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control bag by cell line and treatment time
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
     details: Use a curated sciPlex3 matrix; for count-like inputs, normalize each cell to 10,000 counts and log1p,
       then retain 2,000 HVGs.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: precomputed feature-selection flag or variance on normalized log expression
     k: 2000
     target_gene_policy:
@@ -208,11 +208,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Gene-level Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -255,22 +254,22 @@ protocols:
   - sciplex3_unseen_compound
   observed_representation:
     input_state:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control bag by cell line and treatment time
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 128
       fit_scope: training_split
       details: 128-component PCA fitted exclusively on training-split treated cells.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -278,29 +277,29 @@ protocols:
       then retain 2,000 HVGs.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control bag by cell line and treatment time
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 128
       fit_scope: training_split
       details: 128-component PCA fitted exclusively on training-split treated cells.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
     details: Use a curated sciPlex3 matrix; for count-like inputs, normalize each cell to 10,000 counts and log1p,
       then retain 2,000 HVGs.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: precomputed feature-selection flag or variance on normalized log expression
     k: 2000
     target_gene_policy:
@@ -309,11 +308,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Program-level Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -356,16 +354,16 @@ protocols:
   - sciplex3_unseen_compound
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control bag by cell line and treatment time
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -373,23 +371,23 @@ protocols:
       then retain 2,000 HVGs.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control bag by cell line and treatment time
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
     details: Use a curated sciPlex3 matrix; for count-like inputs, normalize each cell to 10,000 counts and log1p,
       then retain 2,000 HVGs.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: precomputed feature-selection flag or variance on normalized log expression
     k: 2000
     target_gene_policy:
@@ -398,11 +396,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Gene-level RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -442,22 +439,22 @@ protocols:
   - sciplex3_unseen_compound
   observed_representation:
     input_state:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control bag by cell line and treatment time
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 128
       fit_scope: training_split
       details: 128-component PCA fitted exclusively on training-split treated cells.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -465,29 +462,29 @@ protocols:
       then retain 2,000 HVGs.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched control bag by cell line and treatment time
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 128
       fit_scope: training_split
       details: 128-component PCA fitted exclusively on training-split treated cells.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
     details: Use a curated sciPlex3 matrix; for count-like inputs, normalize each cell to 10,000 counts and log1p,
       then retain 2,000 HVGs.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: precomputed feature-selection flag or variance on normalized log expression
     k: 2000
     target_gene_policy:
@@ -496,11 +493,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Program-level RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -540,13 +536,13 @@ protocols:
   - sciplex3_unseen_compound
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -554,20 +550,20 @@ protocols:
       then retain 2,000 HVGs.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
     details: Use a curated sciPlex3 matrix; for count-like inputs, normalize each cell to 10,000 counts and log1p,
       then retain 2,000 HVGs.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: precomputed feature-selection flag or variance on normalized log expression
     k: 2000
     target_gene_policy:
@@ -576,7 +572,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: continuous
+    scheme: weighted
     weight_source: other
     reference_population: matched control bags
     data: observed training data
@@ -584,7 +580,6 @@ protocols:
   metric_family: centroid
   metric_reported: Response-dominance-weighted treated-expression R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -618,7 +613,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - primary_metric_definitions
     confidence: explicit
@@ -626,7 +620,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_protocol
     - main_reporting
@@ -646,7 +639,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - primary_metric_definitions
     confidence: explicit
@@ -654,7 +646,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_protocol
     - main_reporting
@@ -673,7 +664,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_protocol
     - main_reporting
@@ -692,7 +682,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_protocol
     - main_reporting
@@ -711,7 +700,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_protocol
     - main_reporting

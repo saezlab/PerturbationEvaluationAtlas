@@ -151,16 +151,16 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - datasets_and_preprocessing
@@ -168,23 +168,23 @@ protocols:
       genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
     details: GEARS-preprocessed expression for the genetic anchor datasets; restricted to 5,000 highly variable
       genes
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -198,11 +198,10 @@ protocols:
         and pearsonr(y_true_centered[i], y_pred_centered[i])[0] over all gene columns without dropping or force-including
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -248,39 +247,39 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-preprocessed expression for the genetic anchor datasets; restricted to 5,000 highly variable
       genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
     details: GEARS-preprocessed expression for the genetic anchor datasets; restricted to 5,000 highly variable
       genes
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -294,11 +293,10 @@ protocols:
         and pearsonr(y_true_centered[i], y_pred_centered[i])[0] over all gene columns without dropping or force-including
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -345,14 +343,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - perturbation_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation_code
     confidence: code_backed
@@ -370,14 +366,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - perturbation_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation_code
     confidence: code_backed

@@ -189,8 +189,8 @@ protocols:
   - parse_state_heldout_cell_type_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -217,8 +217,8 @@ protocols:
       reference_population: control
       details: context-matched PBS pseudobulk within each (donor, cell_type)
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_rescoring_methods
@@ -229,14 +229,14 @@ protocols:
       without verifying its upstream normalization in this repo.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_rescoring_methods
@@ -248,7 +248,7 @@ protocols:
       (donor, cytokine) minus STATE''s adata_real.h5ad PBS control mean, and additive/context-mean/inert-shift
       baselines are constructed directly from observed PBS deltas.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -256,11 +256,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: published pearson_delta against PBS
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -303,8 +302,8 @@ protocols:
   - parse_state_heldout_cell_type_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -341,8 +340,8 @@ protocols:
       - rhaister_code
       - state_primary_rescoring_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_rescoring_methods
@@ -354,8 +353,8 @@ protocols:
       loads precomputed PBS-centered deltas and subtracts the observed inert-protein mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
@@ -368,8 +367,8 @@ protocols:
       - rhaister_code
       - state_primary_rescoring_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_rescoring_methods
@@ -379,7 +378,7 @@ protocols:
       log-expression minus adata_real.h5ad PBS, and PBULK baselines), and each method's own predicted inert-protein
       mean is then subtracted within each (donor, cell_type) query context.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -387,11 +386,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: pearson_delta after removal of own inert mean
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   reference_construction:
@@ -430,8 +428,8 @@ protocols:
   - parse_state_heldout_cell_type_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -468,8 +466,8 @@ protocols:
       - benchmark_rescoring_methods
       - state_observed_inert_sensitivity_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_rescoring_methods
@@ -480,8 +478,8 @@ protocols:
       by the observed inert-protein mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
@@ -492,8 +490,8 @@ protocols:
       - benchmark_rescoring_methods
       - state_observed_inert_sensitivity_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_rescoring_methods
@@ -503,7 +501,7 @@ protocols:
       minus adata_real.h5ad PBS, plus PBULK additive/context-mean/inert-shift baselines), then subtracts the observed
       context-specific inert-protein mean.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -511,11 +509,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: sensitivity Pearson after subtracting observed inert mean from both sides
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   reference_construction:
@@ -554,7 +551,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - figure_definition
     - supplementary_scores
@@ -576,7 +572,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - figure_definition
     - supplementary_scores
@@ -598,7 +593,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - figure_definition
     - supplementary_scores

@@ -197,8 +197,8 @@ protocols:
   - norman2019
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -206,8 +206,8 @@ protocols:
       - perturbation
       - context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_panel
@@ -217,8 +217,8 @@ protocols:
       already total-count normalized and log1p-transformed, consistent with Methods Pre-processing L281 and Table S4).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -226,8 +226,8 @@ protocols:
       - perturbation
       - context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_panel
@@ -235,7 +235,7 @@ protocols:
     - gears_pertdata_load
     details: Condition mean of GEARS decoder predictions on the same `log_expression` scale as `perturb_processed.h5ad`.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 20
     feature_ranking_basis: significance
     details: Top 20 observed genes per condition from the stored GEARS differential expression ranking. The ranking
@@ -265,11 +265,10 @@ protocols:
       details: The measured perturbation target competes with other eligible coordinates in the rank and selection
         code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-20 DE MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -316,8 +315,8 @@ protocols:
   - norman2019
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -327,8 +326,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_panel
@@ -338,8 +337,8 @@ protocols:
       the dataset-wide measured control centroid `ctrl_x`.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -349,8 +348,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_panel
@@ -359,7 +358,7 @@ protocols:
     details: Condition mean of GEARS decoder predictions (`log_expression`), subtracting the same dataset-wide measured
       control centroid `ctrl_x`.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 20
     feature_ranking_basis: significance
     details: Top 20 observed genes per condition from the stored GEARS differential expression ranking. The ranking
@@ -389,11 +388,10 @@ protocols:
       details: The measured perturbation target competes with other eligible coordinates in the rank and selection
         code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-20 DE Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -453,8 +451,8 @@ protocols:
   - norman2019
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -464,8 +462,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_panel
@@ -476,8 +474,8 @@ protocols:
       is absent from `biomed-AI/CellFM`.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -487,8 +485,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_panel
@@ -497,7 +495,7 @@ protocols:
     details: Condition mean of predicted `log_expression` minus control expression; exact R² evaluation driver is
       absent from `biomed-AI/CellFM`.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 20
     feature_ranking_basis: significance
     details: Top 20 observed differentially expressed genes per condition (`De ΔR²` in Supplementary Fig. S4); exact
@@ -527,11 +525,10 @@ protocols:
         root `metrics.py#L148-L160` defines an uncentered `de_R2` not called by `GenePerturbation.ipynb`, leaving
         target-gene handling in Supplementary Fig. S4 unresolved.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: De ΔR²
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -568,7 +565,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - paper_panel
     - macro
@@ -587,7 +583,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - paper_panel
     - macro
@@ -606,7 +601,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - paper_panel
     - supp_s4_r2

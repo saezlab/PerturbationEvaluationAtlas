@@ -339,8 +339,8 @@ protocols:
   - replogle_hepg2_gene_holdout_as_reported
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -361,15 +361,15 @@ protocols:
       - to_metric_space_code
       - de_preprocessing
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: Top 30 PCs fitted on ground-truth observed cells; RBF bandwidth uses the median heuristic on real
         cells.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - distribution_definitions
@@ -381,20 +381,20 @@ protocols:
       by projection onto 30 PCs fitted on observed cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: Top 30 PCs fitted on ground-truth observed cells; RBF bandwidth uses the median heuristic on real
         cells.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - distribution_definitions
@@ -406,7 +406,7 @@ protocols:
       evaluation; remains partial because compared eVAE decoder heads (NB, ZINB, hurdle, MSE, quantile-binned) and
       external published baselines (STATE, scLDM) have heterogeneous upstream output scales.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -415,7 +415,7 @@ protocols:
       details: scripts/eval.py pools all retained genes across evaluated perturbations into pred_pool and true_pool
         before PCA-30 projection without removing or masking perturbation target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 5000
@@ -434,7 +434,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD2
   metric_canonical: unbiased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: other
   reference_population: none
   code_review:
@@ -463,8 +462,8 @@ protocols:
   - replogle_hepg2_gene_holdout_as_reported
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -485,14 +484,14 @@ protocols:
       - to_metric_space_code
       - de_preprocessing
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: Top 30 PCs fitted on ground-truth observed cells.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - distribution_definitions
@@ -504,19 +503,19 @@ protocols:
       by projection onto 30 PCs fitted on observed cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: Top 30 PCs fitted on ground-truth observed cells.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - distribution_definitions
@@ -528,7 +527,7 @@ protocols:
       evaluation; remains partial because compared eVAE decoder heads (NB, ZINB, hurdle, MSE, quantile-binned) and
       external published baselines (STATE, scLDM) have heterogeneous upstream output scales.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -537,7 +536,7 @@ protocols:
       details: scripts/eval.py pools all retained genes across evaluated perturbations into pred_pool and true_pool
         before PCA-30 projection without removing or masking perturbation target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 5000
@@ -555,8 +554,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: W2
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: other
   reference_population: none
   code_review:
@@ -585,8 +583,8 @@ protocols:
   - replogle_hepg2_gene_holdout_as_reported
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -607,14 +605,14 @@ protocols:
       - to_metric_space_code
       - de_preprocessing
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: Top 30 PCs fitted on ground-truth observed cells.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - distribution_definitions
@@ -626,19 +624,19 @@ protocols:
       by projection onto 30 PCs fitted on observed cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: Top 30 PCs fitted on ground-truth observed cells.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - distribution_definitions
@@ -650,7 +648,7 @@ protocols:
       evaluation; remains partial because compared eVAE decoder heads (NB, ZINB, hurdle, MSE, quantile-binned) and
       external published baselines (STATE, scLDM) have heterogeneous upstream output scales.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -659,7 +657,7 @@ protocols:
       details: scripts/eval.py pools all retained genes across evaluated perturbations into pred_pool and true_pool
         before PCA-30 projection without removing or masking perturbation target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 5000
@@ -677,7 +675,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Fréchet distance
   metric_canonical: frechet_distance
-  ranking_equivalence_family: frechet-distance
   comparison_axis: other
   reference_population: none
   code_review:
@@ -705,8 +702,8 @@ protocols:
   - replogle_hepg2_gene_holdout_as_reported
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -729,8 +726,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - de_preprocessing
@@ -742,15 +739,15 @@ protocols:
       pseudobulks via expm1(mean(log1p)), log2 fold change, two-sided Mann-Whitney U tests, and BH FDR.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_preprocessing
@@ -762,7 +759,7 @@ protocols:
       evaluation; remains partial because compared eVAE decoder heads (NB, ZINB, hurdle, MSE, quantile-binned) and
       external published baselines (STATE, scLDM) have heterogeneous upstream output scales.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -772,11 +769,10 @@ protocols:
       details: build_de_table and state_metrics evaluate all genes in the expression panel without removing or masking
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR-AUC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -835,8 +831,8 @@ protocols:
   - replogle_hepg2_gene_holdout_as_reported
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -859,8 +855,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - de_preprocessing
@@ -872,15 +868,15 @@ protocols:
       pseudobulks via expm1(mean(log1p)), log2 fold change, two-sided Mann-Whitney U tests, and BH FDR.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_preprocessing
@@ -892,7 +888,7 @@ protocols:
       evaluation; remains partial because compared eVAE decoder heads (NB, ZINB, hurdle, MSE, quantile-binned) and
       external published baselines (STATE, scLDM) have heterogeneous upstream output scales.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted Mann-Whitney U-test BH-FDR below 0.05
     de_definition:
@@ -918,11 +914,10 @@ protocols:
       details: build_de_table and state_metrics evaluate all genes in the expression panel without removing or masking
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman of significant-gene counts
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -982,8 +977,8 @@ protocols:
   - replogle_hepg2_gene_holdout_as_reported
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1006,8 +1001,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - de_preprocessing
@@ -1019,15 +1014,15 @@ protocols:
       pseudobulks via expm1(mean(log1p)), log2 fold change, two-sided Mann-Whitney U tests, and BH FDR.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_preprocessing
@@ -1039,7 +1034,7 @@ protocols:
       evaluation; remains partial because compared eVAE decoder heads (NB, ZINB, hurdle, MSE, quantile-binned) and
       external published baselines (STATE, scLDM) have heterogeneous upstream output scales.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Mann-Whitney U-test BH-FDR below 0.05
     de_definition:
@@ -1065,11 +1060,10 @@ protocols:
       details: build_de_table and state_metrics evaluate all genes in the expression panel without removing or masking
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman LFC
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1125,8 +1119,8 @@ protocols:
   - parse_cd4_naive_cytokine_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1160,8 +1154,8 @@ protocols:
       - eval_state_calls_code
       - state_metrics_pds_overlap_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - eval_metric_space_code
@@ -1172,8 +1166,8 @@ protocols:
       mean across cells, and observed control mean subtraction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1190,8 +1184,8 @@ protocols:
       - eval_state_calls_code
       - state_metrics_pds_overlap_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - eval_metric_space_code
@@ -1202,18 +1196,17 @@ protocols:
       evaluation; remains partial because compared eVAE decoder heads (NB, ZINB, hurdle, MSE, quantile-binned) and
       external published baselines (STATE, scLDM) have heterogeneous upstream output scales.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Discrimination Score
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1249,9 +1242,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: For each predicted log1p(CP10K) control-centered delta, rank the matching observed cytokine delta among
     all observed perturbations by L1 distance (exclude_target_gene=True is a no-op for cytokine names), returning
@@ -1261,8 +1254,8 @@ protocols:
   - replogle_hepg2_gene_holdout_as_reported
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1296,8 +1289,8 @@ protocols:
       - eval_state_calls_code
       - state_metrics_pds_overlap_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - eval_metric_space_code
@@ -1308,8 +1301,8 @@ protocols:
       mean across cells, and observed control mean subtraction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1326,8 +1319,8 @@ protocols:
       - eval_state_calls_code
       - state_metrics_pds_overlap_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - eval_metric_space_code
@@ -1338,7 +1331,7 @@ protocols:
       evaluation; remains partial because compared eVAE decoder heads (NB, ZINB, hurdle, MSE, quantile-binned) and
       external published baselines (STATE, scLDM) have heterogeneous upstream output scales.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all genes except the query perturbation's CRISPR target gene
     target_gene_policy:
       policy: exclude_own_target
@@ -1352,11 +1345,10 @@ protocols:
       details: The current perturbation target gene is removed from the expression-space comparison before distance,
         set, or rank scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Discrimination Score
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1390,9 +1382,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: For each predicted log1p(CP10K) control-centered delta, rank the matching observed CRISPR delta among
     all observed perturbations by L1 distance after dropping gene_names == p (exclude_target_gene=True), returning
@@ -1403,8 +1395,8 @@ protocols:
   - replogle_hepg2_gene_holdout_as_reported
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1427,8 +1419,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - de_preprocessing
@@ -1440,15 +1432,15 @@ protocols:
       pseudobulks via expm1(mean(log1p)), log2 fold change, two-sided Mann-Whitney U tests, and BH FDR.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_preprocessing
@@ -1460,7 +1452,7 @@ protocols:
       evaluation; remains partial because compared eVAE decoder heads (NB, ZINB, hurdle, MSE, quantile-binned) and
       external published baselines (STATE, scLDM) have heterogeneous upstream output scales.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Filter observed and predicted Mann-Whitney U BH-FDR < 0.05 independently, set N = number of observed
       significant genes per perturbation, take top-N by |log2_fold_change| descending from each side, and compute
@@ -1491,11 +1483,10 @@ protocols:
       - state_metrics_pds_overlap_code
       details: build_de_table and overlap_at_n evaluate all panel genes without excluding perturbation target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: overlap@N
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1567,8 +1558,8 @@ protocols:
   - replogle_hepg2_gene_holdout_as_reported
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1601,8 +1592,8 @@ protocols:
       evidence:
       - eval_pearson_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - eval_metric_space_code
@@ -1613,8 +1604,8 @@ protocols:
       mean across cells, and observed control mean subtraction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1630,8 +1621,8 @@ protocols:
       evidence:
       - eval_pearson_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - eval_metric_space_code
@@ -1642,7 +1633,7 @@ protocols:
       evaluation; remains partial because compared eVAE decoder heads (NB, ZINB, hurdle, MSE, quantile-binned) and
       external published baselines (STATE, scLDM) have heterogeneous upstream output scales.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1651,11 +1642,10 @@ protocols:
       details: scripts/eval.py computes _pearson(pred_mean - pred_ctrl_mean, true_mean - true_ctrl_mean) across
         all retained genes without removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1708,7 +1698,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation_design
     - distribution_multiseed_reporting
@@ -1730,7 +1719,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation_design
     - distribution_multiseed_reporting
@@ -1752,7 +1740,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation_design
     - distribution_multiseed_reporting
@@ -1767,7 +1754,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - de_discovery_metrics
     - eval_state_calls_code
@@ -1787,7 +1773,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation_design
     - de_discovery_metrics
@@ -1807,7 +1792,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - de_discovery_metrics
     - eval_state_calls_code
@@ -1832,7 +1816,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - eval_state_calls_code
     - state_metrics_de_spearman_prauc_code
@@ -1852,7 +1835,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - eval_state_calls_code
     - state_metrics_de_spearman_prauc_code
@@ -1872,7 +1854,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - eval_state_calls_code
     - state_metrics_de_spearman_prauc_code
@@ -1892,7 +1873,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - eval_state_calls_code
     - state_metrics_de_spearman_prauc_code

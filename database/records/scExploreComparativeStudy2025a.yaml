@@ -107,14 +107,14 @@ protocols:
   - kaggle_molecular_embedding_comparison
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_target
@@ -123,14 +123,14 @@ protocols:
       18,211 genes from Kaggle de_train.parquet; upstream Kaggle DE script is unpublished.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_design
@@ -139,7 +139,7 @@ protocols:
       (cell_type, sm_name) conditions (note that notebook Cells 58/60 also include an unmentioned 256-gene only_significant
       variant absent from the paper text).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 18,211 genes in Kaggle de_train.parquet.
     target_gene_policy:
       policy: not_applicable
@@ -147,11 +147,10 @@ protocols:
       evidence: []
       details: Chemical small-molecule screen with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean Row-wise Root Mean Squared Error (MRRMSE)
-  metric_canonical: mean_rowwise_rmse
-  ranking_equivalence_family: mean-rowwise-rmse
+  metric_canonical: rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -192,14 +191,14 @@ protocols:
   - kaggle_molecular_embedding_comparison
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_target
@@ -208,14 +207,14 @@ protocols:
       18,211 genes from Kaggle de_train.parquet; upstream Kaggle DE script is unpublished.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_design
@@ -223,7 +222,7 @@ protocols:
     details: Evaluated models directly output predicted 18,211-gene signed -log10(p-value) DE vectors for held-out
       (cell_type, sm_name) conditions.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 18,211 genes in Kaggle de_train.parquet.
     target_gene_policy:
       policy: not_applicable
@@ -231,11 +230,10 @@ protocols:
       evidence: []
       details: Chemical small-molecule screen with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean Squared Error (MSE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -276,14 +274,14 @@ protocols:
   - kaggle_molecular_embedding_comparison
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_target
@@ -292,14 +290,14 @@ protocols:
       18,211 genes from Kaggle de_train.parquet; upstream Kaggle DE script is unpublished.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_design
@@ -307,7 +305,7 @@ protocols:
     details: Evaluated models directly output predicted 18,211-gene signed -log10(p-value) DE vectors for held-out
       (cell_type, sm_name) conditions.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 18,211 genes in Kaggle de_train.parquet.
     target_gene_policy:
       policy: not_applicable
@@ -315,11 +313,10 @@ protocols:
       evidence: []
       details: Chemical small-molecule screen with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -361,14 +358,14 @@ protocols:
   - kaggle_molecular_embedding_comparison
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_target
@@ -377,14 +374,14 @@ protocols:
       18,211 genes from Kaggle de_train.parquet; upstream Kaggle DE script is unpublished.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_design
@@ -392,7 +389,7 @@ protocols:
     details: Evaluated models directly output predicted 18,211-gene signed -log10(p-value) DE vectors for held-out
       (cell_type, sm_name) conditions.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 18,211 genes in Kaggle de_train.parquet.
     target_gene_policy:
       policy: not_applicable
@@ -400,11 +397,10 @@ protocols:
       evidence: []
       details: Chemical small-molecule screen with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Variance-Weighted Explained Variance Score (EVS)
   metric_canonical: explained_variance
-  ranking_equivalence_family: explained-variance
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -449,15 +445,24 @@ reporting_pipelines:
   status: encoded
   steps:
   - operation: aggregation
+    unit: context
+    function: mean
+    details: Equal arithmetic mean of per-condition RMSE across held-out (cell_type, sm_name) rows in test_df
+      inside RMSE_rowwise_loss_numpy before the outer 30-run mean.
+    evidence:
+    - predictive_metric_panel
+    - released_evaluation_notebook
+    confidence: explicit
+  - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Equal arithmetic mean across 30 training/evaluation runs (n_runs=30) on the fixed 80/20 condition-row
-      split; per-row RMSE is already averaged across test conditions inside RMSE_rowwise_loss_numpy.
+      split.
     evidence:
     - released_evaluation_notebook
     confidence: explicit
   evidence:
+  - predictive_metric_panel
   - released_evaluation_notebook
   confidence: explicit
 - id: mse_all_signed_de__reported
@@ -469,7 +474,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Equal arithmetic mean across 30 training/evaluation runs (n_runs=30) on the fixed 80/20 condition-row
       split.
     evidence:
@@ -487,7 +491,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     details: Uniform arithmetic mean across all 18,211 genes via sklearn r2_score(multioutput='uniform_average').
     evidence:
     - released_evaluation_notebook
@@ -495,7 +498,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Equal arithmetic mean across 30 training/evaluation runs (n_runs=30) on the fixed 80/20 condition-row
       split.
     evidence:
@@ -523,7 +525,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Equal arithmetic mean across 30 training/evaluation runs (n_runs=30) on the fixed 80/20 condition-row
       split.
     evidence:

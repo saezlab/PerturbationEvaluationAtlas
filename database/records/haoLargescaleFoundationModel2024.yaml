@@ -368,8 +368,8 @@ protocols:
   - adamson_single_unseen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -379,8 +379,8 @@ protocols:
       evidence:
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -392,8 +392,8 @@ protocols:
     details: Natural-log log1p 10k-normalized expression (adata.uns['log1p']['base']=None); upstream count-to-log1p preprocessing scripts live in the external Figshare 24049200 archive rather than the GitHub repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -403,8 +403,8 @@ protocols:
       evidence:
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -412,7 +412,7 @@ protocols:
     - train_log1p_code
     details: Model predicts post-perturbation single-cell profiles in the same natural-log log1p expression scale as the training AnnData; upstream preprocessing is external.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: MSE across the observed top 20 DE genes between condition-mean predicted and measured post-perturbation
       expression.
@@ -442,11 +442,10 @@ protocols:
       details: 'Observed top-20 DE genes sliced from rank_genes_groups_cov_all produced by Scanpy sc.tl.rank_genes_groups
         (covariate=''cell_type'', rankby_abs=True; Scanpy defaults: t-test and Benjamini-Hochberg; ordered by absolute test statistic).'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -493,8 +492,8 @@ protocols:
   - norman_double_2_unseen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -517,8 +516,8 @@ protocols:
       - gi_utils_code
       - plot_gi_truth_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gi_methods_paper
@@ -528,8 +527,8 @@ protocols:
     details: Observed single and double perturbation deltas (minus global control mean) are regressed via Theil-Sen over genes_with_hi_mean.npy to obtain ground-truth Magnitude scores; upstream count-to-log1p preprocessing is external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -551,8 +550,8 @@ protocols:
       - gi_predict_code
       - gi_utils_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gi_methods_paper
@@ -561,7 +560,7 @@ protocols:
     - gi_utils_code
     details: Predicted single and double perturbation deltas (minus global observed control mean) are regressed via Theil-Sen over genes_with_hi_mean.npy to obtain predicted Magnitude scores.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: High-mean gene subset loaded from genes_with_hi_mean.npy via get_GI_genes_idx for Theil-Sen GI regression (exact file is external to the pinned scFoundation repository).
     target_gene_policy:
       policy: ordinary
@@ -571,11 +570,10 @@ protocols:
       - plot_gi_truth_code
       details: Restricts delta vectors to genes_with_hi_mean.npy via get_GI_genes_idx without target-specific removal or force-inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC (magnitude score)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions
   cross_perturbation_group: effect_size
   cross_perturbation_method: cross_perturbation_effect_size_agreement
@@ -614,8 +612,8 @@ protocols:
   - norman_double_2_unseen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -636,8 +634,8 @@ protocols:
       - gi_methods_paper
       - plot_gi_synergy_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gi_methods_paper
@@ -645,8 +643,8 @@ protocols:
     details: Ground-truth synergistic GI set from Norman et al. curated GI subtype annotations; upstream count-to-log1p preprocessing is external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -668,8 +666,8 @@ protocols:
       - gi_predict_code
       - plot_gi_synergy_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gi_methods_paper
@@ -677,7 +675,7 @@ protocols:
     - plot_gi_synergy_code
     details: Model predictions ranked descending by Theil-Sen Magnitude score to take the top-20 synergy candidates.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: High-mean gene subset (genes_with_hi_mean.npy) used for Theil-Sen GI magnitude estimation.
     target_gene_policy:
       policy: ordinary
@@ -687,11 +685,10 @@ protocols:
       - plot_gi_truth_code
       details: Restricts regression features to genes_with_hi_mean.npy via get_GI_genes_idx without target-specific exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top 20 synergy GI Venn overlap
-  metric_canonical: intersection_count
-  ranking_equivalence_family: topk-overlap
+  metric_canonical: topk_precision
   comparison_axis: across_conditions
   cross_perturbation_group: hit_retrieval
   cross_perturbation_method: perturbation_hit_retrieval
@@ -738,7 +735,7 @@ protocols:
   - plot_gi_unknown_filter_code
   - plot_gi_synergy_code
   confidence: code_backed
-  details: Intersection count between top-20 predicted-Magnitude two-gene perturbations and curated Norman SYNERGY genetic interactions (Figure 5f).
+  details: Intersection count |S_truth ∩ P_hat_20| (= 20 * Precision@20) between top-20 predicted-Magnitude two-gene perturbations and the variable-sized curated Norman SYNERGY genetic-interaction truth set (Figure 5f).
 - id: gi_suppressor_top20_overlap
   contexts:
   - norman_double_0_unseen
@@ -746,8 +743,8 @@ protocols:
   - norman_double_2_unseen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -768,8 +765,8 @@ protocols:
       - gi_methods_paper
       - plot_gi_suppressor_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gi_methods_paper
@@ -777,8 +774,8 @@ protocols:
     details: Ground-truth suppressor GI set from Norman et al. curated GI subtype annotations; upstream count-to-log1p preprocessing is external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -800,8 +797,8 @@ protocols:
       - gi_predict_code
       - plot_gi_suppressor_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gi_methods_paper
@@ -809,7 +806,7 @@ protocols:
     - plot_gi_suppressor_code
     details: Model predictions ranked ascending by Theil-Sen Magnitude score to take the bottom-20 suppressor candidates.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: High-mean gene subset (genes_with_hi_mean.npy) used for Theil-Sen GI magnitude estimation.
     target_gene_policy:
       policy: ordinary
@@ -819,11 +816,10 @@ protocols:
       - plot_gi_truth_code
       details: Restricts regression features to genes_with_hi_mean.npy via get_GI_genes_idx without target-specific exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Bottom 20 suppressor GI Venn overlap
-  metric_canonical: intersection_count
-  ranking_equivalence_family: topk-overlap
+  metric_canonical: topk_precision
   comparison_axis: across_conditions
   cross_perturbation_group: hit_retrieval
   cross_perturbation_method: perturbation_hit_retrieval
@@ -870,7 +866,7 @@ protocols:
   - plot_gi_unknown_filter_code
   - plot_gi_suppressor_code
   confidence: code_backed
-  details: Intersection count between bottom-20 predicted-Magnitude two-gene perturbations and curated Norman SUPPRESSOR genetic interactions (Figure 5f).
+  details: Intersection count |S_truth ∩ P_hat_20| (= 20 * Precision@20) between bottom-20 (top-20 lowest-Magnitude) predicted two-gene perturbations and the variable-sized curated Norman SUPPRESSOR genetic-interaction truth set (Figure 5f).
 reporting_pipelines:
 - id: mse_de20_mean
   label: Mean MSE
@@ -881,7 +877,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - split
     - implementation

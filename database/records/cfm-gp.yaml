@@ -83,8 +83,8 @@ protocols:
   - hagai_lps_cross_species
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -95,8 +95,8 @@ protocols:
       - cross_species_design
       - cross_species_table16
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cross_species_design
@@ -107,8 +107,8 @@ protocols:
       16 averages cells before computing R2; source code is unavailable (HTTP 404).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -119,8 +119,8 @@ protocols:
       - cross_species_design
       - cross_species_table16
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cross_species_design
@@ -130,7 +130,7 @@ protocols:
       preprocessing and pseudobulk aggregation before R2 remain unverified because the cited repository returns HTTP
       404.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained orthologous genes in the cross-species LPS benchmark (gene count not stated in Section Cross-Species
       OOD Generalization).
     target_gene_policy:
@@ -139,11 +139,10 @@ protocols:
       evidence: []
       details: Evaluates cross-species LPS microbial stimulus; no genetic perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -170,7 +169,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     details: Figure 8a reports the arithmetic mean R2 per source species across the three held-out target species transfers.
     evidence:
     - cross_species_table16

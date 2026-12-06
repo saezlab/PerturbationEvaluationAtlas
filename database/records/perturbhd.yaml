@@ -447,8 +447,8 @@ protocols:
   - four_crispri_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -477,8 +477,8 @@ protocols:
       evidence:
       - gene_mean_effect_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_design
@@ -487,21 +487,21 @@ protocols:
     details: library-size-10000 + log1p + 5000 HVGs; mean_expression_across_cells and control subtraction from 06_save_mean_effects.py
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_input_code
     - regression_metric_code
     details: Model-provided perturbation-level mean_diff on the control-referenced log-expression-effect scale.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -514,11 +514,10 @@ protocols:
         and packages/perturb-hd/src/perturb_hd/regression.py (lines 48-97) evaluates all 5,000 HVGs or the top-100
         genes by observed absolute effect without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -550,8 +549,8 @@ protocols:
   - four_crispri_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -580,8 +579,8 @@ protocols:
       evidence:
       - gene_mean_effect_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_design
@@ -590,21 +589,21 @@ protocols:
     details: library-size-10000 + log1p + 5000 HVGs; mean_expression_across_cells and control subtraction from 06_save_mean_effects.py
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_input_code
     - regression_metric_code
     details: Model-provided perturbation-level mean_diff on the control-referenced log-expression-effect scale.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -617,11 +616,10 @@ protocols:
         and packages/perturb-hd/src/perturb_hd/regression.py (lines 48-97) evaluates all 5,000 HVGs or the top-100
         genes by observed absolute effect without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -653,8 +651,8 @@ protocols:
   - four_crispri_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -683,8 +681,8 @@ protocols:
       evidence:
       - gene_mean_effect_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_design
@@ -693,21 +691,21 @@ protocols:
     details: library-size-10000 + log1p + 5000 HVGs; mean_expression_across_cells and control subtraction from 06_save_mean_effects.py
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_input_code
     - regression_metric_code
     details: Model-provided perturbation-level mean_diff on the control-referenced log-expression-effect scale.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -720,11 +718,10 @@ protocols:
         and packages/perturb-hd/src/perturb_hd/regression.py (lines 48-97) evaluates all 5,000 HVGs or the top-100
         genes by observed absolute effect without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -757,8 +754,8 @@ protocols:
   - four_crispri_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -787,8 +784,8 @@ protocols:
       evidence:
       - gene_mean_effect_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_design
@@ -797,21 +794,21 @@ protocols:
     details: library-size-10000 + log1p + 5000 HVGs; mean_expression_across_cells and control subtraction from 06_save_mean_effects.py
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_input_code
     - regression_metric_code
     details: Model-provided perturbation-level mean_diff on the control-referenced log-expression-effect scale.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute observed control-centered effect
     k: 100
@@ -839,11 +836,10 @@ protocols:
         and packages/perturb-hd/src/perturb_hd/regression.py (lines 48-97) evaluates all 5,000 HVGs or the top-100
         genes by observed absolute effect without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE (Top 100)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -875,8 +871,8 @@ protocols:
   - four_crispri_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -905,8 +901,8 @@ protocols:
       evidence:
       - gene_mean_effect_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_design
@@ -915,21 +911,21 @@ protocols:
     details: library-size-10000 + log1p + 5000 HVGs; mean_expression_across_cells and control subtraction from 06_save_mean_effects.py
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_input_code
     - regression_metric_code
     details: Model-provided perturbation-level mean_diff on the control-referenced log-expression-effect scale.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute observed control-centered effect
     k: 100
@@ -957,11 +953,10 @@ protocols:
         and packages/perturb-hd/src/perturb_hd/regression.py (lines 48-97) evaluates all 5,000 HVGs or the top-100
         genes by observed absolute effect without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (Top 100)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -993,8 +988,8 @@ protocols:
   - four_crispri_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1023,8 +1018,8 @@ protocols:
       evidence:
       - gene_mean_effect_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_design
@@ -1033,21 +1028,21 @@ protocols:
     details: library-size-10000 + log1p + 5000 HVGs; mean_expression_across_cells and control subtraction from 06_save_mean_effects.py
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_input_code
     - regression_metric_code
     details: Model-provided perturbation-level mean_diff on the control-referenced log-expression-effect scale.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute observed control-centered effect
     k: 100
@@ -1075,11 +1070,10 @@ protocols:
         and packages/perturb-hd/src/perturb_hd/regression.py (lines 48-97) evaluates all 5,000 HVGs or the top-100
         genes by observed absolute effect without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation (Top 100)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1112,8 +1106,8 @@ protocols:
   - four_crispri_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1151,8 +1145,8 @@ protocols:
       - regression_metric_code
       - train_mean_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_design
@@ -1164,8 +1158,8 @@ protocols:
     details: Observed control-centered effects are additionally centered on the observed training-effect mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -1176,8 +1170,8 @@ protocols:
       - regression_metric_code
       - train_mean_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_input_code
@@ -1185,7 +1179,7 @@ protocols:
     - train_mean_reference_code
     details: Model-provided mean_diff effect centered on the observed training-perturbation mean.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -1198,11 +1192,10 @@ protocols:
         and packages/perturb-hd/src/perturb_hd/regression.py (lines 48-97) evaluates all 5,000 HVGs or the top-100
         genes by observed absolute effect without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Corr Systema
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1236,8 +1229,8 @@ protocols:
   - four_crispri_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1275,8 +1268,8 @@ protocols:
       - regression_metric_code
       - train_mean_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_design
@@ -1288,8 +1281,8 @@ protocols:
     details: Observed control-centered effects are additionally centered on the observed training-effect mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -1300,8 +1293,8 @@ protocols:
       - regression_metric_code
       - train_mean_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_input_code
@@ -1309,7 +1302,7 @@ protocols:
     - train_mean_reference_code
     details: Model-provided mean_diff effect centered on the observed training-perturbation mean.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute observed pert-centered effect
     k: 100
@@ -1337,11 +1330,10 @@ protocols:
         and packages/perturb-hd/src/perturb_hd/regression.py (lines 48-97) evaluates all 5,000 HVGs or the top-100
         genes by observed absolute effect without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Corr Systema (Top 100)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1375,8 +1367,8 @@ protocols:
   - four_crispri_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1394,7 +1386,7 @@ protocols:
       - dataset_design
       - hvg_preprocessing_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: aucell
       resource: MSigDB Hallmark
       fit_scope: not_applicable
@@ -1415,8 +1407,8 @@ protocols:
       - aucell_construction_code
       - aucell_sumstats_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - dataset_design
@@ -1426,28 +1418,28 @@ protocols:
     details: MSigDB Hallmark (2026.1.Hs) gene sets are filtered to the 5,000 HVGs before per-cell AUCell (seed=0), perturbation averaging, and unstratified control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: training_split
       details: Up to 100 principal components fitted on training prediction effects.
       evidence:
       - hit_prediction_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: training_split
       details: Phenotype-specific TabPFN regressor fitted on observed training AUCell effects.
       evidence:
       - hit_prediction_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - regression_input_code
@@ -1455,7 +1447,7 @@ protocols:
     details: Condition-level gene effects are projected with training-fit PCA and mapped to phenotype effects by
       TabPFN; constant gene-level predictors (train_mean) fall back to predicting the mean observed training AUCell effect (01_generate_aucell_preds.py lines 135-140), while Claude Opus 4.6 outputs 0-100 hit_score values directly from training AUCell hit tables (02_generate_llm_hit_preds.py).
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1463,11 +1455,10 @@ protocols:
       details: Target-gene inclusion or exclusion is not applicable because evaluation compares 50 MSigDB Hallmark
         AUCell pathway activity phenotypes (BIO space) rather than gene-expression coordinates.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Recall at experiment budget = 5%
-  metric_canonical: recall_at_budget
-  ranking_equivalence_family: recall-at-budget
+  metric_canonical: recall_at_k
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1514,8 +1505,8 @@ protocols:
   - four_crispri_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1533,7 +1524,7 @@ protocols:
       - dataset_design
       - hvg_preprocessing_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: aucell
       resource: MSigDB Hallmark
       fit_scope: not_applicable
@@ -1554,8 +1545,8 @@ protocols:
       - aucell_construction_code
       - aucell_sumstats_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - dataset_design
@@ -1565,28 +1556,28 @@ protocols:
     details: MSigDB Hallmark (2026.1.Hs) gene sets are filtered to the 5,000 HVGs before per-cell AUCell (seed=0), perturbation averaging, and unstratified control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: training_split
       details: Up to 100 principal components fitted on training prediction effects.
       evidence:
       - hit_prediction_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: training_split
       details: Phenotype-specific TabPFN regressor fitted on observed training AUCell effects.
       evidence:
       - hit_prediction_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - regression_input_code
@@ -1594,7 +1585,7 @@ protocols:
     details: Condition-level gene effects are projected with training-fit PCA and mapped to phenotype effects by
       TabPFN; constant gene-level predictors (train_mean) fall back to predicting the mean observed training AUCell effect (01_generate_aucell_preds.py lines 135-140), while Claude Opus 4.6 outputs 0-100 hit_score values directly from training AUCell hit tables (02_generate_llm_hit_preds.py).
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1602,11 +1593,10 @@ protocols:
       details: Target-gene inclusion or exclusion is not applicable because evaluation compares 50 MSigDB Hallmark
         AUCell pathway activity phenotypes (BIO space) rather than gene-expression coordinates.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Maximum recall at empirical FDR = 20%
   metric_canonical: max_recall_at_empirical_fdr
-  ranking_equivalence_family: recall-at-fdr
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1658,14 +1648,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1683,14 +1671,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1708,14 +1694,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1733,14 +1717,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1758,14 +1740,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1783,14 +1763,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1808,14 +1786,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1833,14 +1809,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1858,7 +1832,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
@@ -1881,7 +1854,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1901,7 +1873,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
@@ -1924,7 +1895,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1944,7 +1914,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
@@ -1967,7 +1936,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -1987,7 +1955,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
@@ -2010,7 +1977,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -2030,7 +1996,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
@@ -2054,7 +2019,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -2074,7 +2038,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_perturbation_aggregation_code
     confidence: code_backed
@@ -2098,7 +2061,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - regression_seed_aggregation_code
     confidence: code_backed
@@ -2118,7 +2080,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - discovery_phenotype_aggregation_code
     confidence: code_backed
@@ -2126,7 +2087,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - discovery_seed_aggregation_code
     confidence: code_backed
@@ -2143,7 +2103,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - discovery_phenotype_aggregation_code
     confidence: code_backed
@@ -2151,7 +2110,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - discovery_seed_aggregation_code
     confidence: code_backed

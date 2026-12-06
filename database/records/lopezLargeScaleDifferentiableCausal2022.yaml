@@ -149,13 +149,13 @@ protocols:
   - interferon
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -168,13 +168,13 @@ protocols:
     details: Predictive log density under the intervention.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -186,7 +186,7 @@ protocols:
     - heldout_nll
     details: Predictive log density under the intervention.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 1000 selected genes.
     target_gene_policy:
       policy: exclude_own_target
@@ -198,11 +198,10 @@ protocols:
       - mask
       - code_interventional_negative_log_likelihood
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: I-NLL
-  metric_canonical: interventional_negative_log_likelihood
-  ranking_equivalence_family: interventional-negative-log-likelihood
+  metric_canonical: joint_negative_log_likelihood
   comparison_axis: other
   reference_population: none
   code_review:
@@ -242,13 +241,13 @@ protocols:
   - interferon
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -258,13 +257,13 @@ protocols:
       residuals, compares predicted and observed gene means, or uses another within-intervention reduction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -273,7 +272,7 @@ protocols:
     details: Expression responses from the test interventions. The source does not identify whether it averages individual
       residuals, compares predicted and observed gene means, or uses another within-intervention reduction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 1000 selected genes.
     target_gene_policy:
       policy: unspecified
@@ -286,11 +285,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: I-MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -327,7 +325,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - heldout_nll
     confidence: code_backed

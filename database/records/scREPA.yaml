@@ -264,8 +264,8 @@ protocols:
   - kang_pbmc_cross_study_controls_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -275,8 +275,8 @@ protocols:
       evidence:
       - r2_and_deg_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -287,8 +287,8 @@ protocols:
       across 80% cell draws.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -298,8 +298,8 @@ protocols:
       evidence:
       - r2_and_deg_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -309,18 +309,17 @@ protocols:
       on the same gene space; get_pearson2 (scREPA/evaluate.py#L170-L188) averages predicted cell profiles
       per condition across 80% cell draws.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean R2 of all genes expression mean
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -340,8 +339,8 @@ protocols:
   - kang_pbmc_cross_study_controls_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -351,8 +350,8 @@ protocols:
       evidence:
       - r2_and_deg_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -363,8 +362,8 @@ protocols:
       across 80% cell draws.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -374,8 +373,8 @@ protocols:
       evidence:
       - r2_and_deg_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -385,7 +384,7 @@ protocols:
       on the same gene space; get_pearson2 (scREPA/evaluate.py#L170-L188) averages predicted cell profiles
       per condition across 80% cell draws.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific Wilcoxon ranking versus control
     k: 100
@@ -409,11 +408,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean R2 of top 100 genes expression mean
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -435,8 +433,8 @@ protocols:
   - haber_salmonella_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -445,8 +443,8 @@ protocols:
       evidence:
       - r2_and_deg_code
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -454,8 +452,8 @@ protocols:
       following the scGen preprocessing protocol.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -464,8 +462,8 @@ protocols:
       evidence:
       - r2_and_deg_code
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -473,18 +471,17 @@ protocols:
     details: scREPA decoder (scREPA/model.py#L53-L61) outputs ReLU-constrained predicted log-expression cells
       on the pre-normalized, log-transformed scGen gene space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean R2 of all genes expression var
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -502,8 +499,8 @@ protocols:
   - haber_salmonella_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -512,8 +509,8 @@ protocols:
       evidence:
       - r2_and_deg_code
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -521,8 +518,8 @@ protocols:
       following the scGen preprocessing protocol.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -531,8 +528,8 @@ protocols:
       evidence:
       - r2_and_deg_code
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -540,7 +537,7 @@ protocols:
     details: scREPA decoder (scREPA/model.py#L53-L61) outputs ReLU-constrained predicted log-expression cells
       on the pre-normalized, log-transformed scGen gene space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific Wilcoxon ranking versus control
     k: 100
@@ -564,11 +561,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean R2 of top 100 expression var
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -586,13 +582,13 @@ protocols:
   - haber_salmonella_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -600,13 +596,13 @@ protocols:
       following the scGen preprocessing protocol.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -614,14 +610,14 @@ protocols:
     details: scREPA decoder (scREPA/model.py#L53-L61) outputs ReLU-constrained predicted log-expression cells
       on the pre-normalized, log-transformed scGen gene space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Translates all control cells of the held-out cell type (n_pred = n_ctrl) and passes all predicted cells
@@ -635,8 +631,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: Wasserstein distance of all genes
-  metric_canonical: sum_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: sum_wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -658,13 +653,13 @@ protocols:
   - haber_salmonella_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -672,13 +667,13 @@ protocols:
       following the scGen preprocessing protocol.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -686,7 +681,7 @@ protocols:
     details: scREPA decoder (scREPA/model.py#L53-L61) outputs ReLU-constrained predicted log-expression cells
       on the pre-normalized, log-transformed scGen gene space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific Wilcoxon ranking versus control
     k: 100
@@ -710,7 +705,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Translates all control cells of the held-out cell type (n_pred = n_ctrl) and passes all predicted cells
@@ -724,8 +719,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: Wasserstein distance of top 100 genes
-  metric_canonical: sum_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: sum_wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -751,8 +745,8 @@ protocols:
   - haber_salmonella_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -760,8 +754,8 @@ protocols:
       evidence:
       - common_deg_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -771,8 +765,8 @@ protocols:
       runs Scanpy Wilcoxon rank-sum test (stimulated vs control) within the held-out cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -780,8 +774,8 @@ protocols:
       evidence:
       - common_deg_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_preprocessing
@@ -791,7 +785,7 @@ protocols:
       scREPA/evaluate.py#L422-L426 runs Scanpy Wilcoxon rank-sum test (predict vs control) within the held-out
       cell type.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: separate predicted-versus-control and observed-versus-control Wilcoxon rankings
     k: 100
@@ -815,11 +809,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: common DEGs of top 100 genes
-  metric_canonical: intersection_count
-  ranking_equivalence_family: topk-overlap
+  metric_canonical: topk_overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -872,7 +865,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_and_deg_code
     confidence: code_backed
@@ -889,7 +881,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_and_deg_code
     confidence: code_backed
@@ -906,7 +897,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_and_deg_code
     confidence: code_backed
@@ -923,7 +913,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_and_deg_code
     confidence: code_backed
@@ -942,7 +931,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_and_deg_code
     confidence: code_backed
@@ -951,7 +939,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - leaveout_design
     - cross_study_design
@@ -974,7 +961,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - tables2_3_ablation
     confidence: explicit

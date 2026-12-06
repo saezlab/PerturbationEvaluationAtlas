@@ -18790,6 +18790,124 @@
           "manuscript_stage": "preprint"
         }
       ]
+    },
+    {
+      "work_id": "lit_01M95ZJDV7TX93VTWF6T6TWT1P",
+      "citekey": "dengPerturbAlignAdaptiveMultiReference2026",
+      "item_type": "preprint",
+      "title": "PerturbAlign: Adaptive Multi-Reference Learning for Cell Perturbation Response Prediction with LLMs",
+      "creators": [
+        {
+          "creator_type": "author",
+          "first_name": "Jie",
+          "last_name": "Deng"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Dan",
+          "last_name": "Liu"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Libo",
+          "last_name": "Zhang"
+        }
+      ],
+      "date": "2026-12-01",
+      "doi": "10.48550/arXiv.2612.01864",
+      "url": "http://arxiv.org/abs/2612.01864",
+      "publication_title": null,
+      "conference_name": null,
+      "publisher": null,
+      "documents": [
+        {
+          "sha256": "4c72bed2540b379bb83162138e35553c2a025677e850b8d9a87a0d9edd8b404c",
+          "source_url": "http://arxiv.org/pdf/2612.01864v1",
+          "document_type": "manuscript",
+          "manuscript_stage": "preprint"
+        },
+        {
+          "sha256": "1d7486fd35ea2a35b13e1ac26fb6a0d491d48ec19768b77e33d5ef550bf43932",
+          "source_url": "http://arxiv.org/abs/2612.01864",
+          "document_type": "webpage",
+          "manuscript_stage": null
+        }
+      ]
+    },
+    {
+      "work_id": "lit_01M95ZJDWY4CASFY1N86KQ799J",
+      "citekey": "dongCausallyStructuredDifferential2026",
+      "item_type": "conferencePaper",
+      "title": "Causally Structured Differential Network Modeling for Single-Cell Perturbation Prediction",
+      "creators": [
+        {
+          "creator_type": "author",
+          "first_name": "Jiayi",
+          "last_name": "Dong"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Xinyue",
+          "last_name": "Gu"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Fei",
+          "last_name": "Wang"
+        }
+      ],
+      "date": "2026-11-18",
+      "doi": null,
+      "url": "https://openreview.net/forum?id=v30gAQvUAX#discussion",
+      "publication_title": null,
+      "conference_name": "The Fortieth Annual Conference on Neural Information Processing Systems",
+      "publisher": null,
+      "documents": [
+        {
+          "sha256": "2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d",
+          "source_url": "https://openreview.net/pdf?id=v30gAQvUAX",
+          "document_type": "manuscript",
+          "manuscript_stage": "final"
+        }
+      ]
+    },
+    {
+      "work_id": "lit_01M95ZJDYPP8RCCASFCWCTBR69",
+      "citekey": "sharmaRightLookWrong2026",
+      "item_type": "preprint",
+      "title": "Right Look, Wrong Destination: What Velocity-Field Models of Perturbation Cannot See Yet",
+      "creators": [
+        {
+          "creator_type": "author",
+          "first_name": "Abhishek",
+          "last_name": "Sharma"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Aleksej",
+          "last_name": "Zelezniak"
+        }
+      ],
+      "date": "2026-11-29",
+      "doi": "10.48550/arXiv.2611.39907",
+      "url": "http://arxiv.org/abs/2611.39907",
+      "publication_title": null,
+      "conference_name": null,
+      "publisher": null,
+      "documents": [
+        {
+          "sha256": "c6c219b9a9969658b1a8a20e0a043b3f34f465d58702292502895c418fd450f6",
+          "source_url": "http://arxiv.org/abs/2611.39907",
+          "document_type": "webpage",
+          "manuscript_stage": null
+        },
+        {
+          "sha256": "b7844b054afa7d265aa1dead36c79a81ca29d34e618bd87eb9f743f39b7bb4d9",
+          "source_url": "http://arxiv.org/pdf/2611.39907v1",
+          "document_type": "manuscript",
+          "manuscript_stage": "preprint"
+        }
+      ]
     }
   ]
 }

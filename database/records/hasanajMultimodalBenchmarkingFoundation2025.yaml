@@ -149,8 +149,8 @@ protocols:
   - four_essential_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -175,8 +175,8 @@ protocols:
       reference_population: control
       details: mean normalized control expression within each cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_formulation
@@ -186,14 +186,14 @@ protocols:
       and control means are computed in that space, and expression-prediction targets are their signed differences.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_formulation
@@ -203,7 +203,7 @@ protocols:
       in normalized log-expression space (no-change baseline predicts 0; train-mean baseline predicts the training-set
       mean response).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -216,11 +216,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Average l2 error
-  metric_canonical: l2_norm
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -252,8 +251,8 @@ protocols:
   - four_essential_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -278,8 +277,8 @@ protocols:
       reference_population: control
       details: mean normalized control expression within each cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_formulation
@@ -289,14 +288,14 @@ protocols:
       in that space, and expression-prediction targets are their signed differences.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_formulation
@@ -306,7 +305,7 @@ protocols:
       in normalized log-expression space (no-change baseline predicts 0; train-mean baseline predicts the training-set
       mean response).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: paper reports per-perturbation DE genes but does not disclose the calling procedure for this sensitivity
       metric
@@ -332,11 +331,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Average l2 error on per-perturbation DE genes
-  metric_canonical: l2_norm
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -366,8 +364,8 @@ protocols:
   - four_essential_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -392,8 +390,8 @@ protocols:
       reference_population: control
       details: mean normalized control expression within each cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_formulation
@@ -403,14 +401,14 @@ protocols:
       in that space, and expression-prediction targets are their signed differences.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_formulation
@@ -420,7 +418,7 @@ protocols:
       in normalized log-expression space (no-change baseline predicts 0; train-mean baseline predicts the training-set
       mean response).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -432,11 +430,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine similarity
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -466,8 +463,8 @@ protocols:
   - four_essential_screens_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -492,8 +489,8 @@ protocols:
       reference_population: control
       details: mean normalized control expression within each cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_formulation
@@ -503,14 +500,14 @@ protocols:
       in that space, and expression-prediction targets are their signed differences.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_formulation
@@ -520,7 +517,7 @@ protocols:
       in normalized log-expression space (no-change baseline predicts 0; train-mean baseline predicts the training-set
       mean response).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -533,11 +530,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -569,8 +565,8 @@ protocols:
   - k562_go_function_prediction_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -590,7 +586,7 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: ora
       resource: Gene Ontology
       dimensions: 966
@@ -598,8 +594,8 @@ protocols:
       details: 966-dimensional binary Gene Ontology over-representation vector computed via GSEApy on FDR <= 0.05
         DEGs (GO terms at FDR <= 0.05 present in at least 20 perturbations).
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - response_formulation
@@ -611,14 +607,14 @@ protocols:
       to yield a 966-dimensional binary GO-term label vector.
   predicted_representation:
     input_state:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - response_formulation
@@ -627,7 +623,7 @@ protocols:
       binary GO-term vector g_phi(E_k) approx y_k in {0,1}^966 from perturbation embeddings without generating cells
       or running DE/ORA on predicted expression.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: GO terms significant at GSEApy FDR<=0.05 after gene-wise t-test BH-FDR<=0.05; retain terms present
       for at least 20 perturbations
     k: 966
@@ -639,11 +635,10 @@ protocols:
       details: Evaluates multi-label Macro-F1 over a 966-dimensional binary Gene Ontology term enrichment vector
         (BIO space) rather than per-gene expression vectors.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -700,7 +695,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_protocol
     confidence: explicit
@@ -708,7 +702,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_protocol
     - expression_figure_reporting

@@ -326,8 +326,8 @@ protocols:
   - tahoe_heldout_compounds
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -354,8 +354,8 @@ protocols:
       details: training-response centroid for within-context, Norman, and Tahoe evaluations; observed target-test
         response centroid (T_tgt / T_du) used evaluation-only for zero-shot cross-cell-line and double-unseen evaluations
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_construction
@@ -363,8 +363,8 @@ protocols:
       responses subtract cell-line-matched controls
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -373,8 +373,8 @@ protocols:
       details: training-response centroid for within-context, Norman, and Tahoe evaluations; observed target-test
         response centroid (T_tgt / T_du) used evaluation-only for zero-shot cross-cell-line and double-unseen evaluations
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_construction
@@ -385,7 +385,7 @@ protocols:
       evaluator subtracts the context-specific perturbed reference. Model-specific upstream prediction pipelines
       are outside this shared evaluator and remain partial.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000 HVGs selected separately according to each benchmark's documented preprocessing
     k: 2000
     target_gene_policy:
@@ -400,11 +400,10 @@ protocols:
         - train_centroid across all 2,000 HVGs without excluding or force-including perturbed target genes. The
         Tahoe-100M context is a non-genetic chemical compound screen.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbed-reference Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   reference_construction:
@@ -464,8 +463,8 @@ protocols:
   - replogle_target_calibrated_30pct
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -494,8 +493,8 @@ protocols:
       - cross_context_splits
       - target_calibration_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_construction
@@ -503,8 +502,8 @@ protocols:
     details: library-size 10,000 and log1p expression; 2,000 pooled-cell HVGs; 70% test deltas subtract the disjoint 30% target-calibration centroid T_c.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -515,15 +514,15 @@ protocols:
       - cross_context_splits
       - target_calibration_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_construction
     - target_calibration_code
     details: Models output control-delta pseudobulks in the 2,000-HVG space, centered by the disjoint 30% target-calibration centroid T_c in figures/fig3_supp1.py#L533,L553.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000 HVGs selected from the four-cell-line Replogle-Nadig analysis
     k: 2000
     target_gene_policy:
@@ -534,11 +533,10 @@ protocols:
       - pseudobulk_hvg_processing_code
       details: Genetic deltas use all 2,000 HVGs in obsm['X_hvg'] without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbed-reference Pearson correlation (+30% target calibrated)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   reference_construction:
@@ -589,8 +587,8 @@ protocols:
   - tahoe_heldout_compounds
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -613,8 +611,8 @@ protocols:
       reference_population: control
       details: cell-line-matched non-targeting or DMSO controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_construction
@@ -622,21 +620,21 @@ protocols:
     details: Library-size 10,000 and log1p expression over 2,000 HVGs; pseudobulk responses subtract cell-line-matched controls without perturbed-centroid centering.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - standard_pearson_paper
     - standard_pearson_code
     details: Models supply predicted control-delta pseudobulk responses in the 2,000-HVG log-expression space directly to std_r.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000 HVGs selected according to each benchmark's preprocessing
     k: 2000
     target_gene_policy:
@@ -647,11 +645,10 @@ protocols:
       - pseudobulk_hvg_processing_code
       details: std_r (evaluation/metrics.py#L13-L19) correlates true_deltas[i] and pred_deltas[i] across all 2,000 HVGs without excluding target genes (Tahoe-100M is a chemical screen).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: standard Pearson correlation (r_stdr)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -688,8 +685,8 @@ protocols:
   - replogle_zero_shot_cell_line
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -718,7 +715,7 @@ protocols:
       - pathway_pearson_paper
       - pathway_pearson_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       fit_scope: not_applicable
@@ -727,8 +724,8 @@ protocols:
       - pathway_pearson_code
       details: Dot product with unit-normalized binary MSigDB Hallmark gene-set membership vectors a_k across pathways with >=5 overlapping HVGs (benchmarks/pathway_prediction.py#L45-L57,L134).
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - response_construction
@@ -737,8 +734,8 @@ protocols:
     details: Projects control- and centroid-subtracted 2,000-HVG pseudobulk deltas onto unit-normalized MSigDB Hallmark pathway membership vectors.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -749,7 +746,7 @@ protocols:
       - pathway_pearson_paper
       - pathway_pearson_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       fit_scope: not_applicable
@@ -758,15 +755,15 @@ protocols:
       - pathway_pearson_code
       details: Dot product with unit-normalized binary MSigDB Hallmark gene-set membership vectors a_k (benchmarks/pathway_prediction.py#L135).
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_pearson_paper
     - pathway_pearson_code
     details: Projects predicted centroid-subtracted pseudobulk deltas onto MSigDB Hallmark pathway vectors.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 50 MSigDB Hallmark gene sets intersected with the 2,000-HVG space (excluding pathways with <5 overlapping HVGs)
     k: 50
     target_gene_policy:
@@ -776,11 +773,10 @@ protocols:
       - pathway_pearson_code
       details: Pathway projections intersect MSigDB Hallmark symbols with the 2,000-HVG evaluation space without target-gene exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: pathway-level Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: other
   reference_construction:
@@ -821,7 +817,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - response_construction
     - chemical_task
@@ -841,7 +836,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cross_context_splits
     - target_calibration_code
@@ -860,7 +854,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - standard_pearson_paper
     - standard_pearson_code
@@ -878,7 +871,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - pathway_pearson_paper
     - pathway_crosscl_reporting_code

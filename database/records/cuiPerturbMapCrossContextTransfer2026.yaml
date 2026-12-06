@@ -187,8 +187,8 @@ protocols:
   - frangieh_interferon_gamma
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -198,8 +198,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -208,14 +208,14 @@ protocols:
     details: Average the recipient response across cells, then subtract its context-local control.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -223,7 +223,7 @@ protocols:
     - axes
     details: Model emits the recipient control-relative response vector directly.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Mean squared error on the fixed 5,000-gene Frangieh response axis.
     target_gene_policy:
       policy: unspecified
@@ -236,11 +236,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Full-effect MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -273,8 +272,8 @@ protocols:
   - frangieh_interferon_gamma
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -284,8 +283,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -294,14 +293,14 @@ protocols:
     details: Average the recipient response across cells, then subtract its context-local control.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -309,7 +308,7 @@ protocols:
     - axes
     details: Model emits the recipient control-relative response vector directly.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Mean squared error over the 20 genes with largest absolute observed recipient effects.
     target_gene_policy:
       policy: unspecified
@@ -336,11 +335,10 @@ protocols:
       details: Rank the absolute observed control-relative mean shifts; reference set is the top 20.
       ranking_direction: descending
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-20 MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -373,8 +371,8 @@ protocols:
   - frangieh_interferon_gamma
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -384,8 +382,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -394,14 +392,14 @@ protocols:
     details: Average the recipient response across cells, then subtract its context-local control.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -409,7 +407,7 @@ protocols:
     - axes
     details: Model emits the recipient control-relative response vector directly.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Pearson correlation across full effect vectors.
     target_gene_policy:
       policy: unspecified
@@ -422,11 +420,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Effect-vector Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -459,8 +456,8 @@ protocols:
   - frangieh_interferon_gamma
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -470,8 +467,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -480,14 +477,14 @@ protocols:
     details: Average the recipient response across cells, then subtract its context-local control.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -495,7 +492,7 @@ protocols:
     - axes
     details: Model emits the recipient control-relative response vector directly.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Cosine similarity across full effect vectors.
     target_gene_policy:
       policy: unspecified
@@ -508,11 +505,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -545,8 +541,8 @@ protocols:
   - frangieh_interferon_gamma
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -558,8 +554,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank absolute effect and retain the top 20.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -569,16 +565,16 @@ protocols:
     details: Average the recipient response across cells, then subtract its context-local control.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
     - operation: compute_differential_expression
       details: Rank absolute effect and retain the top 20.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -587,7 +583,7 @@ protocols:
     - results
     details: Model emits the recipient control-relative response vector directly.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Compare the 20 largest absolute predicted and observed gene effects. Both sets contain 20 genes; the manuscript
       gives percentages without an explicit denominator formula.
     target_gene_policy:
@@ -617,11 +613,10 @@ protocols:
       details: Rank the absolute observed control-relative mean shifts; reference set is the top 20.
       ranking_direction: descending
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-20 gene overlap
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -670,8 +665,8 @@ protocols:
   - frangieh_interferon_gamma
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -681,8 +676,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -692,14 +687,14 @@ protocols:
     details: Average the recipient response across cells, then subtract its context-local control.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -708,7 +703,7 @@ protocols:
     - results
     details: Model emits the recipient control-relative response vector directly.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Compare predicted and observed effect signs on the 20 strongest observed effects.
     target_gene_policy:
       policy: unspecified
@@ -736,11 +731,10 @@ protocols:
       details: Rank the absolute observed control-relative mean shifts; reference set is the top 20.
       ranking_direction: descending
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-20 direction agreement
-  metric_canonical: direction_agreement
-  ranking_equivalence_family: direction-agreement
+  metric_canonical: direction_accuracy
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -775,8 +769,8 @@ protocols:
   - frangieh_interferon_gamma
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -786,8 +780,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -797,14 +791,14 @@ protocols:
     details: Average the recipient response across cells, then subtract its context-local control.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - effect
@@ -813,7 +807,7 @@ protocols:
     - results
     details: Model emits the recipient control-relative response vector directly.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Compare the query profile with candidate effect vectors using cosine similarity; report the fraction with
       the matching perturbation ranked in the top ten. Candidate set composition and tie handling are unspecified.
     target_gene_policy:
@@ -829,11 +823,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine-based top-10 retrieval
   metric_canonical: topk_retrieval_accuracy
-  ranking_equivalence_family: transposed-retrieval-top10-cosine
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -865,7 +858,8 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
+    top_k: 10
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: not_applicable
@@ -874,8 +868,8 @@ protocols:
   - jiang
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -885,8 +879,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - jiang
@@ -894,21 +888,21 @@ protocols:
     details: Observed recipient perturbation effect. The Jiang processing details are unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - jiang
     - jiang_score
     details: Model emits the recipient control-relative response vector directly.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Squared error in completing the recipient response using five measured source contexts.
     target_gene_policy:
       policy: unspecified
@@ -920,11 +914,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -963,7 +956,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - assign
@@ -983,7 +975,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: other
-    weight_source: uniform
     evidence:
     - metrics
     - paired_table
@@ -1005,7 +996,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: other
-    weight_source: uniform
     evidence:
     - metrics
     - harm_table
@@ -1026,7 +1016,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: other
-    weight_source: uniform
     evidence:
     - metrics
     - jiang_score
@@ -1046,7 +1035,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: other
-    weight_source: uniform
     evidence:
     - metrics
     - jiang_score
@@ -1082,7 +1070,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - paired_table
@@ -1117,7 +1104,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - jiang_score

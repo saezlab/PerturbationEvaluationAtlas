@@ -437,8 +437,8 @@ protocols:
   - unseen_single_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -467,8 +467,8 @@ protocols:
       evidence:
       - ground_truth
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - ground_truth
@@ -478,14 +478,14 @@ protocols:
       pseudobulk averaging and control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_metrics
@@ -493,7 +493,7 @@ protocols:
     details: Benchmarked regression models directly output predicted perturbation-by-gene control-relative log-expression
       shifts (preds.X) scored without further expression transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -502,11 +502,10 @@ protocols:
       details: regression_evaluate.py and metrics.py evaluate the full preds.X and labels.X gene matrix across all
         perturbations and genes without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2 error
-  metric_canonical: l2
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -539,8 +538,8 @@ protocols:
   - unseen_single_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -569,8 +568,8 @@ protocols:
       evidence:
       - ground_truth
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - ground_truth
@@ -580,14 +579,14 @@ protocols:
       pseudobulk averaging and control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_metrics
@@ -595,7 +594,7 @@ protocols:
     details: Benchmarked regression models directly output predicted perturbation-by-gene control-relative log-expression
       shifts (preds.X) scored without further expression transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -604,11 +603,10 @@ protocols:
       details: regression_evaluate.py and metrics.py evaluate the full preds.X and labels.X gene matrix across all
         perturbations and genes without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -643,8 +641,8 @@ protocols:
   - unseen_single_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -673,8 +671,8 @@ protocols:
       evidence:
       - ground_truth
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - ground_truth
@@ -684,14 +682,14 @@ protocols:
       pseudobulk averaging and control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_metrics
@@ -699,7 +697,7 @@ protocols:
     details: Benchmarked regression models directly output predicted perturbation-by-gene control-relative log-expression
       shifts (preds.X) scored without further expression transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -708,11 +706,10 @@ protocols:
       details: regression_evaluate.py and metrics.py evaluate the full preds.X and labels.X gene matrix across all
         perturbations and genes without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -747,8 +744,8 @@ protocols:
   - unseen_single_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -777,8 +774,8 @@ protocols:
       evidence:
       - ground_truth
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - ground_truth
@@ -788,14 +785,14 @@ protocols:
       pseudobulk averaging and control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_metrics
@@ -803,7 +800,7 @@ protocols:
     details: Benchmarked regression models directly output predicted perturbation-by-gene control-relative log-expression
       shifts (preds.X) scored without further expression transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -812,11 +809,10 @@ protocols:
       details: regression_evaluate.py and metrics.py evaluate the full preds.X and labels.X gene matrix across all
         perturbations and genes without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -851,8 +847,8 @@ protocols:
   - unseen_single_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -881,8 +877,8 @@ protocols:
       evidence:
       - ground_truth
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - ground_truth
@@ -892,14 +888,14 @@ protocols:
       pseudobulk averaging and control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regression_metrics
@@ -907,7 +903,7 @@ protocols:
     details: Benchmarked regression models directly output predicted perturbation-by-gene control-relative log-expression
       shifts (preds.X) scored without further expression transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -916,11 +912,10 @@ protocols:
       details: regression_evaluate.py and metrics.py evaluate the full preds.X and labels.X gene matrix across all
         perturbations and genes without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -955,8 +950,8 @@ protocols:
   - unseen_single_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -979,8 +974,8 @@ protocols:
       - deg_labels_and_metric
       - deg_preprocessing_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - deg_labels_and_metric
@@ -989,13 +984,13 @@ protocols:
     details: Raw single-cell counts are total-count normalized to 10,000 and log1p-transformed before DEG testing.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - deg_labels_and_metric
@@ -1004,7 +999,7 @@ protocols:
     details: Benchmarked classifiers directly output per-gene three-class DEG scores (downregulated, unchanged,
       upregulated) scored directly against observed DEG labels.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1013,11 +1008,10 @@ protocols:
       - deg_gene_aggregation_code
       details: deg_evaluate.py scores up/non-DEG/down predictions across all genes without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: macro F1 of signed DEG classes
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1093,7 +1087,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_metrics_code
     confidence: code_backed
@@ -1110,7 +1103,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_metrics_code
     confidence: code_backed
@@ -1126,7 +1118,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_metrics_code
     confidence: code_backed
@@ -1142,7 +1133,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_metrics_code
     confidence: code_backed
@@ -1158,7 +1148,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - regression_metrics_code
     confidence: code_backed
@@ -1174,7 +1163,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - deg_gene_aggregation_code
     confidence: code_backed

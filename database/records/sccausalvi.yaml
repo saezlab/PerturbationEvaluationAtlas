@@ -66,13 +66,13 @@ protocols:
   - kang_ifnb_unseen_cell_types
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -81,13 +81,13 @@ protocols:
       their concatenation
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -95,18 +95,17 @@ protocols:
     details: predicted and observed populations are compared by mean gene expression and by joint PCA fitted on
       their concatenation
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -128,19 +127,19 @@ protocols:
   - kang_ifnb_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: pooled_observed_and_predicted
       details: Top 50 PCs fitted jointly on concatenated predicted and target observed cells within each cell type.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -150,19 +149,19 @@ protocols:
       paper-defined, but the complete ordered evaluation construction remains partial.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: pooled_observed_and_predicted
       details: Top 50 PCs fitted jointly on concatenated predicted and target observed cells within each cell type.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -171,14 +170,14 @@ protocols:
       not specify every scale-conversion step between model output and the evaluation input, so the ordered construction
       remains partial.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Reviewed paper and available repositories do not establish whether observed and predicted cell counts
@@ -197,7 +196,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: mmd
-  ranking_equivalence_family: mmd
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:

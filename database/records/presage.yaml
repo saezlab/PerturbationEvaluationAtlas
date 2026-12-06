@@ -360,8 +360,8 @@ protocols:
   - single_gene_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -392,8 +392,8 @@ protocols:
       - dataset_preprocessing
       - presage_ctrl_subtraction_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -403,14 +403,14 @@ protocols:
       on the unstratified non-targeting control mean across the 5,000+ HVG/perturbation union panel.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_residual_direction_eval
@@ -418,7 +418,7 @@ protocols:
     details: The evaluator receives predicted control-referenced pseudobulk logFC vectors on the log(TP10k+1) effect
       scale and computes MSE against observed logFC vectors directly over top-20 DEGs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Top-20 DEGs per significant-effect test perturbation ranked by Wilcoxon |score| in src/datamodule.py#L364-L375
       (paper Methods describe default t-test).
@@ -447,11 +447,10 @@ protocols:
       details: All perturbation target genes are retained in the 5,000+ HVG matrix and ranked for top-20 DEGs without
         excluding or force-including the perturbed target gene in the top-20 slice.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Relative MSE (top-20 DE)
-  metric_canonical: no_change_normalized_mse
-  ranking_equivalence_family: squared-error
+  metric_canonical: mse
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -494,15 +493,15 @@ protocols:
   - presage_ctrl_subtraction_code
   - presage_rel_mse_code
   confidence: code_backed
-  details: Sum of top-20 DEG MSE divided by sum of all-zeroes no-change MSE across held-out perturbations with significant
-    overall effect.
+  details: Pooled top-20 DEG MSE across held-out perturbations with significant overall effect within each split, normalized
+    at the dataset-fold level by the pooled all-zeroes no-change top-20 DEG MSE in the reporting pipeline.
 - id: effect_size_auroc
   contexts:
   - single_gene_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -532,8 +531,8 @@ protocols:
       - dataset_preprocessing
       - presage_ctrl_subtraction_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -544,14 +543,14 @@ protocols:
       on non-targeting controls across the 5,000+ HVG/perturbation union panel.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_effect_size_eval
@@ -560,7 +559,7 @@ protocols:
     details: The evaluator receives predicted control-referenced pseudobulk logFC vectors on the log(TP10k+1) effect
       scale and computes their Euclidean L2 norm (unbiased=False) to rank perturbations.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 5000 HVGs plus any perturbed genes outside the HVG set
     k: 5000+
     target_gene_policy:
@@ -574,11 +573,10 @@ protocols:
         genes (adata.var.highly_variable | adata.var.in_perturbations) before computing Euclidean L2 norms across
         all columns.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Effect size AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions
   cross_perturbation_group: hit_retrieval
   cross_perturbation_method: perturbation_hit_retrieval
@@ -635,8 +633,8 @@ protocols:
   - single_gene_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -674,8 +672,8 @@ protocols:
       - presage_cossim_code
       - presage_pert_mean_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -688,8 +686,8 @@ protocols:
       mean logFC vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -702,8 +700,8 @@ protocols:
       - presage_cossim_code
       - presage_pert_mean_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_residual_direction_eval
@@ -712,7 +710,7 @@ protocols:
     details: Predicted control-referenced pseudobulk logFC vectors are centered by the training-perturbation mean
       logFC vector before computing cosine similarity on top-20 DEGs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Top-20 DEGs per significant-effect test perturbation ranked by Wilcoxon |score| in src/datamodule.py#L364-L375
       (paper Methods describe default t-test).
@@ -741,11 +739,10 @@ protocols:
       details: All perturbation target genes are retained in the 5,000+ HVG matrix and ranked for top-20 DEGs without
         excluding or force-including the perturbed target gene in the top-20 slice.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine similarity (top-20 DE)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -797,8 +794,8 @@ protocols:
   - single_gene_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -836,8 +833,8 @@ protocols:
       - presage_cossim_code
       - presage_pert_mean_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -850,8 +847,8 @@ protocols:
       mean logFC vector across the union of top-20 DEGs.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -864,8 +861,8 @@ protocols:
       - presage_cossim_code
       - presage_pert_mean_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_residual_direction_eval
@@ -874,7 +871,7 @@ protocols:
     details: Predicted control-referenced pseudobulk logFC vectors are centered by the training-perturbation mean
       logFC vector before computing cosine similarity on the union of top-20 DEGs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Dataset-dependent union across all significant-effect test perturbations of each perturbation's top-20
       DEGs (_take_topk_union_degs(k=20), evaluator.py#L398-L418).
@@ -901,11 +898,10 @@ protocols:
       details: All perturbation target genes are retained in the 5,000+ HVG matrix and eligible for inclusion in
         the union of per-perturbation top-20 DEGs without target exclusion or forced target inclusion per perturbation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine similarity (union top-20 DE)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -959,8 +955,8 @@ protocols:
   - single_gene_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -990,7 +986,7 @@ protocols:
       - dataset_preprocessing
       - presage_ctrl_subtraction_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: observed_data
       details: Separately fitted up-to-100-PC projection over concatenated observed train and test rows, followed
@@ -999,8 +995,8 @@ protocols:
       - perturbation_representation
       - presage_embedding_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1012,13 +1008,13 @@ protocols:
       on non-targeting controls, then projected with 100-PC PCA and sphered (regularization 0.5).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: other
       details: Separately fitted up-to-100-PC projection over concatenated predicted train and test rows, followed
@@ -1026,15 +1022,15 @@ protocols:
       evidence:
       - presage_embedding_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - presage_embedding_code
     details: The evaluator accepts an already aggregated, control-referenced prediction matrix on the log(TP10k+1)
       effect scale, then fits its PCA and sphering transform separately.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 5000 HVGs plus any perturbed genes outside the HVG set
     k: 5000+
     target_gene_policy:
@@ -1048,11 +1044,10 @@ protocols:
         all perturbation target genes, and src/evaluator.py#L724-L815 projects all columns of that union matrix into
         the 100-PC sphered embedding without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Phenocopy Recall@10
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1102,8 +1097,8 @@ protocols:
   - single_gene_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1133,7 +1128,7 @@ protocols:
       - dataset_preprocessing
       - presage_ctrl_subtraction_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: observed_data
       details: Separately fitted up-to-100-PC projection over concatenated observed train and test rows, followed
@@ -1142,8 +1137,8 @@ protocols:
       - perturbation_representation
       - presage_embedding_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1155,13 +1150,13 @@ protocols:
       on non-targeting controls, then projected with 100-PC PCA and sphered (regularization 0.5).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: other
       details: Separately fitted up-to-100-PC projection over concatenated predicted train and test rows, followed
@@ -1169,15 +1164,15 @@ protocols:
       evidence:
       - presage_embedding_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - presage_embedding_code
     details: The evaluator accepts an already aggregated, control-referenced prediction matrix on the log(TP10k+1)
       effect scale, then fits its PCA and sphering transform separately.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 5000 HVGs plus any perturbed genes outside the HVG set
     k: 5000+
     target_gene_policy:
@@ -1191,11 +1186,10 @@ protocols:
         all perturbation target genes, and src/evaluator.py#L724-L815 projects all columns of that union matrix into
         the 100-PC sphered embedding without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Phenocopy AUROC at MAD4
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1244,8 +1238,8 @@ protocols:
   - single_gene_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1275,7 +1269,7 @@ protocols:
       - dataset_preprocessing
       - presage_ctrl_subtraction_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: Replogle-derived gene sets
       fit_scope: not_applicable
@@ -1284,8 +1278,8 @@ protocols:
       - gene_set_hit_evaluation
       - presage_gene_set_scoring_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1297,13 +1291,13 @@ protocols:
       on non-targeting controls, then scored per Replogle gene set with scanpy sc.tl.score_genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: Replogle-derived gene sets
       fit_scope: not_applicable
@@ -1311,15 +1305,15 @@ protocols:
       evidence:
       - presage_gene_set_scoring_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - presage_gene_set_scoring_code
     details: The evaluator accepts the already aggregated control-referenced prediction matrix and applies the same
       gene-set scoring transform.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1328,11 +1322,10 @@ protocols:
         scalar biological gene-set activity scores (BIO space) and roc_auc_score evaluates hit retrieval across
         perturbations on those non-gene pathway scores rather than per-gene expression vectors.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Gene-set up-regulation AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1386,8 +1379,8 @@ protocols:
   - single_gene_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1417,7 +1410,7 @@ protocols:
       - dataset_preprocessing
       - presage_ctrl_subtraction_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: Replogle-derived gene sets
       fit_scope: not_applicable
@@ -1426,8 +1419,8 @@ protocols:
       - gene_set_hit_evaluation
       - presage_gene_set_scoring_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1439,13 +1432,13 @@ protocols:
       on non-targeting controls, then scored per Replogle gene set with scanpy sc.tl.score_genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: Replogle-derived gene sets
       fit_scope: not_applicable
@@ -1453,15 +1446,15 @@ protocols:
       evidence:
       - presage_gene_set_scoring_code
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - presage_gene_set_scoring_code
     details: The evaluator accepts the already aggregated control-referenced prediction matrix and applies the same
       gene-set scoring transform.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1470,11 +1463,10 @@ protocols:
         scalar biological gene-set activity scores (BIO space) and roc_auc_score evaluates hit retrieval across
         perturbations on those non-gene pathway scores rather than per-gene expression vectors.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Gene-set down-regulation AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1531,20 +1523,23 @@ reporting_pipelines:
   - relative_mse_top20_de
   status: encoded
   steps:
-  - operation: aggregation
-    unit: perturbation
-    function: weighted_mean
-    weight_source: observed_perturbation_strength
+  - operation: baseline_normalization
+    reference_scope:
+    - dataset
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
     evidence:
     - paper_residual_direction_eval
     - presage_rel_mse_code
     confidence: code_backed
-    details: Equivalent to weighting each significant-effect test perturbation's relative MSE by its observed top-20
-      no-change MSE (sum of mse_added divided by sum of norm in avg_normalized_mse_topk_de).
+    details: Within each dataset fold, divide the summed (equivalently mean) top-20 DEG MSE across significant-effect
+      test perturbations by the summed all-zeroes no-change top-20 DEG MSE (mse / norm in avg_normalized_mse_topk_de).
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - paper_fig2_reporting
     confidence: explicit
@@ -1563,7 +1558,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - paper_effect_size_eval
     - paper_fig2_reporting
@@ -1586,7 +1580,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - paper_residual_direction_eval
     - presage_cossim_code
@@ -1595,7 +1588,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - paper_fig2_reporting
     confidence: explicit
@@ -1614,7 +1606,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - phenocopy_evaluation
     confidence: explicit
@@ -1622,7 +1613,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - phenocopy_reporting
     confidence: explicit
@@ -1640,7 +1630,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - phenocopy_evaluation
     confidence: explicit
@@ -1648,7 +1637,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - phenocopy_reporting
     confidence: explicit
@@ -1666,7 +1654,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - gene_set_hit_reporting
     confidence: explicit
@@ -1683,7 +1670,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - gene_set_hit_reporting
     confidence: explicit

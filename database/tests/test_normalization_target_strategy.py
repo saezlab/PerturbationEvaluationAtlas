@@ -21,8 +21,8 @@ RECORDS_DIR = ROOT / "database" / "records"
 def make_representation(target: object, *, method: str = "total_count") -> dict:
     return {
         "input_state": {
-            "population": "SC",
-            "space": "GEX",
+            "population": "single_cell",
+            "space": "gene_expression",
             "expression_scale": "counts",
         },
         "steps": [
@@ -33,7 +33,7 @@ def make_representation(target: object, *, method: str = "total_count") -> dict:
                 "evidence": ["preprocessing"],
             }
         ],
-        "output": {"population": "SC", "space": "GEX"},
+        "output": {"population": "single_cell", "space": "gene_expression"},
         "pipeline_completeness": "partial",
     }
 

@@ -215,8 +215,8 @@ protocols:
   - vcc_crispri_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -241,8 +241,8 @@ protocols:
       - code_pertpy_metric_wrappers
       - code_pertpy_v103_distances
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_panel_overview
@@ -252,8 +252,8 @@ protocols:
       via Scanpy before evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -261,8 +261,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -270,7 +270,7 @@ protocols:
     details: Compared models (SPECTRA, GEARS, scLAMBDA, and pseudobulk baseline) emit predicted profiles directly
       on the log1p(CP10k) scale via heterogeneous model decoders.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -281,11 +281,10 @@ protocols:
       details: '`src/spectra/evaluation/metrics.py` passes all shared genes to `pertpy.tools.Distance` without removing
         or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean squared error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -308,8 +307,8 @@ protocols:
   - vcc_crispri_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -338,8 +337,8 @@ protocols:
       evidence:
       - code_pertpy_metric_wrappers
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_panel_overview
@@ -349,8 +348,8 @@ protocols:
       via Scanpy before evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -360,8 +359,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -369,7 +368,7 @@ protocols:
     details: Compared models (SPECTRA, GEARS, scLAMBDA, and pseudobulk baseline) emit predicted profiles directly
       on the log1p(CP10k) scale via heterogeneous model decoders.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -380,11 +379,10 @@ protocols:
       details: '`src/spectra/evaluation/metrics.py` passes all shared genes to `pertpy.tools.Distance` without removing
         or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson_distance
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -418,8 +416,8 @@ protocols:
   - vcc_crispri_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -437,8 +435,8 @@ protocols:
       - preprocessing_pipeline
       - code_preprocessing_pipeline
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_panel_overview
@@ -448,13 +446,13 @@ protocols:
       via Scanpy before evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -462,7 +460,7 @@ protocols:
     details: Compared models (SPECTRA, GEARS, scLAMBDA, and pseudobulk baseline) emit predicted profiles directly
       on the log1p(CP10k) scale via heterogeneous model decoders.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -473,7 +471,7 @@ protocols:
       details: '`src/spectra/evaluation/metrics.py` passes all shared genes to `pertpy.tools.Distance` without removing
         or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 1000
@@ -487,7 +485,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -511,8 +508,8 @@ protocols:
   - vcc_crispri_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -530,8 +527,8 @@ protocols:
       - preprocessing_pipeline
       - code_preprocessing_pipeline
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_panel_overview
@@ -541,13 +538,13 @@ protocols:
       via Scanpy before evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -555,7 +552,7 @@ protocols:
     details: Compared models (SPECTRA, GEARS, scLAMBDA, and pseudobulk baseline) emit predicted profiles directly
       on the log1p(CP10k) scale via heterogeneous model decoders.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -566,7 +563,7 @@ protocols:
       details: '`src/spectra/evaluation/metrics.py` passes all shared genes to `pertpy.tools.Distance` without removing
         or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 1000
@@ -579,8 +576,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: Wasserstein distance
-  metric_canonical: sinkhorn_wasserstein
-  ranking_equivalence_family: sinkhorn-wasserstein
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -604,8 +600,8 @@ protocols:
   - vcc_crispri_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -623,8 +619,8 @@ protocols:
       - preprocessing_pipeline
       - code_preprocessing_pipeline
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_panel_overview
@@ -634,13 +630,13 @@ protocols:
       via Scanpy before evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -648,7 +644,7 @@ protocols:
     details: Compared models (SPECTRA, GEARS, scLAMBDA, and pseudobulk baseline) emit predicted profiles directly
       on the log1p(CP10k) scale via heterogeneous model decoders.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -659,7 +655,7 @@ protocols:
       details: '`src/spectra/evaluation/metrics.py` passes all shared genes to `pertpy.tools.Distance` without removing
         or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 1000
@@ -673,7 +669,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: KL divergence
   metric_canonical: symmetric_gaussian_kl
-  ranking_equivalence_family: symmetric-gaussian-kl
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -697,8 +692,8 @@ protocols:
   - vcc_crispri_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -720,8 +715,8 @@ protocols:
       evidence:
       - code_robust_des_precision_f1
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_precision
@@ -731,15 +726,15 @@ protocols:
       via Scanpy before evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_precision
@@ -747,7 +742,7 @@ protocols:
     details: Compared models (SPECTRA, GEARS, scLAMBDA, and pseudobulk baseline) emit predicted profiles directly
       on the log1p(CP10k) scale via heterogeneous model decoders.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -757,11 +752,10 @@ protocols:
       - code_robust_des_precision_f1
       details: '`RobustDES` evaluates all genes in `adata.var_names` without excluding or force-including targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG classification precision
   metric_canonical: precision
-  ranking_equivalence_family: deg-set-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -812,8 +806,8 @@ protocols:
   - vcc_crispri_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -835,8 +829,8 @@ protocols:
       evidence:
       - code_robust_des_precision_f1
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_panel_overview
@@ -846,15 +840,15 @@ protocols:
       via Scanpy before evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -862,7 +856,7 @@ protocols:
     details: Compared models (SPECTRA, GEARS, scLAMBDA, and pseudobulk baseline) emit predicted profiles directly
       on the log1p(CP10k) scale via heterogeneous model decoders.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -872,11 +866,10 @@ protocols:
       - code_robust_des_precision_f1
       details: '`RobustDES` evaluates all genes in `adata.var_names` without excluding or force-including targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG classification F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -926,8 +919,8 @@ protocols:
   - vcc_crispri_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -949,8 +942,8 @@ protocols:
       evidence:
       - code_deg_auprc
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_panel_overview
@@ -960,15 +953,15 @@ protocols:
       via Scanpy before evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -976,7 +969,7 @@ protocols:
     details: Compared models (SPECTRA, GEARS, scLAMBDA, and pseudobulk baseline) emit predicted profiles directly
       on the log1p(CP10k) scale via heterogeneous model decoders.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -987,11 +980,10 @@ protocols:
       details: '`calc_auprc` intersects `adata_true.var_names` and `adata_pred.var_names` and evaluates all eligible
         genes without excluding target genes.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG classification AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1042,8 +1034,8 @@ protocols:
   - vcc_crispri_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1066,8 +1058,8 @@ protocols:
       - code_benchmark_cell_eval_runner
       - code_celleval_v066_roc_auc
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_auroc
@@ -1077,15 +1069,15 @@ protocols:
       via Scanpy before evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_auroc
@@ -1093,7 +1085,7 @@ protocols:
     details: Compared models (SPECTRA, GEARS, scLAMBDA, and pseudobulk baseline) emit predicted profiles directly
       on the log1p(CP10k) scale via heterogeneous model decoders.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -1105,11 +1097,10 @@ protocols:
       details: '`cell-eval==0.6.6` `compute_roc_auc` joins all genes present in observed and predicted DE tables
         without target-gene exclusion.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG classification AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

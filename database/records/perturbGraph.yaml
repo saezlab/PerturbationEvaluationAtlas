@@ -284,8 +284,8 @@ protocols:
   - norman_single_gene_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -302,8 +302,8 @@ protocols:
       - signature_definition
       - delta_construction_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -314,14 +314,14 @@ protocols:
       aggregated to perturbation pseudobulks and expressed as shifts from the shared control pseudobulk.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -329,7 +329,7 @@ protocols:
     details: The model predicts a latent perturbation program that is reconstructed directly into a signed expression-shift
       vector via evaluate_predictions; no second control subtraction is applied.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -339,11 +339,10 @@ protocols:
       details: eval_delta_space (stable_shift_bench_extended.py) computes cosine similarity across all measured genes
         in the dataset (8,563 genes in Replogle K562) without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -381,8 +380,8 @@ protocols:
   - norman_single_gene_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -399,8 +398,8 @@ protocols:
       - signature_definition
       - delta_construction_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -411,14 +410,14 @@ protocols:
       aggregated to perturbation pseudobulks and expressed as shifts from the shared control pseudobulk.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -426,7 +425,7 @@ protocols:
     details: The model predicts a latent perturbation program that is reconstructed directly into a signed expression-shift
       vector via evaluate_predictions; no second control subtraction is applied.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: reproducible uniform sample of 2,000 measured genes per run
     k: 2000
     target_gene_policy:
@@ -438,11 +437,10 @@ protocols:
       details: eval_delta_space (stable_shift_bench_extended.py) samples 2,000 genes uniformly at random without replacement
         (rng.choice(n_genes, size=sample_genes, replace=False)) from all measured genes without target-gene exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -482,8 +480,8 @@ protocols:
   - norman_single_gene_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -500,8 +498,8 @@ protocols:
       - signature_definition
       - delta_construction_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -512,14 +510,14 @@ protocols:
       shifts from the shared control pseudobulk.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -527,7 +525,7 @@ protocols:
     details: Predicted signed expression shifts are reconstructed directly from the predicted latent program via evaluate_predictions;
       no second control subtraction or statistical differential-expression operation is applied.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -537,11 +535,10 @@ protocols:
       details: eval_delta_space (stable_shift_bench_extended.py) invokes sign_accuracy across all measured genes in
         the dataset (8,563 genes in Replogle K562) without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DirAcc
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -589,8 +586,8 @@ protocols:
   - norman_single_gene_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -607,8 +604,8 @@ protocols:
       - signature_definition
       - delta_construction_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -619,14 +616,14 @@ protocols:
       shifts from the shared control pseudobulk.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -634,7 +631,7 @@ protocols:
     details: Predicted signed expression shifts are reconstructed directly from the predicted latent program via evaluate_predictions;
       no second control subtraction or statistical differential-expression operation is applied.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted signed control differences ranked separately within up- and down-regulated tails
     k: 50
@@ -662,11 +659,10 @@ protocols:
         genes by signed delta (np.argsort(true_vec)[-k:] and [:k]) across all measured genes without excluding the
         perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Prec@50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -715,8 +711,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -733,8 +729,8 @@ protocols:
       - signature_definition
       - delta_construction_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -744,14 +740,14 @@ protocols:
       the shared control pseudobulk.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -759,7 +755,7 @@ protocols:
     details: Predicted signed expression shifts are reconstructed directly from the predicted latent program via evaluate_predictions;
       no second control subtraction or statistical differential-expression operation is applied.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -771,11 +767,10 @@ protocols:
         50 genes by np.argsort(np.abs(true_vec))[-k:] and score np.abs(pred_vec) across all 8,563 genes without excluding
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -819,8 +814,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -837,8 +832,8 @@ protocols:
       - signature_definition
       - delta_construction_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -848,14 +843,14 @@ protocols:
       the shared control pseudobulk.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - signature_definition
@@ -863,7 +858,7 @@ protocols:
     details: Predicted signed expression shifts are reconstructed directly from the predicted latent program via evaluate_predictions;
       no second control subtraction or statistical differential-expression operation is applied.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -875,11 +870,10 @@ protocols:
         50 genes by np.argsort(np.abs(true_vec))[-k:] and score np.abs(pred_vec) across all 8,563 genes without excluding
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -928,7 +922,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_metrics
     - norman_table2
@@ -948,7 +941,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_metrics
     - norman_table2
@@ -968,7 +960,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_metrics
     - norman_table2
@@ -989,7 +980,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_metrics
     - norman_table2
@@ -999,7 +989,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - reported_metrics
     - norman_table2
@@ -1020,7 +1009,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_metrics
     - delta_metric_loop_code
@@ -1039,7 +1027,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_metrics
     - delta_metric_loop_code
@@ -1060,7 +1047,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - delta_metric_loop_code
     - norman_table4_seeds
@@ -1069,7 +1055,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - norman_table4_seeds
     - split_design

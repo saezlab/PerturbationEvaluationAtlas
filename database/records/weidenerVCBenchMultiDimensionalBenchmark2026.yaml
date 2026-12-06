@@ -302,8 +302,8 @@ protocols:
   - novel_singles
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -318,16 +318,16 @@ protocols:
       - anchor
       - eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - anchor
     - eval
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -342,14 +342,14 @@ protocols:
       - anchor
       - eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - anchor
     - eval
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -359,11 +359,10 @@ protocols:
       details: A targeted gene participates under the same selection rule as other modeled genes.
     details: All aligned modeled output genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Response Recovery (PRR)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -403,8 +402,8 @@ protocols:
   - novel_singles
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -419,16 +418,16 @@ protocols:
       - anchor
       - eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - anchor
     - eval
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -443,14 +442,14 @@ protocols:
       - anchor
       - eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - anchor
     - eval
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -475,11 +474,10 @@ protocols:
       details: Rank genes by absolute observed treated-minus-control mean expression; take the 20 largest. No statistical
         significance test.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Direction Score (DES)
-  metric_canonical: direction_agreement
-  ranking_equivalence_family: direction-agreement
+  metric_canonical: direction_accuracy
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -518,8 +516,8 @@ protocols:
   - novel_singles
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -529,8 +527,8 @@ protocols:
       - eval
       - mae_methods
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - anchor
@@ -538,8 +536,8 @@ protocols:
     - eval
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -549,15 +547,15 @@ protocols:
       - eval
       - mae_methods
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - anchor
     - mae_methods
     - eval
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -567,11 +565,10 @@ protocols:
       details: All aligned modeled output genes participate equally without target exclusion or backfill.
     details: All aligned modeled output genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean Absolute Error (MAE / A:MAE)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -615,8 +612,8 @@ protocols:
   - full_test
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -625,8 +622,8 @@ protocols:
       evidence:
       - spread_error_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - spread_error_methods
@@ -635,8 +632,8 @@ protocols:
       error mean(|pred_mean - gt_mean|).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -651,8 +648,8 @@ protocols:
       evidence:
       - spread_error_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - spread_error_methods
@@ -660,7 +657,7 @@ protocols:
     details: Per-perturbation predicted means used both uncentered (for MAE error against gt_mean) and control-centered
       (for LFC spread var(pred_mean - ctrl_mean)).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -669,11 +666,10 @@ protocols:
       details: All aligned expression columns contribute equally to predicted spread and per-perturbation MAE.
     details: All aligned expression columns per perturbation before cross-perturbation Spearman correlation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spread-error correlation (Spearman rho)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -710,7 +706,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - corr
     - eval
@@ -732,7 +727,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - direction
     - eval
@@ -754,7 +748,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mae_methods
     - eval

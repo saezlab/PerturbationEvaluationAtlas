@@ -233,8 +233,8 @@ protocols:
   - haber_hpoly_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -245,8 +245,8 @@ protocols:
       - released_draw_csv_notebook
       - released_plot_bar_notebook
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The evaluator consumes already normalized/log-transformed expression; PBMC retains approximately 7,000 genes
       and the infection data retain the top 7,000 highly variable genes.
@@ -256,8 +256,8 @@ protocols:
     - released_plot_bar_notebook
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -268,8 +268,8 @@ protocols:
       - released_draw_csv_notebook
       - released_plot_bar_notebook
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The evaluator consumes already normalized/log-transformed expression; PBMC retains approximately 7,000 genes
       and the infection data retain the top 7,000 highly variable genes.
@@ -278,18 +278,17 @@ protocols:
     - released_draw_csv_notebook
     - released_plot_bar_notebook
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 of gene means (all genes)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -318,8 +317,8 @@ protocols:
   - haber_hpoly_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -330,8 +329,8 @@ protocols:
       - released_draw_csv_notebook
       - released_plot_bar_notebook
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The evaluator consumes already normalized/log-transformed expression; PBMC retains approximately 7,000 genes
       and the infection data retain the top 7,000 highly variable genes.
@@ -341,8 +340,8 @@ protocols:
     - released_plot_bar_notebook
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -353,8 +352,8 @@ protocols:
       - released_draw_csv_notebook
       - released_plot_bar_notebook
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The evaluator consumes already normalized/log-transformed expression; PBMC retains approximately 7,000 genes
       and the infection data retain the top 7,000 highly variable genes.
@@ -363,7 +362,7 @@ protocols:
     - released_draw_csv_notebook
     - released_plot_bar_notebook
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 'Paper reports top 100 DEGs between control and perturbed cells, while the pinned repository contains four conflicting
       DEG paths under scanpy==1.9.6: jupyters/draw_csv.ipynb and utils/draw_csv.py take 50 real_stim + 50 ctrl Wilcoxon genes
@@ -391,11 +390,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 of gene means (top 100 DEGs)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -451,45 +449,44 @@ protocols:
   - haber_hpoly_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
       estimator: other
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     details: The evaluator consumes already normalized/log-transformed expression; PBMC retains approximately 7,000 genes
       and the infection data retain the top 7,000 highly variable genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
       estimator: other
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     details: The evaluator consumes already normalized/log-transformed expression; PBMC retains approximately 7,000 genes
       and the infection data retain the top 7,000 highly variable genes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 of gene variances (all genes)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -515,34 +512,34 @@ protocols:
   - haber_hpoly_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
       estimator: other
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     details: The evaluator consumes already normalized/log-transformed expression; PBMC retains approximately 7,000 genes
       and the infection data retain the top 7,000 highly variable genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
       estimator: other
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     details: The evaluator consumes already normalized/log-transformed expression; PBMC retains approximately 7,000 genes
       and the infection data retain the top 7,000 highly variable genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Paper reports top 100 DEGs between control and perturbed conditions, while the pinned repository contains conflicting
       definitions across utils/utils.py (unsliced stimulated-group Wilcoxon list), jupyters/scatter_violin.ipynb and jupyters/plot_bar_violin.ipynb
@@ -570,11 +567,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 of gene variances (top 100 DEGs)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -625,7 +621,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - leaveout_design
     - released_draw_csv_notebook
@@ -650,7 +645,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - leaveout_design
     - released_draw_csv_notebook
@@ -675,7 +669,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - leaveout_design
     confidence: explicit
@@ -693,7 +686,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - leaveout_design
     confidence: explicit

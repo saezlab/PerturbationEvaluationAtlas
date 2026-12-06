@@ -295,8 +295,8 @@ protocols:
   - tahoe_lincs_cross_dataset_transfer
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -306,8 +306,8 @@ protocols:
       evidence:
       - control_centered_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
@@ -316,8 +316,8 @@ protocols:
       centroid deltas (paper definition).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -327,8 +327,8 @@ protocols:
       evidence:
       - control_centered_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
@@ -336,18 +336,17 @@ protocols:
     details: Tahoe-100M predictions reduced to the 965 landmark genes shared with LINCS2020 and evaluated as control-centered
       centroid deltas (paper definition).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -395,8 +394,8 @@ protocols:
   - tahoe_lincs_cross_dataset_transfer
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -406,8 +405,8 @@ protocols:
       evidence:
       - control_centered_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
@@ -416,8 +415,8 @@ protocols:
       centroid deltas (paper definition).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -427,8 +426,8 @@ protocols:
       evidence:
       - control_centered_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
@@ -436,18 +435,17 @@ protocols:
     details: Tahoe-100M predictions reduced to the 965 landmark genes shared with LINCS2020 and evaluated as control-centered
       centroid deltas (paper definition).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -496,8 +494,8 @@ protocols:
   - tahoe_lincs_cross_dataset_transfer
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -507,8 +505,8 @@ protocols:
       - pert_centered_metrics
       - mvcbench_centroid_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
@@ -516,8 +514,8 @@ protocols:
       expression is evaluated as condition centroids
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -527,26 +525,25 @@ protocols:
       - pert_centered_metrics
       - mvcbench_centroid_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
     details: Tahoe-100M profiles reduced to the 965 landmark genes shared with LINCS2020; source-specific normalized
       expression is evaluated as condition centroids
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Systema_PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -581,8 +578,8 @@ protocols:
   - tahoe_lincs_cross_dataset_transfer
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -592,8 +589,8 @@ protocols:
       - pert_centered_metrics
       - mvcbench_centroid_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
@@ -601,8 +598,8 @@ protocols:
       expression is evaluated as condition centroids
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -612,26 +609,25 @@ protocols:
       - pert_centered_metrics
       - mvcbench_centroid_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
     details: Tahoe-100M profiles reduced to the 965 landmark genes shared with LINCS2020; source-specific normalized
       expression is evaluated as condition centroids
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Systema_RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -666,8 +662,8 @@ protocols:
   - tahoe_lincs_cross_dataset_transfer
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -678,8 +674,8 @@ protocols:
       - control_centered_metrics
       - direction_metric
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
@@ -689,8 +685,8 @@ protocols:
       to matched control centroid x_c prior to thresholding |delta_true,j| > theta.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -701,8 +697,8 @@ protocols:
       - control_centered_metrics
       - direction_metric
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
@@ -710,7 +706,7 @@ protocols:
     details: Tahoe-100M predictions reduced to the 965 landmark genes shared with LINCS2020 and control-centered relative
       to matched control centroid x_c.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed absolute control-centered effect above an unspecified positive threshold theta
     de_definition:
@@ -730,11 +726,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Direction_ACC
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -773,8 +768,8 @@ protocols:
   - tahoe_leave_smiles_out
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -785,8 +780,8 @@ protocols:
       - control_centered_metrics
       - tahoe_heg100_supp4a
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
@@ -796,8 +791,8 @@ protocols:
       in control samples).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -808,8 +803,8 @@ protocols:
       - control_centered_metrics
       - tahoe_heg100_supp4a
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe_preprocessing
@@ -818,7 +813,7 @@ protocols:
     details: Tahoe_mini plate P1 predictions restricted to the top-100 highly expressed genes (highest mean basal expression
       in control samples).
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     k: 100
     target_gene_policy:
       policy: not_applicable
@@ -828,11 +823,10 @@ protocols:
     details: Top 100 genes with the highest mean basal expression in control samples on Tahoe_mini plate P1 (Supplementary
       Fig. 4a, modeled on LINCS2020 Fig. 4b).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_PCC (top-100 HEG, Tahoe_mini P1)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -871,7 +865,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - control_centered_metrics
     confidence: explicit
@@ -888,7 +881,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - tahoe_p1_medians
     - fig2_radar_rings
@@ -911,7 +903,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - control_centered_metrics
     confidence: explicit
@@ -932,7 +923,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pert_centered_metrics
     confidence: explicit
@@ -949,7 +939,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - tahoe_p1_medians
     confidence: explicit
@@ -968,7 +957,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pert_centered_metrics
     confidence: explicit
@@ -989,7 +977,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - direction_metric
     confidence: explicit
@@ -1005,7 +992,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - control_centered_metrics
     - tahoe_heg100_supp4a

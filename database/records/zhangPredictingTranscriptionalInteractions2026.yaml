@@ -106,8 +106,8 @@ protocols:
   - a375_drug_gene_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -117,8 +117,8 @@ protocols:
     - operation: subtract_reference
       reference_population: training_perturbations
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_cosine
@@ -130,8 +130,8 @@ protocols:
       and eval/bench/phase3.py#L9-L12.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -141,8 +141,8 @@ protocols:
     - operation: subtract_reference
       reference_population: training_perturbations
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_cosine
@@ -153,7 +153,7 @@ protocols:
       mean (observed benchmark centering) or test-pair mean (predictions and zero-shot observed centering) in eval/bench/grnpfn_real.py#L30-L43
       and eval/bench/phase3.py#L9-L12.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 100
     details: Top 100 genes with the largest |centered observed interaction| (np.argsort(-np.abs(o))[:100]) within
       the 256-gene benchmark panel selected by max |single-perturbation delta| from 3,000 HVGs (eval/bench/common.py#L136-L141,
@@ -167,11 +167,10 @@ protocols:
       details: eval/bench/grnpfn_real.py#L31-L43 and eval/bench/phase3.py#L9-L12 select the 256-gene panel and top-100
         interaction genes without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-100 centered interaction cosine similarity
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -220,7 +219,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_grnpfn_confirm_agg
     confidence: code_backed

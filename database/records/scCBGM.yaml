@@ -272,8 +272,8 @@ protocols:
   - nault_unseen_tcdd_doses
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -295,7 +295,7 @@ protocols:
       - pca_embedding_code
       - preprocess_norm_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 128
       fit_scope: training_split
@@ -305,8 +305,8 @@ protocols:
       - cbm_model_config_code
       details: PCA(n_components=min(128, n_genes-1, n_train-1)) fit exclusively on adata_train.X after 3,000-gene selection (conceptlab/data/dataset.py#L75-L97); Kang/Nault configs set target_sum 1214 and Cui sets null (Scanpy median).
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - datasets_and_tasks
@@ -318,12 +318,12 @@ protocols:
     details: Single-cell UMI counts are library-size normalized (target_sum 1214 in kang.yaml/liver.yaml, median in cui.yaml), natural log1p-transformed, filtered to 3,000 genes, and projected into 128 training-fitted principal components (obsm['X_pca']).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 128
       fit_scope: training_split
@@ -334,8 +334,8 @@ protocols:
       - liver_eval_code
       details: GEX-decoding baselines (biolord, CinemaOT, scGen) are projected via training-fit adata_inter.uns['pc_transform'] into 128-PC X_pca before evaluation, whereas latent-PCA models (scCBGM, scCBGM-FM, Vanilla-FM, CVAE) output 128-PC obsm['X_pca'] directly.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - datasets_and_tasks
@@ -345,7 +345,7 @@ protocols:
     - liver_eval_code
     details: All compared models are evaluated on 128-PC obsm['X_pca'] in benchmark_scdata.py and benchmark_liver.py, either by decoding directly into X_pca or projecting log1p GEX predictions through the training-fitted PCA transform.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: top 3,000 most highly expressed genes after dataset-specific preprocessing
     k: 3000
     target_gene_policy:
@@ -354,7 +354,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Retains all held-out target cells (adata_test) and translates all intervention-source cells (adata_inter)
@@ -372,7 +372,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: rMMD
   metric_canonical: unbiased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -414,8 +413,8 @@ protocols:
   - nault_unseen_tcdd_doses
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -437,7 +436,7 @@ protocols:
       - pca_embedding_code
       - preprocess_norm_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 128
       fit_scope: training_split
@@ -447,8 +446,8 @@ protocols:
       - cbm_model_config_code
       details: PCA(n_components=min(128, n_genes-1, n_train-1)) fit exclusively on adata_train.X after 3,000-gene selection (conceptlab/data/dataset.py#L75-L97); Kang/Nault configs set target_sum 1214 and Cui sets null (Scanpy median).
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - datasets_and_tasks
@@ -460,12 +459,12 @@ protocols:
     details: Single-cell UMI counts are library-size normalized (target_sum 1214 in kang.yaml/liver.yaml, median in cui.yaml), natural log1p-transformed, filtered to 3,000 genes, and projected into 128 training-fitted principal components (obsm['X_pca']).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 128
       fit_scope: training_split
@@ -476,8 +475,8 @@ protocols:
       - liver_eval_code
       details: GEX-decoding baselines (biolord, CinemaOT, scGen) are projected via training-fit adata_inter.uns['pc_transform'] into 128-PC X_pca before evaluation, whereas latent-PCA models (scCBGM, scCBGM-FM, Vanilla-FM, CVAE) output 128-PC obsm['X_pca'] directly.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - datasets_and_tasks
@@ -487,7 +486,7 @@ protocols:
     - liver_eval_code
     details: All compared models are evaluated on 128-PC obsm['X_pca'] in benchmark_scdata.py and benchmark_liver.py, either by decoding directly into X_pca or projecting log1p GEX predictions through the training-fitted PCA transform.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: top 3,000 most highly expressed genes after dataset-specific preprocessing
     k: 3000
     target_gene_policy:
@@ -496,7 +495,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Retains all held-out target cells (adata_test) and translates all intervention-source cells (adata_inter)
@@ -514,7 +513,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: rFID
   metric_canonical: frechet_distance
-  ranking_equivalence_family: frechet-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -556,8 +554,8 @@ protocols:
   - nault_unseen_tcdd_doses
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -579,7 +577,7 @@ protocols:
       - pca_embedding_code
       - preprocess_norm_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 128
       fit_scope: training_split
@@ -589,8 +587,8 @@ protocols:
       - cbm_model_config_code
       details: PCA(n_components=min(128, n_genes-1, n_train-1)) fit exclusively on adata_train.X after 3,000-gene selection (conceptlab/data/dataset.py#L75-L97); Kang/Nault configs set target_sum 1214 and Cui sets null (Scanpy median).
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - datasets_and_tasks
@@ -602,12 +600,12 @@ protocols:
     details: Single-cell UMI counts are library-size normalized (target_sum 1214 in kang.yaml/liver.yaml, median in cui.yaml), natural log1p-transformed, filtered to 3,000 genes, and projected into 128 training-fitted principal components (obsm['X_pca']).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 128
       fit_scope: training_split
@@ -618,8 +616,8 @@ protocols:
       - liver_eval_code
       details: GEX-decoding baselines (biolord, CinemaOT, scGen) are projected via training-fit adata_inter.uns['pc_transform'] into 128-PC X_pca before evaluation, whereas latent-PCA models (scCBGM, scCBGM-FM, Vanilla-FM, CVAE) output 128-PC obsm['X_pca'] directly.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - datasets_and_tasks
@@ -629,7 +627,7 @@ protocols:
     - liver_eval_code
     details: All compared models are evaluated on 128-PC obsm['X_pca'] in benchmark_scdata.py and benchmark_liver.py, either by decoding directly into X_pca or projecting log1p GEX predictions through the training-fitted PCA transform.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: top 3,000 most highly expressed genes after dataset-specific preprocessing
     k: 3000
     target_gene_policy:
@@ -638,7 +636,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Retains all held-out target cells (adata_test) and translates all intervention-source cells (adata_inter)
@@ -656,7 +654,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: rSD
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -719,7 +716,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - task_design
     - results_aggregation_code
@@ -759,7 +755,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - task_design
     - results_aggregation_code
@@ -799,7 +794,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - task_design
     - results_aggregation_code

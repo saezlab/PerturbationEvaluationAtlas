@@ -7,10 +7,16 @@ import yaml
 
 from database.build import (
     V3_DE_EVIDENCE_BASES,
+    V3_DE_JOINT_MULTICLASS_METRICS,
     V3_DE_METHODS,
     V3_DE_MULTIPLE_TESTING,
+    V3_DE_OBJECTS,
+    V3_DE_OBJECT_MATRIX_SLUGS,
+    V3_DE_POLARITY_REQUIRED_METRICS,
     V3_DE_STATISTICAL_TEST_METHODS,
+    V3_DE_TARGET_CLASSES,
     v3_load_registries,
+    v3_matrix_column,
     v3_validate_de,
     v3_validate_feature_de_ranking_consistency,
     v3_validate_protocol,
@@ -100,7 +106,7 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
         self.assertEqual(found, set())
 
     def test_top_level_de_definition_matches_de_protocol_identity(self) -> None:
-        metrics, equivalences = v3_load_registries()
+        metrics = v3_load_registries()
         de_def = {
             "method": "unknown",
             "reference_population": "control",
@@ -114,9 +120,13 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
             "top_k_rule": "fixed",
         }
         base_rep = {
-            "input_state": {"population": "PBULK", "space": "GEX", "expression_scale": "unknown"},
+            "input_state": {
+                "population": "pseudobulk",
+                "space": "gene_expression",
+                "expression_scale": "unknown",
+            },
             "steps": [],
-            "output": {"population": "PBULK", "space": "GEX"},
+            "output": {"population": "pseudobulk", "space": "gene_expression"},
             "pipeline_completeness": "partial",
             "evidence": ["ev1"],
         }
@@ -126,7 +136,7 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
             "observed_representation": base_rep,
             "predicted_representation": base_rep,
             "comparison_features": {
-                "feature_set": "DEG",
+                "feature_set": "deg",
                 "feature_ranking_basis": "effect",
                 "k": 20,
                 "de_definition": de_def,
@@ -138,11 +148,10 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                     "unresolved_reason": "Not documented.",
                 },
             },
-            "feature_weighting": {"weighting": "uniform"},
+            "feature_weighting": {"scheme": "unweighted"},
             "metric_family": "centroid",
             "metric_reported": "Pearson top 20 DEG",
             "metric_canonical": "pearson",
-            "ranking_equivalence_family": "pearson",
             "comparison_axis": "across_features_per_condition",
             "reference_population": "control",
             "reference_construction": {
@@ -163,7 +172,6 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
             context_ids={"ctx1"},
             evidence_ids={"ev1"},
             metrics=metrics,
-            equivalences=equivalences,
         )
         with self.assertRaisesRegex(ValueError, "cannot set top-level de_definition"):
             v3_validate_protocol(
@@ -172,11 +180,10 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                 context_ids={"ctx1"},
                 evidence_ids={"ev1"},
                 metrics=metrics,
-                equivalences=equivalences,
             )
         de_rep = {
             **base_rep,
-            "output": {"population": "DE", "space": "GEX"},
+            "output": {"population": "differential_expression", "space": "gene_expression"},
         }
         de_protocol = {
             **non_de_protocol,
@@ -191,19 +198,18 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                 context_ids={"ctx1"},
                 evidence_ids={"ev1"},
                 metrics=metrics,
-                equivalences=equivalences,
             )
 
     def test_target_gene_policy_rejects_legacy_flat_keys_and_resolved_unresolved_reason(self) -> None:
-        metrics, equivalences = v3_load_registries()
+        metrics = v3_load_registries()
         base_rep = {
             "input_state": {
-                "population": "PBULK",
-                "space": "GEX",
+                "population": "pseudobulk",
+                "space": "gene_expression",
                 "expression_scale": "log_expression",
             },
             "steps": [],
-            "output": {"population": "PBULK", "space": "GEX"},
+            "output": {"population": "pseudobulk", "space": "gene_expression"},
             "pipeline_completeness": "partial",
             "evidence": ["ev1"],
         }
@@ -213,7 +219,7 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
             "observed_representation": base_rep,
             "predicted_representation": base_rep,
             "comparison_features": {
-                "feature_set": "All",
+                "feature_set": "all",
                 "target_gene_policy": {
                     "policy": "ordinary",
                     "confidence": "explicit",
@@ -221,11 +227,10 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                     "details": "All assayed genes scored without target filtering.",
                 },
             },
-            "feature_weighting": {"weighting": "uniform"},
+            "feature_weighting": {"scheme": "unweighted"},
             "metric_family": "centroid",
             "metric_reported": "Pearson",
             "metric_canonical": "pearson",
-            "ranking_equivalence_family": "pearson",
             "comparison_axis": "across_features_per_condition",
             "reference_population": "control",
             "reference_construction": {
@@ -246,13 +251,12 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
             context_ids={"ctx1"},
             evidence_ids={"ev1"},
             metrics=metrics,
-            equivalences=equivalences,
         )
 
         legacy_protocol = {
             **base_protocol,
             "comparison_features": {
-                "feature_set": "All",
+                "feature_set": "all",
                 "target_gene_policy": "ordinary",
                 "target_policy_details": "All genes.",
                 "target_policy_evidence": ["ev1"],
@@ -266,14 +270,13 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                 context_ids={"ctx1"},
                 evidence_ids={"ev1"},
                 metrics=metrics,
-                equivalences=equivalences,
             )
 
         for bad_unresolved in (None, "", "Should not be present"):
             resolved_with_reason = {
                 **base_protocol,
                 "comparison_features": {
-                    "feature_set": "All",
+                    "feature_set": "all",
                     "target_gene_policy": {
                         "policy": "ordinary",
                         "confidence": "explicit",
@@ -290,22 +293,18 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                     context_ids={"ctx1"},
                     evidence_ids={"ev1"},
                     metrics=metrics,
-                    equivalences=equivalences,
                 )
 
     def test_target_gene_policy_exclusion_stage_and_backfill_validation(self) -> None:
-        import csv
-        import json
-
-        metrics, equivalences = v3_load_registries()
+        metrics = v3_load_registries()
         base_rep = {
             "input_state": {
-                "population": "PBULK",
-                "space": "GEX",
+                "population": "pseudobulk",
+                "space": "gene_expression",
                 "expression_scale": "log_expression",
             },
             "steps": [],
-            "output": {"population": "PBULK", "space": "GEX"},
+            "output": {"population": "pseudobulk", "space": "gene_expression"},
             "pipeline_completeness": "partial",
             "evidence": ["ev1"],
         }
@@ -317,11 +316,10 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                 "observed_representation": base_rep,
                 "predicted_representation": base_rep,
                 "comparison_features": features,
-                "feature_weighting": {"weighting": "uniform"},
+                "feature_weighting": {"scheme": "unweighted"},
                 "metric_family": "centroid",
                 "metric_reported": "Pearson",
                 "metric_canonical": "pearson",
-                "ranking_equivalence_family": "pearson",
                 "comparison_axis": "across_features_per_condition",
                 "reference_population": "control",
                 "reference_construction": {
@@ -341,7 +339,7 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
         for policy in ("exclude_own_target", "exclude_all_panel_targets"):
             v3_validate_protocol(
                 make_protocol({
-                    "feature_set": "HVG",
+                    "feature_set": "hvg",
                     "k": 2000,
                     "target_gene_policy": {
                         "policy": policy,
@@ -356,13 +354,12 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                 context_ids={"ctx1"},
                 evidence_ids={"ev1"},
                 metrics=metrics,
-                equivalences=equivalences,
             )
 
-        # Valid feature_set=All without k uses not_applicable
+        # Valid feature_set=all without k uses not_applicable
         v3_validate_protocol(
             make_protocol({
-                "feature_set": "All",
+                "feature_set": "all",
                 "target_gene_policy": {
                     "policy": "exclude_own_target",
                     "exclusion_stage": "not_applicable",
@@ -376,14 +373,13 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
             context_ids={"ctx1"},
             evidence_ids={"ev1"},
             metrics=metrics,
-            equivalences=equivalences,
         )
 
         # Missing exclusion_stage or backfill on exclusion policy
         with self.assertRaisesRegex(ValueError, "requires exclusion_stage"):
             v3_validate_protocol(
                 make_protocol({
-                    "feature_set": "HVG",
+                    "feature_set": "hvg",
                     "k": 2000,
                     "target_gene_policy": {
                         "policy": "exclude_own_target",
@@ -397,12 +393,11 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                 context_ids={"ctx1"},
                 evidence_ids={"ev1"},
                 metrics=metrics,
-                equivalences=equivalences,
             )
         with self.assertRaisesRegex(ValueError, "requires backfill"):
             v3_validate_protocol(
                 make_protocol({
-                    "feature_set": "HVG",
+                    "feature_set": "hvg",
                     "k": 2000,
                     "target_gene_policy": {
                         "policy": "exclude_all_panel_targets",
@@ -416,7 +411,6 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                 context_ids={"ctx1"},
                 evidence_ids={"ev1"},
                 metrics=metrics,
-                equivalences=equivalences,
             )
 
         # Forbidden on non-exclusion policies
@@ -433,19 +427,18 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                 tp["unresolved_reason"] = "Not documented."
             with self.assertRaisesRegex(ValueError, "cannot set exclusion_stage or backfill"):
                 v3_validate_protocol(
-                    make_protocol({"feature_set": "All", "target_gene_policy": tp}),
+                    make_protocol({"feature_set": "all", "target_gene_policy": tp}),
                     path=Path("example.yaml"),
                     context_ids={"ctx1"},
                     evidence_ids={"ev1"},
                     metrics=metrics,
-                    equivalences=equivalences,
                 )
 
         # Invalid enum values (including raw booleans for backfill)
         with self.assertRaisesRegex(ValueError, "invalid target_gene_policy exclusion_stage"):
             v3_validate_protocol(
                 make_protocol({
-                    "feature_set": "HVG",
+                    "feature_set": "hvg",
                     "k": 2000,
                     "target_gene_policy": {
                         "policy": "exclude_own_target",
@@ -460,69 +453,70 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                 context_ids={"ctx1"},
                 evidence_ids={"ev1"},
                 metrics=metrics,
-                equivalences=equivalences,
             )
         for bad_backfill in (True, False, "maybe"):
-            with self.assertRaisesRegex(ValueError, "invalid target_gene_policy backfill"):
-                v3_validate_protocol(
-                    make_protocol({
-                        "feature_set": "HVG",
-                        "k": 2000,
-                        "target_gene_policy": {
-                            "policy": "exclude_own_target",
-                            "exclusion_stage": "after_feature_selection",
-                            "backfill": bad_backfill,
-                            "confidence": "code_backed",
-                            "evidence": ["ev1"],
-                            "details": "Invalid backfill.",
-                        },
-                    }),
-                    path=Path("example.yaml"),
-                    context_ids={"ctx1"},
-                    evidence_ids={"ev1"},
-                    metrics=metrics,
-                    equivalences=equivalences,
-                )
+            with self.subTest(bad_backfill=bad_backfill):
+                with self.assertRaisesRegex(ValueError, "invalid target_gene_policy backfill"):
+                    v3_validate_protocol(
+                        make_protocol({
+                            "feature_set": "hvg",
+                            "k": 2000,
+                            "target_gene_policy": {
+                                "policy": "exclude_own_target",
+                                "exclusion_stage": "after_feature_selection",
+                                "backfill": bad_backfill,
+                                "confidence": "code_backed",
+                                "evidence": ["ev1"],
+                                "details": "Invalid backfill.",
+                            },
+                        }),
+                        path=Path("example.yaml"),
+                        context_ids={"ctx1"},
+                        evidence_ids={"ev1"},
+                        metrics=metrics,
+                    )
 
-        # Consistency check: feature_set=All without k rejects selection stages and yes/no backfill
-        with self.assertRaisesRegex(ValueError, "feature_set=All without k cannot have exclusion_stage"):
+        # Consistency check: feature_set=all without k rejects selection stages and yes/no backfill
+        with self.assertRaisesRegex(ValueError, "feature_set=all without k cannot have exclusion_stage"):
             v3_validate_protocol(
                 make_protocol({
-                    "feature_set": "All",
+                    "feature_set": "all",
                     "target_gene_policy": {
                         "policy": "exclude_own_target",
                         "exclusion_stage": "after_feature_selection",
                         "backfill": "not_applicable",
                         "confidence": "code_backed",
                         "evidence": ["ev1"],
-                        "details": "Inconsistent stage for All.",
+                        "details": "Inconsistent stage for all.",
                     },
                 }),
                 path=Path("example.yaml"),
                 context_ids={"ctx1"},
                 evidence_ids={"ev1"},
                 metrics=metrics,
-                equivalences=equivalences,
             )
-        with self.assertRaisesRegex(ValueError, "feature_set=All without k cannot have backfill"):
+        with self.assertRaisesRegex(ValueError, "feature_set=all without k cannot have backfill"):
             v3_validate_protocol(
                 make_protocol({
-                    "feature_set": "All",
+                    "feature_set": "all",
                     "target_gene_policy": {
                         "policy": "exclude_own_target",
                         "exclusion_stage": "not_applicable",
                         "backfill": "no",
                         "confidence": "code_backed",
                         "evidence": ["ev1"],
-                        "details": "Inconsistent backfill for All.",
+                        "details": "Inconsistent backfill for all.",
                     },
                 }),
                 path=Path("example.yaml"),
                 context_ids={"ctx1"},
                 evidence_ids={"ev1"},
                 metrics=metrics,
-                equivalences=equivalences,
             )
+
+    def test_target_gene_policy_exclusion_stage_and_backfill_export_roundtrip(self) -> None:
+        import csv
+        import json
 
         # CSV and public JSON export round-trip check
         root = Path(__file__).resolve().parents[2]
@@ -656,3 +650,344 @@ class EvidenceBasisOntologyTests(unittest.TestCase):
                 if isinstance(nested, dict) and nested.get("method") in {"wilcoxon_rank_sum", "mann_whitney_u"}:
                     found.add((path.name, protocol["id"], "comparison_features", nested.get("method")))
         self.assertEqual(found, set())
+
+    def test_de_target_class_validation_rules(self) -> None:
+        metrics = v3_load_registries()
+        self.assertEqual(V3_DE_TARGET_CLASSES, {"up", "down", "unchanged"})
+        self.assertEqual(V3_DE_POLARITY_REQUIRED_METRICS, {"f1", "precision", "recall"})
+        self.assertLessEqual(
+            {"macro_f1", "accuracy", "balanced_accuracy", "direction_accuracy"},
+            V3_DE_JOINT_MULTICLASS_METRICS,
+        )
+
+        de_rep = {
+            "input_state": {
+                "population": "differential_expression",
+                "space": "gene_expression",
+                "expression_scale": "not_applicable",
+            },
+            "steps": [],
+            "output": {"population": "differential_expression", "space": "gene_expression"},
+            "pipeline_completeness": "complete",
+            "evidence": ["ev1"],
+        }
+
+        def make_de_protocol(metric_canonical: str, de_def_overrides: dict) -> dict:
+            de_def = {
+                "method": "wilcoxon_mann_whitney",
+                "reference_population": "control",
+                "multiple_testing": "benjamini_hochberg",
+                "evidence_basis": "class_label",
+                "evaluated_object": "signed_classes",
+                "thresholds": [{"quantity": "adjusted_p_value", "operator": "lt", "value": 0.05}],
+                "applies_to": "both",
+                **de_def_overrides,
+            }
+            return {
+                "id": "de_proto",
+                "contexts": ["ctx1"],
+                "observed_representation": de_rep,
+                "predicted_representation": de_rep,
+                "comparison_features": {
+                    "feature_set": "all",
+                    "target_gene_policy": {
+                        "policy": "ordinary",
+                        "confidence": "explicit",
+                        "evidence": ["ev1"],
+                        "details": "All genes scored.",
+                    },
+                },
+                "feature_weighting": {"scheme": "unweighted"},
+                "metric_family": "differential_expression",
+                "metric_reported": metric_canonical,
+                "metric_canonical": metric_canonical,
+                "comparison_axis": "across_features_per_condition",
+                "reference_population": "control",
+                "reference_construction": {
+                    "matching_policy": "matched",
+                    "matching_factors": ["cell_line"],
+                    "pairing": "shared_observed",
+                    "confidence": "explicit",
+                    "evidence": ["ev1"],
+                    "details": "Matched control cells.",
+                },
+                "de_definition": de_def,
+                "code_review": {"outcome": "no_verifiable_code", "details": "No public code."},
+                "evidence": ["ev1"],
+                "confidence": "explicit",
+            }
+
+        # Forbidden on feature-selection comparison_features.de_definition
+        with self.assertRaisesRegex(ValueError, "cannot set target_class"):
+            v3_validate_de(
+                {
+                    "method": "wilcoxon_mann_whitney",
+                    "reference_population": "control",
+                    "multiple_testing": "benjamini_hochberg",
+                    "evidence_basis": "class_label",
+                    "evaluated_object": "signed_classes",
+                    "target_class": "up",
+                    "thresholds": [],
+                    "applies_to": "observed",
+                },
+                path=Path("example.yaml"),
+                owner="feature DE definition",
+                allow_target_class=False,
+            )
+
+        pbulk_rep = {
+            **de_rep,
+            "input_state": {
+                "population": "pseudobulk",
+                "space": "gene_expression",
+                "expression_scale": "log_expression",
+            },
+            "output": {"population": "pseudobulk", "space": "gene_expression"},
+        }
+        proto_with_feature_target_class = {
+            **make_de_protocol("pearson", {}),
+            "observed_representation": pbulk_rep,
+            "predicted_representation": pbulk_rep,
+            "metric_family": "centroid",
+            "comparison_features": {
+                "feature_set": "deg",
+                "k": 20,
+                "de_definition": {
+                    "method": "wilcoxon_mann_whitney",
+                    "reference_population": "control",
+                    "multiple_testing": "benjamini_hochberg",
+                    "evidence_basis": "class_label",
+                    "evaluated_object": "signed_classes",
+                    "target_class": "up",
+                    "thresholds": [],
+                    "applies_to": "observed",
+                },
+                "target_gene_policy": {
+                    "policy": "ordinary",
+                    "confidence": "explicit",
+                    "evidence": ["ev1"],
+                    "details": "All selected DEGs scored.",
+                },
+            },
+        }
+        del proto_with_feature_target_class["de_definition"]
+        with self.assertRaisesRegex(ValueError, "cannot set target_class"):
+            v3_validate_protocol(
+                proto_with_feature_target_class,
+                path=Path("example.yaml"),
+                context_ids={"ctx1"},
+                evidence_ids={"ev1"},
+                metrics=metrics,
+            )
+
+        # Forbidden when evaluated_object != "signed_classes"
+        for non_signed in sorted(V3_DE_OBJECTS - {"signed_classes"}):
+            with self.subTest(evaluated_object=non_signed):
+                with self.assertRaisesRegex(
+                    ValueError, "requires evaluated_object='signed_classes'"
+                ):
+                    v3_validate_protocol(
+                        make_de_protocol(
+                            "auroc",
+                            {"evaluated_object": non_signed, "target_class": "up"},
+                        ),
+                        path=Path("example.yaml"),
+                        context_ids={"ctx1"},
+                        evidence_ids={"ev1"},
+                        metrics=metrics,
+                    )
+
+        # Invalid target_class values rejected
+        for bad_tc in ("both", "", None, True, 1):
+            with self.subTest(bad_tc=bad_tc):
+                with self.assertRaisesRegex(ValueError, "invalid target_class"):
+                    v3_validate_protocol(
+                        make_de_protocol("f1", {"target_class": bad_tc}),
+                        path=Path("example.yaml"),
+                        context_ids={"ctx1"},
+                        evidence_ids={"ev1"},
+                        metrics=metrics,
+                    )
+
+        # Polarity-required metrics (f1, precision, recall) on signed_classes
+        for polarity_metric in sorted(V3_DE_POLARITY_REQUIRED_METRICS):
+            for tc in sorted(V3_DE_TARGET_CLASSES):
+                v3_validate_protocol(
+                    make_de_protocol(polarity_metric, {"target_class": tc}),
+                    path=Path("example.yaml"),
+                    context_ids={"ctx1"},
+                    evidence_ids={"ev1"},
+                    metrics=metrics,
+                )
+            with self.assertRaisesRegex(ValueError, "requires de_definition.target_class"):
+                v3_validate_protocol(
+                    make_de_protocol(polarity_metric, {}),
+                    path=Path("example.yaml"),
+                    context_ids={"ctx1"},
+                    evidence_ids={"ev1"},
+                    metrics=metrics,
+                )
+            # Without signed_classes (e.g. binary_calls), f1/precision/recall pass without target_class
+            v3_validate_protocol(
+                make_de_protocol(polarity_metric, {"evaluated_object": "binary_calls"}),
+                path=Path("example.yaml"),
+                context_ids={"ctx1"},
+                evidence_ids={"ev1"},
+                metrics=metrics,
+            )
+
+        # Joint multi-class metrics forbid target_class and pass without it
+        for joint_metric in sorted(V3_DE_JOINT_MULTICLASS_METRICS & set(metrics)):
+            with self.subTest(joint_metric=joint_metric):
+                v3_validate_protocol(
+                    make_de_protocol(joint_metric, {}),
+                    path=Path("example.yaml"),
+                    context_ids={"ctx1"},
+                    evidence_ids={"ev1"},
+                    metrics=metrics,
+                )
+                with self.assertRaisesRegex(
+                    ValueError, "joint multi-class metric .* cannot set de_definition.target_class"
+                ):
+                    v3_validate_protocol(
+                        make_de_protocol(joint_metric, {"target_class": "up"}),
+                        path=Path("example.yaml"),
+                        context_ids={"ctx1"},
+                        evidence_ids={"ev1"},
+                        metrics=metrics,
+                    )
+
+        # Optional on other metrics (e.g. auroc on signed_classes)
+        v3_validate_protocol(
+            make_de_protocol("auroc", {}),
+            path=Path("example.yaml"),
+            context_ids={"ctx1"},
+            evidence_ids={"ev1"},
+            metrics=metrics,
+        )
+        v3_validate_protocol(
+            make_de_protocol("auroc", {"target_class": "down"}),
+            path=Path("example.yaml"),
+            context_ids={"ctx1"},
+            evidence_ids={"ev1"},
+            metrics=metrics,
+        )
+
+        # Retired per_class_* metrics are rejected as unregistered
+        for retired in ("per_class_f1", "per_class_precision", "per_class_recall"):
+            with self.assertRaisesRegex(ValueError, "unregistered metric"):
+                v3_validate_protocol(
+                    make_de_protocol(retired, {"target_class": "up"}),
+                    path=Path("example.yaml"),
+                    context_ids={"ctx1"},
+                    evidence_ids={"ev1"},
+                    metrics=metrics,
+                )
+
+    def test_v3_matrix_column_inserts_de_object_slot_and_separates_deg_set_from_deg_direction(self) -> None:
+        metrics = v3_load_registries()
+        self.assertEqual(
+            V3_DE_OBJECT_MATRIX_SLUGS,
+            {
+                "continuous_evidence": "de-score",
+                "ranked_genes": "de-ranking",
+                "top_k_set": "deg-set",
+                "binary_calls": "deg-set",
+                "signed_classes": "deg-direction",
+            },
+        )
+
+        def make_de_proto(evaluated_object: str, metric_canonical: str, target_class: str | None = None) -> dict:
+            de_def: dict = {
+                "method": "wilcoxon_mann_whitney",
+                "reference_population": "control",
+                "multiple_testing": "benjamini_hochberg",
+                "evidence_basis": "adjusted_p_value",
+                "evaluated_object": evaluated_object,
+                "thresholds": [],
+                "applies_to": "both",
+            }
+            if target_class is not None:
+                de_def["target_class"] = target_class
+            return {
+                "observed_representation": {
+                    "output": {
+                        "population": "differential_expression",
+                        "space": "gene_expression",
+                    },
+                    "steps": [],
+                },
+                "comparison_features": {
+                    "feature_set": "all",
+                    "target_gene_policy": {"policy": "ordinary"},
+                },
+                "feature_weighting": {"scheme": "unweighted"},
+                "reference_population": "control",
+                "metric_canonical": metric_canonical,
+                "comparison_axis": "across_features_per_condition",
+                "de_definition": de_def,
+            }
+
+        col_score = v3_matrix_column(
+            make_de_proto("continuous_evidence", "pearson"), metrics["pearson"]
+        )
+        col_rank = v3_matrix_column(
+            make_de_proto("ranked_genes", "auroc"), metrics["auroc"]
+        )
+        col_topk_f1 = v3_matrix_column(
+            make_de_proto("top_k_set", "f1"), metrics["f1"]
+        )
+        col_binary_f1 = v3_matrix_column(
+            make_de_proto("binary_calls", "f1"), metrics["f1"]
+        )
+        col_signed_up_f1 = v3_matrix_column(
+            make_de_proto("signed_classes", "f1", target_class="up"), metrics["f1"]
+        )
+        col_signed_down_f1 = v3_matrix_column(
+            make_de_proto("signed_classes", "f1", target_class="down"), metrics["f1"]
+        )
+
+        self.assertEqual(
+            col_score,
+            "differential_expression__de-score__gene_expression__control-centered__all__target-ordinary__unweighted__pearson",
+        )
+        self.assertEqual(
+            col_rank,
+            "differential_expression__de-ranking__gene_expression__control-centered__all__target-ordinary__unweighted__auroc",
+        )
+        self.assertEqual(
+            col_binary_f1,
+            "differential_expression__deg-set__gene_expression__control-centered__all__target-ordinary__unweighted__f1",
+        )
+        self.assertEqual(col_topk_f1, col_binary_f1)
+        self.assertEqual(
+            col_signed_up_f1,
+            "differential_expression__deg-direction__gene_expression__control-centered__all__target-ordinary__unweighted__f1",
+        )
+        self.assertNotEqual(col_binary_f1, col_signed_up_f1)
+        self.assertEqual(col_signed_up_f1, col_signed_down_f1)
+
+        pbulk_with_deg_features = {
+            "observed_representation": {
+                "output": {"population": "pseudobulk", "space": "gene_expression"},
+                "steps": [],
+            },
+            "comparison_features": {
+                "feature_set": "deg",
+                "k": 20,
+                "de_definition": {"evaluated_object": "top_k_set"},
+                "target_gene_policy": {"policy": "ordinary"},
+            },
+            "feature_weighting": {"scheme": "unweighted"},
+            "reference_population": "control",
+            "metric_canonical": "pearson",
+            "comparison_axis": "across_features_per_condition",
+        }
+        self.assertEqual(
+            v3_matrix_column(pbulk_with_deg_features, metrics["pearson"]),
+            "pseudobulk__gene_expression__control-centered__deg-1-50__target-ordinary__unweighted__pearson",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

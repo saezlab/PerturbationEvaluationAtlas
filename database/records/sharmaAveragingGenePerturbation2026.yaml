@@ -247,8 +247,8 @@ protocols:
   - hct116_state_zero_shot_identity_retrieval
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -284,8 +284,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -300,8 +300,8 @@ protocols:
       and orthogonal projection of the centered generic observed-response direction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: log_transform
@@ -329,8 +329,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -343,7 +343,7 @@ protocols:
       orthogonal projection of the centered generic observed-response direction. Inference config xatlas_emb_infer.yaml
       and the 62-candidate/774-gene STATE rerun script are omitted at @88702672.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: genes above the 60th percentile of mean control expression after excluding every candidate perturbation
       target
     k: 774
@@ -362,11 +362,10 @@ protocols:
         universe (Supplement A.4:L368, Table 4:L374), though that 62-candidate script is not separately committed
         at 8870267.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-1 retrieval
   metric_canonical: topk_retrieval_accuracy
-  ranking_equivalence_family: transposed-retrieval-top1-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -417,9 +416,10 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
+    top_k: 1
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: not_applicable
   details: STATE prediction queries 62 observed HCT116 response candidates after gene-centering each response vector
     and projecting out the centered generic observed-response direction (residualization encoded in representation
@@ -429,8 +429,8 @@ protocols:
   - hct116_state_zero_shot_identity_retrieval
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -466,8 +466,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -482,8 +482,8 @@ protocols:
       and orthogonal projection of the centered generic observed-response direction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: log_transform
@@ -511,8 +511,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -525,7 +525,7 @@ protocols:
       orthogonal projection of the centered generic observed-response direction. Inference config xatlas_emb_infer.yaml
       and the 62-candidate/774-gene STATE rerun script are omitted at @88702672.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: genes above the 60th percentile of mean control expression after excluding every candidate perturbation
       target
     k: 774
@@ -544,11 +544,10 @@ protocols:
         universe (Supplement A.4:L368, Table 4:L374), though that 62-candidate script is not separately committed
         at 8870267.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-10 retrieval
   metric_canonical: topk_retrieval_accuracy
-  ranking_equivalence_family: transposed-retrieval-top10-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -599,9 +598,10 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
+    top_k: 10
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: not_applicable
   details: STATE prediction queries 62 observed HCT116 response candidates after gene-centering each response vector
     and projecting out the centered generic observed-response direction (residualization encoded in representation
@@ -611,8 +611,8 @@ protocols:
   - hct116_state_zero_shot_identity_retrieval
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -648,8 +648,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -664,8 +664,8 @@ protocols:
       and orthogonal projection of the centered generic observed-response direction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: log_transform
@@ -693,8 +693,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -707,7 +707,7 @@ protocols:
       orthogonal projection of the centered generic observed-response direction. Inference config xatlas_emb_infer.yaml
       and the 62-candidate/774-gene STATE rerun script are omitted at @88702672.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: genes above the 60th percentile of mean control expression after excluding every candidate perturbation
       target
     k: 774
@@ -726,11 +726,10 @@ protocols:
         universe (Supplement A.4:L368, Table 4:L374), though that 62-candidate script is not separately committed
         at 8870267.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: median retrieval rank
   metric_canonical: retrieval_median_rank
-  ranking_equivalence_family: transposed-retrieval-median-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -781,9 +780,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: not_applicable
   details: STATE prediction queries 62 observed HCT116 response candidates after gene-centering each response vector
     and projecting out the centered generic observed-response direction (residualization encoded in representation
@@ -793,8 +792,8 @@ protocols:
   - hct116_state_zero_shot_identity_retrieval
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -830,8 +829,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -846,8 +845,8 @@ protocols:
       and orthogonal projection of the centered generic observed-response direction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: log_transform
@@ -875,8 +874,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -889,7 +888,7 @@ protocols:
       orthogonal projection of the centered generic observed-response direction. Inference config xatlas_emb_infer.yaml
       and the 62-candidate/774-gene STATE rerun script are omitted at @88702672.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: genes above the 60th percentile of mean control expression after excluding every candidate perturbation
       target
     k: 774
@@ -908,11 +907,10 @@ protocols:
         universe (Supplement A.4:L368, Table 4:L374), though that 62-candidate script is not separately committed
         at 8870267.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean reciprocal rank
   metric_canonical: retrieval_reciprocal_rank
-  ranking_equivalence_family: transposed-retrieval-reciprocal-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -963,9 +961,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: not_applicable
   details: STATE prediction queries 62 observed HCT116 response candidates after gene-centering each response vector
     and projecting out the centered generic observed-response direction (residualization encoded in representation
@@ -975,8 +973,8 @@ protocols:
   - hct116_c2s_zero_shot_identity_retrieval
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1012,8 +1010,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -1028,8 +1026,8 @@ protocols:
       and orthogonal projection of the centered generic observed-response direction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1064,8 +1062,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -1080,7 +1078,7 @@ protocols:
       + 1e-4))), per-profile gene centering, and orthogonal projection of the centered generic observed-response
       direction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: genes above the 60th percentile of mean control expression after excluding every candidate perturbation
       target
     k: 756
@@ -1096,11 +1094,10 @@ protocols:
         is computed and applied across all common features first, and every candidate perturbation target is then
         intersected out without backfill, leaving 756 downstream genes before retrieval scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-1 retrieval
   metric_canonical: topk_retrieval_accuracy
-  ranking_equivalence_family: transposed-retrieval-top1-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1148,9 +1145,10 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
+    top_k: 1
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: not_applicable
   details: >-
     Cell2Sentence prediction queries 731 observed HCT116 response candidates after gene-centering each response
@@ -1162,8 +1160,8 @@ protocols:
   - hct116_c2s_zero_shot_identity_retrieval
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1199,8 +1197,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -1215,8 +1213,8 @@ protocols:
       and orthogonal projection of the centered generic observed-response direction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1251,8 +1249,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -1267,7 +1265,7 @@ protocols:
       + 1e-4))), per-profile gene centering, and orthogonal projection of the centered generic observed-response
       direction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: genes above the 60th percentile of mean control expression after excluding every candidate perturbation
       target
     k: 756
@@ -1283,11 +1281,10 @@ protocols:
         is computed and applied across all common features first, and every candidate perturbation target is then
         intersected out without backfill, leaving 756 downstream genes before retrieval scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-10 retrieval
   metric_canonical: topk_retrieval_accuracy
-  ranking_equivalence_family: transposed-retrieval-top10-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1335,9 +1332,10 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
+    top_k: 10
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: not_applicable
   details: >-
     Cell2Sentence prediction queries 731 observed HCT116 response candidates after gene-centering each response
@@ -1349,8 +1347,8 @@ protocols:
   - hct116_c2s_zero_shot_identity_retrieval
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1386,8 +1384,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -1402,8 +1400,8 @@ protocols:
       and orthogonal projection of the centered generic observed-response direction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1438,8 +1436,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -1454,7 +1452,7 @@ protocols:
       + 1e-4))), per-profile gene centering, and orthogonal projection of the centered generic observed-response
       direction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: genes above the 60th percentile of mean control expression after excluding every candidate perturbation
       target
     k: 756
@@ -1470,11 +1468,10 @@ protocols:
         is computed and applied across all common features first, and every candidate perturbation target is then
         intersected out without backfill, leaving 756 downstream genes before retrieval scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: median retrieval rank
   metric_canonical: retrieval_median_rank
-  ranking_equivalence_family: transposed-retrieval-median-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1522,9 +1519,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: not_applicable
   details: >-
     Cell2Sentence prediction queries 731 observed HCT116 response candidates after gene-centering each response
@@ -1536,8 +1533,8 @@ protocols:
   - hct116_c2s_zero_shot_identity_retrieval
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1573,8 +1570,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -1589,8 +1586,8 @@ protocols:
       and orthogonal projection of the centered generic observed-response direction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -1625,8 +1622,8 @@ protocols:
       - generic_response_projection_code
       details: Project out the gene-centered generic observed-response direction gc = Y.mean(axis=0) - mean(Y.mean(axis=0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model_implementations
@@ -1641,7 +1638,7 @@ protocols:
       + 1e-4))), per-profile gene centering, and orthogonal projection of the centered generic observed-response
       direction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: genes above the 60th percentile of mean control expression after excluding every candidate perturbation
       target
     k: 756
@@ -1657,11 +1654,10 @@ protocols:
         is computed and applied across all common features first, and every candidate perturbation target is then
         intersected out without backfill, leaving 756 downstream genes before retrieval scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean reciprocal rank
   metric_canonical: retrieval_reciprocal_rank
-  ranking_equivalence_family: transposed-retrieval-reciprocal-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1709,9 +1705,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: not_applicable
   details: >-
     Cell2Sentence prediction queries 731 observed HCT116 response candidates after gene-centering each response
@@ -1728,7 +1724,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     - cosine_retrieval_and_summary_code
@@ -1748,7 +1743,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     - cosine_retrieval_and_summary_code
@@ -1786,7 +1780,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     - cosine_retrieval_and_summary_code
@@ -1808,7 +1801,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     - cosine_retrieval_and_summary_code
@@ -1828,7 +1820,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     - cosine_retrieval_and_summary_code
@@ -1866,7 +1857,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     - cosine_retrieval_and_summary_code

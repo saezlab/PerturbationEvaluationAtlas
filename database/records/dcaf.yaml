@@ -241,8 +241,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -269,8 +269,8 @@ protocols:
       - dca_match_code
       details: DCAF optimal-transport-matched control cell
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -279,8 +279,8 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -291,8 +291,8 @@ protocols:
       - dca_match_code
       details: Exact same Sinkhorn-OT-matched observed control cell subtracted in NotRmSilenceGene
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - criterion_definition
@@ -302,7 +302,7 @@ protocols:
     - dca_match_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space, and run_measure.py passes those predictions to NotRmSilenceGene without re-normalization.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: per-cell genes not silent in both the matched control and measured perturbed cell, using a dataset-specific
       manually inspected threshold
     target_gene_policy:
@@ -315,7 +315,7 @@ protocols:
         (lines 60-75) selects the per-cell non-silent gene subset purely by thresholding control and observed expression
         ((ctrl >= low_thresh) | (case_true >= low_thresh)) without target-specific inclusion or exclusion overrides.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -327,7 +327,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: R2 of log fold change (genes not remaining silent)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_cell
   reference_population: control
   reference_construction:
@@ -382,8 +381,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -410,8 +409,8 @@ protocols:
       - dca_match_code
       details: DCAF optimal-transport-matched control cell
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -420,8 +419,8 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -432,8 +431,8 @@ protocols:
       - dca_match_code
       details: Exact same Sinkhorn-OT-matched observed control cell subtracted in NotRmSilenceGene
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - criterion_definition
@@ -443,7 +442,7 @@ protocols:
     - dca_match_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space, and run_measure.py passes those predictions to NotRmSilenceGene without re-normalization.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: per-cell genes not silent in both the matched control and measured perturbed cell, using a dataset-specific
       manually inspected threshold
     target_gene_policy:
@@ -456,7 +455,7 @@ protocols:
         (lines 60-75) selects the per-cell non-silent gene subset purely by thresholding control and observed expression
         ((ctrl >= low_thresh) | (case_true >= low_thresh)) without target-specific inclusion or exclusion overrides.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -468,7 +467,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MSE of log fold change (genes not remaining silent)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_cell
   reference_population: control
   reference_construction:
@@ -523,8 +521,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -544,8 +542,8 @@ protocols:
       - preprocessing
       - dca_preprocess_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -554,13 +552,13 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - criterion_definition
@@ -569,7 +567,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space, and run_measure.py passes those predictions to RmSilenceGene without re-normalization or control subtraction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: per-cell genes below the dataset-specific silence threshold in both the matched control and measured
       perturbed cell
     target_gene_policy:
@@ -583,7 +581,7 @@ protocols:
         expression ((ctrl < low_thresh) & (case_true < low_thresh)) without target-specific inclusion or exclusion
         overrides.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -594,7 +592,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MSE (genes remaining silent)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review:
@@ -629,8 +626,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -650,8 +647,8 @@ protocols:
       - preprocessing
       - dca_preprocess_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -660,13 +657,13 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - criterion_definition
@@ -675,7 +672,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space, and run_measure.py passes those predictions to RmSilenceGene without re-normalization or control subtraction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: per-cell genes below the dataset-specific silence threshold in both the matched control and measured
       perturbed cell
     target_gene_policy:
@@ -689,7 +686,7 @@ protocols:
         expression ((ctrl < low_thresh) & (case_true < low_thresh)) without target-specific inclusion or exclusion
         overrides.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -700,7 +697,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MAE (genes remaining silent)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review:
@@ -737,8 +733,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -760,8 +756,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -770,15 +766,15 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regulation_f1
@@ -786,7 +782,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space before computing matched-control LFC regulation classes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all evaluated genes classified from matched-control log-fold change
     target_gene_policy:
       policy: unspecified
@@ -803,11 +799,10 @@ protocols:
         genes are retained, force-included, or excluded in the scored F1 matrices (nor whether reported F1 tables
         used all genes or only the non-silent partition).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Up-regulation F1 Score
   metric_canonical: f1
-  ranking_equivalence_family: three-class-up-f1
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -844,6 +839,7 @@ protocols:
     multiple_testing: not_applicable
     evidence_basis: effect_size
     evaluated_object: signed_classes
+    target_class: up
     thresholds:
     - quantity: signed_effect_size
       operator: gte
@@ -859,8 +855,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -882,8 +878,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -892,15 +888,15 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regulation_f1
@@ -908,7 +904,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space before computing matched-control LFC regulation classes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all evaluated genes classified from matched-control log-fold change
     target_gene_policy:
       policy: unspecified
@@ -925,11 +921,10 @@ protocols:
         genes are retained, force-included, or excluded in the scored F1 matrices (nor whether reported F1 tables
         used all genes or only the non-silent partition).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Unsignificant-regulation F1 Score
   metric_canonical: f1
-  ranking_equivalence_family: three-class-not-de-f1
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -965,6 +960,7 @@ protocols:
     multiple_testing: not_applicable
     evidence_basis: effect_size
     evaluated_object: signed_classes
+    target_class: unchanged
     thresholds:
     - quantity: signed_effect_size
       operator: gt
@@ -983,8 +979,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1006,8 +1002,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1016,15 +1012,15 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regulation_f1
@@ -1032,7 +1028,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space before computing matched-control LFC regulation classes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all evaluated genes classified from matched-control log-fold change
     target_gene_policy:
       policy: unspecified
@@ -1049,11 +1045,10 @@ protocols:
         genes are retained, force-included, or excluded in the scored F1 matrices (nor whether reported F1 tables
         used all genes or only the non-silent partition).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Down-regulation F1 Score
   metric_canonical: f1
-  ranking_equivalence_family: three-class-down-f1
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -1089,6 +1084,7 @@ protocols:
     multiple_testing: not_applicable
     evidence_basis: effect_size
     evaluated_object: signed_classes
+    target_class: down
     thresholds:
     - quantity: signed_effect_size
       operator: lte
@@ -1104,8 +1100,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1127,8 +1123,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1137,15 +1133,15 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regulation_f1
@@ -1153,7 +1149,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space before computing matched-control LFC regulation classes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all evaluated genes classified from matched-control log-fold change
     target_gene_policy:
       policy: unspecified
@@ -1166,11 +1162,10 @@ protocols:
       details: Fig. 3i plots Mean precision for up-regulated genes (LFC >= 2), while the pinned BGIResearch/DCAF repository implements only silent/non-silent MSE, MAE, and R2.
       unresolved_reason: Pinned BGIResearch/DCAF at commit 9390ea2cc37fa52b01a518c6bbcc59cd52687840 contains no implementation of up-regulation precision, and Methods do not establish target-gene handling or whether remain-silenced elements were excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean precision (up-regulated)
   metric_canonical: precision
-  ranking_equivalence_family: three-class-up-precision
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -1202,6 +1197,7 @@ protocols:
     multiple_testing: not_applicable
     evidence_basis: effect_size
     evaluated_object: signed_classes
+    target_class: up
     thresholds:
     - quantity: signed_effect_size
       operator: gte
@@ -1216,8 +1212,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1239,8 +1235,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1249,15 +1245,15 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regulation_f1
@@ -1265,7 +1261,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space before computing matched-control LFC regulation classes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all evaluated genes classified from matched-control log-fold change
     target_gene_policy:
       policy: unspecified
@@ -1278,11 +1274,10 @@ protocols:
       details: Fig. 3i plots Mean recall for up-regulated genes (LFC >= 2), while the pinned BGIResearch/DCAF repository implements only silent/non-silent MSE, MAE, and R2.
       unresolved_reason: Pinned BGIResearch/DCAF at commit 9390ea2cc37fa52b01a518c6bbcc59cd52687840 contains no implementation of up-regulation recall, and Methods do not establish target-gene handling or whether remain-silenced elements were excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean recall (up-regulated)
   metric_canonical: recall
-  ranking_equivalence_family: three-class-up-recall
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -1314,6 +1309,7 @@ protocols:
     multiple_testing: not_applicable
     evidence_basis: effect_size
     evaluated_object: signed_classes
+    target_class: up
     thresholds:
     - quantity: signed_effect_size
       operator: gte
@@ -1328,8 +1324,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1351,8 +1347,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1361,15 +1357,15 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regulation_f1
@@ -1377,7 +1373,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space before computing matched-control LFC regulation classes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all evaluated genes classified from matched-control log-fold change
     target_gene_policy:
       policy: unspecified
@@ -1390,11 +1386,10 @@ protocols:
       details: Fig. 3i plots Mean precision for non-significantly regulated genes (-2 < LFC < 2), while the pinned BGIResearch/DCAF repository implements only silent/non-silent MSE, MAE, and R2.
       unresolved_reason: Pinned BGIResearch/DCAF at commit 9390ea2cc37fa52b01a518c6bbcc59cd52687840 contains no implementation of insignificant-regulation precision, and Methods do not establish target-gene handling or whether remain-silenced elements were excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean precision (unsignificant-regulation)
   metric_canonical: precision
-  ranking_equivalence_family: three-class-not-de-precision
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -1426,6 +1421,7 @@ protocols:
     multiple_testing: not_applicable
     evidence_basis: effect_size
     evaluated_object: signed_classes
+    target_class: unchanged
     thresholds:
     - quantity: signed_effect_size
       operator: gt
@@ -1443,8 +1439,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1466,8 +1462,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1476,15 +1472,15 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regulation_f1
@@ -1492,7 +1488,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space before computing matched-control LFC regulation classes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all evaluated genes classified from matched-control log-fold change
     target_gene_policy:
       policy: unspecified
@@ -1505,11 +1501,10 @@ protocols:
       details: Fig. 3i plots Mean recall for non-significantly regulated genes (-2 < LFC < 2), while the pinned BGIResearch/DCAF repository implements only silent/non-silent MSE, MAE, and R2.
       unresolved_reason: Pinned BGIResearch/DCAF at commit 9390ea2cc37fa52b01a518c6bbcc59cd52687840 contains no implementation of insignificant-regulation recall, and Methods do not establish target-gene handling or whether remain-silenced elements were excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean recall (unsignificant-regulation)
   metric_canonical: recall
-  ranking_equivalence_family: three-class-not-de-recall
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -1541,6 +1536,7 @@ protocols:
     multiple_testing: not_applicable
     evidence_basis: effect_size
     evaluated_object: signed_classes
+    target_class: unchanged
     thresholds:
     - quantity: signed_effect_size
       operator: gt
@@ -1558,8 +1554,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1581,8 +1577,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1591,15 +1587,15 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regulation_f1
@@ -1607,7 +1603,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space before computing matched-control LFC regulation classes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all evaluated genes classified from matched-control log-fold change
     target_gene_policy:
       policy: unspecified
@@ -1620,11 +1616,10 @@ protocols:
       details: Fig. 3i plots Mean precision for down-regulated genes (LFC <= -2), while the pinned BGIResearch/DCAF repository implements only silent/non-silent MSE, MAE, and R2.
       unresolved_reason: Pinned BGIResearch/DCAF at commit 9390ea2cc37fa52b01a518c6bbcc59cd52687840 contains no implementation of down-regulation precision, and Methods do not establish target-gene handling or whether remain-silenced elements were excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean precision (down-regulated)
   metric_canonical: precision
-  ranking_equivalence_family: three-class-down-precision
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -1656,6 +1651,7 @@ protocols:
     multiple_testing: not_applicable
     evidence_basis: effect_size
     evaluated_object: signed_classes
+    target_class: down
     thresholds:
     - quantity: signed_effect_size
       operator: lte
@@ -1670,8 +1666,8 @@ protocols:
   - multi_screen_unseen_cell_types
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1693,8 +1689,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1703,15 +1699,15 @@ protocols:
     details: median-total count normalization followed by log1p; at most 5,000 HVGs plus perturbation-target genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - regulation_f1
@@ -1719,7 +1715,7 @@ protocols:
     - dca_preprocess_code
     details: DCAF-model and compared baselines output predicted single-cell profiles directly in log1p-normalized expression space before computing matched-control LFC regulation classes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all evaluated genes classified from matched-control log-fold change
     target_gene_policy:
       policy: unspecified
@@ -1732,11 +1728,10 @@ protocols:
       details: Fig. 3i plots Mean recall for down-regulated genes (LFC <= -2), while the pinned BGIResearch/DCAF repository implements only silent/non-silent MSE, MAE, and R2.
       unresolved_reason: Pinned BGIResearch/DCAF at commit 9390ea2cc37fa52b01a518c6bbcc59cd52687840 contains no implementation of down-regulation recall, and Methods do not establish target-gene handling or whether remain-silenced elements were excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean recall (down-regulated)
   metric_canonical: recall
-  ranking_equivalence_family: three-class-down-recall
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -1768,6 +1763,7 @@ protocols:
     multiple_testing: not_applicable
     evidence_basis: effect_size
     evaluated_object: signed_classes
+    target_class: down
     thresholds:
     - quantity: signed_effect_size
       operator: lte
@@ -1786,7 +1782,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - criterion_definition
     confidence: explicit
@@ -1803,7 +1798,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - criterion_definition
     confidence: explicit
@@ -1834,7 +1828,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - criterion_definition
     confidence: explicit
@@ -1851,7 +1844,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - criterion_definition
     confidence: explicit
@@ -1868,7 +1860,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - criterion_definition
     - benchmark_design

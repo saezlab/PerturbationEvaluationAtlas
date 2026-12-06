@@ -81,8 +81,8 @@ protocols:
   - hagai_lps_cross_species
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -90,8 +90,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_squared_pearson
@@ -100,8 +100,8 @@ protocols:
       uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -109,8 +109,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_squared_pearson
@@ -118,7 +118,7 @@ protocols:
     details: The source establishes the evaluated object and metric; unreported preprocessing choices remain explicit
       uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -128,11 +128,10 @@ protocols:
       details: Evaluates cross-species LPS biological stimulation (Hagai 2018); genetic target-gene policy is not
         applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Squared Pearson correlation
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:

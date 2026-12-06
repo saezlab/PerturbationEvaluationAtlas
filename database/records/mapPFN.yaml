@@ -441,8 +441,8 @@ protocols:
   - frangieh_ifng_zero_shot_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -461,8 +461,8 @@ protocols:
       details: Pinned map_pfn/scripts/process_rna_data.py executes Scanpy sc.pp.log1p (natural log), resolving the
         paper Appendix B.3 displayed equation typo that wrote log2.
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -476,13 +476,13 @@ protocols:
       text and code execute Scanpy log1p.)
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -497,7 +497,7 @@ protocols:
     details: MapPFN, CondOT, MetaFM, Identity, and Observed all emit and evaluate directly in the shared once-normalized
       log1p 50-gene PerturbationDataset space; no second normalization or logarithm is applied by the metric.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Paper-intended global panel of 50 genes with the largest absolute Scanpy t-test statistic across all
       perturbations versus controls. Publication-release code instead takes the maximum signed returned score before
@@ -528,7 +528,7 @@ protocols:
         and compute_distribution_metrics (map_pfn/eval/metrics.py) evaluates all 50 panel genes across every perturbation
         without dropping the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 200
@@ -543,7 +543,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: entropy-regularized Wasserstein distance (W2)
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -590,8 +589,8 @@ protocols:
   - frangieh_ifng_zero_shot_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -610,8 +609,8 @@ protocols:
       details: Pinned map_pfn/scripts/process_rna_data.py executes Scanpy sc.pp.log1p (natural log), resolving the
         paper Appendix B.3 displayed equation typo that wrote log2.
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -625,13 +624,13 @@ protocols:
       text and code execute Scanpy log1p.)
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -646,7 +645,7 @@ protocols:
     details: MapPFN, CondOT, MetaFM, Identity, and Observed all emit and evaluate directly in the shared once-normalized
       log1p 50-gene PerturbationDataset space; no second normalization or logarithm is applied by the metric.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Paper-intended global panel of 50 genes with the largest absolute Scanpy t-test statistic across all
       perturbations versus controls; publication-release code instead takes each gene's maximum signed returned
@@ -677,7 +676,7 @@ protocols:
         and compute_distribution_metrics (map_pfn/eval/metrics.py) evaluates all 50 panel genes across every perturbation
         without dropping the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 200
@@ -692,7 +691,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -735,8 +733,8 @@ protocols:
   - frangieh_ifng_zero_shot_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -762,8 +760,8 @@ protocols:
       - distribution_and_mean_metrics
       - released_sinkhorn_and_rmse
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -777,8 +775,8 @@ protocols:
       text and code execute Scanpy log1p.)
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -789,8 +787,8 @@ protocols:
       - distribution_and_mean_metrics
       - released_sinkhorn_and_rmse
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -807,7 +805,7 @@ protocols:
       50-gene PerturbationDataset space and are averaged within each context-perturbation condition; no second
       normalization or logarithm is applied.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Paper-intended global panel of 50 genes with the largest absolute Scanpy t-test statistic across all
       perturbations versus controls; publication-release code instead takes each gene's maximum signed returned
@@ -838,11 +836,10 @@ protocols:
         and compute_distribution_metrics (map_pfn/eval/metrics.py) evaluates all 50 panel genes across every perturbation
         without dropping the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -885,8 +882,8 @@ protocols:
   - frangieh_ifng_zero_shot_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -912,8 +909,8 @@ protocols:
       - retrieval_and_de_metrics
       - released_transposed_rank
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -927,8 +924,8 @@ protocols:
       text and code execute Scanpy log1p.)
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -939,8 +936,8 @@ protocols:
       - retrieval_and_de_metrics
       - released_transposed_rank
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -957,7 +954,7 @@ protocols:
       50-gene PerturbationDataset space and are averaged within each context-perturbation condition; no second
       normalization or logarithm is applied.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Paper-intended global panel of 50 genes with the largest absolute Scanpy t-test statistic across all
       perturbations versus controls; publication-release code instead takes each gene's maximum signed returned
@@ -987,11 +984,10 @@ protocols:
       details: process_rna_data.py selects the global 50-gene marker panel and transposed-rank evaluation (map_pfn/eval/metrics.py)
         computes pairwise_squared_distances across all 50 panel genes without dropping the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Transposed Rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1029,9 +1025,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: squared_euclidean
+    distance_metric: squared_euclidean_distance
     candidate_pool: held_out_only
-    tie_handling: inclusive
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
   details: Fraction of nonmatching observed condition means at least as close to a predicted query as its matched
     observed mean, averaged equally over predicted queries. Released code uses inclusive ties and squared-Euclidean
@@ -1042,8 +1038,8 @@ protocols:
   - frangieh_ifng_zero_shot_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1067,8 +1063,8 @@ protocols:
       - retrieval_and_de_metrics
       - released_auprc
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -1082,8 +1078,8 @@ protocols:
       text and code execute Scanpy log1p.)
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1092,8 +1088,8 @@ protocols:
       - retrieval_and_de_metrics
       - released_auprc
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -1110,7 +1106,7 @@ protocols:
       50-gene PerturbationDataset space; within each perturbation, predicted cells are compared with the same matched
       observed control cells by Wilcoxon rank-sum testing on the shared global 50-gene panel.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Paper-intended global panel of 50 genes with the largest absolute Scanpy t-test statistic across all
       perturbations versus controls; publication-release code instead takes each gene's maximum signed returned
@@ -1141,11 +1137,10 @@ protocols:
         runs Wilcoxon rank_genes_groups and average_precision_score across all 50 panel genes without dropping the
         perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1227,8 +1222,8 @@ protocols:
   - frangieh_ifng_zero_shot_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1247,8 +1242,8 @@ protocols:
       details: Pinned map_pfn/scripts/process_rna_data.py executes Scanpy sc.pp.log1p (natural log), resolving the
         paper Appendix B.3 displayed equation typo that wrote log2.
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -1261,13 +1256,13 @@ protocols:
       panel and sampling 200 cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_feature_panel
@@ -1282,7 +1277,7 @@ protocols:
     details: MapPFN, CondOT, MetaFM, Identity, and Observed all emit and evaluate directly in the shared once-normalized
       log1p 50-gene PerturbationDataset space; no second normalization or logarithm is applied by the metric.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Paper-intended global panel of 50 genes with the largest absolute Scanpy t-test statistic across all
       perturbations versus controls; publication-release code instead takes each gene's maximum signed returned
@@ -1312,7 +1307,7 @@ protocols:
       details: process_rna_data.py selects the global 50-gene marker panel and wasserstein_mag_ratio (map_pfn/eval/metrics.py)
         evaluates all 50 panel genes across every perturbation without dropping the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 200
@@ -1327,7 +1322,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MagRatio
   metric_canonical: effect_size_recovery_ratio
-  ranking_equivalence_family: effect-size-recovery
   comparison_axis: across_cells_and_features_per_condition
   reference_population: control
   reference_construction:
@@ -1406,14 +1400,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_metric_aggregation
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_reporting
     confidence: explicit
@@ -1432,14 +1424,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_metric_aggregation
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_reporting
     confidence: explicit
@@ -1458,14 +1448,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_metric_aggregation
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_reporting
     confidence: explicit
@@ -1478,7 +1466,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_reporting
     confidence: explicit
@@ -1502,7 +1489,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_reporting
     confidence: explicit
@@ -1522,7 +1508,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_metric_aggregation
     - released_mag_ratio
@@ -1530,7 +1515,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_reporting
     confidence: explicit

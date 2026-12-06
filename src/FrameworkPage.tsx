@@ -50,21 +50,6 @@ function buildStageTrees(nodes: OntologyNode[]): Map<StageId, TopicTreeNode> {
   return result
 }
 
-function nodeMatches(node: OntologyNode, term: string): boolean {
-  const sectionText = (node.sections ?? []).map((s) => `${s.label} ${s.summary}`).join(' ')
-  return `${node.title} ${node.summary} ${node.category} ${sectionText}`.toLowerCase().includes(term)
-}
-
-function filterTree(tree: TopicTreeNode, term: string): TopicTreeNode | null {
-  if (!term) return tree
-  if (nodeMatches(tree.node, term)) return tree
-  const filteredChildren = tree.children
-    .map((child) => filterTree(child, term))
-    .filter((child): child is TopicTreeNode => child !== null)
-  if (filteredChildren.length === 0) return null
-  return { node: tree.node, children: filteredChildren }
-}
-
 function TopicCard({
   item,
   highlighted,
@@ -125,15 +110,12 @@ function TopicCard({
 function StageBand({
   stageId,
   tree,
-  isSearching,
 }: {
   stageId: StageId
   tree: TopicTreeNode
-  isSearching: boolean
 }) {
   const style = { '--stage-accent': STAGE_COLOR[stageId] } as CSSProperties
   const isMetrics = stageId === 'metrics'
-  const showSubtopicChips = isMetrics || isSearching
   const majorMetricFamilies = isMetrics
     ? tree.children.filter((c) => c.node.id === 'centroid-metrics' || c.node.id === 'differential-expression-metrics')
     : []
@@ -164,14 +146,14 @@ function StageBand({
           {majorMetricFamilies.length > 0 ? (
             <div className="framework-metrics-major">
               {majorMetricFamilies.map((family) => (
-                <TopicCard key={family.node.id} item={family} highlighted showChildren={showSubtopicChips} />
+                <TopicCard key={family.node.id} item={family} highlighted showChildren={isMetrics} />
               ))}
             </div>
           ) : null}
           {compactMetricFamilies.length > 0 ? (
             <div className="framework-metrics-compact">
               {compactMetricFamilies.map((family) => (
-                <TopicCard key={family.node.id} item={family} showChildren={showSubtopicChips} />
+                <TopicCard key={family.node.id} item={family} showChildren={isMetrics} />
               ))}
             </div>
           ) : null}
@@ -179,7 +161,7 @@ function StageBand({
       ) : (
         <div className={`framework-stage-grid framework-stage-grid-${stageId}`}>
           {tree.children.map((child) => (
-            <TopicCard key={child.node.id} item={child} showChildren={showSubtopicChips} />
+            <TopicCard key={child.node.id} item={child} showChildren={isMetrics} />
           ))}
         </div>
       )}
@@ -188,27 +170,15 @@ function StageBand({
 }
 
 export function FrameworkDirectory() {
-  const [query, setQuery] = useState('')
-
   const stageTrees = useMemo(() => buildStageTrees(ontologyNodes), [])
-  const term = query.trim().toLowerCase()
-
-  const visibleStages = useMemo(() => {
-    const out: Array<{ id: StageId; tree: TopicTreeNode }> = []
-    for (const id of STAGE_ORDER) {
+  const representation = stageTrees.get('representation')
+  const metrics = stageTrees.get('metrics')
+  const downstream = STAGE_ORDER
+    .filter((id): id is 'cross-perturbation' | 'reporting' => id === 'cross-perturbation' || id === 'reporting')
+    .flatMap((id) => {
       const tree = stageTrees.get(id)
-      if (!tree) continue
-      const filtered = filterTree(tree, term)
-      if (filtered) out.push({ id, tree: filtered })
-    }
-    return out
-  }, [stageTrees, term])
-
-  const representation = visibleStages.find((s) => s.id === 'representation')
-  const metrics = visibleStages.find((s) => s.id === 'metrics')
-  const downstream = visibleStages.filter(
-    (s) => s.id === 'cross-perturbation' || s.id === 'reporting',
-  )
+      return tree ? [{ id, tree }] : []
+    })
 
   return (
     <section className="framework-directory" aria-labelledby="framework-index-heading">
@@ -217,38 +187,23 @@ export function FrameworkDirectory() {
           <p className="page-kicker">Topic guides</p>
           <h2 id="framework-index-heading">Explore framework topics</h2>
         </div>
-        <div className="framework-directory-controls">
-          <label className="search-field">
-            <span className="sr-only">Search framework topics</span>
-            <input
-              type="search"
-              placeholder="Search topics or metrics…"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-          </label>
-        </div>
       </div>
 
-      {visibleStages.length === 0 ? (
-        <p className="framework-directory-empty">No framework topics match “{query}”.</p>
-      ) : (
-        <div className="framework-directory-bands">
-          {representation ? (
-            <StageBand stageId="representation" tree={representation.tree} isSearching={Boolean(term)} />
-          ) : null}
-          {metrics ? (
-            <StageBand stageId="metrics" tree={metrics.tree} isSearching={Boolean(term)} />
-          ) : null}
-          {downstream.length > 0 ? (
-            <div className={`framework-downstream-pair${downstream.length === 1 ? ' is-single' : ''}`}>
-              {downstream.map((stage) => (
-                <StageBand key={stage.id} stageId={stage.id} tree={stage.tree} isSearching={Boolean(term)} />
-              ))}
-            </div>
-          ) : null}
-        </div>
-      )}
+      <div className="framework-directory-bands">
+        {representation ? (
+          <StageBand stageId="representation" tree={representation} />
+        ) : null}
+        {metrics ? (
+          <StageBand stageId="metrics" tree={metrics} />
+        ) : null}
+        {downstream.length > 0 ? (
+          <div className={`framework-downstream-pair${downstream.length === 1 ? ' is-single' : ''}`}>
+            {downstream.map((stage) => (
+              <StageBand key={stage.id} stageId={stage.id} tree={stage.tree} />
+            ))}
+          </div>
+        ) : null}
+      </div>
     </section>
   )
 }
@@ -302,7 +257,7 @@ export function FrameworkPage({ slug }: { slug?: string }) {
           <p className="page-kicker">Ontology reference</p>
           <h2 id="framework-ontology-heading">Explore the technical ontology</h2>
           <p>
-            Inspect the underlying entity model, controlled vocabularies, how database fields project onto Atlas matrix bands, the metric &amp; ranking-equivalence registries, and annotated YAML walkthroughs.
+            Inspect the underlying entity model, controlled vocabularies, how database fields project onto Atlas matrix bands, the metric registry &amp; matrix families, and annotated YAML walkthroughs.
           </p>
         </div>
         <a href="#/framework/ontology">Open Technical Ontology →</a>

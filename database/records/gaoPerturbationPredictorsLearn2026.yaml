@@ -219,8 +219,8 @@ protocols:
   - joung_zhang_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -239,8 +239,8 @@ protocols:
       - joung_effect_code
       - joung_ctrl_fallback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_representation
@@ -253,14 +253,14 @@ protocols:
       both compute condition centroids and subtract global ctrl_mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_representation
@@ -271,7 +271,7 @@ protocols:
       GEARS+scGPT predict post-perturbation expression levels and subtract ctrl_mean post hoc (run_norman_baselines.py,
       run_joungzhang.py).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -284,11 +284,10 @@ protocols:
         113-142, 648-680), full-transcriptome MAE (float(np.mean(np.abs(pred - true_eff)))) is computed across the
         complete control-subtracted effect vector without excluding the two perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -342,8 +341,8 @@ protocols:
   - joung_zhang_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -362,8 +361,8 @@ protocols:
       - joung_effect_code
       - joung_ctrl_fallback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_representation
@@ -376,14 +375,14 @@ protocols:
       both compute condition centroids and subtract global ctrl_mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_representation
@@ -394,7 +393,7 @@ protocols:
       GEARS+scGPT predict post-perturbation expression levels and subtract ctrl_mean post hoc (run_norman_baselines.py,
       run_joungzhang.py).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: top 20 genes by absolute observed perturbation effect, selected separately for each held-out combination
     k: 20
@@ -423,11 +422,10 @@ protocols:
         computes float(np.mean(np.abs(pred[top20] - true_eff[top20]))) without excluding or force-including the
         two perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top20 MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -486,7 +484,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - prediction_metrics
     - norman_reporting_code
@@ -507,7 +504,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - prediction_metrics
     - norman_reporting_code

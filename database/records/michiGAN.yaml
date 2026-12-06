@@ -127,12 +127,12 @@ protocols:
   - sciplex3_held_out_drug_cell_type_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: unknown
@@ -145,8 +145,8 @@ protocols:
       - rf_setup_code
       - rf_sampling_call_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - random_forest_metric
@@ -156,12 +156,12 @@ protocols:
       fit scope and sample count are recoverable because sci-Plex scripts and Additional file 1 are absent.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: unknown
@@ -174,8 +174,8 @@ protocols:
       - rf_setup_code
       - rf_sampling_call_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - random_forest_metric
@@ -184,14 +184,14 @@ protocols:
       neither the Scanpy sci-Plex preprocessing scale/gene-filtering steps nor the exact sci-Plex Fig. 6/7 PCA
       fit scope and sample count are recoverable because sci-Plex scripts and Additional file 1 are absent.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: GenerationMetrics.RandomForestError.PrepareIndexes (metrics/GenerationMetrics.py#L240) asserts equal
@@ -210,7 +210,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Random forest error
   metric_canonical: classifier_two_sample_error
-  ranking_equivalence_family: classifier-two-sample-error
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -254,7 +253,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - random_forest_metric
     - rf_error_code

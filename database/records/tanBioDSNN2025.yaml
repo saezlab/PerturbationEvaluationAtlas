@@ -203,8 +203,8 @@ protocols:
   - norman_unseen_combinations__support_0_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -213,8 +213,8 @@ protocols:
       evidence:
       - code_compute_metrics_mse_de
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_split
@@ -224,8 +224,8 @@ protocols:
       or log transformation (`pertdata.py#L170-L175`).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -234,8 +234,8 @@ protocols:
       evidence:
       - code_compute_metrics_mse_de
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_split
@@ -243,7 +243,7 @@ protocols:
     details: Single-cell expression matrices loaded from GEARS Dataverse `perturb_processed.h5ad` are averaged across
       cells per perturbation (`mean(0)`) before MSE calculation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 20 observed differentially expressed genes from `adata.uns['rank_genes_groups_cov_all']` (Scanpy
       default t-test against control ranked by absolute test statistic). Note that `biodsnn.py#L705-L786` also computes
@@ -276,11 +276,10 @@ protocols:
       details: '`pertdata.py` slices the first 20 entries of `rank_genes_groups_cov_all` and `compute_metrics` evaluates
         `pred_de` and `truth_de` without target-gene removal or force-inclusion.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE on top 20 DE genes
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -329,8 +328,8 @@ protocols:
   - norman_unseen_combinations__support_0_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -339,8 +338,8 @@ protocols:
       evidence:
       - direct_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_split
@@ -349,8 +348,8 @@ protocols:
       / L245) prior to +/-5% relative-error evaluation; raw-count normalization target is not stated in the article.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -359,8 +358,8 @@ protocols:
       evidence:
       - direct_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_split
@@ -368,7 +367,7 @@ protocols:
     details: Single-cell predicted matrices are averaged per perturbation prior to +/-5% relative-error evaluation;
       exact normalization target is not stated in the article.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: top 20 observed differentially expressed genes; the article contrasts control and experimental groups
       (L224, L245) without disclosing the exact DE ranking statistic or threshold
@@ -399,11 +398,10 @@ protocols:
         band frac_in_range_45_55 over nonzero top-20 DEGs), so target-gene handling in the Fig. 4 top-20 DE panel
         cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: proportion within +/-5% error among top 20 DE genes
   metric_canonical: fraction_within_relative_error
-  ranking_equivalence_family: relative-error-within-5-percent
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -427,8 +425,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -442,8 +440,8 @@ protocols:
       evidence:
       - code_deeper_analysis_pearson_delta
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_split
@@ -453,8 +451,8 @@ protocols:
       execute raw-count normalization or log transformation (`pertdata.py#L170-L175`).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -468,8 +466,8 @@ protocols:
       evidence:
       - code_deeper_analysis_pearson_delta
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_split
@@ -477,7 +475,7 @@ protocols:
     details: Single-cell predicted matrices are averaged across cells per perturbation and centered by the global
       control mean expression `ctrl[0]`.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -486,11 +484,10 @@ protocols:
       details: '`deeper_analysis` evaluates `pearsonr` over all genes in `test_res[''pred'']` and `test_res[''truth'']`
         without removing or separately injecting target genes.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of mean perturbed differential gene expression over control
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -536,7 +533,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_compute_metrics_mse_de
     - code_eval_aggregation
@@ -567,7 +563,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_eval_aggregation
     confidence: code_backed

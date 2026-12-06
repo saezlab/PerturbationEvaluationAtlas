@@ -126,32 +126,32 @@ protocols:
   - l1000_unseen_cell_line
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - dataset
     details: LINCS L1000 Phase I level-3 quantile-normalized landmark-gene profiles
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset
     details: LINCS L1000 Phase I level-3 quantile-normalized landmark-gene profiles
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 978 measured LINCS L1000 landmark genes
     k: 978
     target_gene_policy:
@@ -160,11 +160,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation coefficient (PCC)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -191,31 +190,31 @@ protocols:
   - l1000_unseen_cell_line
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: LINCS L1000 Phase I level-3 quantile-normalized landmark-gene profiles
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset
     details: LINCS L1000 Phase I level-3 quantile-normalized landmark-gene profiles
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 978 measured LINCS L1000 landmark genes
     k: 978
     target_gene_policy:
@@ -224,11 +223,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 score
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -259,7 +257,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - row_metric_code
     - evaluation_reduction_code
@@ -269,7 +266,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation
     - fold_reporting_code
@@ -291,7 +287,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - row_metric_code
     - evaluation_reduction_code
@@ -301,7 +296,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation
     - fold_reporting_code

@@ -142,8 +142,8 @@ protocols:
   - papalexi_nine_knockouts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -159,8 +159,8 @@ protocols:
       evidence:
       - rna_hvg_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_hvg_preprocessing
@@ -171,13 +171,13 @@ protocols:
       per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - trainer_log_mse_code
@@ -188,7 +188,7 @@ protocols:
       + log1p 5,000-HVG space (trained with MSELoss in trainer.py#L74 and scored via main.py#L139-L175 without
       post-prediction transform).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 5,000 Scanpy highly variable genes retained by preprocess_transcriptomics (code/data_loader.py#L8-L14);
       paper prose refers to this panel as across all genes / transcriptome (4670dd36:L202, L259).
     target_gene_policy:
@@ -202,7 +202,7 @@ protocols:
         (code/metrics.py) scores all retained RNA columns for each held-out perturbation without masking the perturbed
         target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -214,7 +214,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MSE on RNA
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review:
@@ -246,8 +245,8 @@ protocols:
   - papalexi_nine_knockouts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -263,8 +262,8 @@ protocols:
       evidence:
       - rna_hvg_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_hvg_preprocessing
@@ -275,13 +274,13 @@ protocols:
       per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - trainer_log_mse_code
@@ -292,7 +291,7 @@ protocols:
       + log1p 5,000-HVG space (trained with MSELoss in trainer.py#L74 and scored via main.py#L139-L175 without
       post-prediction transform).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 5,000 Scanpy highly variable genes retained by preprocess_transcriptomics (code/data_loader.py#L8-L14);
       paper prose refers to this panel as across all genes / transcriptome (4670dd36:L202, L259).
     target_gene_policy:
@@ -306,7 +305,7 @@ protocols:
         (code/metrics.py) scores all retained RNA columns for each held-out perturbation without masking the perturbed
         target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -318,7 +317,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: PCC on RNA
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:

@@ -434,8 +434,8 @@ protocols:
   - hepg2_essential_absent_all_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -465,8 +465,8 @@ protocols:
       - datasets_preprocessing
       - datamodule_control_center_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -478,14 +478,14 @@ protocols:
       cell-line-matched non-targeting control pseudobulk vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -496,7 +496,7 @@ protocols:
       pseudobulk expression and subtracts the same shared observed target-context control mean (scLAMBDA_single_context.py)
       before entering evaluation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all common evaluation genes except the perturbed target gene
     target_gene_policy:
       policy: exclude_own_target
@@ -509,11 +509,10 @@ protocols:
       details: all common evaluation genes except the perturbed target gene; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -577,8 +576,8 @@ protocols:
   - hepg2_essential_absent_all_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -608,8 +607,8 @@ protocols:
       - datasets_preprocessing
       - datamodule_control_center_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -621,14 +620,14 @@ protocols:
       cell-line-matched non-targeting control pseudobulk vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -639,7 +638,7 @@ protocols:
       pseudobulk expression and subtracts the same shared observed target-context control mean (scLAMBDA_single_context.py)
       before entering evaluation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all common evaluation genes except the perturbed target gene
     target_gene_policy:
       policy: exclude_own_target
@@ -652,11 +651,10 @@ protocols:
       details: all common evaluation genes except the perturbed target gene; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -720,8 +718,8 @@ protocols:
   - hepg2_essential_absent_all_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -751,8 +749,8 @@ protocols:
       - datasets_preprocessing
       - datamodule_control_center_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -764,14 +762,14 @@ protocols:
       cell-line-matched non-targeting control pseudobulk vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -782,7 +780,7 @@ protocols:
       pseudobulk expression and subtracts the same shared observed target-context control mean (scLAMBDA_single_context.py)
       before entering evaluation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed top-50 differentially expressed genes; exact ranking statistic not stated
     k: 50
@@ -813,11 +811,10 @@ protocols:
         gene is filtered out afterward via [gene_to_idx[g] for g in deg_genes if g in gene_to_idx and g != gene]
         without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson-TopK-DEGs (top 50)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -881,8 +878,8 @@ protocols:
   - hepg2_essential_absent_all_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -912,8 +909,8 @@ protocols:
       - datasets_preprocessing
       - datamodule_control_center_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -925,14 +922,14 @@ protocols:
       cell-line-matched non-targeting control pseudobulk vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -943,7 +940,7 @@ protocols:
       pseudobulk expression and subtracts the same shared observed target-context control mean (scLAMBDA_single_context.py)
       before entering evaluation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all common evaluation genes except the perturbed target gene
     target_gene_policy:
       policy: exclude_own_target
@@ -956,8 +953,8 @@ protocols:
       details: all common evaluation genes except the perturbed target gene; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: perturbation-versus-rest
     data: observed target-context response
     transform: abs-minmax-square-sum-normalize
@@ -966,7 +963,6 @@ protocols:
   metric_family: centroid
   metric_reported: WMSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1035,8 +1031,8 @@ protocols:
   - hepg2_essential_absent_all_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1073,8 +1069,8 @@ protocols:
       - direct_metric_code
       - cell_mean_weighted_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1088,8 +1084,8 @@ protocols:
       of the target-context n_cells-weighted training-perturbation centroid (cell_mean_vector).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -1101,8 +1097,8 @@ protocols:
       - direct_metric_code
       - cell_mean_weighted_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -1114,7 +1110,7 @@ protocols:
       with scLAMBDA subtracting shared ctrl_log1p_mean) and then subtract the same shared observed n_cells-weighted
       training-perturbation mean (cell_mean_vector).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all common evaluation genes except the perturbed target gene
     target_gene_policy:
       policy: exclude_own_target
@@ -1127,11 +1123,10 @@ protocols:
       details: all common evaluation genes except the perturbed target gene; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson-Pert
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1202,8 +1197,8 @@ protocols:
   - hepg2_essential_absent_all_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1233,8 +1228,8 @@ protocols:
       - datasets_preprocessing
       - datamodule_control_center_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1246,14 +1241,14 @@ protocols:
       cell-line-matched non-targeting control pseudobulk vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -1264,7 +1259,7 @@ protocols:
       pseudobulk expression and subtracts the same shared observed target-context control mean (scLAMBDA_single_context.py)
       before entering evaluation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all common evaluation genes except the perturbed target gene
     target_gene_policy:
       policy: exclude_own_target
@@ -1277,11 +1272,10 @@ protocols:
       details: all common evaluation genes except the perturbed target gene; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Rank-L1
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1341,9 +1335,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: best_rank
     rank_denominator: n_minus_1
     details: Candidate pool combines both test_seen and test_unseen perturbations in the target screen before
       stratum-level aggregation (calc_performance_metrics_excl_pert_gene.py lines 243-278).
@@ -1357,8 +1351,8 @@ protocols:
   - hepg2_essential_absent_all_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1388,8 +1382,8 @@ protocols:
       - datasets_preprocessing
       - datamodule_control_center_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1401,14 +1395,14 @@ protocols:
       cell-line-matched non-targeting control pseudobulk vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -1419,7 +1413,7 @@ protocols:
       pseudobulk expression and subtracts the same shared observed target-context control mean (scLAMBDA_single_context.py)
       before entering evaluation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all common evaluation genes except the perturbed target gene
     target_gene_policy:
       policy: exclude_own_target
@@ -1432,11 +1426,10 @@ protocols:
       details: all common evaluation genes except the perturbed target gene; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Rank-Cosine
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1496,9 +1489,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: best_rank
     rank_denominator: n_minus_1
     details: Candidate pool combines both test_seen and test_unseen perturbations in the target screen before
       stratum-level aggregation (calc_performance_metrics_excl_pert_gene.py lines 243-278).
@@ -1512,8 +1505,8 @@ protocols:
   - hepg2_essential_absent_all_contexts
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1543,8 +1536,8 @@ protocols:
       - datasets_preprocessing
       - datamodule_control_center_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -1556,14 +1549,14 @@ protocols:
       cell-line-matched non-targeting control pseudobulk vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -1574,7 +1567,7 @@ protocols:
       pseudobulk expression and subtracts the same shared observed target-context control mean (scLAMBDA_single_context.py)
       before entering evaluation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all common evaluation genes except the perturbed target gene
     target_gene_policy:
       policy: exclude_own_target
@@ -1587,11 +1580,10 @@ protocols:
       details: all common evaluation genes except the perturbed target gene; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Matrix Distance
   metric_canonical: cosine_similarity_matrix_frobenius
-  ranking_equivalence_family: similarity-matrix-frobenius
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1661,7 +1653,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     - reporting_code
@@ -1698,7 +1689,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     - reporting_code
@@ -1735,7 +1725,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     - reporting_code
@@ -1772,7 +1761,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     - reporting_code
@@ -1809,7 +1797,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     - reporting_code
@@ -1850,7 +1837,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     - reporting_code
@@ -1887,7 +1873,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     - reporting_code
@@ -1959,7 +1944,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean
-    weight_source: uniform
     evidence:
     - score_normalization
     - metrics_summary_baseline_doc
@@ -1985,7 +1969,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean
-    weight_source: uniform
     evidence:
     - score_normalization
     - metrics_summary_baseline_doc

@@ -27,9 +27,13 @@ DATABASE = ROOT / "database"
 
 def _sample_protocol(*, outcome: str = "code_evidence_linked") -> dict:
     base_rep = {
-        "input_state": {"population": "PBULK", "space": "GEX", "expression_scale": "log_expression"},
+        "input_state": {
+            "population": "pseudobulk",
+            "space": "gene_expression",
+            "expression_scale": "log_expression",
+        },
         "steps": [],
-        "output": {"population": "PBULK", "space": "GEX"},
+        "output": {"population": "pseudobulk", "space": "gene_expression"},
         "pipeline_completeness": "partial",
         "evidence": ["paper_ev"],
     }
@@ -45,7 +49,7 @@ def _sample_protocol(*, outcome: str = "code_evidence_linked") -> dict:
         "observed_representation": copy.deepcopy(base_rep),
         "predicted_representation": copy.deepcopy(base_rep),
         "comparison_features": {
-            "feature_set": "All",
+            "feature_set": "all",
             "target_gene_policy": {
                 "policy": "ordinary",
                 "confidence": "code_backed",
@@ -53,11 +57,10 @@ def _sample_protocol(*, outcome: str = "code_evidence_linked") -> dict:
                 "details": "All genes scored uniformly.",
             },
         },
-        "feature_weighting": {"weighting": "uniform"},
+        "feature_weighting": {"scheme": "unweighted"},
         "metric_family": "centroid",
         "metric_reported": "Pearson",
         "metric_canonical": "pearson",
-        "ranking_equivalence_family": "pearson",
         "comparison_axis": "across_features_per_condition",
         "reference_population": "none",
         "code_review": review,
@@ -77,7 +80,7 @@ def _sample_evidence_by_id() -> dict[str, dict]:
 class PaperCodeDiscrepancyValidationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.metrics, cls.equivalences = v3_load_registries()
+        cls.metrics = v3_load_registries()
 
     def _validate(self, protocol: dict) -> None:
         ev_map = _sample_evidence_by_id()
@@ -87,7 +90,6 @@ class PaperCodeDiscrepancyValidationTests(unittest.TestCase):
             context_ids={"ctx1"},
             evidence_ids=set(ev_map),
             metrics=self.metrics,
-            equivalences=self.equivalences,
             evidence_by_id=ev_map,
         )
 

@@ -127,8 +127,8 @@ protocols:
   - six_cell_lines_cross_cell_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -153,8 +153,8 @@ protocols:
       reference_population: control
       details: disjoint random halves of matched non-targeting controls on observed and predicted sides
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_and_tasks
@@ -163,8 +163,8 @@ protocols:
       2,000-HVG readout panel.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -189,8 +189,8 @@ protocols:
       reference_population: control
       details: disjoint random halves of matched non-targeting controls on observed and predicted sides
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_and_tasks
@@ -198,7 +198,7 @@ protocols:
     details: Library-size normalization to 10,000 counts per cell followed by log1p; evaluation uses the relevant
       2,000-HVG readout panel.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat normalized dispersion within cell line or within study group
     k: 2000
     target_gene_policy:
@@ -213,11 +213,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: De-biased Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -252,8 +251,8 @@ protocols:
   - six_cell_lines_cross_cell_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -278,8 +277,8 @@ protocols:
       reference_population: control
       details: matched non-targeting controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_and_tasks
@@ -288,8 +287,8 @@ protocols:
       2,000-HVG readout panel.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -314,8 +313,8 @@ protocols:
       reference_population: control
       details: matched non-targeting controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_and_tasks
@@ -323,7 +322,7 @@ protocols:
     details: Library-size normalization to 10,000 counts per cell followed by log1p; evaluation uses the relevant
       2,000-HVG readout panel.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat normalized dispersion within cell line or within study group
     k: 2000
     target_gene_policy:
@@ -336,11 +335,10 @@ protocols:
       details: The current perturbation target gene is removed from the expression-space comparison before distance,
         set, or rank scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine PDS gain
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -372,7 +370,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
     candidate_pool: held_out_only
     tie_handling: unspecified
     rank_denominator: n
@@ -385,8 +383,8 @@ protocols:
   - six_cell_lines_cross_cell_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -406,8 +404,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_and_tasks
@@ -416,8 +414,8 @@ protocols:
       2,000-HVG readout panel.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -437,8 +435,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data_and_tasks
@@ -446,7 +444,7 @@ protocols:
     details: Library-size normalization to 10,000 counts per cell followed by log1p; evaluation uses the relevant
       2,000-HVG readout panel.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: absolute log fold change among genes passing Benjamini-Hochberg FDR < 0.05
     k: observed significant DEG count
@@ -476,11 +474,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap@N
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -539,7 +536,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     evidence:
     - exact_metric_definitions
     confidence: explicit
@@ -547,14 +543,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - exact_metric_definitions
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_aggregation
     - cross_cell_reporting
@@ -586,14 +580,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - exact_metric_definitions
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - split_aggregation
     - cross_cell_reporting
@@ -612,14 +604,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - exact_metric_definitions
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - de_overlap_reporting
     confidence: explicit

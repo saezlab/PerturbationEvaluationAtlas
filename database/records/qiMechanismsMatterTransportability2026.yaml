@@ -195,8 +195,8 @@ protocols:
   - zhu_donor_activation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -229,8 +229,8 @@ protocols:
       - run_eval_control_code
       - evaluator_pearson_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw CD4+ Perturb-seq counts in layers['counts'] are normalized to 10,000 counts per cell and log1p-transformed
       (process_data.py#L772-L775, Appendix C.1 Table 7), averaged per perturbation within each donor-timepoint bucket
@@ -245,8 +245,8 @@ protocols:
     - pearson_mask
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -263,8 +263,8 @@ protocols:
       - pearson_mask
       - evaluator_pearson_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: All compared models operate on the normalized_log1p (10,000-count + log1p) scale; single-cell generative
       models (scVI, GEARS, CPA, STATE, scLDM) emit SC predictions averaged per perturbation via _build_mu_pred_from_prediction
@@ -276,10 +276,10 @@ protocols:
     - sc_pred_pseudobulk_code
     - evaluator_pearson_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Per-perturbation BH-adjusted DEGs inside the 3,463-gene HVG union (no fixed K).
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 3463
     feature_universe_ranking: other
     de_definition:
@@ -311,11 +311,10 @@ protocols:
         target lies in hvg_union), de_table_to_deg_masks flags all genes with FDR < 0.05 without target-specific
         exclusion or force-inclusion, and pearson_pert slices delta_obs[DEGs] and delta_pred[DEGs] directly.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG-restricted Pearson delta
-  metric_canonical: pearson_correlation
-  ranking_equivalence_family: pearson
+  metric_canonical: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -395,7 +394,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     details: Summarize per-target gene correlations within each evaluated context.
     evidence:
     - panel

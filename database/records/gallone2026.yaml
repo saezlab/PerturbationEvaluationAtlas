@@ -96,8 +96,8 @@ protocols:
   - rpe1_held_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -113,8 +113,8 @@ protocols:
       evidence:
       - holdout
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - holdout
@@ -123,13 +123,13 @@ protocols:
       Table 2 scores using the constant training-library convention D.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - model
@@ -138,7 +138,7 @@ protocols:
     details: For each test cell, use its batch-only Ridge prediction, or repeat the constant mean training expression
       profile. Table 2 uses convention D, without test target expression as predictor input.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Per-perturbation top 20 DE genes, from study HVGs; DE test and target-gene masking are unspecified.
     target_gene_policy:
       policy: unspecified
@@ -163,11 +163,10 @@ protocols:
       top_k_rule: fixed
       details: Per-perturbation top 20 DE genes, from study HVGs; DE test and target-gene masking are unspecified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: DE-gene MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: other
   reference_population: none
   code_review:

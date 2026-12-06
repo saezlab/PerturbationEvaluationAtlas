@@ -148,37 +148,37 @@ protocols:
   - chang_erlotinib_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Official code translates all held-out control cells to save predicted AnnData, but omits the MMD and
@@ -195,7 +195,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD (all genes)
   metric_canonical: mmd
-  ranking_equivalence_family: mmd
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -220,30 +219,30 @@ protocols:
   - chang_erlotinib_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed true-perturbed versus control DE ranking
     k: 100
@@ -265,7 +264,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Official code translates all held-out control cells to save predicted AnnData, but omits the MMD and
@@ -282,7 +281,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD (top 100 DEGs)
   metric_canonical: mmd
-  ranking_equivalence_family: mmd
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -307,37 +305,37 @@ protocols:
   - chang_erlotinib_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Official code translates all held-out control cells to save predicted AnnData, but omits the MMD and
@@ -354,7 +352,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Wasserstein distance (all genes)
   metric_canonical: wasserstein
-  ranking_equivalence_family: wasserstein
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -379,30 +376,30 @@ protocols:
   - chang_erlotinib_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed true-perturbed versus control DE ranking
     k: 100
@@ -424,7 +421,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Official code translates all held-out control cells to save predicted AnnData, but omits the MMD and
@@ -441,7 +438,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Wasserstein distance (top 100 DEGs)
   metric_canonical: wasserstein
-  ranking_equivalence_family: wasserstein
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -466,34 +462,34 @@ protocols:
   - chang_erlotinib_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
     details: separate observed and predicted Wilcoxon rank-sum DEG rankings; the paper does not state whether the
       ordered top-K lists use test statistic, p-value, adjusted p-value, effect size, or absolute direction.
@@ -516,11 +512,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: number of common genes (top 30 DEGs)
-  metric_canonical: intersection_count
-  ranking_equivalence_family: topk-overlap
+  metric_canonical: topk_overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -571,34 +566,34 @@ protocols:
   - chang_erlotinib_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
     details: separate observed and predicted Wilcoxon rank-sum DEG rankings; the exact ordering quantity is not
       stated.
@@ -621,11 +616,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: number of common genes (top 50 DEGs)
-  metric_canonical: intersection_count
-  ranking_equivalence_family: topk-overlap
+  metric_canonical: topk_overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -676,34 +670,34 @@ protocols:
   - chang_erlotinib_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: The main article states all-gene and observed top-100 DEG distribution evaluations; shared preprocessing
       and exact distribution estimators are deferred to an unavailable supplement.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
     details: separate observed and predicted Wilcoxon rank-sum DEG rankings; the exact ordering quantity is not
       stated.
@@ -726,11 +720,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: number of common genes (top 100 DEGs)
-  metric_canonical: intersection_count
-  ranking_equivalence_family: topk-overlap
+  metric_canonical: topk_overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

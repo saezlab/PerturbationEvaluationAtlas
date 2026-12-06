@@ -240,8 +240,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -252,8 +252,8 @@ protocols:
       evidence:
       - released_predict_eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -264,8 +264,8 @@ protocols:
       pre-H5AD count normalization is external to the GRAPE repository.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -274,8 +274,8 @@ protocols:
       evidence:
       - grape_model_ctrl_clip_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -284,8 +284,8 @@ protocols:
     details: GRAPE deterministically maps perturbation condition c to one condition-level gene-expression vector
       with threshold clipping (model.py#L312-L316); pre-H5AD training scale preparation is external.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -298,11 +298,10 @@ protocols:
         = perturb_gene) before filling the remaining slots of the 5,000-gene panel with HVGs, and predict.py evaluates
         RMSE over all retained genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -329,8 +328,8 @@ protocols:
   - norman_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -341,8 +340,8 @@ protocols:
       evidence:
       - released_predict_eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -353,8 +352,8 @@ protocols:
       via np.mean(GT, axis=0); upstream pre-H5AD preparation is external.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -363,8 +362,8 @@ protocols:
       evidence:
       - grape_model_ctrl_clip_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -373,8 +372,8 @@ protocols:
     details: GRAPE deterministically maps single-gene perturbation c to one condition-level vector with threshold
       clipping (model.py#L312-L316); pre-H5AD training scale preparation is external.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -386,11 +385,10 @@ protocols:
       details: Preprocess.py#L250-L265,L310 force-includes all extracted perturbation target genes before filling
         the remaining slots of the 5,000-gene panel with HVGs, and predict.py evaluates RMSE over all retained genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -418,8 +416,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -437,8 +435,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -448,8 +446,8 @@ protocols:
       cells via np.mean(GT, axis=0), and subtracts the pooled ctrl profile before taking np.sign.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -465,8 +463,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -475,8 +473,8 @@ protocols:
     details: Subtracts the pooled mean control profile from the clipped condition-level prediction vector before
       taking np.sign.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -488,11 +486,10 @@ protocols:
       details: Preprocess.py#L250-L265,L310 force-includes perturbed target genes in the 5,000-gene Adamson panel,
         and predict.py evaluates direction agreement over all retained genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction Accuracy Coefficient (All)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -538,8 +535,8 @@ protocols:
   - norman_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -557,8 +554,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -568,8 +565,8 @@ protocols:
       cells via np.mean(GT, axis=0), and subtracts the pooled ctrl profile before taking np.sign.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -585,8 +582,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -595,8 +592,8 @@ protocols:
     details: Subtracts the pooled mean control profile from the clipped condition-level prediction vector before
       taking np.sign.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -608,11 +605,10 @@ protocols:
       details: Preprocess.py#L250-L265,L310 force-includes perturbed target genes in the 5,000-gene Norman panel,
         and predict.py evaluates direction agreement over all retained genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction Accuracy Coefficient (All)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -659,8 +655,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -678,8 +674,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -689,8 +685,8 @@ protocols:
       GEARS DE genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -706,8 +702,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -716,9 +712,9 @@ protocols:
     details: Subtracts pooled mean control expression from the clipped condition-level prediction on the top-20
       precomputed Adamson DE genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: First 20 genes from precomputed adata.uns['rank_genes_groups_cov_all'][de_key] intersecting pertdata.gene_name
@@ -745,11 +741,10 @@ protocols:
       details: predict.py slices the first 20 ranked DE genes present in pertdata.gene_name without removing or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction Accuracy Coefficient (DE20)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -795,8 +790,8 @@ protocols:
   - norman_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -814,8 +809,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -825,8 +820,8 @@ protocols:
       the top-20 precomputed GEARS DE genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -842,8 +837,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -852,9 +847,9 @@ protocols:
     details: Subtracts pooled mean control expression from the clipped condition-level prediction on the top-20
       precomputed Norman DE genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: First 20 genes from precomputed adata.uns['rank_genes_groups_cov_all'][de_key] intersecting pertdata.gene_name
@@ -881,11 +876,10 @@ protocols:
       details: predict.py slices the first 20 ranked DE genes present in pertdata.gene_name without removing or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction Accuracy Coefficient (DE20)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -942,8 +936,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -961,8 +955,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -972,8 +966,8 @@ protocols:
       GEARS DE genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -989,8 +983,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -999,9 +993,9 @@ protocols:
     details: Subtracts pooled mean control expression from the clipped condition-level prediction on the top-40
       precomputed Adamson DE genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: First 40 genes from precomputed adata.uns['rank_genes_groups_cov_all'][de_key] intersecting pertdata.gene_name
@@ -1028,11 +1022,10 @@ protocols:
       details: predict.py slices the first 40 ranked DE genes present in pertdata.gene_name without removing or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction Accuracy Coefficient (DE40)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1078,8 +1071,8 @@ protocols:
   - norman_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1097,8 +1090,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1108,8 +1101,8 @@ protocols:
       the top-40 precomputed GEARS DE genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1125,8 +1118,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1135,9 +1128,9 @@ protocols:
     details: Subtracts pooled mean control expression from the clipped condition-level prediction on the top-40
       precomputed Norman DE genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: First 40 genes from precomputed adata.uns['rank_genes_groups_cov_all'][de_key] intersecting pertdata.gene_name
@@ -1164,11 +1157,10 @@ protocols:
       details: predict.py slices the first 40 ranked DE genes present in pertdata.gene_name without removing or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction Accuracy Coefficient (DE40)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1225,8 +1217,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1244,8 +1236,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1255,8 +1247,8 @@ protocols:
       mean profile.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1272,8 +1264,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1281,8 +1273,8 @@ protocols:
     - released_predict_eval
     details: Subtracts the pooled mean control profile from the clipped condition-level prediction vector.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -1294,11 +1286,10 @@ protocols:
       details: Preprocess.py#L250-L265,L310 force-includes perturbed target genes in the 5,000-gene Adamson panel,
         and predict.py evaluates Pearson delta over all retained genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_delta (All)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1335,8 +1326,8 @@ protocols:
   - norman_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1354,8 +1345,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1365,8 +1356,8 @@ protocols:
       ctrl mean profile.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1382,8 +1373,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1391,8 +1382,8 @@ protocols:
     - released_predict_eval
     details: Subtracts the pooled mean control profile from the clipped condition-level prediction vector.
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -1404,11 +1395,10 @@ protocols:
       details: Preprocess.py#L250-L265,L310 force-includes perturbed target genes in the 5,000-gene Norman panel,
         and predict.py evaluates Pearson delta over all retained genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_delta (All)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1445,8 +1435,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1464,8 +1454,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1475,8 +1465,8 @@ protocols:
       DE genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1492,8 +1482,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1502,9 +1492,9 @@ protocols:
     details: Subtracts pooled mean control expression from the clipped condition-level prediction on the top-20
       precomputed Adamson DE genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: First 20 genes from precomputed adata.uns['rank_genes_groups_cov_all'][de_key] intersecting pertdata.gene_name
@@ -1531,11 +1521,10 @@ protocols:
       details: predict.py slices the first 20 ranked DE genes present in pertdata.gene_name without removing or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_delta (DE20)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1569,8 +1558,8 @@ protocols:
   - norman_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1588,8 +1577,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1599,8 +1588,8 @@ protocols:
       the top-20 precomputed DE genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1616,8 +1605,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1626,9 +1615,9 @@ protocols:
     details: Subtracts pooled mean control expression from the clipped condition-level prediction on the top-20
       precomputed Norman DE genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: First 20 genes from precomputed adata.uns['rank_genes_groups_cov_all'][de_key] intersecting pertdata.gene_name
@@ -1655,11 +1644,10 @@ protocols:
       details: predict.py slices the first 20 ranked DE genes present in pertdata.gene_name without removing or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_delta (DE20)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1704,8 +1692,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1723,8 +1711,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1734,8 +1722,8 @@ protocols:
       DE genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1751,8 +1739,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1761,9 +1749,9 @@ protocols:
     details: Subtracts pooled mean control expression from the clipped condition-level prediction on the top-40
       precomputed Adamson DE genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: First 40 genes from precomputed adata.uns['rank_genes_groups_cov_all'][de_key] intersecting pertdata.gene_name
@@ -1790,11 +1778,10 @@ protocols:
       details: predict.py slices the first 40 ranked DE genes present in pertdata.gene_name without removing or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_delta (DE40)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1828,8 +1815,8 @@ protocols:
   - norman_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1847,8 +1834,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1858,8 +1845,8 @@ protocols:
       the top-40 precomputed DE genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1875,8 +1862,8 @@ protocols:
       - released_predict_eval
       - grape_ctrl_pool_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - control_reference
@@ -1885,9 +1872,9 @@ protocols:
     details: Subtracts pooled mean control expression from the clipped condition-level prediction on the top-40
       precomputed Norman DE genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     details: First 40 genes from precomputed adata.uns['rank_genes_groups_cov_all'][de_key] intersecting pertdata.gene_name
@@ -1914,11 +1901,10 @@ protocols:
       details: predict.py slices the first 40 ranked DE genes present in pertdata.gene_name without removing or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_delta (DE40)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1977,7 +1963,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2002,7 +1987,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2027,7 +2011,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2052,7 +2035,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2077,7 +2059,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2102,7 +2083,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2127,7 +2107,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2152,7 +2131,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2177,7 +2155,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2202,7 +2179,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2227,7 +2203,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2252,7 +2227,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2277,7 +2251,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table
@@ -2302,7 +2275,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_predict_aggregation
     - metric_table

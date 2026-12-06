@@ -13,6 +13,7 @@ describe('FrameworkDirectory', () => {
     expect(html).toContain('Embedding &amp; enrichment')
     expect(html).not.toContain('Topics under Embedding')
     expect(html).not.toContain('Topics under Population summarization')
+    expect(html).not.toContain('Search topics or metrics')
   })
 
   it('keeps Enrichment analysis and Cell annotation behind their parent pages', () => {
@@ -80,6 +81,8 @@ describe('TaxonomyDiagram views', () => {
     expect(html).toContain('Joint distribution metrics')
     expect(html).toContain('Composition metrics')
     expect(html).toContain('Differential-expression metrics')
+    expect(html).toContain('the metric registry &amp; matrix families')
+    expect(html).not.toContain('ranking-equivalence')
     expect(html).not.toContain('Composable protocol grammar')
   })
 

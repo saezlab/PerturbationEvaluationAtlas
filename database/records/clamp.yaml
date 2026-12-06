@@ -259,8 +259,8 @@ protocols:
   - norman_unseen_double_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -289,8 +289,8 @@ protocols:
       - ctrl_mean_pooling_code
       - double_shift_residual_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - prediction_metrics
@@ -300,8 +300,8 @@ protocols:
       averaged per condition, and centered on the observed control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -310,8 +310,8 @@ protocols:
       evidence:
       - double_shift_residual_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - prediction_metrics
@@ -321,7 +321,7 @@ protocols:
       control steady state; Table 1 also compares the additive baseline which directly sums observed single-gene
       shifts.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: all modeled genes except the perturbed coordinates
     target_gene_policy:
       policy: exclude_own_target
@@ -335,11 +335,10 @@ protocols:
         on Norman), and mask[idx_a] = False; mask[idx_b] = False removes both perturbed coordinates at scoring time
         without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: aggregate Pearson rho
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -375,8 +374,8 @@ protocols:
   - norman_unseen_double_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -405,8 +404,8 @@ protocols:
       reference_population: additive_single_perturbations
       details: additive response formed from the two observed single-gene shifts
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - prediction_metrics
@@ -419,8 +418,8 @@ protocols:
       single-gene shift sum.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -430,8 +429,8 @@ protocols:
       reference_population: additive_single_perturbations
       details: additive response formed from the two observed single-gene shifts
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - prediction_metrics
@@ -440,7 +439,7 @@ protocols:
     details: ODE steady-state condition means on the log1p median-total scale are centered on the model-predicted
       control steady state and residualized against the measured additive single-perturbation response.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: all modeled genes except the two perturbed coordinates
     target_gene_policy:
       policy: exclude_own_target
@@ -454,11 +453,10 @@ protocols:
         on Norman), and mask[idx_a] = False; mask[idx_b] = False removes both perturbed coordinates at scoring time
         without backfill.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho_nonadd
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: additive_single_perturbations
   reference_construction:
@@ -496,8 +494,8 @@ protocols:
   - norman_unseen_double_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -526,8 +524,8 @@ protocols:
       evidence:
       - ctrl_mean_pooling_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_metrics
@@ -539,16 +537,16 @@ protocols:
       observed cells through self.encoder.encode before condition averaging for PCA/scGPT/scPRINT.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: model-predicted control steady state
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_metrics
@@ -556,7 +554,7 @@ protocols:
       expression; whether paper-intended retrieval operates in gene space or encoder latent space is not fully
       specified in the paper, whereas released code projects through self.encoder.encode.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -569,11 +567,10 @@ protocols:
         without per-perturbation target-gene masking (unlike perturbseq/evaluation.py which explicitly sets mask[gene_idx]
         = False for Pearson).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-1 retrieval by cosine similarity
   metric_canonical: topk_retrieval_accuracy
-  ranking_equivalence_family: transposed-retrieval-top1-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -623,9 +620,10 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
+    top_k: 1
     candidate_pool: held_out_only
-    tie_handling: inclusive
+    tie_handling: worst_rank
     rank_denominator: not_applicable
   details: Fraction of paper-intended predicted double-perturbation shifts whose nearest observed shift is the matching
     pair. Exact ties count every candidate at least as similar as the match and can therefore prevent a Top-1 result.
@@ -635,8 +633,8 @@ protocols:
   - norman_unseen_double_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -665,8 +663,8 @@ protocols:
       evidence:
       - ctrl_mean_pooling_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_metrics
@@ -678,16 +676,16 @@ protocols:
       observed cells through self.encoder.encode before condition averaging for PCA/scGPT/scPRINT.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: model-predicted control steady state
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_metrics
@@ -695,7 +693,7 @@ protocols:
       expression; whether paper-intended retrieval operates in gene space or encoder latent space is not fully
       specified in the paper, whereas released code projects through self.encoder.encode.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -708,11 +706,10 @@ protocols:
         without per-perturbation target-gene masking (unlike perturbseq/evaluation.py which explicitly sets mask[gene_idx]
         = False for Pearson).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top-5 retrieval by cosine similarity
   metric_canonical: topk_retrieval_accuracy
-  ranking_equivalence_family: transposed-retrieval-top5-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -762,9 +759,10 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
+    top_k: 5
     candidate_pool: held_out_only
-    tie_handling: inclusive
+    tie_handling: worst_rank
     rank_denominator: not_applicable
   details: Fraction of paper-intended predicted double-perturbation shifts whose matching observation occurs among
     the five nearest observed shifts. Exact ties count every candidate at least as similar as the match. The released
@@ -774,8 +772,8 @@ protocols:
   - norman_unseen_double_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -804,8 +802,8 @@ protocols:
       reference_population: additive_single_perturbations
       details: additive response formed from the two observed single-gene shifts
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - prediction_metrics
@@ -818,8 +816,8 @@ protocols:
       single-gene shift sum.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -829,8 +827,8 @@ protocols:
       reference_population: additive_single_perturbations
       details: additive response formed from the two observed single-gene shifts
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - prediction_metrics
@@ -839,7 +837,7 @@ protocols:
     details: ODE steady-state condition means on the log1p median-total scale are centered on the model-predicted
       control steady state and residualized against the measured additive single-perturbation response.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: all modeled genes except the two perturbed coordinates; the paper's top-100 absolute-additive-shift
       restriction applies only to the separate waterfall visualization
     target_gene_policy:
@@ -853,11 +851,10 @@ protocols:
         on Norman), and mask[idx_a] = False; mask[idx_b] = False removes both perturbed coordinates at scoring time
         without backfill (the paper's top-100 restriction applies only to the waterfall plot).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: normalized residual projection
-  metric_canonical: normalized_residual_projection
-  ranking_equivalence_family: normalized-residual-projection
+  metric_canonical: uncentered_projection_slope
   comparison_axis: across_features_per_condition
   reference_population: additive_single_perturbations
   reference_construction:
@@ -899,7 +896,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - double_shift_residual_metric_code
     confidence: code_backed
@@ -907,7 +903,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction
     - table1_dko_aggregation_code
@@ -927,7 +922,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction
     - nonadditive_bootstrap_code
@@ -947,7 +941,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - retrieval_rank_code
     confidence: code_backed
@@ -956,7 +949,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction
     - table_reporting_code
@@ -976,7 +968,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - retrieval_rank_code
     confidence: code_backed
@@ -985,7 +976,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction
     - table_reporting_code
@@ -1005,7 +995,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - residual_projection
     - residual_projection_code

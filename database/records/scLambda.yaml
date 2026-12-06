@@ -281,8 +281,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -306,8 +306,8 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -315,8 +315,8 @@ protocols:
       released repository
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -327,8 +327,8 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_code
@@ -337,7 +337,7 @@ protocols:
     details: Generated post-perturbation cells are output directly on the logarithmized expression scale (x_hat
       + self.ctrl_mean in sclambda/model.py).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -349,11 +349,10 @@ protocols:
         is computed across all 5,000 highly variable genes (np.corrcoef(prediction - model.ctrl_mean, model.pert_delta[i])[0,
         1]) without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -390,8 +389,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -408,8 +407,8 @@ protocols:
       evidence:
       - preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -417,13 +416,13 @@ protocols:
       released repository
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_code
@@ -432,7 +431,7 @@ protocols:
     details: Generated post-perturbation cells are output directly on the logarithmized expression scale (x_hat
       + self.ctrl_mean in sclambda/model.py).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -444,7 +443,7 @@ protocols:
         with sqeuclidean cost) is computed over 100-cell samples across the evaluated HVG panel without per-perturbation
         target-gene exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 100
@@ -457,8 +456,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: W2
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -501,8 +499,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -526,8 +524,8 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -535,8 +533,8 @@ protocols:
       released repository
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -547,8 +545,8 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_code
@@ -557,7 +555,7 @@ protocols:
     details: Generated post-perturbation cells are output directly on the logarithmized expression scale (x_hat
       + self.ctrl_mean in sclambda/model.py).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-specific Scanpy t-test score
     k: 20
@@ -587,15 +585,14 @@ protocols:
         omits the Scanpy t-test top-20 DEG selection and top-20 DEG evaluation scripts, so whether the perturbed
         target gene is retained, force-included, or excluded in the top-20 DE panel cannot be verified from pinned
         code.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC on top-20 DE genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -633,8 +630,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -651,8 +648,8 @@ protocols:
       evidence:
       - preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -660,13 +657,13 @@ protocols:
       released repository
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_code
@@ -675,7 +672,7 @@ protocols:
     details: Generated post-perturbation cells are output directly on the logarithmized expression scale (x_hat
       + self.ctrl_mean in sclambda/model.py).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-specific Scanpy t-test score
     k: 20
@@ -704,11 +701,11 @@ protocols:
         omits the Scanpy t-test top-20 DEG selection and top-20 DEG evaluation scripts, so whether the perturbed
         target gene is retained, force-included, or excluded in the top-20 DE panel cannot be verified from pinned
         code.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 100
@@ -721,8 +718,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: W2 on top-20 DE genes
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -752,14 +748,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pcc_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - single_gene_results
     - norman_results
@@ -780,14 +774,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - wasserstein_aggregation_code
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - single_gene_results
     - norman_results
@@ -808,7 +800,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pcc_aggregation_code
     confidence: inferred
@@ -817,7 +808,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - single_gene_results
     - norman_results
@@ -838,7 +828,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - rpe1_results
@@ -849,7 +838,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - single_gene_results
     - norman_results

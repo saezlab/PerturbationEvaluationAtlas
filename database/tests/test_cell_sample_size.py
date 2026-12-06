@@ -34,7 +34,7 @@ EVIDENCE_BY_ID = {
 
 def make_protocol(
     *,
-    population: str = "SC",
+    population: str = "single_cell",
     cell_sample_size: dict | None = None,
     include_css_key: bool = True,
 ) -> dict:
@@ -43,26 +43,26 @@ def make_protocol(
         "contexts": ["ctx"],
         "observed_representation": {
             "input_state": {
-                "population": "SC",
-                "space": "GEX",
+                "population": "single_cell",
+                "space": "gene_expression",
                 "expression_scale": "log_expression",
             },
             "steps": [],
-            "output": {"population": population, "space": "GEX"},
+            "output": {"population": population, "space": "gene_expression"},
             "pipeline_completeness": "complete",
         },
         "predicted_representation": {
             "input_state": {
-                "population": "SC",
-                "space": "GEX",
+                "population": "single_cell",
+                "space": "gene_expression",
                 "expression_scale": "log_expression",
             },
             "steps": [],
-            "output": {"population": population, "space": "GEX"},
+            "output": {"population": population, "space": "gene_expression"},
             "pipeline_completeness": "complete",
         },
         "comparison_features": {
-            "feature_set": "All",
+            "feature_set": "all",
             "target_gene_policy": {
                 "policy": "ordinary",
                 "confidence": "code_backed",
@@ -70,14 +70,13 @@ def make_protocol(
                 "details": "All aligned genes are scored uniformly.",
             },
         },
-        "feature_weighting": {"weighting": "uniform"},
-        "metric_family": "joint_distribution" if population == "SC" else "centroid",
-        "metric_reported": "Energy distance" if population == "SC" else "MSE",
-        "metric_canonical": "energy_distance" if population == "SC" else "mse",
-        "ranking_equivalence_family": "energy-distance" if population == "SC" else "squared-error",
+        "feature_weighting": {"scheme": "unweighted"},
+        "metric_family": "joint_distribution" if population == "single_cell" else "centroid",
+        "metric_reported": "Energy distance" if population == "single_cell" else "MSE",
+        "metric_canonical": "energy_distance" if population == "single_cell" else "mse",
         "comparison_axis": (
             "across_cells_and_features_per_condition"
-            if population == "SC"
+            if population == "single_cell"
             else "across_features_per_condition"
         ),
         "reference_population": "none",
@@ -97,10 +96,10 @@ def make_protocol(
 class CellSampleSizeValidationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.metrics, cls.equivalences = v3_load_registries()
+        cls.metrics = v3_load_registries()
 
     def test_required_on_sc_and_optional_on_non_sc(self) -> None:
-        sc_missing = make_protocol(population="SC", include_css_key=False)
+        sc_missing = make_protocol(population="single_cell", include_css_key=False)
         with self.assertRaisesRegex(ValueError, "requires top-level cell_sample_size"):
             v3_validate_cell_sample_size(
                 sc_missing,
@@ -109,14 +108,13 @@ class CellSampleSizeValidationTests(unittest.TestCase):
                 evidence_by_id=EVIDENCE_BY_ID,
             )
 
-        pbulk_missing = make_protocol(population="PBULK", include_css_key=False)
+        pbulk_missing = make_protocol(population="pseudobulk", include_css_key=False)
         v3_validate_protocol(
             pbulk_missing,
             path=Path("example.yaml"),
             context_ids={"ctx"},
             evidence_ids=set(EVIDENCE_BY_ID),
             metrics=self.metrics,
-            equivalences=self.equivalences,
             evidence_by_id=EVIDENCE_BY_ID,
         )
 
@@ -200,14 +198,13 @@ class CellSampleSizeValidationTests(unittest.TestCase):
             ),
         ]
         for block, expected_equal in cases:
-            proto = make_protocol(population="SC", cell_sample_size=block)
+            proto = make_protocol(population="single_cell", cell_sample_size=block)
             v3_validate_protocol(
                 proto,
                 path=Path("example.yaml"),
                 context_ids={"ctx"},
                 evidence_ids=set(EVIDENCE_BY_ID),
                 metrics=self.metrics,
-                equivalences=self.equivalences,
                 evidence_by_id=EVIDENCE_BY_ID,
             )
             self.assertEqual(v3_cell_sample_size_equal_guaranteed(block), expected_equal)
@@ -347,7 +344,17 @@ class CellSampleSizeValidationTests(unittest.TestCase):
                 "details": "Capped at 2000.",
             }
         )
+        self.assertEqual(
+            v3_matrix_column(p_equal, metric),
+            "single_cell__joint__gene_expression__uncentered__all__target-ordinary__unweighted__energy-distance",
+        )
         self.assertEqual(v3_matrix_column(p_equal, metric), v3_matrix_column(p_cap, metric))
+
+        p_marginal = {**p_equal, "metric_family": "marginal_distribution"}
+        self.assertEqual(
+            v3_matrix_column(p_marginal, metric),
+            "single_cell__marginal__gene_expression__uncentered__all__target-ordinary__unweighted__energy-distance",
+        )
 
 
 class CellSampleSizeCorpusTests(unittest.TestCase):
@@ -365,7 +372,7 @@ class CellSampleSizeCorpusTests(unittest.TestCase):
                 row = csv_rows[pid]
                 pop = protocol["observed_representation"]["output"]["population"]
                 css = protocol.get("cell_sample_size")
-                if pop == "SC":
+                if pop == "single_cell":
                     sc_count += 1
                     self.assertIsInstance(css, dict, pid)
                     policy = css["policy"]

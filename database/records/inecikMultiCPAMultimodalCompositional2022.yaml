@@ -132,8 +132,8 @@ protocols:
   - wessels_withheld_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -141,8 +141,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset
@@ -150,8 +150,8 @@ protocols:
     details: Compare predicted and observed means across RNA features within withheld perturbation combinations.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -159,15 +159,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset
     - rna_score
     details: Compare predicted and observed means across RNA features within withheld perturbation combinations.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -181,11 +181,10 @@ protocols:
         all 5,000 retained HVGs without target removal.
     details: Highly variable genes retained for scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² of mean gene expression
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -205,8 +204,8 @@ protocols:
   - wessels_withheld_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -214,8 +213,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset
@@ -223,8 +222,8 @@ protocols:
     details: Compare predicted and observed means across RNA features within withheld perturbation combinations.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -232,15 +231,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset
     - rna_score
     details: Compare predicted and observed means across RNA features within withheld perturbation combinations.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 20
     target_gene_policy:
       policy: ordinary
@@ -270,11 +269,10 @@ protocols:
       ranking_basis: test_statistic
       ranking_direction: descending
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² of mean gene expression
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:

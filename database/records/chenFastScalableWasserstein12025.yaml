@@ -137,8 +137,8 @@ protocols:
   - held_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -149,8 +149,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genes
@@ -162,8 +162,8 @@ protocols:
     details: Condition-mean expression on the selected genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -171,8 +171,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genes
@@ -181,7 +181,7 @@ protocols:
     - balance
     details: Condition-mean expression on the selected genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 50 genes ranked for the drug versus control.
     target_gene_policy:
       policy: not_applicable
@@ -205,11 +205,10 @@ protocols:
       top_k_rule: fixed
       details: Top 50 genes ranked for the drug versus control.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: r²
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -248,8 +247,8 @@ protocols:
   - held_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -260,8 +259,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genes
@@ -273,8 +272,8 @@ protocols:
     details: Condition-mean expression on the selected genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -282,8 +281,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genes
@@ -292,7 +291,7 @@ protocols:
     - balance
     details: Condition-mean expression on the selected genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 50 genes ranked for the drug versus control.
     target_gene_policy:
       policy: not_applicable
@@ -316,11 +315,10 @@ protocols:
       top_k_rule: fixed
       details: Top 50 genes ranked for the drug versus control.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -359,16 +357,16 @@ protocols:
   - held_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       details: If the test target matrix maximum exceeds 50, normalize each cell to 10,000 using a 1e-5 denominator
         offset and apply log1p. Otherwise use the supplied values.
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genes
@@ -381,13 +379,13 @@ protocols:
     details: Expression in gene coordinates after decoding.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genes
@@ -397,7 +395,7 @@ protocols:
     - balance
     details: Expression in gene coordinates after decoding.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 50 genes ranked for the drug versus control.
     target_gene_policy:
       policy: not_applicable
@@ -422,11 +420,10 @@ protocols:
       top_k_rule: fixed
       details: Top 50 genes ranked for the drug versus control.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:

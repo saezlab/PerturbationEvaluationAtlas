@@ -164,8 +164,8 @@ protocols:
   - yao_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -190,8 +190,8 @@ protocols:
       reference_population: control
       details: non-targeting control condition mean
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -203,16 +203,16 @@ protocols:
       by the unstratified observed non-targeting-control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: the same observed non-targeting-control mean used for the observed vector
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - correlation_analysis_supplement
@@ -221,7 +221,7 @@ protocols:
     details: The decoded target mean is corrected by the average observed-minus-generated neighbor bias, then centered
       by the same observed control mean as the observed vector.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Per perturbation, the released evaluation script ranks genes by absolute observed effect and retains
       the top 300; Figure 5's generic HVG label is not the implemented construction.
@@ -253,11 +253,10 @@ protocols:
         downstream scoring script reading record_data_all.npy is absent, final-panel ordinary handling is inferred
         rather than directly code-backed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -315,8 +314,8 @@ protocols:
   - replogle_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -339,8 +338,8 @@ protocols:
       reference_population: control
       details: non-targeting control condition mean
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -350,16 +349,16 @@ protocols:
       centered by the observed control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: the same observed non-targeting-control mean used for the observed vector
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pcc_benchmark
@@ -368,7 +367,7 @@ protocols:
     details: The paper and supplement define the dbDiffusion condition mean and common-control centering; an exact
       public Replogle scoring implementation is not available.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: total expression
     k: 1500
     target_gene_policy:
@@ -382,11 +381,10 @@ protocols:
         no Replogle evaluation script, and the manuscript's 1,500-highest-expression-gene selection does not explicitly
         establish whether perturbed target genes are retained or excluded when computing the reported Replogle PCC.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

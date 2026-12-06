@@ -138,16 +138,16 @@ protocols:
   - replogle_heldout_cell_line_conditions
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched unperturbed control pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - metric_definitions
@@ -155,23 +155,23 @@ protocols:
       tests with BH-FDR correction
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched unperturbed control pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs used by the benchmark
     k: 2000
     target_gene_policy:
@@ -185,11 +185,10 @@ protocols:
         _generic_evaluation across all 2,000 HVG features in bulk_array.perturbation_effect without target-gene
         exclusion; cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -225,39 +224,39 @@ protocols:
   - replogle_heldout_cell_line_conditions
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched unperturbed control pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched unperturbed control pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs used by the benchmark
     k: 2000
     target_gene_policy:
@@ -271,11 +270,10 @@ protocols:
         _generic_evaluation across all 2,000 HVG features in bulk_array.perturbation_effect without target-gene
         exclusion; cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -311,39 +309,39 @@ protocols:
   - replogle_heldout_cell_line_conditions
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched unperturbed control pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched unperturbed control pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs used by the benchmark
     k: 2000
     target_gene_policy:
@@ -357,11 +355,10 @@ protocols:
         _generic_evaluation across all 2,000 HVG features in bulk_array.perturbation_effect without target-gene
         exclusion; cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDCorr
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -398,37 +395,37 @@ protocols:
   - replogle_heldout_cell_line_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate observed and predicted FDR<0.05 DEG sets ranked by absolute log-fold change within 2,000 HVGs
     de_definition:
@@ -458,11 +455,10 @@ protocols:
         predicted 2,000-HVG DE tables at FDR < 0.05 and ranks by abs_log2_fold_change without target-gene exclusion;
         cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEOver
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -518,37 +514,37 @@ protocols:
   - replogle_heldout_cell_line_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate observed and predicted FDR<0.05 DEG sets ranked by absolute log-fold change within 2,000 HVGs
     de_definition:
@@ -578,11 +574,10 @@ protocols:
         predicted 2,000-HVG DE tables at FDR < 0.05 and ranks by abs_log2_fold_change without target-gene exclusion;
         cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEPrec
   metric_canonical: precision
-  ranking_equivalence_family: deg-set-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -638,37 +633,37 @@ protocols:
   - replogle_heldout_cell_line_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate observed and predicted FDR<0.05 DEG sets ranked by absolute log-fold change within 2,000 HVGs
     de_definition:
@@ -698,11 +693,10 @@ protocols:
         observed FDR < 0.05 DE genes on the 2,000-HVG panel without target-gene exclusion; cytokine contexts have
         no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: LFCSpear
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -753,37 +747,37 @@ protocols:
   - replogle_heldout_cell_line_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
     details: Cell-Eval v0.6.6 on 2,000 HVGs; response deltas use matched control pseudobulks and DE uses Wilcoxon
       tests with BH-FDR correction
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate observed and predicted FDR<0.05 DEG sets ranked by absolute log-fold change within 2,000 HVGs
     de_definition:
@@ -813,11 +807,10 @@ protocols:
         FDR < 0.05 DE genes on the 2,000-HVG panel without target-gene exclusion; cytokine contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DirAgr
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -877,7 +870,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -894,7 +886,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -911,7 +902,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -928,7 +918,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -945,7 +934,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -962,7 +950,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -979,7 +966,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit

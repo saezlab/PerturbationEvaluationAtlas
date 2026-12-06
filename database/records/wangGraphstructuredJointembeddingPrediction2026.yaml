@@ -114,8 +114,8 @@ protocols:
   - unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -125,8 +125,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - contrast
@@ -135,8 +135,8 @@ protocols:
       correlation between the two concatenated arrays.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -146,8 +146,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - contrast
@@ -155,7 +155,7 @@ protocols:
     details: For each category, concatenate the gene-wise response vectors over perturbations and compute one Pearson
       correlation between the two concatenated arrays.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -166,11 +166,10 @@ protocols:
       unresolved_reason: The paper does not establish whether perturbation targets were separately filtered before
         forming the final scoring matrix.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson-LFC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:

@@ -258,13 +258,13 @@ protocols:
   - papalexi2021_thp1_eccite
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -274,13 +274,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -289,7 +289,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained gene coordinates.
     target_gene_policy:
       policy: unspecified
@@ -302,11 +302,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -335,13 +334,13 @@ protocols:
   - papalexi2021_thp1_eccite
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -352,13 +351,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -368,7 +367,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Observed top 20 absolute changes from control.
     target_gene_policy:
       policy: unspecified
@@ -398,11 +397,10 @@ protocols:
         p < 0.05 and |log2FC| > 0.5. Its thresholded set can differ from the fixed top 20. The release supplies no table-generating
         scorer to establish which rule ran.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: MSE DE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -436,13 +434,13 @@ protocols:
   - papalexi2021_thp1_eccite
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -452,13 +450,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -467,7 +465,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained gene coordinates.
     target_gene_policy:
       policy: unspecified
@@ -480,11 +478,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -514,13 +511,13 @@ protocols:
   - papalexi2021_thp1_eccite
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -531,13 +528,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -547,7 +544,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Observed top 20 absolute changes from control.
     target_gene_policy:
       policy: unspecified
@@ -577,11 +574,10 @@ protocols:
         p < 0.05 and |log2FC| > 0.5. Its thresholded set can differ from the fixed top 20. The release supplies no table-generating
         scorer to establish which rule ran.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: PCC DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -616,13 +612,13 @@ protocols:
   - papalexi2021_thp1_eccite
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -632,13 +628,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -647,7 +643,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained gene coordinates.
     target_gene_policy:
       policy: unspecified
@@ -660,11 +656,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: R²
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -694,13 +689,13 @@ protocols:
   - papalexi2021_thp1_eccite
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -711,13 +706,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -727,7 +722,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Observed top 20 absolute changes from control.
     target_gene_policy:
       policy: unspecified
@@ -757,11 +752,10 @@ protocols:
         p < 0.05 and |log2FC| > 0.5. Its thresholded set can differ from the fixed top 20. The release supplies no table-generating
         scorer to establish which rule ran.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: R² DE
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -796,15 +790,15 @@ protocols:
   - papalexi2021_thp1_eccite
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       details: Construct observed DE truth for each perturbation.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
@@ -812,20 +806,20 @@ protocols:
     details: Observed binary DE status versus predicted DE calls.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
     - recovery_table
     details: Predicted DE classifications or confidence scores; transformation into scores is unspecified.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Classify evaluated genes as DE or non-DE.
     target_gene_policy:
       policy: unspecified
@@ -837,11 +831,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG Recall
   metric_canonical: recall
-  ranking_equivalence_family: three-class-down-recall
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -874,15 +867,15 @@ protocols:
   - papalexi2021_thp1_eccite
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       details: Construct observed DE truth for each perturbation.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
@@ -891,20 +884,20 @@ protocols:
       interpolation unspecified.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
     - recovery_table
     details: Predicted DE classifications or confidence scores; transformation into scores is unspecified.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Classify evaluated genes as DE or non-DE.
     target_gene_policy:
       policy: unspecified
@@ -916,11 +909,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ROC-AUC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -951,15 +943,15 @@ protocols:
   - papalexi2021_thp1_eccite
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       details: Construct observed DE truth for each perturbation.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
@@ -968,20 +960,20 @@ protocols:
       interpolation unspecified.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
     - recovery_table
     details: Predicted DE classifications or confidence scores; transformation into scores is unspecified.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Classify evaluated genes as DE or non-DE.
     target_gene_policy:
       policy: unspecified
@@ -993,11 +985,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR-AUC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -1027,13 +1018,13 @@ protocols:
   - schiebinger_reprogramming
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1043,13 +1034,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1058,7 +1049,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained gene coordinates.
     target_gene_policy:
       policy: not_applicable
@@ -1069,11 +1060,10 @@ protocols:
       - mse_formula
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1101,13 +1091,13 @@ protocols:
   - schiebinger_reprogramming
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1118,13 +1108,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1134,7 +1124,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Observed top 20 absolute changes from control.
     target_gene_policy:
       policy: not_applicable
@@ -1162,11 +1152,10 @@ protocols:
         p < 0.05 and |log2FC| > 0.5. Its thresholded set can differ from the fixed top 20. The release supplies no table-generating
         scorer to establish which rule ran.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: MSE DE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1199,13 +1188,13 @@ protocols:
   - schiebinger_reprogramming
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1215,13 +1204,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1230,7 +1219,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained gene coordinates.
     target_gene_policy:
       policy: not_applicable
@@ -1241,11 +1230,10 @@ protocols:
       - pcc_formula
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1274,13 +1262,13 @@ protocols:
   - schiebinger_reprogramming
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1291,13 +1279,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1307,7 +1295,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Observed top 20 absolute changes from control.
     target_gene_policy:
       policy: not_applicable
@@ -1335,11 +1323,10 @@ protocols:
         p < 0.05 and |log2FC| > 0.5. Its thresholded set can differ from the fixed top 20. The release supplies no table-generating
         scorer to establish which rule ran.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: PCC DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1373,13 +1360,13 @@ protocols:
   - schiebinger_reprogramming
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1389,13 +1376,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1404,7 +1391,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained gene coordinates.
     target_gene_policy:
       policy: not_applicable
@@ -1415,11 +1402,10 @@ protocols:
       - r2_formula
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: R²
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1448,13 +1434,13 @@ protocols:
   - schiebinger_reprogramming
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1465,13 +1451,13 @@ protocols:
       each gene over samples.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoints
@@ -1481,7 +1467,7 @@ protocols:
     details: 'Appendix B uses matched sample vectors: the MSE and R² are elementwise and the Pearson formula centers
       each gene over samples.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Observed top 20 absolute changes from control.
     target_gene_policy:
       policy: not_applicable
@@ -1509,11 +1495,10 @@ protocols:
         p < 0.05 and |log2FC| > 0.5. Its thresholded set can differ from the fixed top 20. The release supplies no table-generating
         scorer to establish which rule ran.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: R² DE
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1547,15 +1532,15 @@ protocols:
   - schiebinger_reprogramming
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       details: Construct observed DE truth for each perturbation.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
@@ -1563,20 +1548,20 @@ protocols:
     details: Observed binary DE status versus predicted DE calls.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
     - recovery_table
     details: Predicted DE classifications or confidence scores; transformation into scores is unspecified.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Classify evaluated genes as DE or non-DE.
     target_gene_policy:
       policy: not_applicable
@@ -1586,11 +1571,10 @@ protocols:
       - recovery_table
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG Recall
   metric_canonical: recall
-  ranking_equivalence_family: three-class-down-recall
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -1622,15 +1606,15 @@ protocols:
   - schiebinger_reprogramming
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       details: Construct observed DE truth for each perturbation.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
@@ -1639,20 +1623,20 @@ protocols:
       interpolation unspecified.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
     - recovery_table
     details: Predicted DE classifications or confidence scores; transformation into scores is unspecified.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Classify evaluated genes as DE or non-DE.
     target_gene_policy:
       policy: not_applicable
@@ -1662,11 +1646,10 @@ protocols:
       - recovery_table
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ROC-AUC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -1696,15 +1679,15 @@ protocols:
   - schiebinger_reprogramming
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       details: Construct observed DE truth for each perturbation.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
@@ -1713,20 +1696,20 @@ protocols:
       interpolation unspecified.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_recovery
     - recovery_table
     details: Predicted DE classifications or confidence scores; transformation into scores is unspecified.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Classify evaluated genes as DE or non-DE.
     target_gene_policy:
       policy: not_applicable
@@ -1736,11 +1719,10 @@ protocols:
       - recovery_table
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR-AUC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -1795,7 +1777,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_averaging
     confidence: explicit

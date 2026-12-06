@@ -159,8 +159,8 @@ protocols:
   - k562_genome_wide_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -176,8 +176,8 @@ protocols:
       - metrics
       - response_construction
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metrics
@@ -186,8 +186,8 @@ protocols:
       mean to form the observed Δx signature.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
@@ -198,15 +198,15 @@ protocols:
       - metrics
       - response_construction
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metrics
     - response_construction
     details: DYNAMO directly decodes a condition-level predicted change vector Δx-hat.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -218,11 +218,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho_Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -259,8 +258,8 @@ protocols:
   - jurkat_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -276,8 +275,8 @@ protocols:
       - metrics
       - response_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metrics
@@ -286,8 +285,8 @@ protocols:
       mean to form the observed Δx signature.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
@@ -298,15 +297,15 @@ protocols:
       - metrics
       - response_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metrics
     - response_construction
     details: DYNAMO directly decodes a condition-level predicted change vector Δx-hat.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Independently select the 20 largest absolute observed and predicted signed change values.
     k: 20
@@ -334,11 +333,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-20 Overlap
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -387,8 +385,8 @@ protocols:
   - jurkat_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -404,8 +402,8 @@ protocols:
       - metrics
       - response_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metrics
@@ -414,8 +412,8 @@ protocols:
       mean to form the observed Δx signature.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
@@ -426,15 +424,15 @@ protocols:
       - metrics
       - response_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metrics
     - response_construction
     details: DYNAMO directly decodes a condition-level predicted change vector Δx-hat.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -446,11 +444,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction accuracy
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -495,7 +492,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -503,7 +499,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - main_results
     confidence: explicit
@@ -522,7 +517,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -530,7 +524,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - main_results
     confidence: explicit

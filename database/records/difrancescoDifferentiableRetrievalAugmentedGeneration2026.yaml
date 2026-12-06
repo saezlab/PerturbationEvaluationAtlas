@@ -321,8 +321,8 @@ protocols:
   - norman_cross_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -333,8 +333,8 @@ protocols:
       - metric_panel_overview
       - ptrag_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -345,8 +345,8 @@ protocols:
       observed DEG panel.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -357,8 +357,8 @@ protocols:
       - metric_panel_overview
       - ptrag_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -367,7 +367,7 @@ protocols:
     details: Model outputs decoded log-normalized expression matching adata_real scale, averaged per condition within
       the per-condition observed DEG panel.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Per-condition observed DEGs selected by vectorized Welch t-test (|log2fc| >= 0.05 and unadjusted p
       <= 0.1, n_top_degs=None, fallback to all genes if empty).
     de_definition:
@@ -397,11 +397,10 @@ protocols:
       details: Pinned scripts/compute_metrics.py (_fit_deg_fast) computes the Welch t-test and log2FC DEG mask across
         all columns of adata_real/adata_pred without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -430,8 +429,8 @@ protocols:
   - norman_cross_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -442,8 +441,8 @@ protocols:
       - metric_panel_overview
       - ptrag_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -454,8 +453,8 @@ protocols:
       observed DEG panel.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -466,8 +465,8 @@ protocols:
       - metric_panel_overview
       - ptrag_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -476,7 +475,7 @@ protocols:
     details: Model outputs decoded log-normalized expression matching adata_real scale, averaged per condition within
       the per-condition observed DEG panel.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Per-condition observed DEGs selected by vectorized Welch t-test (|log2fc| >= 0.05 and unadjusted p
       <= 0.1, n_top_degs=None, fallback to all genes if empty).
     de_definition:
@@ -506,11 +505,10 @@ protocols:
       details: Pinned scripts/compute_metrics.py (_fit_deg_fast) computes the Welch t-test and log2FC DEG mask across
         all columns of adata_real/adata_pred without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -539,12 +537,12 @@ protocols:
   - norman_cross_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -564,8 +562,8 @@ protocols:
       - metric_panel_overview
       - ptrag_compute_metrics_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -578,12 +576,12 @@ protocols:
       data), followed by per-condition centroid averaging in MSEDistance.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -602,8 +600,8 @@ protocols:
       - metric_panel_overview
       - ptrag_compute_metrics_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -615,7 +613,7 @@ protocols:
     details: Model outputs projected into the same cached 50-component PCA space fit on observed data, followed by
       per-condition centroid averaging.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 50 principal components fit on observed expression over the full input gene matrix via gge-eval==1.0.1
       MSEDistance(space="pca", n_components=50).
     target_gene_policy:
@@ -628,11 +626,10 @@ protocols:
         evaluate_lazy with MSEDistance(space="pca", n_components=50), fitting 50D PCA across all input genes without
         removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE in PCA-50 space
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -673,12 +670,12 @@ protocols:
   - norman_cross_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -690,8 +687,8 @@ protocols:
       - gge_pca_fit_code
       - gge_metric_cache_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -704,12 +701,12 @@ protocols:
       Wasserstein1Distance.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -720,8 +717,8 @@ protocols:
       - gge_pca_fit_code
       - gge_metric_cache_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -732,7 +729,7 @@ protocols:
     - gge_metric_cache_code
     details: Decoded predicted single-cell profiles projected into the same cached 50-component PCA space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 50 principal components fit on observed expression over the full input gene matrix via gge-eval==1.0.1
       Wasserstein1Distance(space="pca", n_components=50).
     target_gene_policy:
@@ -745,7 +742,7 @@ protocols:
         evaluate_lazy with Wasserstein1Distance(space="pca", n_components=50), fitting 50D PCA across all input genes
         without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Generates one predicted cell for every observed test cell in tx predict and constructs adata_pred and
@@ -758,8 +755,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: W_1
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -803,12 +799,12 @@ protocols:
   - norman_cross_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -820,8 +816,8 @@ protocols:
       - gge_pca_fit_code
       - gge_metric_cache_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -834,12 +830,12 @@ protocols:
       Wasserstein2Distance.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -850,8 +846,8 @@ protocols:
       - gge_pca_fit_code
       - gge_metric_cache_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -862,7 +858,7 @@ protocols:
     - gge_metric_cache_code
     details: Decoded predicted single-cell profiles projected into the same cached 50-component PCA space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 50 principal components fit on observed expression over the full input gene matrix via gge-eval==1.0.1
       Wasserstein2Distance(space="pca", n_components=50).
     target_gene_policy:
@@ -875,7 +871,7 @@ protocols:
         evaluate_lazy with Wasserstein2Distance(space="pca", n_components=50), fitting 50D PCA across all input genes
         without removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Generates one predicted cell for every observed test cell in tx predict and constructs adata_pred and
@@ -888,8 +884,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: W_2
-  metric_canonical: sinkhorn_wasserstein_2
-  ranking_equivalence_family: sinkhorn-wasserstein-2
+  metric_canonical: sinkhorn_divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -924,8 +919,8 @@ protocols:
   - gge_w2_code
   - ptrag_requirements_code
   confidence: code_backed
-  details: Per-component 1D entropic Sinkhorn W2 divergence (blur=0.01) computed independently per PCA coordinate
-    and averaged across 50 PCs via gge-eval==1.0.1.
+  details: Per-component 1D debiased entropic Sinkhorn W2 divergence (GeomLoss SamplesLoss(loss="sinkhorn", p=2,
+    blur=0.01)) computed independently per PCA coordinate and averaged across 50 PCs via gge-eval==1.0.1.
 - id: energy
   contexts:
   - replogle_nadig_cross_cell_type
@@ -933,12 +928,12 @@ protocols:
   - norman_cross_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -950,8 +945,8 @@ protocols:
       - gge_pca_fit_code
       - gge_metric_cache_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -964,12 +959,12 @@ protocols:
       EnergyDistance.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -980,8 +975,8 @@ protocols:
       - gge_pca_fit_code
       - gge_metric_cache_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -992,7 +987,7 @@ protocols:
     - gge_metric_cache_code
     details: Decoded predicted single-cell profiles projected into the same cached 50-component PCA space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 50 principal components fit on observed expression over the full input gene matrix via gge-eval==1.0.1
       EnergyDistance(space="pca", n_components=50).
     target_gene_policy:
@@ -1005,7 +1000,7 @@ protocols:
         evaluate_lazy with EnergyDistance(space="pca", n_components=50), fitting 50D PCA across all input genes without
         removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Generates one predicted cell for every observed test cell in tx predict and constructs adata_pred and
@@ -1019,7 +1014,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: Energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1072,7 +1066,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - table2_cross_cell_type
     - gge_results_agg_code
@@ -1097,7 +1090,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - table4_cross_pert
     - gge_results_agg_code
@@ -1107,7 +1099,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - table4_cross_pert
     - ptrag_crosspert_sh
@@ -1132,7 +1123,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - table5_norman
     - gge_results_agg_code

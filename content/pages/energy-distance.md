@@ -12,6 +12,8 @@ $$
 
 Energy distance compares between-population distances with within-population distances. It is zero when the distributions match under the standard Euclidean construction.
 
+Sharma and Zelezniak reproduce the CellFlow scorer with squared Euclidean ground distances. With all within-sample pairs included, the score reduces to twice the squared distance between sample means. Two cell populations with identical centroids therefore receive a score of zero even if their spreads differ [@sharmaRightLookWrong2026].
+
 ## Practical considerations
 
 - State the ground distance, estimator, cell balancing, and evaluated space.

@@ -98,8 +98,8 @@ protocols:
   - dong_unseen_cytokine_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: other
     steps:
     - operation: other
@@ -117,8 +117,8 @@ protocols:
       - scdrp_ite_construction_code
       - combination_result
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scdrp_ite_construction_code
@@ -127,8 +127,8 @@ protocols:
       the exact Figure 6 preprocessing is not recoverable from the public package.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps:
@@ -146,8 +146,8 @@ protocols:
       evidence:
       - combination_result
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scdrp_ite_construction_code
@@ -156,7 +156,7 @@ protocols:
     details: Synthetic combination CATE is the within-cell-type mean of constructed joint ITEs; sign and correlation
       conditioning remain unresolved because the paper and package conflict and the Figure 6 script is absent.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 3,000 highly variable genes in the processed real dataset
     k: 3000
     target_gene_policy:
@@ -165,11 +165,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: linear correlation of absolute CATE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

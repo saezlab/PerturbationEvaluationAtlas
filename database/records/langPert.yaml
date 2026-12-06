@@ -144,16 +144,16 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: unstratified global control mean across all control_name='NT' cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_metrics
@@ -161,23 +161,23 @@ protocols:
     details: GEARS-curated log-normalized expression (PerturbDict scripts/download_and_prepare_datasets.py#L128 notes adata.X is already log-normalized); upstream count-normalization target is not restated in LangPert.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: unstratified global control mean across all control_name='NT' cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_metrics
     - langpert_model_predict_code
     details: LangPert averages observed post-perturbation log-expression vectors from train_data (langpert/core/model.py#L85-L89); upstream count-normalization target is not restated in LangPert.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-specific two-sided Welch t-test p-value ascending in the current official evaluator
     k: 20
@@ -205,11 +205,10 @@ protocols:
         two-sided Welch t-test p-values are computed across all panel genes (adata.var_names) and sorted ascending
         to select the top-20 DE mask (mask_top20) without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -247,16 +246,16 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: unstratified global control mean across all control_name='NT' cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_metrics
@@ -264,23 +263,23 @@ protocols:
     details: GEARS-curated log-normalized expression (PerturbDict scripts/download_and_prepare_datasets.py#L128 notes adata.X is already log-normalized); upstream count-normalization target is not restated in LangPert.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: unstratified global control mean across all control_name='NT' cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_metrics
     - langpert_model_predict_code
     details: LangPert averages observed post-perturbation log-expression vectors from train_data (langpert/core/model.py#L85-L89); upstream count-normalization target is not restated in LangPert.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-specific two-sided Welch t-test p-value ascending in the current official evaluator
     k: 20
@@ -308,11 +307,10 @@ protocols:
         two-sided Welch t-test p-values are computed across all panel genes (adata.var_names) and sorted ascending
         to select the top-20 DE mask (mask_top20) without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -348,16 +346,16 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: unstratified global control mean across all control_name='NT' cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_metrics
@@ -365,23 +363,23 @@ protocols:
     details: GEARS-curated log-normalized expression (PerturbDict scripts/download_and_prepare_datasets.py#L128 notes adata.X is already log-normalized); upstream count-normalization target is not restated in LangPert.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: unstratified global control mean across all control_name='NT' cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_metrics
     - langpert_model_predict_code
     details: LangPert averages observed post-perturbation log-expression vectors from train_data (langpert/core/model.py#L85-L89); upstream count-normalization target is not restated in LangPert.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-specific two-sided Welch t-test p-value ascending in the current official evaluator
     k: 20
@@ -409,11 +407,10 @@ protocols:
         two-sided Welch t-test p-values are computed across all panel genes (adata.var_names) and sorted ascending
         to select the top-20 DE mask (mask_top20) without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

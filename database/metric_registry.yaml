@@ -1,1367 +1,715 @@
-version: '3.0'
+version: '4.0'
 metrics:
 - id: accuracy
   label: Accuracy
-  definition: Controlled canonical metric key accuracy. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  definition: Fraction of evaluated items assigned to their true discrete class label.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - accuracy
-  wide_display_families:
-  - accuracy
+  scope_kind: within_or_general
+  wide_display_family: accuracy
 - id: adjusted_rand_index
-  label: Adjusted Rand Index
-  definition: Controlled canonical metric key adjusted_rand_index. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Adjusted Rand index (ARI)
+  definition: Chance-corrected pairwise agreement between predicted and observed perturbation cluster
+    partitions.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - adjusted-rand-index
-  wide_display_families:
-  - adjusted-rand-index
-- id: area_under_precision_recall_curve
-  label: AUPRC
-  definition: Controlled canonical metric key area_under_precision_recall_curve. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - auprc
-  wide_display_families:
-  - auprc
+  scope_kind: cross_perturbation
+  wide_display_family: adjusted-rand-index
 - id: auprc
-  label: AUPRC
-  definition: Controlled canonical metric key auprc. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Area under the precision–recall curve (AUPRC)
+  definition: Area under the precision–recall curve across ranking thresholds when the exact interpolation
+    rule is unspecified.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - auprc
-  wide_display_families:
-  - auprc
+  scope_kind: within_or_general
+  wide_display_family: auprc
 - id: auroc
-  label: AUROC
-  definition: Controlled canonical metric key auroc. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Area under the ROC curve (AUROC)
+  definition: Probability that a randomly chosen positive item receives a higher predicted score than
+    a randomly chosen negative item.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - auroc
-  wide_display_families:
-  - auroc
+  scope_kind: within_or_general
+  wide_display_family: auroc
 - id: average_precision
-  label: Average Precision
-  definition: Controlled canonical metric key average_precision. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Average precision (AP)
+  definition: Recall-step-weighted sum of precisions across operating points (step-function area under
+    the precision–recall curve).
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - average-precision
-  wide_display_families:
-  - auprc
+  scope_kind: within_or_general
+  wide_display_family: auprc
 - id: balanced_accuracy
-  label: Balanced Accuracy
-  definition: Controlled canonical metric key balanced_accuracy. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Balanced accuracy
+  definition: Unweighted arithmetic mean of per-class recalls across all evaluated classes.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - balanced-accuracy
-  wide_display_families:
-  - balanced-accuracy
+  scope_kind: within_or_general
+  wide_display_family: balanced-accuracy
 - id: biased_multibandwidth_rbf_mmd_squared
   label: Biased multi-bandwidth RBF MMD²
-  definition: Controlled canonical metric key biased_multibandwidth_rbf_mmd_squared. Exact formulas, parameters,
-    weighting, and source evidence remain on each AtomicProtocol.
+  definition: Plug-in (diagonal-included) empirical squared maximum mean discrepancy using a sum or
+    mixture of Gaussian RBF kernels across multiple bandwidths.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mmd-rbf
-  wide_display_families:
-  - mmd-rbf
+  scope_kind: within_or_general
+  wide_display_family: mmd-rbf
 - id: biased_singlebandwidth_rbf_mmd
   label: Biased single-bandwidth RBF MMD
-  definition: Controlled canonical metric key biased_singlebandwidth_rbf_mmd. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
+  definition: Square root of the plug-in empirical maximum mean discrepancy using a single Gaussian
+    RBF kernel bandwidth.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mmd-rbf
-  wide_display_families:
-  - mmd-rbf
-- id: cell_label_accuracy
-  label: Cell Label Accuracy
-  definition: Controlled canonical metric key cell_label_accuracy. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - cell-label-accuracy
-  wide_display_families:
-  - cell-label-accuracy
+  scope_kind: within_or_general
+  wide_display_family: mmd-rbf
+- id: biased_singlebandwidth_rbf_mmd_squared
+  label: Biased single-bandwidth RBF MMD²
+  definition: Plug-in (diagonal-included) empirical squared maximum mean discrepancy using a single
+    Gaussian RBF kernel bandwidth (evaluated jointly or averaged across 1D feature marginals per metric_family).
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: mmd-rbf
 - id: classifier_two_sample_error
-  label: Classifier Two Sample Error
-  definition: Controlled canonical metric key classifier_two_sample_error. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
+  label: Classifier two-sample test error
+  definition: Cross-validated binary classification error of a discriminator trained to separate observed
+    from generated cells (0.5 indicates indistinguishable balanced populations).
+  default_orientation: context_dependent
+  scope_kind: within_or_general
+  wide_display_family: classifier-two-sample-error
+- id: clipped_mean_relative_absolute_error
+  label: Clipped mean relative absolute error
+  definition: Mean across features of absolute prediction error divided by a lower-bounded observed
+    magnitude max(|y_g|, c).
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - classifier-two-sample-error
-  wide_display_families:
-  - classifier-two-sample-error
+  scope_kind: within_or_general
+  wide_display_family: mean-relative-absolute-error
 - id: concordance_correlation_coefficient
-  label: Concordance Correlation Coefficient
-  definition: Controlled canonical metric key concordance_correlation_coefficient. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
+  label: Concordance correlation coefficient (CCC)
+  definition: Lin's concordance correlation measuring agreement with the 45-degree identity line,
+    penalizing both linear dispersion and location/scale shifts.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - concordance-correlation
-  wide_display_families:
-  - concordance-correlation
-- id: control_scaled_mse
-  label: Control Scaled Mse
-  definition: Controlled canonical metric key control_scaled_mse. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  scope_kind: within_or_general
+  wide_display_family: concordance-correlation
+- id: correlation_matrix_frobenius_distance
+  label: Correlation-matrix Frobenius distance
+  definition: Frobenius norm of the difference between predicted and observed feature–feature cross-correlation
+    matrices within a condition.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - control-scaled-squared-error
-  wide_display_families:
-  - control-scaled-squared-error
-- id: correlation_matrix_l1
-  label: Correlation Matrix L1
-  definition: Controlled canonical metric key correlation_matrix_l1. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - correlation-matrix-l1
-  wide_display_families:
-  - correlation-matrix-l1
+  scope_kind: within_or_general
+  wide_display_family: correlation-matrix-frobenius
 - id: cosine_distance
-  label: Cosine Distance
-  definition: Controlled canonical metric key cosine_distance. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Cosine distance
+  definition: Angular dissimilarity 1 − cos(ŷ, y) between predicted and observed vectors.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - cosine
-  wide_display_families:
-  - cosine
-- id: cosine_retrieval_rank
-  label: Cosine Retrieval Rank
-  definition: Controlled canonical metric key cosine_retrieval_rank. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: context_dependent
-  allowed_ranking_equivalence_families:
-  - retrieval-rank-cosine
-  wide_display_families:
-  - retrieval-rank-cosine
+  scope_kind: within_or_general
+  wide_display_family: cosine
 - id: cosine_similarity
-  label: Cosine Similarity
-  definition: Controlled canonical metric key cosine_similarity. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Cosine similarity
+  definition: Normalized inner product ⟨ŷ, y⟩ / (‖ŷ‖₂ ‖y‖₂) measuring angular alignment between predicted
+    and observed vectors.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - cosine
-  - mean-rowwise-cosine
-  wide_display_families:
-  - cosine
+  scope_kind: within_or_general
+  wide_display_family: cosine
 - id: cosine_similarity_matrix_frobenius
-  label: Cosine Similarity Matrix Frobenius
-  definition: Controlled canonical metric key cosine_similarity_matrix_frobenius. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
+  label: Cosine similarity-matrix Frobenius distance
+  definition: Frobenius norm ‖S(Ŷ) − S(Y)‖_F between pairwise perturbation cosine-similarity matrices.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - similarity-matrix-frobenius
-  wide_display_families:
-  - similarity-matrix-frobenius
-- id: de_set_overlap_accuracy
-  label: De Set Overlap Accuracy
-  definition: Controlled canonical metric key de_set_overlap_accuracy. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - de-set-overlap-accuracy
-  wide_display_families:
-  - de-set-overlap-accuracy
+  scope_kind: cross_perturbation
+  wide_display_family: similarity-matrix-frobenius
 - id: deattenuated_cosine_similarity
-  label: Deattenuated Cosine Similarity
-  definition: Controlled canonical metric key deattenuated_cosine_similarity. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
+  label: De-attenuated cosine similarity
+  definition: Noise-corrected cosine estimator ⟨p̄, t̄⟩ / √(⟨p_A, p_B⟩ ⟨t_A, t_B⟩) replacing biased
+    self-norms with independent split-replicate inner products.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - cosine
-  wide_display_families:
-  - cosine
-- id: deg_count_spearman
-  label: Deg Count Spearman
-  definition: Controlled canonical metric key deg_count_spearman. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - cross-perturbation-effect-size-agreement
-  wide_display_families:
-  - cross-perturbation-effect-size-agreement
+  scope_kind: within_or_general
+  wide_display_family: cosine
+- id: deattenuated_mse
+  label: De-attenuated squared error
+  definition: Split-replicate noise-corrected squared error ⟨p_A, p_B⟩ − 2⟨p̄, t̄⟩ + ⟨t_A, t_B⟩ subtracting
+    independent replicate measurement variance.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: mse
+- id: deattenuated_norm_ratio
+  label: De-attenuated replicate norm ratio
+  definition: Ratio √(⟨t_A, t_B⟩ / ⟨p_A, p_B⟩) comparing split-replicate denoised observed and predicted
+    response norms (1.0 indicates matched amplitude).
+  default_orientation: context_dependent
+  scope_kind: within_or_general
+  wide_display_family: deattenuated-norm-ratio
+- id: descriptor_swap_distance_ratio
+  label: Descriptor-swap distance ratio
+  definition: Distance between predictions under the original and swapped condition descriptors divided by the corresponding
+    observed inter-condition distance.
+  default_orientation: context_dependent
+  scope_kind: cross_perturbation
+  wide_display_family: descriptor-swap-distance-ratio
 - id: direction_accuracy
-  label: Direction Accuracy
-  definition: Controlled canonical metric key direction_accuracy. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Direction accuracy (sign concordance)
+  definition: Fraction of evaluated features whose predicted sign (up- vs. down-regulation) matches
+    the observed sign.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - direction-agreement
-  wide_display_families:
-  - direction-concordance
-- id: direction_agreement
-  label: Direction Agreement
-  definition: Controlled canonical metric key direction_agreement. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - direction-agreement
-  wide_display_families:
-  - direction-concordance
+  scope_kind: within_or_general
+  wide_display_family: direction-concordance
 - id: direction_error
-  label: Direction Error
-  definition: Controlled canonical metric key direction_error. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Direction error (sign mismatch rate)
+  definition: Fraction of evaluated features whose predicted sign disagrees with the observed sign
+    (1 − direction_accuracy).
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - opposite-direction-fraction
-  wide_display_families:
-  - direction-concordance
+  scope_kind: within_or_general
+  wide_display_family: direction-concordance
 - id: direction_fidelity_yield
-  label: Direction Fidelity Yield
-  definition: Controlled canonical metric key direction_fidelity_yield. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
+  label: Direction fidelity yield
+  definition: Sign-concordant true positives divided by max(|S_pred|, |S_obs|), equivalently min(signed
+    precision, signed recall) over called DE sets.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - direction-fidelity-yield
-  wide_display_families:
-  - direction-fidelity-yield
-- id: direction_reach_at_90_percent_purity
-  label: Direction Reach At 90 Percent Purity
-  definition: Controlled canonical metric key direction_reach_at_90_percent_purity. Exact formulas, parameters,
-    weighting, and source evidence remain on each AtomicProtocol.
+  scope_kind: within_or_general
+  wide_display_family: direction-fidelity-yield
+- id: direction_reach_at_fixed_purity
+  label: Direction reach at fixed sign purity
+  definition: Largest fraction of observed ground-truth DEGs recoverable in a predicted-confidence
+    prefix while maintaining sign concordance above a prespecified purity threshold.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - direction-reach-at-90-percent-purity
-  wide_display_families:
-  - direction-reach-at-90-percent-purity
-- id: earth_movers_distance
-  label: Earth Movers Distance
-  definition: Controlled canonical metric key earth_movers_distance. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - earth-movers-distance
-  wide_display_families:
-  - wasserstein-1
+  scope_kind: within_or_general
+  wide_display_family: direction-reach
 - id: effect_size_recovery_ratio
-  label: Effect Size Recovery Ratio
-  definition: Controlled canonical metric key effect_size_recovery_ratio. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
+  label: Effect-size recovery ratio
+  definition: Ratio of predicted to observed perturbation response magnitude (1.0 indicates unbiased
+    amplitude recovery; <1 indicates shrinkage).
   default_orientation: context_dependent
-  allowed_ranking_equivalence_families:
-  - effect-size-recovery
-  wide_display_families:
-  - effect-size-recovery
+  scope_kind: within_or_general
+  wide_display_family: effect-size-recovery
 - id: energy_distance
-  label: Energy Distance
-  definition: Controlled canonical metric key energy_distance. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Energy distance
+  definition: Two-sample Euclidean distance discrepancy 2 E‖X − Y‖₂ − E‖X − X′‖₂ − E‖Y − Y′‖₂ (or
+    its squared/scaled equivalent) between empirical distributions.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - energy-distance
-  wide_display_families:
-  - energy-distance
-- id: entropy_regularized_wasserstein
-  label: Entropy Regularized Wasserstein
-  definition: Controlled canonical metric key entropy_regularized_wasserstein. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - entropy-regularized-wasserstein
-  wide_display_families:
-  - sinkhorn-distance
-- id: exact_wasserstein_2
-  label: Exact Wasserstein 2
-  definition: Controlled canonical metric key exact_wasserstein_2. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - wasserstein-2
-  wide_display_families:
-  - wasserstein-2
-- id: excess_kurtosis_relative_mae
-  label: Excess Kurtosis Relative Mae
-  definition: Controlled canonical metric key excess_kurtosis_relative_mae. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - excess-kurtosis-relative-mae
-  wide_display_families:
-  - excess-kurtosis-relative-mae
+  scope_kind: within_or_general
+  wide_display_family: energy-distance
 - id: explained_variance
-  label: Explained variance
-  definition: Controlled canonical metric key explained_variance. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Explained variance score
+  definition: One minus error variance divided by observed variance, 1 − Var(y − ŷ) / Var(y); invariant
+    to constant additive prediction offsets.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - explained-variance
-  wide_display_families:
-  - explained-variance
+  scope_kind: within_or_general
+  wide_display_family: explained-variance
 - id: f1
-  label: F1
-  definition: Controlled canonical metric key f1. Exact formulas, parameters, weighting, and source evidence remain
-    on each AtomicProtocol.
+  label: F1 score
+  definition: Harmonic mean 2·TP / (2·TP + FP + FN) of binary or target-polarity precision and recall.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - f1
-  - three-class-down-f1
-  - three-class-not-de-f1
-  - three-class-up-f1
-  wide_display_families:
-  - f1
-  - class-f1
-  - class-f1
-  - class-f1
+  scope_kind: within_or_general
+  wide_display_family: f1
 - id: fraction_within_relative_error
-  label: Fraction Within Relative Error
-  definition: Controlled canonical metric key fraction_within_relative_error. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
+  label: Fraction within relative-error tolerance
+  definition: Proportion of evaluated features satisfying |ŷ_g − y_g| ≤ τ |y_g| for a prespecified
+    relative tolerance τ.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - relative-error-within-5-percent
-  wide_display_families:
-  - relative-error-within-5-percent
+  scope_kind: within_or_general
+  wide_display_family: fraction-within-relative-error
 - id: frechet_distance
-  label: Frechet Distance
-  definition: Controlled canonical metric key frechet_distance. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Fréchet Gaussian distance
+  definition: 2-Wasserstein distance ‖μ_x − μ_y‖₂² + Tr(Σ_x + Σ_y − 2(Σ_x^{1/2} Σ_y Σ_x^{1/2})^{1/2})
+    between Gaussian approximations of observed and predicted cell distributions.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - frechet-distance
-  wide_display_families:
-  - frechet-distance
-- id: frobenius_distance
-  label: Frobenius Distance
-  definition: Controlled canonical metric key frobenius_distance. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - frobenius-distance
-  wide_display_families:
-  - frobenius-distance
-- id: frobenius_similarity_matrix_distance
-  label: Frobenius Similarity Matrix Distance
-  definition: Controlled canonical metric key frobenius_similarity_matrix_distance. Exact formulas, parameters,
-    weighting, and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - similarity-matrix-frobenius
-  wide_display_families:
-  - similarity-matrix-frobenius
-- id: gsea_enrichment_score
-  label: Gsea Enrichment Score
-  definition: Controlled canonical metric key gsea_enrichment_score. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: context_dependent
-  allowed_ranking_equivalence_families:
-  - gsea-enrichment
-  wide_display_families:
-  - gsea-enrichment
+  scope_kind: within_or_general
+  wide_display_family: frechet-distance
 - id: importance_weighted_elbo
-  label: Importance Weighted Elbo
-  definition: Controlled canonical metric key importance_weighted_elbo. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
+  label: Importance-weighted ELBO (IWELBO)
+  definition: Multi-sample importance-weighted variational lower bound on the conditional log-likelihood
+    log p_θ(x | perturbation) of held-out cells.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - log-likelihood
-  wide_display_families:
-  - log-likelihood
-- id: interaction_projection_gain
-  label: Interaction Projection Gain
-  definition: Controlled canonical metric key interaction_projection_gain. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: context_dependent
-  allowed_ranking_equivalence_families:
-  - interaction-recovery-gain
-  wide_display_families:
-  - interaction-recovery-gain
-- id: intersection_count
-  label: Intersection Count
-  definition: Controlled canonical metric key intersection_count. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - topk-overlap
-  wide_display_families:
-  - topk-overlap
+  scope_kind: within_or_general
+  wide_display_family: importance-weighted-elbo
 - id: jaccard
-  label: Jaccard
-  definition: Controlled canonical metric key jaccard. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Jaccard similarity (IoU)
+  definition: Intersection-over-union |A ∩ B| / |A ∪ B| between predicted and observed sets.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - jaccard
-  wide_display_families:
-  - jaccard
-- id: jaccard_index
-  label: Jaccard Index
-  definition: Controlled canonical metric key jaccard_index. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - jaccard
-  wide_display_families:
-  - jaccard
+  scope_kind: within_or_general
+  wide_display_family: jaccard
 - id: jensen_shannon_divergence
-  label: Jensen–Shannon divergence
-  definition: Symmetrized divergence between two probability distributions, computed from their Kullback–Leibler divergences to their equally weighted mixture.
+  label: Jensen–Shannon divergence (JSD)
+  definition: Symmetrized, bounded divergence ½ KL(p ‖ m) + ½ KL(q ‖ m) between discrete probability
+    or composition vectors relative to their midpoint m = ½(p + q).
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - jensen-shannon-divergence
-  wide_display_families:
-  - jensen-shannon-divergence
+  scope_kind: within_or_general
+  wide_display_family: jensen-shannon-divergence
+- id: joint_negative_log_likelihood
+  label: Joint negative log-likelihood
+  definition: Mean negative log predictive density −(1/d) log p_θ(x | intervention) of held-out cells
+    under a multivariate conditional or causal generative model.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: joint-nll
 - id: kl_divergence
-  label: Kl Divergence
-  definition: Controlled canonical metric key kl_divergence. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Kullback–Leibler (KL) divergence
+  definition: Directed relative entropy KL(P ‖ Q) (or generic KL when symmetrization/estimator details
+    are unspecified) between observed and predicted distributions.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - kl-divergence
-  wide_display_families:
-  - kl-divergence
-- id: l1
-  label: L1
-  definition: Controlled canonical metric key l1. Exact formulas, parameters, weighting, and source evidence remain
-    on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - absolute-error
-  wide_display_families:
-  - MAE
+  scope_kind: within_or_general
+  wide_display_family: kl-divergence
+- id: kendall_tau_a
+  label: Kendall’s τ-a
+  definition: Number of concordant pairs minus discordant pairs, divided by the total number of unordered pairs.
+    Tied pairs contribute zero to the numerator.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: kendall-tau-a
+- id: knn_manifold_precision
+  label: Generative manifold precision (k-NN)
+  definition: Fraction of generated cells falling inside the union of observed k-nearest-neighbor
+    balls.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: knn-manifold-precision
+- id: knn_manifold_recall
+  label: Generative manifold recall (k-NN)
+  definition: Fraction of observed cells covered by the union of generated k-nearest-neighbor balls.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: knn-manifold-recall
 - id: l1_distance
-  label: L1 Distance
-  definition: Controlled canonical metric key l1_distance. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: L1 (Manhattan) distance
+  definition: Sum of absolute coordinate differences ∑_g |ŷ_g − y_g| (or weighted L1 sum when feature_weighting
+    is weighted).
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - absolute-error
-  wide_display_families:
-  - MAE
-- id: l2
-  label: L2
-  definition: Controlled canonical metric key l2. Exact formulas, parameters, weighting, and source evidence remain
-    on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - squared-error
-  wide_display_families:
-  - squared-error
+  scope_kind: within_or_general
+  wide_display_family: mae
 - id: l2_distance
-  label: L2 Distance
-  definition: Controlled canonical metric key l2_distance. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Euclidean (L2) distance
+  definition: Square root of summed squared coordinate differences √(∑_g (ŷ_g − y_g)²).
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - squared-error
-  wide_display_families:
-  - squared-error
-- id: l2_norm
-  label: L2 Norm
-  definition: Controlled canonical metric key l2_norm. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - squared-error
-  wide_display_families:
-  - squared-error
-- id: linear_regression_r2
-  label: Linear Regression R2
-  definition: Controlled canonical metric key linear_regression_r2. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - squared-pearson
-  wide_display_families:
-  - squared-pearson
+  scope_kind: within_or_general
+  wide_display_family: mse
 - id: macro_auroc
-  label: Macro AUROC
-  definition: Controlled canonical metric key macro_auroc. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Macro-averaged AUROC
+  definition: Unweighted mean of one-vs-rest AUROC scores across classes.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - macro-auroc
-  wide_display_families:
-  - macro-auroc
+  scope_kind: within_or_general
+  wide_display_family: macro-auroc
 - id: macro_f1
-  label: Macro F1
-  definition: Controlled canonical metric key macro_f1. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Macro-averaged F1
+  definition: Unweighted arithmetic mean of per-class F1 scores across all classes.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - macro-f1
-  wide_display_families:
-  - macro-f1
+  scope_kind: within_or_general
+  wide_display_family: macro-f1
 - id: mae
-  label: Mae
-  definition: Controlled canonical metric key mae. Exact formulas, parameters, weighting, and source evidence remain
-    on each AtomicProtocol.
+  label: Mean absolute error (MAE)
+  definition: Arithmetic mean of absolute coordinate errors (1/d) ∑_g |ŷ_g − y_g|.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - absolute-error
-  wide_display_families:
-  - MAE
+  scope_kind: within_or_general
+  wide_display_family: mae
 - id: marginal_negative_log_likelihood
   label: Per-gene marginal NLL
-  definition: Mean negative log predictive density under independently modeled per-feature marginal distributions.
-    The exact marginal family, expression scale, and reductions remain on each AtomicProtocol.
+  definition: Mean negative log predictive density under independently modeled per-feature 1D marginal
+    distributions.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - marginal-nll
-  wide_display_families:
-  - marginal-nll
+  scope_kind: within_or_general
+  wide_display_family: marginal-nll
+- id: matthews_correlation_coefficient
+  label: Matthews correlation coefficient (MCC)
+  definition: Balanced confusion-matrix correlation (TP·TN − FP·FN) / √((TP+FP)(TP+FN)(TN+FP)(TN+FN))
+    between binary predictions and observations.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: matthews-correlation-coefficient
 - id: max_recall_at_empirical_fdr
-  label: Max Recall At Empirical Fdr
-  definition: Controlled canonical metric key max_recall_at_empirical_fdr. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
+  label: Recall at target empirical FDR
+  definition: Maximum recall achieved over score-ordered prefixes whose empirical false discovery
+    rate does not exceed a prespecified threshold α.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - recall-at-fdr
-  wide_display_families:
-  - recall-at-fdr
-- id: mean_gene_wise_wasserstein_1
-  label: Mean Gene Wise Wasserstein 1
-  definition: Controlled canonical metric key mean_gene_wise_wasserstein_1. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
+  scope_kind: within_or_general
+  wide_display_family: recall-at-fdr
+- id: mean_squared_relative_error
+  label: Mean squared relative error (MSRE)
+  definition: Arithmetic mean across features of coordinate-wise squared relative errors (1/d) ∑_g
+    ((ŷ_g − y_g) / y_g)².
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mean-marginal-wasserstein-1
-  wide_display_families:
-  - wasserstein-1
-- id: mean_marginal_biased_singlebandwidth_rbf_mmd_squared
-  label: Mean marginal biased single-bandwidth RBF MMD²
-  definition: Controlled canonical metric key mean_marginal_biased_singlebandwidth_rbf_mmd_squared. Exact formulas,
-    parameters, weighting, and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mean-marginal-mmd-rbf
-  wide_display_families:
-  - mmd-rbf
-- id: mean_marginal_wasserstein
-  label: Mean Marginal Wasserstein
-  definition: Controlled canonical metric key mean_marginal_wasserstein. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - wasserstein
-  wide_display_families:
-  - wasserstein
-- id: mean_marginal_wasserstein_1
-  label: Mean Marginal Wasserstein 1
-  definition: Controlled canonical metric key mean_marginal_wasserstein_1. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mean-marginal-wasserstein-1
-  wide_display_families:
-  - wasserstein-1
-- id: mean_rowwise_rmse
-  label: Mean Rowwise Rmse
-  definition: Controlled canonical metric key mean_rowwise_rmse. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mean-rowwise-rmse
-  wide_display_families:
-  - mean-rowwise-rmse
+  scope_kind: within_or_general
+  wide_display_family: mean-squared-relative-error
 - id: mmd
-  label: MMD
-  definition: Controlled canonical metric key mmd. Exact formulas, parameters, weighting, and source evidence remain
-    on each AtomicProtocol.
+  label: Maximum mean discrepancy (kernel unspecified)
+  definition: Kernel two-sample discrepancy between empirical cell distributions when the kernel family
+    or bias convention is unspecified.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mmd
-  wide_display_families:
-  - mmd
-- id: mmd_gaussian
-  label: MMD Gaussian/RBF
-  definition: Controlled canonical metric key mmd_gaussian. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mmd-rbf
-  wide_display_families:
-  - mmd-rbf
+  scope_kind: within_or_general
+  wide_display_family: mmd
 - id: mmd_linear
-  label: MMD linear
-  definition: Controlled canonical metric key mmd_linear. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Linear-kernel MMD
+  definition: Maximum mean discrepancy with a linear kernel, which reduces to Euclidean distance between
+    sample centroids.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - squared-error
-  wide_display_families:
-  - squared-error
+  scope_kind: within_or_general
+  wide_display_family: mse
 - id: mmd_rbf
-  label: MMD RBF
-  definition: Controlled canonical metric key mmd_rbf. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Gaussian/RBF MMD
+  definition: Unsquared maximum mean discrepancy using a Gaussian RBF kernel (unbiased single-bandwidth
+    or unspecified bias convention).
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mmd-rbf
-  wide_display_families:
-  - mmd-rbf
+  scope_kind: within_or_general
+  wide_display_family: mmd-rbf
 - id: mmd_rbf_squared
-  label: Squared MMD RBF
-  definition: Controlled canonical metric key mmd_rbf_squared. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Squared Gaussian/RBF MMD²
+  definition: Squared maximum mean discrepancy using a Gaussian RBF kernel when diagonal-bias or bandwidth
+    conventions are mixed or unspecified.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mmd-rbf
-  - scldm-mmd-estimator-unspecified
-  wide_display_families:
-  - mmd-rbf
+  scope_kind: within_or_general
+  wide_display_family: mmd-rbf
 - id: mse
-  label: MSE
-  definition: Controlled canonical metric key mse. Exact formulas, parameters, weighting, and source evidence remain
-    on each AtomicProtocol.
+  label: Mean squared error (MSE)
+  definition: Arithmetic mean of squared coordinate errors (1/d) ∑_g (ŷ_g − y_g)² (or self-normalized
+    weighted MSE when feature_weighting is weighted).
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - squared-error
-  wide_display_families:
-  - squared-error
-- id: no_change_normalized_mse
-  label: No Change Normalized Mse
-  definition: Controlled canonical metric key no_change_normalized_mse. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - squared-error
-  wide_display_families:
-  - squared-error
-- id: normalized_frobenius_error
-  label: Normalized Frobenius error
-  definition: Frobenius norm of a pooled prediction-error matrix divided by the Frobenius norm of the observed response
-    matrix. Lower is better; zero is perfect and one matches predicting no response.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - squared-error
-  wide_display_families:
-  - squared-error
-- id: normalized_interaction_l2_error
-  label: Normalized Interaction L2 Error
-  definition: Controlled canonical metric key normalized_interaction_l2_error. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - squared-error
-  wide_display_families:
-  - squared-error
-- id: normalized_mae
-  label: Normalized Mae
-  definition: Controlled canonical metric key normalized_mae. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - normalized-absolute-error
-  wide_display_families:
-  - normalized-absolute-error
-- id: normalized_residual_projection
-  label: Normalized Residual Projection
-  definition: Controlled canonical metric key normalized_residual_projection. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - normalized-residual-projection
-  wide_display_families:
-  - normalized-residual-projection
-- id: normalized_root_mean_squared_error
-  label: Normalized Root Mean Squared Error
-  definition: Controlled canonical metric key normalized_root_mean_squared_error. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - squared-error
-  wide_display_families:
-  - squared-error
-- id: opposite_direction_fraction
-  label: Opposite Direction Fraction
-  definition: Controlled canonical metric key opposite_direction_fraction. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - opposite-direction-fraction
-  wide_display_families:
-  - direction-concordance
-- id: orthogonal_interaction_energy
-  label: Orthogonal Interaction Energy
-  definition: Controlled canonical metric key orthogonal_interaction_energy. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - interaction-orthogonal-energy
-  wide_display_families:
-  - interaction-orthogonal-energy
-- id: pattern_consistency
-  label: Pattern Consistency
-  definition: Controlled canonical metric key pattern_consistency. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - pattern-consistency
-  wide_display_families:
-  - pattern-consistency
-- id: pearson
-  label: Pearson
-  definition: Controlled canonical metric key pearson. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - pearson
-  wide_display_families:
-  - pearson
-- id: pearson_correlation
-  label: Pearson Correlation
-  definition: Controlled canonical metric key pearson_correlation. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - pearson
-  wide_display_families:
-  - pearson
-- id: pearson_distance
-  label: Pearson Distance
-  definition: Controlled canonical metric key pearson_distance. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - pearson
-  wide_display_families:
-  - pearson
-- id: per_class_f1
-  label: Per Class F1
-  definition: Controlled canonical metric key per_class_f1. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - class-f1
-  wide_display_families:
-  - class-f1
-- id: per_class_precision
-  label: Per Class Precision
-  definition: Controlled canonical metric key per_class_precision. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - class-precision
-  wide_display_families:
-  - class-precision
-- id: per_class_recall
-  label: Per Class Recall
-  definition: Controlled canonical metric key per_class_recall. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - class-recall
-  wide_display_families:
-  - class-recall
-- id: perturbation_classifier_accuracy
-  label: Perturbation Classifier Accuracy
-  definition: Controlled canonical metric key perturbation_classifier_accuracy. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - classifier-accuracy
-  wide_display_families:
-  - classifier-accuracy
-- id: perturbation_discrimination_score
-  label: Perturbation Discrimination Score
-  definition: Normalized continuous retrieval rank measuring whether a perturbation profile retrieves its matching
-    observed or predicted counterpart among candidate perturbations (e.g., PDS, NIR, PES, centroid accuracy,
-    normalized retrieval, RLogFC). Exact distance metric, candidate pool, tie handling, and rank denominator live
-    in the perturbation_discrimination sub-block.
+  scope_kind: within_or_general
+  wide_display_family: mse
+- id: ols_regression_slope
+  label: Linear regression slope (OLS)
+  definition: Centered ordinary least-squares slope Cov(y, ŷ) / Var(y) of predicted values regressed
+    on observed values (1.0 indicates unattenuated scale).
   default_orientation: context_dependent
-  allowed_ranking_equivalence_families:
-  - transposed-retrieval-rank-MAE
-  - scldm-l1-retrieval-unspecified
-  - transposed-retrieval-rank-MSE
-  - transposed-retrieval-rank-cosine
-  - transposed-retrieval-rank-pearson
-  - transposed-retrieval-rank-unspecified
-  - retrieval-rank-cosine
-  - retrieval-rank-rmse
-  - retrieval-rank-energy
-  - retrieval-rank-topk-recall
-  wide_display_families:
-  - transposed-retrieval-rank-MAE
-  - transposed-retrieval-rank-MAE
-  - transposed-retrieval-rank-MSE
-  - transposed-retrieval-rank-cosine
-  - transposed-retrieval-rank-pearson
-  - transposed-retrieval-rank-unspecified
-  - retrieval-rank-cosine
-  - retrieval-rank-rmse
-  - retrieval-rank-energy
-  - retrieval-rank-topk-recall
-- id: pooled_weighted_cosine_similarity
-  label: Pooled Weighted Cosine Similarity
-  definition: Controlled canonical metric key pooled_weighted_cosine_similarity. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
+  scope_kind: within_or_general
+  wide_display_family: regression-slope
+- id: opposite_direction_fraction
+  label: Opposite-direction fraction
+  definition: Fraction of evaluated DEGs assigned to the opposite regulatory sign relative to observed
+    truth.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: direction-concordance
+- id: pattern_consistency
+  label: Exact directional pattern consistency
+  definition: Strict all-or-none indicator ∏_g 1[ŷ_g = y_g] ∈ {0, 1} requiring every evaluated marker
+    in a condition to match its observed regulatory class.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - pooled-weighted-cosine
-  wide_display_families:
-  - pooled-weighted-cosine
+  scope_kind: within_or_general
+  wide_display_family: pattern-consistency
+- id: pearson
+  label: Pearson correlation (r)
+  definition: Sample linear correlation coefficient Cov(ŷ, y) / (σ_ŷ σ_y) invariant to positive affine
+    rescaling.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: pearson
+- id: pearson_distance
+  label: Pearson distance (1 − r)
+  definition: Linear correlation dissimilarity 1 − r(ŷ, y).
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: pearson
+- id: perturbation_discrimination_score
+  label: Perturbation discrimination score (retrieval rank)
+  definition: Continuous retrieval rank (usually normalized to [0, 1]) measuring how close a perturbation
+    profile ranks to its true counterpart among candidate perturbations.
+  default_orientation: context_dependent
+  scope_kind: cross_perturbation
+  wide_display_derivation: perturbation_discrimination
 - id: pr_auc_davis_goadrich
   label: PR-AUC (Davis–Goadrich interpolation)
-  definition: Area under a precision–recall curve interpolated by varying the true-positive and false-positive counts between operating points.
+  definition: Area under the precision–recall curve computed with exact hyperbolic Davis–Goadrich
+    count interpolation between operating points.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - pr-auc-davis-goadrich
-  wide_display_families:
-  - auprc
+  scope_kind: within_or_general
+  wide_display_family: auprc
 - id: pr_auc_trapezoidal
   label: PR-AUC (trapezoidal)
-  definition: Controlled canonical metric key pr_auc_trapezoidal. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  definition: Area under the precision–recall curve integrated via linear trapezoidal interpolation
+    across thresholds.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - pr-auc-trapezoidal
-  wide_display_families:
-  - auprc
+  scope_kind: within_or_general
+  wide_display_family: auprc
 - id: precision
-  label: Precision
-  definition: Controlled canonical metric key precision. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Precision (positive predictive value)
+  definition: Fraction TP / (TP + FP) of predicted positive calls that belong to the observed positive
+    class.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - deg-set-precision
-  - three-class-down-precision
-  - three-class-not-de-precision
-  - three-class-up-precision
-  wide_display_families:
-  - deg-set-precision
-  - class-precision
-  - class-precision
-  - class-precision
+  scope_kind: within_or_general
+  wide_display_family: precision
+- id: precision_at_fixed_recall
+  label: Precision at target recall
+  definition: Precision evaluated on a ranked score list at the operating threshold achieving a prespecified
+    target recall (sensitivity).
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: precision-at-fixed-recall
 - id: predicted_rank_of_observed_topk
-  label: Predicted Rank Of Observed Topk
-  definition: Controlled canonical metric key predicted_rank_of_observed_topk. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: context_dependent
-  allowed_ranking_equivalence_families:
-  - truth-topk-predicted-rank
-  wide_display_families:
-  - truth-topk-predicted-rank
-- id: proportion_within_relative_error
-  label: Proportion Within Relative Error
-  definition: Controlled canonical metric key proportion_within_relative_error. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - relative-error-within-5-percent
-  wide_display_families:
-  - relative-error-within-5-percent
+  label: Predicted rank of observed top-K
+  definition: Mean or median full-list rank in the predicted ordering of the K most strongly differentially
+    expressed observed features.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: truth-topk-predicted-rank
 - id: r2
-  label: R²
-  definition: Controlled canonical metric key r2. Exact formulas, parameters, weighting, and source evidence remain
-    on each AtomicProtocol.
+  label: Coefficient of determination (R²)
+  definition: Explained sum-of-squares statistic 1 − ∑_g (y_g − ŷ_g)² / ∑_g (y_g − ȳ)² relative to
+    the observed feature mean.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - r2
-  wide_display_families:
-  - r2
+  scope_kind: within_or_general
+  wide_display_family: r2
 - id: r2_clipped_at_zero
   label: R² (clipped at 0)
-  definition: Controlled canonical metric key r2_clipped_at_zero. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  definition: Coefficient of determination max(0, R²) with negative scores truncated to zero.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - clipped-r2
-  wide_display_families:
-  - clipped-r2
+  scope_kind: within_or_general
+  wide_display_family: clipped-r2
 - id: rank_biased_overlap
-  label: Rank Biased Overlap
-  definition: Controlled canonical metric key rank_biased_overlap. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
+  label: Rank-biased overlap (RBO)
+  definition: Top-weighted geometric-decay similarity ∑_{d≥1} (1 − p) p^{d−1} (|A_{1:d} ∩ B_{1:d}|
+    / d) between ranked perturbation neighborhoods.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - neighborhood-agreement-rbo
-  wide_display_families:
-  - neighborhood-agreement-rbo
+  scope_kind: cross_perturbation
+  wide_display_family: neighborhood-agreement-rbo
 - id: recall
-  label: Recall
-  definition: Controlled canonical metric key recall. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Recall (sensitivity)
+  definition: Fraction TP / (TP + FN) of observed positive items recovered by predicted positive calls.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - three-class-down-recall
-  - three-class-not-de-recall
-  - three-class-up-recall
-  wide_display_families:
-  - class-recall
-- id: recall_at_budget
-  label: Recall At Budget
-  definition: Controlled canonical metric key recall_at_budget. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - recall-at-budget
-  wide_display_families:
-  - recall-at-budget
+  scope_kind: within_or_general
+  wide_display_family: recall
 - id: recall_at_k
   label: Recall@K
-  definition: Fraction of an observed truth set recovered among the top K predictions. The truth-set denominator,
-    eligibility rules, and effective cutoff remain on each AtomicProtocol.
+  definition: Fraction |S_obs ∩ P̂_K| / |S_obs| of an observed positive truth set recovered within
+    the top K (or top fractional budget) predicted items.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - recall-at-k
-  wide_display_families:
-  - recall-at-k
+  scope_kind: within_or_general
+  wide_display_family: recall-at-k
+- id: relative_l2_error
+  label: Relative L2 / Frobenius error
+  definition: Euclidean or Frobenius error norm divided by the uncentered target signal norm ‖Ŷ −
+    Y‖₂ / ‖Y‖₂.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: mse
 - id: relative_mae
-  label: Relative Mae
-  definition: Controlled canonical metric key relative_mae. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
+  label: Relative MAE (L1 error ratio)
+  definition: Summed absolute error divided by the uncentered target L1 norm ‖ŷ − y‖₁ / ‖y‖₁.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - relative-mae
-  wide_display_families:
-  - relative-mae
-- id: response_scale_factor
-  label: Response Scale Factor
-  definition: Controlled canonical metric key response_scale_factor. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: context_dependent
-  allowed_ranking_equivalence_families:
-  - response-scale-factor
-  wide_display_families:
-  - response-scale-factor
-- id: retrieval_median_rank
-  label: Retrieval Median Rank
-  definition: Median retrieval rank of the true matching perturbation among candidate perturbations. Exact distance
-    metric, candidate pool, and tie handling live in the perturbation_discrimination sub-block.
+  scope_kind: within_or_general
+  wide_display_family: relative-mae
+- id: relative_orthogonal_residual
+  label: Relative orthogonal residual norm
+  definition: Component of the prediction orthogonal to the observed vector normalized by target norm,
+    ‖ŷ − (⟨ŷ, y⟩/‖y‖₂²) y‖₂ / ‖y‖₂.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - transposed-retrieval-median-rank-cosine
-  - transposed-retrieval-median-rank-MSE
-  wide_display_families:
-  - transposed-retrieval-median-rank-cosine
-  - transposed-retrieval-median-rank-MSE
-- id: retrieval_reciprocal_rank
-  label: Retrieval Reciprocal Rank
-  definition: Mean reciprocal rank (MRR) of the true matching perturbation among candidate perturbations. Exact
-    distance metric, candidate pool, and tie handling live in the perturbation_discrimination sub-block.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - transposed-retrieval-reciprocal-rank-cosine
-  wide_display_families:
-  - transposed-retrieval-reciprocal-rank-cosine
-- id: rmse
-  label: RMSE
-  definition: Controlled canonical metric key rmse. Exact formulas, parameters, weighting, and source evidence remain
-    on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mean-per-perturbation-rmse
-  - squared-error
-  - rmse-unspecified-reduction
-  wide_display_families:
-  - squared-error
-  - squared-error
-  - rmse-unspecified-reduction
-- id: robust_standardized_specificity
-  label: Robust Standardized Specificity
-  definition: Controlled canonical metric key robust_standardized_specificity. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - mechanism-specificity
-  wide_display_families:
-  - mechanism-specificity
-- id: roc_auc
-  label: ROC AUC
-  definition: Controlled canonical metric key roc_auc. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - auroc
-  wide_display_families:
-  - auroc
-- id: sampling_corrected_panel_mse_ratio
-  label: Sampling Corrected Panel Mse Ratio
-  definition: Controlled canonical metric key sampling_corrected_panel_mse_ratio. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - sampling-corrected-panel-MSE-ratio
-  wide_display_families:
-  - sampling-corrected-panel-MSE-ratio
-- id: scaled_ilisi
-  label: Scaled integration local inverse Simpson index
-  definition: Neighborhood diversity of sample labels (iLISI), rescaled relative to the number of labels. The source protocol specifies the embedding, labels and scaling.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - scaled-ilisi
-  wide_display_families:
-  - scaled-ilisi
-- id: set_intersection_count
-  label: Set Intersection Count
-  definition: Controlled canonical metric key set_intersection_count. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - enriched-term-overlap
-  wide_display_families:
-  - enriched-term-overlap
-- id: set_overlap
-  label: Set Overlap
-  definition: Controlled canonical metric key set_overlap. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - deg-set-overlap
-  - scldm-deg-overlap-unspecified
-  wide_display_families:
-  - deg-set-overlap
-- id: set_overlap_at_truth_size
-  label: Set Overlap At Truth Size
-  definition: Controlled canonical metric key set_overlap_at_truth_size. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - set-overlap-at-truth-size
-  wide_display_families:
-  - set-overlap-at-truth-size
-- id: sinkhorn
-  label: Sinkhorn
-  definition: Controlled canonical metric key sinkhorn. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - sinkhorn
-  wide_display_families:
-  - sinkhorn-distance
-- id: sinkhorn_distance
-  label: Sinkhorn Distance
-  definition: Controlled canonical metric key sinkhorn_distance. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - sinkhorn-distance
-  wide_display_families:
-  - sinkhorn-distance
-- id: sinkhorn_divergence
-  label: Sinkhorn Divergence
-  definition: Controlled canonical metric key sinkhorn_divergence. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - sinkhorn-divergence
-  wide_display_families:
-  - sinkhorn-divergence
-- id: sinkhorn_wasserstein
-  label: Sinkhorn Wasserstein
-  definition: Controlled canonical metric key sinkhorn_wasserstein. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - sinkhorn-wasserstein
-  wide_display_families:
-  - sinkhorn-distance
-- id: sinkhorn_wasserstein_2
-  label: Sinkhorn Wasserstein 2
-  definition: Controlled canonical metric key sinkhorn_wasserstein_2. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - sinkhorn-wasserstein-2
-  wide_display_families:
-  - sinkhorn-divergence
-- id: skewness_relative_mae
-  label: Skewness Relative Mae
-  definition: Controlled canonical metric key skewness_relative_mae. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - skewness-relative-mae
-  wide_display_families:
-  - skewness-relative-mae
-- id: sliced_wasserstein_1
-  label: Sliced Wasserstein 1
-  definition: Controlled canonical metric key sliced_wasserstein_1. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - sliced-wasserstein-1
-  wide_display_families:
-  - sliced-wasserstein-1
-- id: source_cell_retrieval_score
-  label: Source Cell Retrieval Score
-  definition: Controlled canonical metric key source_cell_retrieval_score. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - source-cell-retrieval-rank-MSE
-  wide_display_families:
-  - source-cell-retrieval-rank-MSE
-- id: spearman
-  label: Spearman
-  definition: Controlled canonical metric key spearman. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - spearman
-  wide_display_families:
-  - spearman
-- id: squared_euclidean_between_means
-  label: Squared Euclidean Between Means
-  definition: Controlled canonical metric key squared_euclidean_between_means. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - squared-error
-  wide_display_families:
-  - squared-error
-- id: squared_pearson
-  label: Squared Pearson
-  definition: Controlled canonical metric key squared_pearson. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - squared-pearson
-  wide_display_families:
-  - squared-pearson
-- id: sum_marginal_wasserstein_1
-  label: Sum marginal Wasserstein-1
-  definition: Controlled canonical metric key sum_marginal_wasserstein_1. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mean-marginal-wasserstein-1
-  wide_display_families:
-  - wasserstein-1
-- id: symmetric_gaussian_kl
-  label: Symmetric Gaussian Kl
-  definition: Controlled canonical metric key symmetric_gaussian_kl. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - symmetric-gaussian-kl
-  wide_display_families:
-  - symmetric-gaussian-kl
-- id: t_test_distance
-  label: T Test Distance
-  definition: Controlled canonical metric key t_test_distance. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - t-test-distance
-  wide_display_families:
-  - t-test-distance
-- id: top_prefix_overlap_auc
-  label: Top Prefix Overlap Auc
-  definition: Controlled canonical metric key top_prefix_overlap_auc. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - top-prefix-overlap-AUC
-  wide_display_families:
-  - top-prefix-overlap-AUC
-- id: topk_overlap
-  label: Top-K set overlap
-  definition: Intersection of independently selected observed and predicted top-K sets, usually divided by K. A
-    fixed-K intersection count differs only by a constant scale; exact scaling, ranking rules, ties, and effective
-    cutoffs remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - topk-overlap
-  wide_display_families:
-  - topk-overlap
-- id: topk_precision
-  label: Precision@K
-  definition: Fraction of the predicted top-K or effective predicted prefix that belongs to the observed truth set.
-    Eligibility rules and effective cutoff remain on each AtomicProtocol.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - topk-precision
-  wide_display_families:
-  - topk-precision
-- id: topk_retrieval_accuracy
-  label: Top-K Retrieval Accuracy
-  definition: Fraction of perturbations whose true matching profile appears among the top-K nearest candidates
-    (e.g., Top-1, Top-5, Top-10 retrieval accuracy). Exact distance metric, candidate pool, and tie handling live
-    in the perturbation_discrimination sub-block.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - retrieval-top1-MAE
-  - transposed-retrieval-top1-cosine
-  - transposed-retrieval-top5-MSE
-  - transposed-retrieval-top5-cosine
-  - transposed-retrieval-top10-cosine
-  wide_display_families:
-  - retrieval-top1-MAE
-  - transposed-retrieval-top1-cosine
-  - transposed-retrieval-top5-MSE
-  - transposed-retrieval-top5-cosine
-  - transposed-retrieval-top10-cosine
-- id: unbiased_multibandwidth_rbf_mmd_squared
-  label: Unbiased multi-bandwidth RBF MMD²
-  definition: Controlled canonical metric key unbiased_multibandwidth_rbf_mmd_squared. Exact formulas, parameters,
-    weighting, and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mmd-rbf
-  wide_display_families:
-  - mmd-rbf
-- id: unbiased_singlebandwidth_rbf_mmd_squared
-  label: Unbiased single-bandwidth RBF MMD²
-  definition: Controlled canonical metric key unbiased_singlebandwidth_rbf_mmd_squared. Exact formulas, parameters,
-    weighting, and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - mmd-rbf
-  wide_display_families:
-  - mmd-rbf
-- id: variance_relative_mae
-  label: Variance Relative Mae
-  definition: Controlled canonical metric key variance_relative_mae. Exact formulas, parameters, weighting, and
-    source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - variance-relative-mae
-  wide_display_families:
-  - variance-relative-mae
-- id: wasserstein
-  label: Wasserstein
-  definition: Controlled canonical metric key wasserstein. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - wasserstein
-  wide_display_families:
-  - wasserstein
-- id: wasserstein_1
-  label: Wasserstein 1
-  definition: Controlled canonical metric key wasserstein_1. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - wasserstein-1
-  wide_display_families:
-  - wasserstein-1
-- id: wasserstein_2
-  label: Wasserstein-2
-  definition: Controlled canonical metric key wasserstein_2. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - wasserstein-2
-  wide_display_families:
-  - wasserstein-2
-- id: wasserstein_distance
-  label: Wasserstein Distance
-  definition: Controlled canonical metric key wasserstein_distance. Exact formulas, parameters, weighting, and source
-    evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - wasserstein
-  wide_display_families:
-  - wasserstein
-- id: weighted_mae
-  label: Weighted Mae
-  definition: Controlled canonical metric key weighted_mae. Exact formulas, parameters, weighting, and source evidence
-    remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - absolute-error
-  wide_display_families:
-  - MAE
-- id: weighted_program_proportion_l1
-  label: Weighted Program Proportion L1
-  definition: Controlled canonical metric key weighted_program_proportion_l1. Exact formulas, parameters, weighting,
-    and source evidence remain on each AtomicProtocol.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - weighted-program-proportion-L1
-  wide_display_families:
-  - weighted-program-proportion-L1
-- id: knn_manifold_precision
-  label: Generative manifold precision
-  definition: Fraction of generated points inside the union of observed nearest-neighbor balls.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - knn-manifold-precision
-  wide_display_families:
-  - knn-manifold-precision
-- id: knn_manifold_recall
-  label: Generative manifold recall
-  definition: Fraction of observed points inside the union of generated nearest-neighbor balls.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - knn-manifold-recall
-  wide_display_families:
-  - knn-manifold-recall
-- id: two_sample_1nn_accuracy
-  label: Two-sample 1-NN accuracy
-  definition: Leave-one-out accuracy for distinguishing observed from generated cells. For balanced groups 0.5
-    is the distribution-matching target.
-  default_orientation: context_dependent
-  allowed_ranking_equivalence_families:
-  - two-sample-1nn-accuracy
-  wide_display_families:
-  - two-sample-1nn-accuracy
-- id: reported_correlation_unspecified
-  label: Correlation (definition unresolved)
-  definition: Source-reported correlation with no published formula or scoring implementation. The source-specific
-    family makes no equivalence claim with Pearson, squared Pearson or predictive R².
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - scvaeder-correlation-unspecified
-  - bipert-agreement-unspecified
-  wide_display_families:
-  - reported-correlation-unspecified
-- id: interventional_negative_log_likelihood
-  label: Interventional negative log-likelihood
-  definition: Negative log likelihood of observations under a held-out intervention and the fitted causal model.
-  default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - interventional-negative-log-likelihood
-  wide_display_families:
-  - interventional-negative-log-likelihood
-- id: specificity
-  label: Specificity
-  definition: Fraction of observed negative gene responses called negative.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - specificity
-  wide_display_families:
-  - specificity
-- id: matthews_correlation_coefficient
-  label: Matthews correlation coefficient
-  definition: Correlation of binary predicted and observed classes, computed from the four confusion-matrix counts.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - matthews-correlation-coefficient
-  wide_display_families:
-  - matthews-correlation-coefficient
+  scope_kind: within_or_general
+  wide_display_family: relative-orthogonal-residual
 - id: replicate_stable_operator_recovery
   label: Replicate-stable operator recovery
-  definition: One minus cross-replicate residual energy divided by cross-replicate response energy.
+  definition: Cross-replicate noise-corrected explained energy 1 − (∑ R^{(1)} R^{(2)}) / (∑ Y^{(1)}
+    Y^{(2)}) across held-out episodes.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - replicate-stable-operator-recovery
-  wide_display_families:
-  - replicate-stable-operator-recovery
-- id: precision_at_fixed_recall
-  label: Precision at fixed recall
-  definition: Precision on a ranked response-gene list at a prespecified sensitivity.
-  default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - precision-at-fixed-recall
-  wide_display_families:
-  - precision-at-fixed-recall
-- id: symmetrized_kl_divergence
-  label: Symmetrized Kullback–Leibler divergence
-  definition: Symmetric combination of both directed KL divergences; the density estimator is specified by each protocol.
+  scope_kind: cross_perturbation
+  wide_display_family: replicate-stable-operator-recovery
+- id: retrieval_median_rank
+  label: Retrieval median rank
+  definition: Median rank of the true matching perturbation among candidate perturbations.
   default_orientation: lower_is_better
-  allowed_ranking_equivalence_families:
-  - symmetrized-kl-divergence
-  wide_display_families:
-  - symmetrized-kl-divergence
-- id: zero_interaction_energy_skill
-  label: Interaction recovery relative to zero interaction
-  definition: One minus the sum of squared interaction residuals divided by the sum of squared observed interactions.
+  scope_kind: cross_perturbation
+  wide_display_derivation: perturbation_discrimination
+- id: retrieval_reciprocal_rank
+  label: Retrieval mean reciprocal rank (MRR)
+  definition: Mean reciprocal rank 1 / rank of the true matching perturbation among candidate perturbations.
   default_orientation: higher_is_better
-  allowed_ranking_equivalence_families:
-  - zero-interaction-energy-skill
-  wide_display_families:
-  - zero-interaction-energy-skill
+  scope_kind: cross_perturbation
+  wide_display_derivation: perturbation_discrimination
+- id: rmse
+  label: Root mean squared error (RMSE)
+  definition: Square root of mean squared coordinate error √((1/d) ∑_g (ŷ_g − y_g)²).
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: mse
+- id: robust_standardized_specificity
+  label: Robust standardized set specificity
+  definition: Median-and-MAD z-score comparing mean predicted effect magnitude on a target feature
+    set against size-matched random background sets.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: standardized-set-specificity
+- id: sampling_corrected_panel_mse_ratio
+  label: Sampling-corrected panel MSE ratio
+  definition: Ratio of jackknife-debiased, spread-capped prediction MSE to jackknife-debiased control-shift
+    MSE summed across held-out perturbations.
+  default_orientation: lower_is_better
+  scope_kind: cross_perturbation
+  wide_display_family: sampling-corrected-panel-mse-ratio
+- id: scaled_ilisi
+  label: Scaled integration LISI (iLISI)
+  definition: Local inverse Simpson index measuring k-NN mixing between observed and generated cells,
+    rescaled to [0, 1].
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: scaled-ilisi
+- id: set_intersection_count
+  label: Set intersection count
+  definition: Raw overlap cardinality |A ∩ B| between variable-sized thresholded observed and predicted
+    sets.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: set-intersection-count
+- id: set_overlap
+  label: Set overlap (denominator unspecified)
+  definition: Normalized overlap between observed and predicted sets when the source does not establish
+    the exact denominator or cutoff convention.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: set-overlap
+- id: set_overlap_at_truth_size
+  label: Set overlap at truth-set size (Overlap@N)
+  definition: Fraction |S_obs ∩ Ŝ_{pred,≤N}| / N where N = |S_obs| is the perturbation-specific truth-set
+    size and predicted calls are capped at the top N significant items.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: set-overlap-at-truth-size
+- id: sinkhorn_distance
+  label: Entropic optimal-transport (Sinkhorn) cost
+  definition: Un-debiased (or debiasing-unspecified) entropy-regularized optimal transport cost OT_ε(μ,
+    ν) between cell populations.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: sinkhorn-distance
+- id: sinkhorn_divergence
+  label: Sinkhorn divergence (debiased)
+  definition: Debiased entropic optimal-transport divergence OT_ε(μ, ν) − ½ OT_ε(μ, μ) − ½ OT_ε(ν,
+    ν), which equals zero when μ = ν.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: sinkhorn-divergence
+- id: sliced_wasserstein_1
+  label: Sliced 1-Wasserstein distance
+  definition: Average 1D 1-Wasserstein distance across random unit-sphere linear projections of the
+    feature space.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: sliced-wasserstein-1
+- id: source_cell_retrieval_score
+  label: Source-cell proximity rank score
+  definition: Normalized rank proximity 1 − rank / (N_ctrl − 1) of each generated perturbed cell to
+    its paired input control cell among all control cells.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: source-cell-retrieval-rank-mse
+- id: spearman
+  label: Spearman rank correlation (ρ)
+  definition: Pearson correlation computed on rank-transformed predicted and observed values.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: spearman
+- id: specificity
+  label: Specificity (true negative rate)
+  definition: Fraction TN / (TN + FP) of observed negative items correctly called negative.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: specificity
+- id: squared_euclidean_distance
+  label: Squared Euclidean distance
+  definition: Unaveraged sum of squared coordinate errors ∑_g (ŷ_g − y_g)².
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: mse
+- id: squared_pearson
+  label: Squared Pearson correlation (r²)
+  definition: Squared linear correlation coefficient r(ŷ, y)², equivalent to univariate OLS R² with
+    free slope and intercept.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: squared-pearson
+- id: sum_wasserstein_1
+  label: Summed 1-Wasserstein distance
+  definition: Sum across features ∑_g W₁(X_{:,g}, X̂_{:,g}) of 1D marginal 1-Wasserstein distances.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: wasserstein-1
+- id: symmetric_gaussian_kl
+  label: Symmetric Gaussian KL divergence
+  definition: Mean across features of closed-form Jeffreys (symmetrized KL) divergence between empirical
+    1D Gaussian fits N(μ_x, σ_x²) and N(μ_y, σ_y²).
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: symmetric-gaussian-kl
+- id: symmetrized_kl_divergence
+  label: Symmetrized KL divergence
+  definition: Symmetric sum KL(P ‖ Q) + KL(Q ‖ P) between observed and predicted cell distributions
+    when a non-Gaussian or unspecified density estimator is used.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: symmetrized-kl-divergence
+- id: t_test_distance
+  label: Welch's two-sample t-statistic distance
+  definition: Mean across features of absolute two-sample Welch t-statistics |μ_x − μ_y| / √(s_x²/n_x
+    + s_y²/n_y) between observed and predicted cells.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: t-test-distance
+- id: top_prefix_overlap_auc
+  label: Top-prefix overlap AUC (average overlap)
+  definition: Average fractional prefix intersection (1/K) ∑_{k=1}^K |A_{1:k} ∩ B_{1:k}| / k across
+    all prefix depths of two perturbation rankings.
+  default_orientation: higher_is_better
+  scope_kind: cross_perturbation
+  wide_display_family: top-prefix-overlap-auc
+- id: topk_overlap
+  label: Top-K set overlap
+  definition: Symmetric intersection |A_K ∩ B_K| / K (or fixed-K count |A_K ∩ B_K|) between independently
+    selected observed and predicted top-K sets of equal size K.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: topk-overlap
+- id: topk_precision
+  label: Precision@K
+  definition: Fraction |S_obs ∩ P̂_K| / K (or fixed-K count) of the predicted top-K prefix that belongs
+    to a variable-sized observed truth set.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: topk-precision
+- id: topk_retrieval_accuracy
+  label: Top-K retrieval accuracy
+  definition: Fraction of perturbations whose true matching profile appears within the top K nearest
+    candidate perturbations.
+  default_orientation: higher_is_better
+  scope_kind: cross_perturbation
+  wide_display_derivation: perturbation_discrimination
+- id: two_sample_1nn_accuracy
+  label: Two-sample 1-NN accuracy
+  definition: Leave-one-out 1-nearest-neighbor classification accuracy between observed and generated
+    cells (0.5 indicates ideal mixing for balanced samples).
+  default_orientation: context_dependent
+  scope_kind: within_or_general
+  wide_display_family: two-sample-1nn-accuracy
+- id: unbiased_multibandwidth_rbf_mmd_squared
+  label: Unbiased multi-bandwidth RBF MMD²
+  definition: U-statistic (diagonal-excluded) squared maximum mean discrepancy summed or averaged
+    over multiple Gaussian RBF kernel bandwidths.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: mmd-rbf
+- id: unbiased_singlebandwidth_rbf_mmd_squared
+  label: Unbiased single-bandwidth RBF MMD²
+  definition: U-statistic (diagonal-excluded) squared maximum mean discrepancy using a single Gaussian
+    RBF kernel bandwidth.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: mmd-rbf
+- id: uncentered_projection_slope
+  label: Uncentered projection slope
+  definition: Scalar orthogonal projection coefficient ⟨ŷ, y⟩ / ‖y‖₂² (uncentered OLS slope through
+    the origin; 1.0 indicates unbiased amplitude along y).
+  default_orientation: context_dependent
+  scope_kind: within_or_general
+  wide_display_family: projection-slope
+- id: unweighted_enrichment_score
+  label: Running-sum enrichment score (unweighted KS)
+  definition: Maximum running-sum deviation max_j [TPR(j) − FPR(j)] (one-sided two-sample Kolmogorov–Smirnov
+    statistic) of an observed feature set along a predicted ranking.
+  default_orientation: higher_is_better
+  scope_kind: within_or_general
+  wide_display_family: running-sum-enrichment
+- id: wasserstein
+  label: Wasserstein distance (order unspecified)
+  definition: Optimal-transport distance between empirical cell distributions when the ground-cost
+    exponent p or entropic regularization is unspecified.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: wasserstein
+- id: wasserstein_1
+  label: 1-Wasserstein (Earth mover's) distance
+  definition: Exact unregularized optimal-transport distance with Euclidean L1/L2 ground cost (evaluated
+    jointly in d dimensions or averaged across 1D marginals per metric_family).
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: wasserstein-1
+- id: wasserstein_2
+  label: 2-Wasserstein distance (W₂)
+  definition: Square root of exact unregularized optimal-transport cost under squared Euclidean ground
+    distance.
+  default_orientation: lower_is_better
+  scope_kind: within_or_general
+  wide_display_family: wasserstein-2

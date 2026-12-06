@@ -242,8 +242,8 @@ protocols:
   - tian2020_crispri
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -253,8 +253,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -263,8 +263,8 @@ protocols:
     details: Mean expression change from the training control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -274,8 +274,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -283,7 +283,7 @@ protocols:
     - pearson
     details: Mean expression change from the training control.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All evaluated genes.
     target_gene_policy:
       policy: unspecified
@@ -296,11 +296,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -334,8 +333,8 @@ protocols:
   - tian2020_crispri
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -345,8 +344,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -355,8 +354,8 @@ protocols:
     details: Mean expression change from the training control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -366,8 +365,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -375,7 +374,7 @@ protocols:
     - subset
     details: Mean expression change from the training control.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: The 20 observed non-dropout DE genes.
     target_gene_policy:
       policy: unspecified
@@ -401,11 +400,10 @@ protocols:
       top_k_rule: fixed
       details: The 20 observed non-dropout DE genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta PCC@20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -439,8 +437,8 @@ protocols:
   - tian2020_crispri
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -452,8 +450,8 @@ protocols:
     - operation: compute_differential_expression
       details: Benchmark-provided non-dropout DEG ranking.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -463,8 +461,8 @@ protocols:
     details: Mean expression change from the training control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -476,8 +474,8 @@ protocols:
     - operation: compute_differential_expression
       details: Rank genes by absolute predicted mean shift.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - means
@@ -486,7 +484,7 @@ protocols:
     - jaccard
     details: Mean expression change from the training control.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Candidate gene universe for recovering the two distinct sets of 20. Restriction to the observed top 20
       would preclude false positives.
     target_gene_policy:
@@ -501,11 +499,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Jaccard@20
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -558,7 +555,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit
@@ -566,7 +562,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit

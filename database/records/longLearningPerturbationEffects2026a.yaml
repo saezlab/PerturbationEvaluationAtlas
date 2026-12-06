@@ -147,8 +147,8 @@ protocols:
   - jurkat_withheld_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -167,8 +167,8 @@ protocols:
     - operation: other
       details: Average available pseudobulk rows for each test target within the cell line.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -176,20 +176,20 @@ protocols:
     details: Per-target endpoint expression on the log-normalized pseudobulk scale.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoint
     - test_matrix
     details: A predicted endpoint vector is obtained by aggregating retrieved training profiles.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All shared gene coordinates in the scoring matrix.
     target_gene_policy:
       policy: ordinary
@@ -200,11 +200,10 @@ protocols:
       details: The evaluator applies the full matrix or the observed ranking directly. Neither implemented ranking removes
         or appends the perturbed target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -229,8 +228,8 @@ protocols:
   - jurkat_withheld_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -249,8 +248,8 @@ protocols:
     - operation: other
       details: Average available pseudobulk rows for each test target within the cell line.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -258,20 +257,20 @@ protocols:
     details: Per-target endpoint expression on the log-normalized pseudobulk scale.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - endpoint
     - test_matrix
     details: A predicted endpoint vector is obtained by aggregating retrieved training profiles.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 20 observed DE genes. The released evaluator accepts Wilcoxon rankings or defaults to absolute observed
       change. The figure does not specify the branch.
     target_gene_policy:
@@ -297,11 +296,10 @@ protocols:
       details: Top 20 observed DE genes. The released evaluator accepts Wilcoxon rankings or defaults to absolute observed
         change. The figure does not specify the branch.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -336,7 +334,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - test_aggregation
     - plotted_metrics

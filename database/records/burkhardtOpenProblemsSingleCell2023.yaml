@@ -135,14 +135,14 @@ protocols:
   - open_problems_masked_cell_types
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - challenge_metric
@@ -154,14 +154,14 @@ protocols:
       preprocessing script is unpublished.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - challenge_task
@@ -171,18 +171,17 @@ protocols:
       from heterogeneous upstream modeling pipelines without running limma-voom (unclipped; 1e-4 clipping was introduced
       later in OP3).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean Row-wise Root Mean Squared Error (MRRMSE)
-  metric_canonical: mean_rowwise_rmse
-  ranking_equivalence_family: mean-rowwise-rmse
+  metric_canonical: rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -244,7 +243,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - challenge_metric
     - official_evaluation_page

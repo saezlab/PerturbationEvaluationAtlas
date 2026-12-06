@@ -269,8 +269,8 @@ protocols:
   - k562_zero_shot_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -278,8 +278,8 @@ protocols:
       details: Per-perturbation significant-DEG count computed against batch-matched (or pooled) K562 controls
         in GEARS-processed Norman and Adamson data (S18/S20).
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - benchmark_scope
@@ -291,12 +291,12 @@ protocols:
       raw UMI counts per library-by-cell-type pseudobulk with edgeR.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot foundation-model embed-delete-re-embed cosine shift per cell over 500 sampled K562 control
@@ -309,8 +309,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across the 500 sampled
         K562 control cells per perturbation.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -320,7 +320,7 @@ protocols:
     details: Model-specific input preprocessing is applied to 500 sampled K562 control cells (seed 0 for scGPT/Nicheformer/scFoundation/CellOracle,
       NumPy seed 42 for Geneformer/STATE; Supplementary Methods) before embed-delete-re-embed cosine distance calculation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: unknown
@@ -345,11 +345,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation between predicted cosine shift and number of real DEGs
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -400,12 +399,12 @@ protocols:
   - k562_zero_shot_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Embed observed perturbed and batch-matched control cells with the pretrained foundation model.
@@ -415,20 +414,20 @@ protocols:
       reference_population: control
       details: Observed mean embedding of batch-matched (or pooled) K562 control cells.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence: *id001
     details: Model-specific input preprocessing is applied to log-normalized GEARS Norman and Adamson cells prior
       to pretrained FM embedding and control subtraction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Embed 500 sampled K562 control cells before and after in-silico target deletion with the pretrained
@@ -439,8 +438,8 @@ protocols:
       reference_population: control
       details: Unperturbed mean embedding of the same 500 K562 control cells.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -450,7 +449,7 @@ protocols:
     details: Model-specific input preprocessing is applied to 500 sampled K562 control cells before embed-delete-re-embed
       and control-embedding subtraction.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -459,11 +458,10 @@ protocols:
         latent embedding space (FM space) rather than gene-expression coordinates; comparison-panel target-gene
         inclusion or exclusion is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Fraction of perturbations shifted in the expected direction
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -506,8 +504,8 @@ protocols:
   - adamson_supervised_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -516,16 +514,16 @@ protocols:
       reference_population: control
       details: Matched GEARS control pseudobulk mean.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Supervised K562 evaluations use GEARS-processed log-normalized Norman (5,045 genes) and Adamson (5,060
       genes) expression matrices (S1) before mean aggregation and control subtraction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -536,8 +534,8 @@ protocols:
       details: Matched GEARS control pseudobulk mean (CPA evaluates counterfactual predictions from 500 control
         cells, S25).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -546,7 +544,7 @@ protocols:
     details: Evaluates GEARS, scGPT+GEARS (FT), CPA, and non-learned baselines (no-change, train-mean, additive)
       on the GEARS simulation split (seed 1).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -558,11 +556,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -598,8 +595,8 @@ protocols:
   - state_k562_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -608,16 +605,16 @@ protocols:
       reference_population: control
       details: Matched GEARS K562 control pseudobulk mean.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Observed target uses GEARS-processed log-normalized K562 Norman and Adamson cells restricted to STATE-supported
       output genes and perturbations (S26).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -626,8 +623,8 @@ protocols:
       reference_population: control
       details: Matched GEARS K562 control pseudobulk mean.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -636,7 +633,7 @@ protocols:
     details: Evaluates zero-shot STATE (alongside K562-contaminated few-shot and ST-HVG-Replogle variants in S26)
       decoded to STATE's output gene universe against GEARS training-mean baseline.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 'STATE output-gene universe: 410 Norman genes and 999 Adamson genes across STATE-supported perturbations
       (9/152 Norman and 56/86 Adamson all_singles; 6 Norman and 15 Adamson GEARS test singles; Supplement S26).'
     target_gene_policy:
@@ -650,11 +647,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean Pearson delta on STATE-supported perturbations and output genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -687,8 +683,8 @@ protocols:
   - isogenic_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -702,8 +698,8 @@ protocols:
       details: edgeR quasi-likelihood (~ day + genotype for ASPA/GALC KO, ~ day + disease for 4H POLR3A) summed
         as |log2FC| across tested genes per cell type.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_scope
@@ -714,12 +710,12 @@ protocols:
       common genes) and computes edgeR quasi-likelihood summed |log2FC| per cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed in parental/HD organoid cells (S39-S40; note that CellOracle in the
@@ -732,8 +728,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across cells per cell
         type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -743,7 +739,7 @@ protocols:
     details: Model-specific input preprocessing on log1p(CP10k) parental/HD organoid cells prior to pretrained FM
       embedding and deletion.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -755,11 +751,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation across cell types with summed absolute log2 fold change
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -809,8 +804,8 @@ protocols:
   - choose_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_differential_expression
@@ -818,20 +813,20 @@ protocols:
       details: Per-cell-type FDR-corrected DEG count (`nDEG_BH05` primary in S75/S76; raw `nDEG` secondary) from
         the CHOOSE mosaic organoid screen.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: CHOOSE raw count matrix (`choose_counts.h5ad`, 28,344 cells x 27,783 genes; S1) analyzed per cell
       type against non-targeting control cells within the same mosaic organoid libraries.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed in CHOOSE non-targeting control cells (note that CellOracle in the same
@@ -844,8 +839,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across cells per cell
         type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -855,7 +850,7 @@ protocols:
     details: Model-specific input preprocessing on CHOOSE mosaic organoid control cells prior to pretrained FM
       embedding and deletion.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: unknown
@@ -883,11 +878,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation with significant-DEG count per cell type
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -936,28 +930,28 @@ protocols:
   - choose_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_cell_state_composition
       details: Library-stratified Cochran-Mantel-Haenszel test yielding |log odds ratio| per cell type vs non-targeting
         controls (`cmh_abs_logOR`, S75/S76).
     output:
-      population: COMP
-      space: GEX
+      population: cell_composition
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-type proportions computed from CHOOSE mosaic organoid libraries relative to non-targeting gRNA
       controls via Cochran-Mantel-Haenszel odds ratios.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot FM embed-delete-re-embed on CHOOSE control cells (note that CellOracle in the same benchmark
@@ -969,8 +963,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across cells per cell
         type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -979,7 +973,7 @@ protocols:
     - supplementary_tables_s1_s26_s75_s86
     details: Model-specific input preprocessing on CHOOSE control cells prior to pretrained FM embedding and deletion.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -988,11 +982,10 @@ protocols:
         Mantel-Haenszel cell-composition log-odds ratios across cell types (COMP space), not per-gene expression
         vectors.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Spearman correlation with composition-effect magnitude per cell type
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -1028,8 +1021,8 @@ protocols:
   - egfr_lung_cancer_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_differential_expression
@@ -1037,20 +1030,20 @@ protocols:
       details: Cell-level Wilcoxon rank-sum test (ranksums on top 3,000 HVGs, nominal p < 0.01, >= 10 cells per
         arm; S86/S89) comparing RD vs TN biopsy cells per cell type.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Maynard et al. NSCLC raw count matrix (`maynard2020_counts.h5ad`, 23,261 cells x 26,485 genes; S1)
       normalized prior to cell-level Wilcoxon DEG counting per cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed of EGFR in treatment-naive (TN) NSCLC biopsy cells (S88; note that CellOracle
@@ -1063,8 +1056,8 @@ protocols:
       details: Average per-cell EGFR-KO cosine distances between pre- and post-deletion embeddings across cells
         per cell type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -1074,9 +1067,9 @@ protocols:
     details: Model-specific input preprocessing on TN NSCLC biopsy cells prior to pretrained FM embedding and EGFR
       deletion.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 3000
     feature_universe_ranking: other
     de_definition:
@@ -1104,11 +1097,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation with cell-level RD-versus-TN DEG count
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -1157,8 +1149,8 @@ protocols:
   - egfr_lung_cancer_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -1171,8 +1163,8 @@ protocols:
       definition: protocol_de_definition
       details: Patient-level pseudobulk edgeR comparing RD vs TN biopsies at FDR < 0.05 (S86, lung_pseudobulk_fdr).
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_scope
@@ -1183,12 +1175,12 @@ protocols:
     details: Patient-aware pseudobulk sum of raw NSCLC biopsy counts followed by edgeR DEG calling (FDR < 0.05).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed of EGFR in TN NSCLC biopsy cells (S88; note that CellOracle in the same
@@ -1201,8 +1193,8 @@ protocols:
       details: Average per-cell EGFR-KO cosine distances between pre- and post-deletion embeddings across cells
         per cell type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -1212,7 +1204,7 @@ protocols:
     details: Model-specific input preprocessing on TN NSCLC biopsy cells prior to pretrained FM embedding and EGFR
       deletion.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: edger
@@ -1238,11 +1230,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation with patient-aware pseudobulk RD-versus-TN DEG count
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -1293,25 +1284,25 @@ protocols:
   - k562_zero_shot_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Per-perturbation observed E-distance computed between perturbed single cells and batch-matched (or
       pooled) K562 controls in GEARS log-normalized space (S18/S20).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed cosine distance over 500 sampled K562 control cells (S17/S18/S26;
@@ -1324,8 +1315,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across the 500 sampled
         K562 control cells per perturbation.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -1335,7 +1326,7 @@ protocols:
     details: Model-specific input preprocessing on 500 sampled K562 control cells prior to pretrained FM embedding
       and in-silico deletion.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1348,7 +1339,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Observed E-distance uses all QC-retained perturbed cells vs batch-matched controls (S20); predicted
@@ -1361,7 +1352,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Spearman correlation between predicted cosine shift and observed E-distance
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1401,30 +1391,30 @@ protocols:
   - adamson_supervised_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
       details: Mean GEARS log-normalized expression across cells per perturbation condition (S1, S22, S25).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-processed log-normalized Norman (5,045 genes) and Adamson (5,060 genes) matrices aggregated
       to condition centroids (S1).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
       details: Mean predicted expression across cells per perturbation condition (S22, S25).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -1433,7 +1423,7 @@ protocols:
     details: Supervised GEARS, scGPT+GEARS (FT), CPA, and non-learned baseline predictions on the GEARS simulation
       split.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1446,11 +1436,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (all genes)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1471,8 +1460,8 @@ protocols:
   - adamson_supervised_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1481,15 +1470,15 @@ protocols:
       reference_population: control
       details: Matched GEARS Adamson control pseudobulk mean.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Observed target uses GEARS-processed log-normalized Adamson expression (5,060 genes; S1).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1499,8 +1488,8 @@ protocols:
       details: Matched GEARS Adamson control pseudobulk mean (CPA additionally reports 500-cell counterfactual
         and self-input variants in S25).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -1509,7 +1498,7 @@ protocols:
     details: Evaluates supervised GEARS, scGPT+GEARS (FT), CPA, and training-mean baseline on the 22 held-out
       Adamson test perturbations (S21, S25).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     de_definition:
@@ -1537,11 +1526,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean Pearson delta on top 20 DE genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1577,8 +1565,8 @@ protocols:
   - state_k562_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1587,16 +1575,16 @@ protocols:
       reference_population: control
       details: Matched GEARS K562 control pseudobulk mean.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Observed target uses GEARS-processed log-normalized K562 Norman and Adamson cells restricted to STATE-supported
       perturbations and top-20 DE genes within STATE's output universe (S26).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1605,8 +1593,8 @@ protocols:
       reference_population: control
       details: Matched GEARS K562 control pseudobulk mean.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -1615,7 +1603,7 @@ protocols:
     details: Evaluates zero-shot STATE (plus K562-contaminated few-shot and ST-HVG-Replogle variants in S26)
       on held-out K562 perturbations within STATE's perturbation vocabulary and output-gene universe.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     details: 'Top-20 DE genes evaluated within STATE''s output-gene universe (410 Norman genes, 999 Adamson genes)
@@ -1646,11 +1634,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean Pearson delta on top 20 DE genes (STATE-supported perturbations and output genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1682,28 +1669,28 @@ protocols:
   - choose_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_cell_state_composition
       details: Count of testable cell types per perturbed gene (n=36 CHOOSE genes) reaching Cochran-Mantel-Haenszel
         FDR < 0.05 vs non-targeting controls (`n_celltypes_cmh_fdr005` in S75/S79/S80).
     output:
-      population: COMP
-      space: GEX
+      population: cell_composition
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Observed CHOOSE gene-level composition burden summarized across cell types for all 36 perturbed
       genes (S79/S80).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed cosine distance in CHOOSE control cells across the 36 perturbed
@@ -1716,8 +1703,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings into an overall predicted
         knockout effect per gene across the 36 CHOOSE genes (S79/S80).
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -1726,7 +1713,7 @@ protocols:
     details: Model-specific input preprocessing on CHOOSE control cells prior to per-gene overall embedding shift
       aggregation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1734,11 +1721,10 @@ protocols:
       details: Gene-level cross-perturbation Spearman correlation against observed number of CMH-significant cell
         types (COMP space).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Gene-level Spearman correlation with number of CMH-significant cell types (FDR < 0.05)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1774,8 +1760,8 @@ protocols:
   - choose_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_differential_expression
@@ -1783,20 +1769,20 @@ protocols:
       details: Total observed DEG burden across cell types per perturbed gene (`total_nDEG` and `total_nDEG_BH05`
         across 36 CHOOSE genes; S75/S79/S80).
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: CHOOSE gene-level total DEG burden summed across cell types per perturbed gene relative to non-targeting
       mosaic controls (S79/S80).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed cosine distance in CHOOSE control cells across the 36 perturbed
@@ -1809,8 +1795,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings into an overall predicted
         knockout effect per gene across the 36 CHOOSE genes (S79/S80).
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -1819,7 +1805,7 @@ protocols:
     details: Model-specific input preprocessing on CHOOSE control cells prior to per-gene overall embedding shift
       aggregation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: unknown
@@ -1846,11 +1832,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Gene-level Spearman correlation with total DEG burden
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1900,28 +1885,28 @@ protocols:
   - choose_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
       details: Per-cell-type DEG count (`nDEG_BH05` and `nDEG`) from the CHOOSE mosaic organoid screen (S82).
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: CHOOSE raw count matrix (`choose_counts.h5ad`) analyzed per cell type against non-targeting control
       cells within mosaic organoid libraries.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed cosine distances for target gene and K=20 expression-matched control
@@ -1940,8 +1925,8 @@ protocols:
       - supplementary_methods_protocols
       - supplementary_tables_s1_s26_s75_s86
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -1950,7 +1935,7 @@ protocols:
     details: Model-specific preprocessing on expressing CHOOSE cells followed by expression-matched control subtraction
       S (S82).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: unknown
@@ -1978,11 +1963,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Specificity-adjusted Spearman correlation with significant-DEG count per cell type (S_all)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2031,27 +2015,27 @@ protocols:
   - choose_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_cell_state_composition
       details: Library-stratified Cochran-Mantel-Haenszel |log odds ratio| per cell type vs non-targeting controls
         (`cmh_abs_logOR`, S82).
     output:
-      population: COMP
-      space: GEX
+      population: cell_composition
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Observed CHOOSE cell-composition effect magnitudes per cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed cosine distances for target gene and K=20 expression-matched control
@@ -2070,8 +2054,8 @@ protocols:
       - supplementary_methods_protocols
       - supplementary_tables_s1_s26_s75_s86
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -2079,7 +2063,7 @@ protocols:
     - supplementary_tables_s1_s26_s75_s86
     details: Model-specific preprocessing on CHOOSE cells followed by expression-matched control subtraction S (S82).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -2087,11 +2071,10 @@ protocols:
       details: Evaluates Spearman correlation between specificity-adjusted predicted shift S and observed |CMH log
         OR| across cell types (COMP space).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Specificity-adjusted Spearman correlation with composition-effect magnitude per cell type (S_all)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2125,27 +2108,27 @@ protocols:
   - choose_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_cell_state_composition
       details: Absolute log2 cell-type proportion change relative to non-targeting mosaic controls (`log2prop_abs`,
         S75/S76; signed `log2prop_signed` also noted in S76).
     output:
-      population: COMP
-      space: GEX
+      population: cell_composition
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Secondary CHOOSE composition target using cell-type proportion log2 fold change (S75/S76).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot FM embed-delete-re-embed on CHOOSE control cells (note that CellOracle in the same benchmark
@@ -2157,15 +2140,15 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across cells per cell
         type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
     - supplementary_tables_s1_s26_s75_s86
     details: Model-specific input preprocessing on CHOOSE control cells prior to pretrained FM embedding and deletion.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -2173,11 +2156,10 @@ protocols:
       details: Evaluates Spearman correlation between predicted per-cell-type knockout-effect magnitudes and observed
         |log2 proportion fold change| across cell types (COMP space).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Spearman correlation with |log2 proportion ratio| per cell type
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2210,27 +2192,27 @@ protocols:
   - choose_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_cell_state_composition
       details: Absolute cell-type proportion difference relative to non-targeting mosaic controls (`prop_abs_change`,
         S75/S76).
     output:
-      population: COMP
-      space: GEX
+      population: cell_composition
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Secondary CHOOSE composition target using absolute cell-type proportion difference (S75/S76).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot FM embed-delete-re-embed on CHOOSE control cells (note that CellOracle in the same benchmark
@@ -2242,15 +2224,15 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across cells per cell
         type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
     - supplementary_tables_s1_s26_s75_s86
     details: Model-specific input preprocessing on CHOOSE control cells prior to pretrained FM embedding and deletion.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -2258,11 +2240,10 @@ protocols:
       details: Evaluates Spearman correlation between predicted per-cell-type knockout-effect magnitudes and observed
         absolute proportion difference across cell types (COMP space).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Spearman correlation with absolute proportion change per cell type
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2295,8 +2276,8 @@ protocols:
   - isogenic_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -2309,8 +2290,8 @@ protocols:
       details: edgeR quasi-likelihood (~ day + genotype / ~ day + disease) DEG count at FDR < 0.05 (`n_deg_fdr05`
         in S48/S51).
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_scope
@@ -2320,12 +2301,12 @@ protocols:
     details: Library-level pseudobulk edgeR quasi-likelihood DEG count at FDR < 0.05 per cell type (S48/S51).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed in parental/HD organoid cells (S39-S40; note that CellOracle in the
@@ -2338,8 +2319,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across cells per cell
         type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -2348,7 +2329,7 @@ protocols:
     details: Model-specific input preprocessing on parental/HD organoid cells prior to pretrained FM embedding and
       deletion.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: edger
@@ -2375,11 +2356,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation across cell types with pseudobulk edgeR DEG count (FDR < 0.05)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2427,8 +2407,8 @@ protocols:
   - isogenic_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -2441,8 +2421,8 @@ protocols:
       details: edgeR quasi-likelihood (~ day + genotype / ~ day + disease) DEG count at FDR < 0.10 (`n_deg_fdr10`
         in S48/S51).
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_scope
@@ -2452,12 +2432,12 @@ protocols:
     details: Library-level pseudobulk edgeR quasi-likelihood DEG count at FDR < 0.10 per cell type (S48/S51).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed in parental/HD organoid cells (S39-S40; note that CellOracle in the
@@ -2470,8 +2450,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across cells per cell
         type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -2480,7 +2460,7 @@ protocols:
     details: Model-specific input preprocessing on parental/HD organoid cells prior to pretrained FM embedding and
       deletion.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: edger
@@ -2507,11 +2487,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation across cell types with pseudobulk edgeR DEG count (FDR < 0.10)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2559,8 +2538,8 @@ protocols:
   - isogenic_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -2568,20 +2547,20 @@ protocols:
       details: Cell-number-matched subsampling (20 cells per cell type, condition, and day across 100 draws) followed
         by single-cell Wilcoxon p < 0.01 on 3,000 HVGs; summarized by the median DEG count across the 100 draws (S45/S51).
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Subsampled single-cell Wilcoxon ground truth controlling cell-count imbalance across cell types via
       the median of 100 balanced draws (S45/S51; un-subsampled `n_deg_singlecell_wilcoxon` is also noted in S48/S51).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed in parental/HD organoid cells (S39-S40; note that CellOracle in the
@@ -2594,8 +2573,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across cells per cell
         type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -2604,9 +2583,9 @@ protocols:
     details: Model-specific input preprocessing on parental/HD organoid cells prior to pretrained FM embedding and
       deletion.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 3000
     feature_universe_ranking: other
     de_definition:
@@ -2634,11 +2613,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation across cell types with subsampled single-cell Wilcoxon DEG count (median of 100 draws)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2687,32 +2665,32 @@ protocols:
   - isogenic_organoid_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: unknown
       dimensions: 20
       details: Project 100 balanced subsampling draws (20 cells per group per day, i.e., 40 pooled cells per group
         across day 100 and day 150) into 20 PCs before computing E-distance (S45/S51).
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence: *id001
     details: Exploratory observed E-distance computed on 20 PCs across 100 balanced subsampling draws (20 cells
       per group per day, i.e., 40 pooled cells per group across day 100 and day 150; median across draws, S45/S51).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed in parental/HD organoid cells (S39-S40; note that CellOracle in the
@@ -2725,8 +2703,8 @@ protocols:
       details: Average per-cell cosine distances between pre- and post-deletion embeddings across cells per cell
         type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -2734,7 +2712,7 @@ protocols:
     details: Model-specific input preprocessing on parental/HD organoid cells prior to pretrained FM embedding and
       deletion.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -2746,7 +2724,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 20
@@ -2759,7 +2737,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Spearman correlation across cell types with exploratory 20-PC E-distance (median of 100 draws)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2792,8 +2769,8 @@ protocols:
   - egfr_lung_cancer_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_differential_expression
@@ -2801,19 +2778,19 @@ protocols:
       details: Cell-level Wilcoxon test (BH adjusted p < 0.05 and |log2FC| > 0.5, >= 20 cells per arm; S86) comparing
         RD vs TN NSCLC biopsy cells per cell type.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Secondary NSCLC DEG-count ground truth (`n_deg_mouse_tumour_protocol` in S86).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed of EGFR in TN NSCLC biopsy cells (S88; note that CellOracle in the same
@@ -2826,8 +2803,8 @@ protocols:
       details: Average per-cell EGFR-KO cosine distances between pre- and post-deletion embeddings across cells
         per cell type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -2835,7 +2812,7 @@ protocols:
     details: Model-specific input preprocessing on TN NSCLC biopsy cells prior to pretrained FM embedding and EGFR
       deletion.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: wilcoxon_mann_whitney
@@ -2865,11 +2842,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation with cell-level Wilcoxon DEG count (padj < 0.05, |lfc| > 0.5)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -2916,27 +2892,27 @@ protocols:
   - egfr_lung_cancer_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_cell_state_composition
       details: Absolute cell-type proportion change between RD and TN biopsies (both arms >= 10 cells; `abs_proportion_change`
         in S86).
     output:
-      population: COMP
-      space: GEX
+      population: cell_composition
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Secondary NSCLC composition ground truth measuring absolute cell-type proportion shifts (S86).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed of EGFR in TN NSCLC biopsy cells (S88; note that CellOracle in the same
@@ -2949,8 +2925,8 @@ protocols:
       details: Average per-cell EGFR-KO cosine distances between pre- and post-deletion embeddings across cells
         per cell type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -2958,7 +2934,7 @@ protocols:
     details: Model-specific input preprocessing on TN NSCLC biopsy cells prior to pretrained FM embedding and EGFR
       deletion.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -2966,11 +2942,10 @@ protocols:
       details: Evaluates Spearman correlation between per-cell-type EGFR-KO shift magnitudes and observed absolute
         cell-type proportion changes (COMP space).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Spearman correlation with NSCLC absolute proportion change per cell type
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -3001,27 +2976,27 @@ protocols:
   - egfr_lung_cancer_zero_shot_knockout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_cell_state_composition
       details: Log2 fold-change in cell-type proportions between RD and TN biopsies (both arms >= 10 cells; `log2FC_proportion`
         in S86).
     output:
-      population: COMP
-      space: GEX
+      population: cell_composition
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Secondary NSCLC composition ground truth measuring log2 proportion fold change (S86).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       fit_scope: pretrained
       details: Zero-shot embed-delete-re-embed of EGFR in TN NSCLC biopsy cells (S88; note that CellOracle in the same
@@ -3034,8 +3009,8 @@ protocols:
       details: Average per-cell EGFR-KO cosine distances between pre- and post-deletion embeddings across cells
         per cell type.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - benchmark_scope
@@ -3043,7 +3018,7 @@ protocols:
     details: Model-specific input preprocessing on TN NSCLC biopsy cells prior to pretrained FM embedding and EGFR
       deletion.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -3051,11 +3026,10 @@ protocols:
       details: Evaluates Spearman correlation between per-cell-type EGFR-KO shift magnitudes and observed log2 proportion
         fold changes (COMP space).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Spearman correlation with NSCLC log2 proportion fold change per cell type
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: control
   reference_construction:
@@ -3090,7 +3064,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - k562_results
     - supplementary_tables_s1_s26_s75_s86
@@ -3110,7 +3083,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - k562_results
     - supplementary_tables_s1_s26_s75_s86
@@ -3130,7 +3102,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - k562_results
     - supplementary_tables_s1_s26_s75_s86
@@ -3150,7 +3121,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - supplementary_tables_s1_s26_s75_s86
     confidence: explicit
@@ -3167,7 +3137,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - supplementary_tables_s1_s26_s75_s86
     confidence: explicit
@@ -3184,7 +3153,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - k562_results
     - supplementary_tables_s1_s26_s75_s86
@@ -3202,7 +3170,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - supplementary_tables_s1_s26_s75_s86
     confidence: explicit
@@ -3219,7 +3186,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - choose_results
     - supplementary_tables_s1_s26_s75_s86
@@ -3239,7 +3205,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - choose_results
     - supplementary_tables_s1_s26_s75_s86
@@ -3258,7 +3223,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - supplementary_tables_s1_s26_s75_s86
     confidence: explicit
@@ -3275,7 +3239,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - supplementary_tables_s1_s26_s75_s86
     confidence: explicit
@@ -3293,7 +3256,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - supplementary_tables_s1_s26_s75_s86
     confidence: explicit
@@ -3310,7 +3272,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - supplementary_tables_s1_s26_s75_s86
     confidence: explicit

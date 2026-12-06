@@ -159,16 +159,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -179,16 +179,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -197,7 +197,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(50, |R|).
@@ -231,11 +231,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(50, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE@50
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -266,16 +265,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -286,16 +285,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -304,7 +303,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(50, |R|).
@@ -338,11 +337,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(50, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson@50
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -373,13 +371,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -390,13 +388,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -406,7 +404,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_R=min(50, |R|).
@@ -441,11 +439,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_R=min(50, |R|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -497,13 +494,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -514,13 +511,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -530,7 +527,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_P=min(50, |P|).
@@ -565,11 +562,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_P=min(50, |P|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@50
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -621,16 +617,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -641,16 +637,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -659,7 +655,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(100, |R|).
@@ -693,11 +689,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(100, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE@100
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -728,16 +723,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -748,16 +743,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -766,7 +761,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(100, |R|).
@@ -800,11 +795,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(100, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson@100
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -835,13 +829,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -852,13 +846,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -868,7 +862,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_R=min(100, |R|).
@@ -903,11 +897,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_R=min(100, |R|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -959,13 +952,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -976,13 +969,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -992,7 +985,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_P=min(100, |P|).
@@ -1027,11 +1020,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_P=min(100, |P|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@100
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1083,16 +1075,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1103,16 +1095,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1121,7 +1113,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(200, |R|).
@@ -1155,11 +1147,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(200, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE@200
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1190,16 +1181,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1210,16 +1201,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1228,7 +1219,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(200, |R|).
@@ -1262,11 +1253,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(200, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson@200
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1297,13 +1287,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1314,13 +1304,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1330,7 +1320,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_R=min(200, |R|).
@@ -1365,11 +1355,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_R=min(200, |R|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@200
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1421,13 +1410,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1438,13 +1427,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1454,7 +1443,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_P=min(200, |P|).
@@ -1489,11 +1478,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_P=min(200, |P|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@200
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1545,16 +1533,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1565,16 +1553,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1583,7 +1571,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(500, |R|).
@@ -1617,11 +1605,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(500, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE@500
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1654,16 +1641,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1674,16 +1661,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1692,7 +1679,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(500, |R|).
@@ -1726,11 +1713,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(500, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson@500
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1763,13 +1749,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1780,13 +1766,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1796,7 +1782,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_R=min(500, |R|).
@@ -1831,11 +1817,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_R=min(500, |R|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@500
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1889,13 +1874,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1906,13 +1891,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -1922,7 +1907,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_P=min(500, |P|).
@@ -1957,11 +1942,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_P=min(500, |P|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@500
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2015,16 +1999,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2035,16 +2019,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2053,7 +2037,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(1000, |R|).
@@ -2087,11 +2071,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(1000, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE@1000
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2122,16 +2105,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2142,16 +2125,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2160,7 +2143,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(1000, |R|).
@@ -2194,11 +2177,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(1000, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson@1000
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2229,13 +2211,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2246,13 +2228,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2262,7 +2244,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_R=min(1000, |R|).
@@ -2297,11 +2279,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_R=min(1000, |R|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@1000
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2353,13 +2334,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2370,13 +2351,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2386,7 +2367,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_P=min(1000, |P|).
@@ -2421,11 +2402,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_P=min(1000, |P|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@1000
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2477,16 +2457,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2497,16 +2477,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2515,7 +2495,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(2000, |R|).
@@ -2549,11 +2529,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(2000, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE@2000
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2584,16 +2563,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2604,16 +2583,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2622,7 +2601,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(2000, |R|).
@@ -2656,11 +2635,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(2000, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson@2000
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2691,13 +2669,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2708,13 +2686,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2724,7 +2702,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_R=min(2000, |R|).
@@ -2759,11 +2737,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_R=min(2000, |R|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@2000
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2815,13 +2792,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2832,13 +2809,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2848,7 +2825,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_P=min(2000, |P|).
@@ -2883,11 +2860,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_P=min(2000, |P|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@2000
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2939,16 +2915,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2959,16 +2935,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -2977,7 +2953,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(4000, |R|).
@@ -3011,11 +2987,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(4000, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE@4000
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -3046,16 +3021,16 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -3066,16 +3041,16 @@ protocols:
       remains partial). Subtracting the mean non-targeting-control profile yields the signed observed perturbation effect.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: mean non-targeting-control profile
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -3084,7 +3059,7 @@ protocols:
       log1p (L350), but full model-specific preprocessing and unavailable supplementary code (L265) leave upstream steps partial.
       Subtracting the same mean non-targeting-control profile yields the signed predicted perturbation effect.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed genes must pass BH-adjusted p<0.05 and exclude the perturbation target, then are ranked by decreasing
       absolute observed log-fold change; select R[1:K_R] with K_R=min(4000, |R|).
@@ -3118,11 +3093,10 @@ protocols:
         absolute observed log-fold change; select R[1:K_R] with K_R=min(4000, |R|).; this is the final per-query comparison
         panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson@4000
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -3153,13 +3127,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -3170,13 +3144,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -3186,7 +3160,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_R=min(4000, |R|).
@@ -3221,11 +3195,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_R=min(4000, |R|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@4000
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -3277,13 +3250,13 @@ protocols:
   - six_screen_unseen_single_gene_cv
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -3294,13 +3267,13 @@ protocols:
       Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking are encoded in de_definition.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_construction
@@ -3310,7 +3283,7 @@ protocols:
       U testing against controls, Benjamini-Hochberg adjustment, target exclusion, FDR<0.05 eligibility, and |LFC| ranking
       are encoded in de_definition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted genes independently pass BH-adjusted p<0.05 with the target excluded, then are ranked
       by decreasing absolute respective log-fold change; both prefixes use K_P=min(4000, |P|).
@@ -3345,11 +3318,10 @@ protocols:
         by decreasing absolute respective log-fold change; both prefixes use K_P=min(4000, |P|).; this is the final per-query
         comparison panel after the stated target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@4000
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -3406,7 +3378,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3415,7 +3386,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3432,7 +3402,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3441,7 +3410,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3458,7 +3426,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3467,7 +3434,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3484,7 +3450,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3493,7 +3458,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3510,7 +3474,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3519,7 +3482,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3536,7 +3498,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3545,7 +3506,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3562,7 +3522,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3571,7 +3530,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3588,7 +3546,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3597,7 +3554,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3614,7 +3570,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3623,7 +3578,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3640,7 +3594,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3649,7 +3602,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3666,7 +3618,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3675,7 +3626,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3692,7 +3642,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3701,7 +3650,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3718,7 +3666,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3727,7 +3674,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3745,7 +3691,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3754,7 +3699,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3772,7 +3716,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3781,7 +3724,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3799,7 +3741,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3808,7 +3749,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3826,7 +3766,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3835,7 +3774,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3852,7 +3790,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3861,7 +3798,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3878,7 +3814,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3887,7 +3822,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3904,7 +3838,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3913,7 +3846,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3930,7 +3862,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3939,7 +3870,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3956,7 +3886,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3965,7 +3894,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -3982,7 +3910,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -3991,7 +3918,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -4008,7 +3934,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -4017,7 +3942,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -4034,7 +3958,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -4043,7 +3966,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -4060,7 +3982,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -4069,7 +3990,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -4086,7 +4006,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -4095,7 +4014,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -4112,7 +4030,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     confidence: inferred
@@ -4121,7 +4038,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -4149,7 +4065,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit
@@ -4159,7 +4074,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - headline_aggregation
     confidence: explicit

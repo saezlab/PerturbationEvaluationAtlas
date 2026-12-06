@@ -327,13 +327,13 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -342,13 +342,13 @@ protocols:
       genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -356,7 +356,7 @@ protocols:
     details: GEARS-filtered single-cell artifacts with log-normalized expression and 5,000 retained highly variable
       genes
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -367,7 +367,7 @@ protocols:
       details: Pinned src/evaluation.py (lines 39-121) evaluates all 5,000 retained HVG columns of the GEARS-filtered
         AnnData artifact without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -379,7 +379,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: NLL
   metric_canonical: marginal_negative_log_likelihood
-  ranking_equivalence_family: marginal-nll
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -408,8 +407,8 @@ protocols:
   - norman_k562_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -424,8 +423,8 @@ protocols:
       - control_pool_code
       - mean_delta_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -437,8 +436,8 @@ protocols:
       global control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -448,8 +447,8 @@ protocols:
       - control_pool_code
       - mean_delta_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - predicted_moments_code
@@ -458,7 +457,7 @@ protocols:
     details: Derives predicted per-gene means analytically from predicted histogram/TG/ZITG densities (src/train_utils.py#L260,320,362)
       or directly via MLP+Mean/Non-Ctrl Mean before subtracting the global observed control mean.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All genes retained in each GEARS-processed AnnData artifact (5,000 HVGs on Replogle K562 and RPE1;
       5,045 genes on Norman 2019).
     target_gene_policy:
@@ -471,11 +470,10 @@ protocols:
       details: Pinned src/evaluation.py (lines 39-121) evaluates all retained gene columns of the GEARS-filtered
         AnnData artifact without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean RMAE
-  metric_canonical: relative_mae
-  ranking_equivalence_family: relative-mae
+  metric_canonical: mae
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -512,9 +510,10 @@ protocols:
   - mean_delta_metric_code
   - final_aggregation_code
   confidence: code_backed
-  details: Per perturbation, sum_g |predicted mean delta - observed mean delta| / sum_g |observed mean delta|. This
-    is the same atomic construction underlying the paper's distributional-moment and mean-comparison discussions,
-    so it is not duplicated.
+  details: Per-perturbation control-delta MAE (1/G sum_g |predicted mean delta - observed mean delta|), divided per
+    perturbation by the no-change baseline MAE (1/G sum_g |observed mean delta|) in the reporting pipeline. This is
+    the same atomic construction underlying the paper's distributional-moment and mean-comparison discussions, so it
+    is not duplicated.
 - id: variance_rmae_all
   contexts:
   - replogle_k562_essential_unseen_gene
@@ -522,40 +521,41 @@ protocols:
   - norman_k562_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
-    steps: []
+    steps:
+    - operation: compute_gene_variance
     output:
-      population: SC
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
     - data_loader_code
     - observed_moments_code
     details: GEARS-filtered single-cell artifacts with precomputed log-normalized expression (5,000 HVGs on Replogle
-      K562 and RPE1; 5,045 genes on Norman 2019). src/hist_utils.py#L179-L180 computes sample variance across
-      observed single cells per perturbation; SC/marginal_distribution is retained per Atlas metric_family constraints.
+      K562 and RPE1; 5,045 genes on Norman 2019). src/hist_utils.py#L179-L180 computes per-gene sample variance across
+      observed single cells per perturbation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
-    steps: []
+    steps:
+    - operation: compute_gene_variance
     output:
-      population: SC
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
     - data_loader_code
     - predicted_moments_code
     details: Derives per-gene variance analytically from predicted marginal densities (histogram probabilities or
-      TG/ZITG parameters in src/train_utils.py#L261-L262,325-330,368-375); SC/marginal_distribution is retained
-      per Atlas metric_family constraints.
+      TG/ZITG parameters in src/train_utils.py#L261-L262,325-330,368-375).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All genes retained in each GEARS-processed AnnData artifact (5,000 HVGs on Replogle K562 and RPE1;
       5,045 genes on Norman 2019).
     target_gene_policy:
@@ -568,20 +568,11 @@ protocols:
       details: Pinned src/evaluation.py (lines 39-121) evaluates all retained gene columns of the GEARS-filtered
         AnnData artifact without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
-  cell_sample_size:
-    policy: not_applicable
-    confidence: code_backed
-    evidence:
-    - distribution_metrics
-    - marginal_metric_code
-    details: Compares predicted parametric marginal variance vectors against observed variance vectors rather than
-      two sampled cell clouds.
-  metric_family: marginal_distribution
+    scheme: unweighted
+  metric_family: centroid
   metric_reported: variance RMAE
-  metric_canonical: variance_relative_mae
-  ranking_equivalence_family: variance-relative-mae
-  comparison_axis: across_cells_and_features_per_condition
+  metric_canonical: relative_mae
+  comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
     outcome: code_evidence_linked
@@ -612,40 +603,45 @@ protocols:
   - norman_k562_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
-    steps: []
+    steps:
+    - operation: compute_gene_other_stat
+      statistic: skewness
+      details: Per-gene sample skewness across cells within each perturbation condition.
     output:
-      population: SC
-      space: GEX
+      population: gene_other_stat
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
     - data_loader_code
     - observed_moments_code
     details: GEARS-filtered single-cell artifacts with precomputed log-normalized expression (5,000 HVGs on Replogle
-      K562 and RPE1; 5,045 genes on Norman 2019). src/hist_utils.py#L179-L180 computes sample skewness across
-      observed single cells per perturbation; SC/marginal_distribution is retained per Atlas metric_family constraints.
+      K562 and RPE1; 5,045 genes on Norman 2019). src/hist_utils.py#L179-L180 computes per-gene sample skewness across
+      observed single cells per perturbation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
-    steps: []
+    steps:
+    - operation: compute_gene_other_stat
+      statistic: skewness
+      details: Per-gene sample skewness across cells within each perturbation condition.
     output:
-      population: SC
-      space: GEX
+      population: gene_other_stat
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
     - data_loader_code
     - predicted_moments_code
     details: Derives per-gene skewness analytically from predicted marginal densities (histogram probabilities or
-      TG/ZITG parameters in src/train_utils.py#L261-L262,325-330,368-375); SC/marginal_distribution is retained
-      per Atlas metric_family constraints.
+      TG/ZITG parameters in src/train_utils.py#L261-L262,325-330,368-375).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All genes retained in each GEARS-processed AnnData artifact (5,000 HVGs on Replogle K562 and RPE1;
       5,045 genes on Norman 2019).
     target_gene_policy:
@@ -658,20 +654,11 @@ protocols:
       details: Pinned src/evaluation.py (lines 39-121) evaluates all retained gene columns of the GEARS-filtered
         AnnData artifact without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
-  cell_sample_size:
-    policy: not_applicable
-    confidence: code_backed
-    evidence:
-    - distribution_metrics
-    - marginal_metric_code
-    details: Compares predicted parametric marginal skewness vectors against observed skewness vectors rather than
-      two sampled cell clouds.
-  metric_family: marginal_distribution
+    scheme: unweighted
+  metric_family: centroid
   metric_reported: skewness RMAE
-  metric_canonical: skewness_relative_mae
-  ranking_equivalence_family: skewness-relative-mae
-  comparison_axis: across_cells_and_features_per_condition
+  metric_canonical: relative_mae
+  comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
     outcome: code_evidence_linked
@@ -701,40 +688,44 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
-    steps: []
+    steps:
+    - operation: compute_gene_other_stat
+      statistic: excess_kurtosis
+      details: Per-gene sample excess kurtosis across cells within each perturbation condition.
     output:
-      population: SC
-      space: GEX
+      population: gene_other_stat
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
     - data_loader_code
     - observed_moments_code
     details: GEARS-filtered single-cell artifacts with log-normalized expression and 5,000 retained highly variable
-      genes. src/hist_utils.py#L179-L180 computes sample excess kurtosis across observed single cells per perturbation;
-      SC/marginal_distribution is retained per Atlas metric_family constraints.
+      genes. src/hist_utils.py#L179-L180 computes per-gene sample excess kurtosis across observed single cells per perturbation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
-    steps: []
+    steps:
+    - operation: compute_gene_other_stat
+      statistic: excess_kurtosis
+      details: Per-gene sample excess kurtosis across cells within each perturbation condition.
     output:
-      population: SC
-      space: GEX
+      population: gene_other_stat
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
     - data_loader_code
     - predicted_moments_code
     details: Derives per-gene excess kurtosis analytically from predicted marginal densities (histogram probabilities
-      or TG/ZITG parameters in src/train_utils.py#L261-L262,325-330,368-375); SC/marginal_distribution is retained
-      per Atlas metric_family constraints.
+      or TG/ZITG parameters in src/train_utils.py#L261-L262,325-330,368-375).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -746,20 +737,11 @@ protocols:
       details: Pinned src/evaluation.py (lines 39-121) evaluates all 5,000 retained HVG columns of the GEARS-filtered
         AnnData artifact without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
-  cell_sample_size:
-    policy: not_applicable
-    confidence: code_backed
-    evidence:
-    - distribution_metrics
-    - marginal_metric_code
-    details: Compares predicted parametric marginal excess-kurtosis vectors against observed vectors rather than
-      two sampled cell clouds.
-  metric_family: marginal_distribution
+    scheme: unweighted
+  metric_family: centroid
   metric_reported: excess-kurtosis RMAE
-  metric_canonical: excess_kurtosis_relative_mae
-  ranking_equivalence_family: excess-kurtosis-relative-mae
-  comparison_axis: across_cells_and_features_per_condition
+  metric_canonical: relative_mae
+  comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
     outcome: code_evidence_linked
@@ -789,8 +771,8 @@ protocols:
   - norman_k562_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -805,8 +787,8 @@ protocols:
       - control_pool_code
       - mean_delta_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -818,8 +800,8 @@ protocols:
       global control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -829,8 +811,8 @@ protocols:
       - control_pool_code
       - mean_delta_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - predicted_moments_code
@@ -839,7 +821,7 @@ protocols:
     details: Derives predicted per-gene means analytically from predicted histogram/TG/ZITG densities (src/train_utils.py#L260,320,362)
       or directly via MLP+Mean/Non-Ctrl Mean before subtracting the global observed control mean.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed perturbation-specific top-20 DE genes sliced from adata.uns['rank_genes_groups_cov_all']
       in GEARS Dataverse artifacts.
@@ -869,11 +851,10 @@ protocols:
         adata.uns['rank_genes_groups_cov_all'] (src/data_utils.py lines 145-150) without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation, top 20 DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -920,8 +901,8 @@ protocols:
   - norman_k562_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -936,8 +917,8 @@ protocols:
       - control_pool_code
       - mean_delta_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -949,8 +930,8 @@ protocols:
       global control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -960,8 +941,8 @@ protocols:
       - control_pool_code
       - mean_delta_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - predicted_moments_code
@@ -970,7 +951,7 @@ protocols:
     details: Derives predicted per-gene means analytically from predicted histogram/TG/ZITG densities (src/train_utils.py#L260,320,362)
       or directly via MLP+Mean/Non-Ctrl Mean before subtracting the global observed control mean.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed perturbation-specific top-50 DE genes sliced from adata.uns['rank_genes_groups_cov_all']
       in GEARS Dataverse artifacts.
@@ -1000,11 +981,10 @@ protocols:
         adata.uns['rank_genes_groups_cov_all'] (src/data_utils.py lines 145-150) without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation, top 50 DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1051,8 +1031,8 @@ protocols:
   - norman_k562_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1067,8 +1047,8 @@ protocols:
       - control_pool_code
       - mean_delta_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1080,8 +1060,8 @@ protocols:
       global control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1091,8 +1071,8 @@ protocols:
       - control_pool_code
       - mean_delta_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - predicted_moments_code
@@ -1101,7 +1081,7 @@ protocols:
     details: Derives predicted per-gene means analytically from predicted histogram/TG/ZITG densities (src/train_utils.py#L260,320,362)
       or directly via MLP+Mean/Non-Ctrl Mean before subtracting the global observed control mean.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed perturbation-specific top-100 DE genes sliced from adata.uns['rank_genes_groups_cov_all']
       in GEARS Dataverse artifacts.
@@ -1131,11 +1111,10 @@ protocols:
         adata.uns['rank_genes_groups_cov_all'] (src/data_utils.py lines 145-150) without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation, top 100 DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1185,7 +1164,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_metrics
     - final_aggregation_code
@@ -1203,10 +1181,26 @@ reporting_pipelines:
   - mean_shift_rmae_all
   status: encoded
   steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - perturbation
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: set_missing
+    evidence:
+    - distribution_metrics
+    - mean_shift_metrics
+    - relative_mae_code
+    - mean_delta_metric_code
+    confidence: code_backed
+    details: For each held-out perturbation, divide the control-delta MAE (1/G sum_g |pred_delta_g - target_delta_g|)
+      by the no-change baseline MAE (1/G sum_g |target_delta_g|, where 1/G cancels in sum_abs_err / sum_abs_target);
+      perturbations with sum_abs_target == 0 are masked to NaN in gene_rel_mae and skipped by pandas mean(axis=0).
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_metrics
     - final_aggregation_code
@@ -1219,6 +1213,8 @@ reporting_pipelines:
   - distribution_results
   - mean_shift_metrics
   - norman_resolution_figures
+  - relative_mae_code
+  - mean_delta_metric_code
   - final_aggregation_code
   confidence: code_backed
 - id: variance_rmae_all__reported
@@ -1230,7 +1226,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_metrics
     - final_aggregation_code
@@ -1253,7 +1248,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_metrics
     - final_aggregation_code
@@ -1276,7 +1270,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - distribution_metrics
     - final_aggregation_code
@@ -1297,7 +1290,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mean_shift_metrics
     - final_aggregation_code
@@ -1319,7 +1311,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mean_shift_metrics
     - final_aggregation_code
@@ -1341,7 +1332,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mean_shift_metrics
     - final_aggregation_code

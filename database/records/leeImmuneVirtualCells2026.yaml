@@ -255,8 +255,8 @@ protocols:
   - drug_unseen
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -266,8 +266,8 @@ protocols:
       - tasks
       - scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -276,8 +276,8 @@ protocols:
     details: Compare the perturbed mean minus matched control mean on each side within the held-out stratum.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -287,8 +287,8 @@ protocols:
       - tasks
       - scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -296,7 +296,7 @@ protocols:
     - scorer
     details: Compare the perturbed mean minus matched control mean on each side within the held-out stratum.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Shared highly variable gene space.
     target_gene_policy:
       policy: not_applicable
@@ -308,11 +308,10 @@ protocols:
       details: The intervention has no directly targeted gene.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -342,8 +341,8 @@ protocols:
   - donor
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -354,8 +353,8 @@ protocols:
       - scorer
       - donor_mask
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -365,8 +364,8 @@ protocols:
     details: Compare the perturbed mean minus matched control mean on each side within the held-out stratum.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
     steps:
     - operation: subtract_reference
@@ -377,8 +376,8 @@ protocols:
       - scorer
       - donor_mask
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -387,7 +386,7 @@ protocols:
     - donor_mask
     details: Compare the perturbed mean minus matched control mean on each side within the held-out stratum.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Start from the 381 shared processed genes and remove the training-fold stimulation-response panel.
       The final scored gene count can vary by fold.
     target_gene_policy:
@@ -400,11 +399,10 @@ protocols:
       - donor_mask
       details: The intervention has no directly targeted gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -439,8 +437,8 @@ protocols:
   - interference
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -450,8 +448,8 @@ protocols:
       - tasks
       - scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -460,8 +458,8 @@ protocols:
     details: Compare the perturbed mean minus matched control mean on each side within the held-out stratum.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -471,8 +469,8 @@ protocols:
       - tasks
       - scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -480,7 +478,7 @@ protocols:
     - scorer
     details: Compare the perturbed mean minus matched control mean on each side within the held-out stratum.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Task HVG panel with query target masked when present.
     target_gene_policy:
       policy: exclude_own_target
@@ -494,11 +492,10 @@ protocols:
       backfill: 'no'
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -528,8 +525,8 @@ protocols:
   - melanoma
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -539,8 +536,8 @@ protocols:
       - tasks
       - scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -549,8 +546,8 @@ protocols:
     details: Compare the perturbed mean minus matched control mean on each side within the held-out stratum.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -560,8 +557,8 @@ protocols:
       - tasks
       - scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -569,7 +566,7 @@ protocols:
     - scorer
     details: Compare the perturbed mean minus matched control mean on each side within the held-out stratum.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Shared RNA HVG panel for the IFN-gamma melanoma subset.
     target_gene_policy:
       policy: unspecified
@@ -583,11 +580,10 @@ protocols:
         removed from this score.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -617,8 +613,8 @@ protocols:
   - program_genes
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -627,7 +623,7 @@ protocols:
       - program
       - program_score
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: not_applicable
       resource: Immune programs in Supplementary Table S18
@@ -635,8 +631,8 @@ protocols:
       evidence:
       - program_score
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - program
@@ -645,8 +641,8 @@ protocols:
       scores across held perturbations within an arm or lineage.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -655,7 +651,7 @@ protocols:
       - program
       - program_score
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: not_applicable
       resource: Immune programs in Supplementary Table S18
@@ -663,8 +659,8 @@ protocols:
       evidence:
       - program_score
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - program
@@ -672,7 +668,7 @@ protocols:
     details: Compute a mean shift over the measured program genes on each side, then correlate the two program
       scores across held perturbations within an arm or lineage.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Named immune programs; gene members are listed in supplementary Table S18.
     target_gene_policy:
       policy: unspecified
@@ -684,11 +680,10 @@ protocols:
       unresolved_reason: The cited source does not establish whether the directly targeted feature is separately
         removed from this score.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Immune-program shift correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: control
   code_review:
@@ -718,8 +713,8 @@ protocols:
   - drug_lineage
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -728,7 +723,7 @@ protocols:
       - program
       - program_score
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: not_applicable
       resource: Immune programs in Supplementary Table S18
@@ -736,8 +731,8 @@ protocols:
       evidence:
       - program_score
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - program
@@ -746,8 +741,8 @@ protocols:
       scores across held perturbations within an arm or lineage.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -756,7 +751,7 @@ protocols:
       - program
       - program_score
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: not_applicable
       resource: Immune programs in Supplementary Table S18
@@ -764,8 +759,8 @@ protocols:
       evidence:
       - program_score
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - program
@@ -773,7 +768,7 @@ protocols:
     details: Compute a mean shift over the measured program genes on each side, then correlate the two program
       scores across held perturbations within an arm or lineage.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Named immune programs; gene members are listed in supplementary Table S18.
     target_gene_policy:
       policy: not_applicable
@@ -783,11 +778,10 @@ protocols:
       - program_score
       details: The intervention has no directly targeted gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Immune-program shift correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: control
   code_review:
@@ -817,12 +811,12 @@ protocols:
   - donor
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: training_split
       details: Training PCA, at most 50 components, limited by available cells and genes.
@@ -830,8 +824,8 @@ protocols:
       - energy
       - energy_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Start from processed expression; the release supplies a residualized and scaled donor matrix.
     evidence:
@@ -839,12 +833,12 @@ protocols:
     - energy_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: training_split
       details: Training PCA, at most 50 components, limited by available cells and genes.
@@ -852,15 +846,15 @@ protocols:
       - energy
       - energy_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Start from processed expression; the release supplies a residualized and scaled donor matrix.
     evidence:
     - energy
     - energy_code
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained training principal components. The rank is capped at 50.
     target_gene_policy:
       policy: not_applicable
@@ -869,11 +863,10 @@ protocols:
       - energy
       details: The intervention has no directly targeted gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: Energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -910,7 +903,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Average the within-stratum correlations for each model and split.
     evidence:
     - scores

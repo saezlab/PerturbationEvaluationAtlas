@@ -201,8 +201,8 @@ protocols:
   - combosciplex_heldout_compounds
   observed_representation: &id002
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: log_transform
@@ -223,8 +223,8 @@ protocols:
       - metric_definitions
       - code_metric_panel
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -234,8 +234,8 @@ protocols:
       control mean.
   predicted_representation: &id003
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -251,8 +251,8 @@ protocols:
       - metric_definitions
       - code_metric_panel
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -261,7 +261,7 @@ protocols:
     details: Generated log-expression profiles are averaged within condition before subtracting the same measured
       control mean.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -271,11 +271,10 @@ protocols:
       details: All retained protein-coding genes compete ordinarily; released scoring loops over the supplied full
         gene axis without target-specific exclusion or forced inclusion.
   feature_weighting: &id004
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -311,7 +310,7 @@ protocols:
   observed_representation: *id002
   predicted_representation: *id003
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 20
     details: Top 20 genes ranked by the absolute observed condition-minus-control mean shift.
@@ -340,7 +339,6 @@ protocols:
   metric_family: centroid
   metric_reported: Pearson Delta-D
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -363,7 +361,7 @@ protocols:
   observed_representation: *id002
   predicted_representation: *id003
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 20
     details: Top 20 genes ranked by the absolute observed condition-minus-control mean shift.
@@ -379,7 +377,6 @@ protocols:
   metric_family: centroid
   metric_reported: ACC Delta-D
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -402,8 +399,8 @@ protocols:
   contexts: *id001
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: log_transform
@@ -417,8 +414,8 @@ protocols:
       - metric_definitions
       - code_error_and_des_metrics
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -426,8 +423,8 @@ protocols:
     - code_error_and_des_metrics
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -436,15 +433,15 @@ protocols:
       - metric_definitions
       - code_error_and_des_metrics
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
     - aggregation_and_preprocessing
     - code_error_and_des_metrics
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed perturbed-versus-control Wilcoxon genes passing the released Bonferroni-adjusted p-value threshold.
     de_definition:
@@ -472,7 +469,6 @@ protocols:
   metric_family: differential_expression
   metric_reported: DES
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -509,8 +505,8 @@ protocols:
   contexts: *id001
   observed_representation: &id008
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: log_transform
@@ -526,8 +522,8 @@ protocols:
       - aggregation_and_preprocessing
       - code_error_and_des_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - aggregation_and_preprocessing
@@ -535,8 +531,8 @@ protocols:
     details: Mean log1p expression over observed cells for each condition.
   predicted_representation: &id009
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -547,15 +543,15 @@ protocols:
       - aggregation_and_preprocessing
       - code_error_and_des_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - aggregation_and_preprocessing
     - code_error_and_des_metrics
     details: Mean generated log-expression profile for each condition.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -567,8 +563,7 @@ protocols:
   feature_weighting: *id004
   metric_family: centroid
   metric_reported: L2
-  metric_canonical: l2
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review: *id005
@@ -581,7 +576,7 @@ protocols:
   observed_representation: *id008
   predicted_representation: *id009
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -594,7 +589,6 @@ protocols:
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review: *id005
@@ -607,7 +601,7 @@ protocols:
   observed_representation: *id008
   predicted_representation: *id009
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -620,7 +614,6 @@ protocols:
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review: *id005
@@ -633,7 +626,7 @@ protocols:
   observed_representation: *id002
   predicted_representation: *id003
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -646,7 +639,6 @@ protocols:
   metric_family: centroid
   metric_reported: Discriminative cosine
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -687,7 +679,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_and_preprocessing
     - code_metric_panel

@@ -385,8 +385,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -394,8 +394,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -405,8 +405,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -414,8 +414,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -424,7 +424,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 10
     details: Top 10 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -455,11 +455,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -509,8 +508,8 @@ protocols:
   - norman_unseen_gene_combinations__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -518,8 +517,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -529,8 +528,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -538,8 +537,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -548,7 +547,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     details: Top 20 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -579,11 +578,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -628,8 +626,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -637,8 +635,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -648,8 +646,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -657,8 +655,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -667,7 +665,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 40
     details: Top 40 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -698,11 +696,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -747,8 +744,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -756,8 +753,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -767,8 +764,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -776,8 +773,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -786,7 +783,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 60
     details: Top 60 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -817,11 +814,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -866,8 +862,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -875,8 +871,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -886,8 +882,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -895,8 +891,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -905,7 +901,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 80
     details: Top 80 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -936,11 +932,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -985,8 +980,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -994,8 +989,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -1005,8 +1000,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1014,8 +1009,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -1024,7 +1019,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     details: Top 100 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -1055,11 +1050,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1104,8 +1098,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1117,8 +1111,8 @@ protocols:
       details: mean of 100 randomly sampled non-control training cells from the same
         context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1127,8 +1121,8 @@ protocols:
       from the observed and predicted condition means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1140,8 +1134,8 @@ protocols:
       details: same mean of 100 randomly sampled non-control training cells as on
         the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1149,7 +1143,7 @@ protocols:
     details: The same sampled training-perturbation reference vector is subtracted
       from the observed and predicted condition means.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 10
     details: Top 10 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -1180,11 +1174,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1255,8 +1248,8 @@ protocols:
   - norman_unseen_gene_combinations__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1268,8 +1261,8 @@ protocols:
       details: mean of 100 randomly sampled non-control training cells from the same
         context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1278,8 +1271,8 @@ protocols:
       from the observed and predicted condition means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1291,8 +1284,8 @@ protocols:
       details: same mean of 100 randomly sampled non-control training cells as on
         the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1300,7 +1293,7 @@ protocols:
     details: The same sampled training-perturbation reference vector is subtracted
       from the observed and predicted condition means.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     details: Top 20 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -1331,11 +1324,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1399,8 +1391,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1412,8 +1404,8 @@ protocols:
       details: mean of 100 randomly sampled non-control training cells from the same
         context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1422,8 +1414,8 @@ protocols:
       from the observed and predicted condition means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1435,8 +1427,8 @@ protocols:
       details: same mean of 100 randomly sampled non-control training cells as on
         the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1444,7 +1436,7 @@ protocols:
     details: The same sampled training-perturbation reference vector is subtracted
       from the observed and predicted condition means.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 40
     details: Top 40 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -1475,11 +1467,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1545,8 +1536,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1558,8 +1549,8 @@ protocols:
       details: mean of 100 randomly sampled non-control training cells from the same
         context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1568,8 +1559,8 @@ protocols:
       from the observed and predicted condition means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1581,8 +1572,8 @@ protocols:
       details: same mean of 100 randomly sampled non-control training cells as on
         the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1590,7 +1581,7 @@ protocols:
     details: The same sampled training-perturbation reference vector is subtracted
       from the observed and predicted condition means.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 60
     details: Top 60 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -1621,11 +1612,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1691,8 +1681,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1704,8 +1694,8 @@ protocols:
       details: mean of 100 randomly sampled non-control training cells from the same
         context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1714,8 +1704,8 @@ protocols:
       from the observed and predicted condition means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1727,8 +1717,8 @@ protocols:
       details: same mean of 100 randomly sampled non-control training cells as on
         the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1736,7 +1726,7 @@ protocols:
     details: The same sampled training-perturbation reference vector is subtracted
       from the observed and predicted condition means.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 80
     details: Top 80 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -1767,11 +1757,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1837,8 +1826,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1850,8 +1839,8 @@ protocols:
       details: mean of 100 randomly sampled non-control training cells from the same
         context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1860,8 +1849,8 @@ protocols:
       from the observed and predicted condition means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1873,8 +1862,8 @@ protocols:
       details: same mean of 100 randomly sampled non-control training cells as on
         the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definitions
@@ -1882,7 +1871,7 @@ protocols:
     details: The same sampled training-perturbation reference vector is subtracted
       from the observed and predicted condition means.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     details: Top 100 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -1913,11 +1902,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1983,8 +1971,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1992,8 +1980,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2003,8 +1991,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2012,8 +2000,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2022,7 +2010,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 10
     details: Top 10 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -2053,11 +2041,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean squared error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2110,8 +2097,8 @@ protocols:
   - norman_unseen_gene_combinations__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2119,8 +2106,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2130,8 +2117,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2139,8 +2126,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2149,7 +2136,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     details: Top 20 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -2180,11 +2167,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean squared error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2231,8 +2217,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2240,8 +2226,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2251,8 +2237,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2260,8 +2246,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2270,7 +2256,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 40
     details: Top 40 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -2301,11 +2287,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean squared error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2353,8 +2338,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2362,8 +2347,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2373,8 +2358,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2382,8 +2367,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2392,7 +2377,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 60
     details: Top 60 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -2423,11 +2408,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean squared error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2475,8 +2459,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2484,8 +2468,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2495,8 +2479,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2504,8 +2488,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2514,7 +2498,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 80
     details: Top 80 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -2545,11 +2529,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean squared error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2597,8 +2580,8 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2606,8 +2589,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2617,8 +2600,8 @@ protocols:
       all observed cells for each held-out condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2626,8 +2609,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2636,7 +2619,7 @@ protocols:
     details: The evaluator averages 100 predicted cells per held-out condition in
       the same normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     details: Top 100 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -2667,11 +2650,10 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean squared error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2719,13 +2701,13 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2735,13 +2717,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2750,7 +2732,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 10
     details: Top 10 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -2781,7 +2763,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -2793,8 +2775,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: 2-Wasserstein distance
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -2846,13 +2827,13 @@ protocols:
   - norman_unseen_gene_combinations__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2862,13 +2843,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2877,7 +2858,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     details: Top 20 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -2908,7 +2889,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -2920,8 +2901,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: 2-Wasserstein distance
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -2968,13 +2948,13 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2984,13 +2964,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -2999,7 +2979,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 40
     details: Top 40 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -3030,7 +3010,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -3042,8 +3022,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: 2-Wasserstein distance
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3090,13 +3069,13 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3106,13 +3085,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3121,7 +3100,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 60
     details: Top 60 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -3152,7 +3131,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -3164,8 +3143,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: 2-Wasserstein distance
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3212,13 +3190,13 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3228,13 +3206,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3243,7 +3221,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 80
     details: Top 80 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -3274,7 +3252,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -3286,8 +3264,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: 2-Wasserstein distance
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3334,13 +3311,13 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3350,13 +3327,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3365,7 +3342,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     details: Top 100 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -3396,7 +3373,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -3408,8 +3385,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: 2-Wasserstein distance
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3456,13 +3432,13 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3472,13 +3448,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3487,7 +3463,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 10
     details: Top 10 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -3518,7 +3494,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -3531,7 +3507,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3583,13 +3558,13 @@ protocols:
   - norman_unseen_gene_combinations__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3599,13 +3574,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3614,7 +3589,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     details: Top 20 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -3645,7 +3620,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -3658,7 +3633,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3705,13 +3679,13 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3721,13 +3695,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3736,7 +3710,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 40
     details: Top 40 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -3767,7 +3741,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -3780,7 +3754,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3827,13 +3800,13 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3843,13 +3816,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3858,7 +3831,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 60
     details: Top 60 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -3889,7 +3862,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -3902,7 +3875,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3949,13 +3921,13 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3965,13 +3937,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -3980,7 +3952,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 80
     details: Top 80 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -4011,7 +3983,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -4024,7 +3996,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -4071,13 +4042,13 @@ protocols:
   - jurkat_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -4087,13 +4058,13 @@ protocols:
       log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_features
@@ -4102,7 +4073,7 @@ protocols:
     details: The model contributes 100 predicted cells per held-out perturbation in
       normalized log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     details: Top 100 genes by absolute observed Wilcoxon statistic versus non-targeting
@@ -4133,7 +4104,7 @@ protocols:
       details: Scanpy Wilcoxon scores are ranked by absolute magnitude; adjusted p-values
         are computed but do not gate selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -4146,7 +4117,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:

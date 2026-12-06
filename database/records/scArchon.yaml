@@ -503,8 +503,8 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -512,16 +512,16 @@ protocols:
       - dataset_preprocessing
       - pertpy_current_mse
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence: *id001
     details: The already count-normalized, log-transformed observed cells are averaged gene-wise inside the distance;
       all retained genes are used.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -529,25 +529,24 @@ protocols:
       - dataset_preprocessing
       - pertpy_current_mse
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence: *id002
     details: The already count-normalized, log-transformed predicted cells are averaged gene-wise inside the distance;
       all retained genes are used.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -577,13 +576,13 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -592,13 +591,13 @@ protocols:
     details: The linear-kernel MMD receives the observed cell-by-gene matrix on the already log-transformed scale.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -606,14 +605,14 @@ protocols:
     - linear_mmd_definition
     details: The linear-kernel MMD receives the predicted cell-by-gene matrix on the already log-transformed scale.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     details: Invokes pertpy.tl.Distance('mmd').bootstrap(ground_truth, predicted, n_bootstrap=10), which resamples
@@ -627,7 +626,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: mmd_linear
-  ranking_equivalence_family: squared-error
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -657,13 +655,13 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -672,13 +670,13 @@ protocols:
     details: The joint distance receives the observed cell-by-gene matrix on the already log-transformed scale.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -686,14 +684,14 @@ protocols:
     - wasserstein_definition
     details: The joint distance receives the predicted cell-by-gene matrix on the already log-transformed scale.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     details: Invokes pertpy.tl.Distance('wasserstein').bootstrap(ground_truth, predicted, n_bootstrap=10), which
@@ -707,7 +705,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Wasserstein distance
   metric_canonical: sinkhorn_distance
-  ranking_equivalence_family: sinkhorn-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -738,13 +735,13 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -753,13 +750,13 @@ protocols:
     details: Gene-wise statistics are computed from observed cells on the already log-transformed scale.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -767,14 +764,14 @@ protocols:
     - t_test_definition
     details: Gene-wise statistics are computed from predicted cells on the already log-transformed scale.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     details: Invokes pertpy.tl.Distance('t_test').bootstrap(ground_truth, predicted, n_bootstrap=10), which resamples
@@ -788,7 +785,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: t-test score
   metric_canonical: t_test_distance
-  ranking_equivalence_family: t-test-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -818,8 +814,8 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -827,8 +823,8 @@ protocols:
       - dataset_preprocessing
       - pertpy_current_pearson
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -836,8 +832,8 @@ protocols:
     details: The already log-transformed observed cells are averaged gene-wise inside the distance.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -845,26 +841,25 @@ protocols:
       - dataset_preprocessing
       - pertpy_current_pearson
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
     - pertpy_current_pearson
     details: The already log-transformed predicted cells are averaged gene-wise inside the distance.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson distance
   metric_canonical: pearson_distance
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -895,8 +890,8 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -904,8 +899,8 @@ protocols:
       - dataset_preprocessing
       - pertpy_current_cosine
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -913,8 +908,8 @@ protocols:
     details: The already log-transformed observed cells are averaged gene-wise inside the distance.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -922,26 +917,25 @@ protocols:
       - dataset_preprocessing
       - pertpy_current_cosine
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
     - pertpy_current_cosine
     details: The already log-transformed predicted cells are averaged gene-wise inside the distance.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine distance
   metric_canonical: cosine_distance
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -971,8 +965,8 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -980,8 +974,8 @@ protocols:
       - dataset_preprocessing
       - r2_de_and_subsample_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -990,8 +984,8 @@ protocols:
       gene-wise; the input is already log-transformed.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -999,8 +993,8 @@ protocols:
       - dataset_preprocessing
       - r2_de_and_subsample_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1008,18 +1002,17 @@ protocols:
     details: Each resample independently selects 80% of predicted cells without replacement and averages expression
       gene-wise; the input is already log-transformed.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (all genes)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1046,8 +1039,8 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1055,8 +1048,8 @@ protocols:
       - dataset_preprocessing
       - r2_de_and_subsample_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1065,8 +1058,8 @@ protocols:
       genes; input expression is already log-transformed.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1074,8 +1067,8 @@ protocols:
       - dataset_preprocessing
       - r2_de_and_subsample_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1083,7 +1076,7 @@ protocols:
     details: Each resample independently selects 80% of predicted cells without replacement and averages the same
       observed-selected genes; input expression is already log-transformed.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed-response Wilcoxon statistic against controls
     k: 20
@@ -1106,11 +1099,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (top 20 DEGs)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1135,8 +1127,8 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1144,8 +1136,8 @@ protocols:
       - dataset_preprocessing
       - r2_de_and_subsample_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1154,8 +1146,8 @@ protocols:
       genes; input expression is already log-transformed.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1163,8 +1155,8 @@ protocols:
       - dataset_preprocessing
       - r2_de_and_subsample_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1172,7 +1164,7 @@ protocols:
     details: Each resample independently selects 80% of predicted cells without replacement and averages the same
       observed-selected genes; input expression is already log-transformed.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed-response Wilcoxon statistic against controls
     k: 100
@@ -1195,11 +1187,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (top 100 DEGs)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1224,8 +1215,8 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1233,8 +1224,8 @@ protocols:
       evidence:
       - common_deg_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1243,8 +1234,8 @@ protocols:
       the first 20 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1252,8 +1243,8 @@ protocols:
       evidence:
       - common_deg_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1261,7 +1252,7 @@ protocols:
     details: Rank the already log-transformed predicted cells against the same control cells by Scanpy t-test score
       and retain the first 20 genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted t-test scores against controls, ranked separately
     k: 20
@@ -1284,11 +1275,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Common DEGs (top 20)
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1349,8 +1339,8 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1358,8 +1348,8 @@ protocols:
       evidence:
       - common_deg_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1368,8 +1358,8 @@ protocols:
       the first 100 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1377,8 +1367,8 @@ protocols:
       evidence:
       - common_deg_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1386,7 +1376,7 @@ protocols:
     details: Rank the already log-transformed predicted cells against the same control cells by Scanpy t-test score
       and retain the first 100 genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted t-test scores against controls, ranked separately
     k: 100
@@ -1409,11 +1399,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Common DEGs (top 100)
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1473,8 +1462,8 @@ protocols:
   - glioblastoma_unseen_patient
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1482,7 +1471,7 @@ protocols:
       evidence:
       - enrichment_gene_lists_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: ora
       resource: Gene Ontology (BP, MF, CC); MSigDB Hallmark (glioblastoma)
       fit_scope: not_applicable
@@ -1492,8 +1481,8 @@ protocols:
       - enrichment_gene_lists_code
       - enrichment_significance_code
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1503,8 +1492,8 @@ protocols:
       at most 0.05; input expression is already log-transformed.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1512,7 +1501,7 @@ protocols:
       evidence:
       - enrichment_gene_lists_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: ora
       resource: Gene Ontology (BP, MF, CC); MSigDB Hallmark (glioblastoma)
       fit_scope: not_applicable
@@ -1522,8 +1511,8 @@ protocols:
       - enrichment_gene_lists_code
       - enrichment_significance_code
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1532,7 +1521,7 @@ protocols:
     details: Rank predicted cells against the same controls, enrich the top 1,000 genes, and retain terms with adjusted
       p-value at most 0.05; input expression is already log-transformed.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted t-test scores against controls, ranked separately
     k: 1000
@@ -1555,11 +1544,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Common enriched terms
   metric_canonical: set_intersection_count
-  ranking_equivalence_family: enriched-term-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1641,7 +1629,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - pertpy_metric_code
     - bootstrap_code
@@ -1650,7 +1637,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1671,7 +1657,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - pertpy_metric_code
     - bootstrap_code
@@ -1680,7 +1665,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1701,7 +1685,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - pertpy_metric_code
     - bootstrap_code
@@ -1710,7 +1693,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1731,7 +1713,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - pertpy_metric_code
     - bootstrap_code
@@ -1740,7 +1721,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1761,7 +1741,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - pertpy_metric_code
     - bootstrap_code
@@ -1770,7 +1749,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1791,7 +1769,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - pertpy_metric_code
     - bootstrap_code
@@ -1800,7 +1777,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1821,7 +1797,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - bootstrap_code
     - r2_de_and_subsample_code
@@ -1830,7 +1805,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1851,7 +1825,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - bootstrap_code
     - r2_de_and_subsample_code
@@ -1860,7 +1833,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1881,7 +1853,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - bootstrap_code
     - r2_de_and_subsample_code
@@ -1890,7 +1861,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1911,7 +1881,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1929,7 +1898,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1947,7 +1915,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1969,7 +1936,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fold_aggregation
     - ranking_code
@@ -1978,7 +1944,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean_rank
-    weight_source: uniform
+    tie_handling: best_rank
     evidence:
     - ranking_code
     confidence: code_backed

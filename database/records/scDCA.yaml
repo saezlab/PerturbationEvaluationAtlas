@@ -100,30 +100,30 @@ protocols:
   - sciplex3_unseen_cell_line_zero_shot
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The model uses 2,000 drug-sensitive genes; the primary evaluation restricts R-squared to the top 20
       paper-defined DEGs.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The model uses 2,000 drug-sensitive genes; the primary evaluation restricts R-squared to the top 20
       paper-defined DEGs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: paper-reported top 20 DEGs; test, threshold, and ranking statistic are not documented
     k: 20
@@ -146,11 +146,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R-squared on top 20 DEGs
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: unresolved
   reference_population: control
   reference_construction:

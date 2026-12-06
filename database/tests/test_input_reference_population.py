@@ -20,11 +20,11 @@ def _rep_block(
     expression_scale: str = "log_expression",
     input_ref: str | None = None,
     steps: list[dict] | None = None,
-    population: str = "PBULK",
+    population: str = "pseudobulk",
 ) -> dict:
     input_state: dict[str, str] = {
         "population": population,
-        "space": "GEX",
+        "space": "gene_expression",
         "expression_scale": expression_scale,
     }
     if input_ref is not None:
@@ -32,7 +32,7 @@ def _rep_block(
     return {
         "input_state": input_state,
         "steps": steps if steps is not None else [],
-        "output": {"population": population, "space": "GEX"},
+        "output": {"population": population, "space": "gene_expression"},
         "pipeline_completeness": "partial",
         "evidence": [],
     }
@@ -209,7 +209,7 @@ class InputReferencePopulationTests(unittest.TestCase):
                 self.assertEqual(inp.get("reference_population"), "control", f"{stem}:{pr['id']}")
 
     def test_audit_v3_semantics_flags_unannotated_control_asymmetry(self) -> None:
-        metrics, equivalences = db_build.v3_load_registries()
+        metrics = db_build.v3_load_registries()
         doc = yaml.safe_load((RECORDS_DIR / "garm.yaml").read_text(encoding="utf-8"))
         evidence = {item["id"]: item for item in doc["evidence"]}
         pipelines = doc.get("reporting_pipelines", [])
@@ -221,7 +221,6 @@ class InputReferencePopulationTests(unittest.TestCase):
             evidence=evidence,
             pipelines=pipelines,
             metrics=metrics,
-            equivalences=equivalences,
             supported_code=set(),
         )
         self.assertEqual(passing["representation_review"], "pass")
@@ -234,7 +233,6 @@ class InputReferencePopulationTests(unittest.TestCase):
             evidence=evidence,
             pipelines=pipelines,
             metrics=metrics,
-            equivalences=equivalences,
             supported_code=set(),
         )
         self.assertEqual(failing["representation_review"], "review")

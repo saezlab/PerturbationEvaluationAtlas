@@ -104,13 +104,13 @@ protocols:
   - heldout_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -119,13 +119,13 @@ protocols:
     details: Pointwise comparison on expression. The evaluation does not specify cell alignment or population reduction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -133,7 +133,7 @@ protocols:
     - control
     details: Pointwise comparison on expression. The evaluation does not specify cell alignment or population reduction.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Euclidean distance on expression, reported as reconstruction error.
     target_gene_policy:
       policy: unspecified
@@ -146,11 +146,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: L2
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -178,13 +177,13 @@ protocols:
   - heldout_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -193,13 +192,13 @@ protocols:
     details: Pointwise comparison on expression. The evaluation does not specify cell alignment or population reduction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -207,7 +206,7 @@ protocols:
     - control
     details: Pointwise comparison on expression. The evaluation does not specify cell alignment or population reduction.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Mean squared error on predicted versus observed expression.
     target_gene_policy:
       policy: unspecified
@@ -220,11 +219,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -252,13 +250,13 @@ protocols:
   - heldout_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -267,13 +265,13 @@ protocols:
     details: Pointwise comparison on expression. The evaluation does not specify cell alignment or population reduction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -281,7 +279,7 @@ protocols:
     - control
     details: Pointwise comparison on expression. The evaluation does not specify cell alignment or population reduction.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Mean absolute error on predicted versus observed expression.
     target_gene_policy:
       policy: unspecified
@@ -294,11 +292,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -326,8 +323,8 @@ protocols:
   - heldout_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -335,8 +332,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -345,8 +342,8 @@ protocols:
     details: Perturbation profile; the order of any cell aggregation is unspecified.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -354,8 +351,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -363,7 +360,7 @@ protocols:
     - control
     details: Perturbation profile; the order of any cell aggregation is unspecified.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Spearman rank correlation. Table 1 labels this DE-Spearman. The ranking universe and DE selection method
       are unspecified.
     target_gene_policy:
@@ -378,11 +375,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DE-Spearman ρ
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -401,8 +397,8 @@ protocols:
   - heldout_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -412,8 +408,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -422,8 +418,8 @@ protocols:
     details: Pearson correlation of expression changes relative to control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -433,8 +429,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -442,7 +438,7 @@ protocols:
     - control
     details: Pearson correlation of expression changes relative to control.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Pearson correlation of expression changes relative to control.
     target_gene_policy:
       policy: unspecified
@@ -455,11 +451,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -487,8 +482,8 @@ protocols:
   - heldout_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -499,8 +494,8 @@ protocols:
       reference_population: training_perturbations
       details: Reference specified by the cited Systema method.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -510,8 +505,8 @@ protocols:
     details: Perturbation profile; the order of any cell aggregation is unspecified.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -522,8 +517,8 @@ protocols:
       reference_population: training_perturbations
       details: Reference specified by the cited Systema method.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -532,7 +527,7 @@ protocols:
     - cited_systema_reference
     details: Perturbation profile; the order of any cell aggregation is unspecified.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The adjusted Pearson column is separate from ordinary control-centered Pearson Δ in Table 1.
     target_gene_policy:
       policy: unspecified
@@ -545,11 +540,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ̂
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   code_review:
@@ -579,8 +573,8 @@ protocols:
   - heldout_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -588,8 +582,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -598,8 +592,8 @@ protocols:
     details: Perturbation profile; the order of any cell aggregation is unspecified.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -607,8 +601,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - table
@@ -616,7 +610,7 @@ protocols:
     - control
     details: Perturbation profile; the order of any cell aggregation is unspecified.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Perturbation discrimination score of predicted expression profiles. The text cites Wu et al. but does not
       specify the scoring distance or candidate-pool construction.
     target_gene_policy:
@@ -631,11 +625,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-unspecified
   comparison_axis: across_conditions
   reference_population: none
   code_review:

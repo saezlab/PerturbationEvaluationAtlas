@@ -28,7 +28,15 @@ REPORTING_TIERS_PATH = ROOT / "reporting_tiers.yaml"
 PROVISIONAL_DATASETS_PATH = ROOT / "provisional_datasets.yaml"
 WORK_REGISTRY_PATH = ROOT / "work_registry.json"
 
-POPULATIONS = {"SC", "PBULK", "VAR", "DE", "COMP"}
+POPULATIONS = {
+    "pseudobulk",
+    "single_cell",
+    "differential_expression",
+    "cell_composition",
+    "gene_var",
+    "gene_other_stat",
+}
+LEGACY_POPULATIONS = {"SC", "PBULK", "VAR", "DE", "COMP"}
 METRIC_FAMILIES = {
     "centroid",
     "marginal_distribution",
@@ -69,7 +77,16 @@ FEATURE_K_BINS = {
     "truth-set-sized",
 }
 REPORTING_TIERS = {"main", "supplementary"}
-SPACES = {"GEX", "PCA", "NLE", "FM", "BIO", "OTHER", "NR"}
+SPACES = {
+    "gene_expression",
+    "pca",
+    "nonlinear_latent",
+    "foundation_model",
+    "biological_program",
+    "other",
+    "not_applicable",
+}
+LEGACY_SPACES = {"GEX", "PCA", "NLE", "FM", "BIO", "OTHER", "NR"}
 CONFIDENCE = {"explicit", "code_backed", "inferred", "uncertain"}
 EVIDENCE_SOURCE_TYPES = {
     "paper",
@@ -145,19 +162,12 @@ HIT_TRUTH_SOURCES = {
 }
 HIT_TRUTH_SCORE_METHODS = {
     "aucell",
-    "consensus",
     "direct_measurement",
     "gsea",
-    "gsva",
-    "mdt",
-    "mlm",
     "ora",
     "scanpy_score_genes",
-    "udt",
     "ulm",
-    "viper",
     "waggr",
-    "zscore",
     "other",
 }
 HIT_TRUTH_RULES = {
@@ -214,6 +224,7 @@ REFERENCE_SCOPES = {
 NEGATIVE_REFERENCES = {
     "no_change",
     "training_perturbation_mean",
+    "additive_single_perturbations",
     "random",
     "other",
 }
@@ -262,8 +273,14 @@ AGGREGATION_FUNCTIONS = {
     "composite",
     "other",
 }
+UNWEIGHTED_AGGREGATION_FUNCTIONS = {
+    "mean",
+    "median",
+    "sum",
+    "mean_rank",
+    "median_rank",
+}
 AGGREGATION_WEIGHT_SOURCES = {
-    "uniform",
     "cell_count",
     "observed_perturbation_strength",
     "reliability",
@@ -586,6 +603,11 @@ def metric_family(protocol: dict[str, Any]) -> str:
         "VAR": "centroid",
         "DE": "differential_expression",
         "COMP": "composition",
+        "pseudobulk": "centroid",
+        "gene_var": "centroid",
+        "gene_other_stat": "centroid",
+        "differential_expression": "differential_expression",
+        "cell_composition": "composition",
     }[protocol["population"]]
 
 
@@ -859,7 +881,7 @@ def resolve_dataset_identifier(
 def feature_k_bin(protocol: dict[str, Any]) -> str | None:
     """Derive the readable top-K range from the exact long-table value."""
     feature = protocol.get("comparison_features", protocol)
-    if feature.get("feature_set") == "All":
+    if feature.get("feature_set") in {"all", "All"}:
         return None
     value = feature.get("k", feature.get("feature_k"))
     if value in {None, ""}:
@@ -1014,7 +1036,7 @@ def validate_post_metric_steps(
         "clip_upper",
         "invalid_case_handling",
     }
-    aggregation_fields = {"unit", "function", "weight_source"}
+    aggregation_fields = {"unit", "function", "weight_source", "tie_handling"}
 
     for index, step in enumerate(steps, start=1):
         prefix = f"{path}: protocol {protocol_id} post-metric step {index}"
@@ -1121,17 +1143,45 @@ def validate_post_metric_steps(
         if step["function"] not in AGGREGATION_FUNCTIONS:
             fail(f"{prefix} invalid function {step['function']!r}")
 
+        has_weight_source = "weight_source" in step
         weight_source = step.get("weight_source")
-        if weight_source not in AGGREGATION_WEIGHT_SOURCES | {None}:
-            fail(f"{prefix} invalid weight_source {weight_source!r}")
-        if step["function"] == "mean" and weight_source != "uniform":
-            fail(f"{prefix} mean requires weight_source 'uniform'")
-        if step["function"] == "weighted_mean" and weight_source in {None, "uniform"}:
-            fail(f"{prefix} weighted_mean requires a non-uniform weight_source")
+        fn = step["function"]
+        if fn in UNWEIGHTED_AGGREGATION_FUNCTIONS:
+            if has_weight_source:
+                fail(
+                    f"{prefix} unweighted function {fn!r} cannot set weight_source "
+                    f"(got {weight_source!r}); use 'weighted_mean' for weighted averages"
+                )
+        elif fn == "weighted_mean":
+            if weight_source not in AGGREGATION_WEIGHT_SOURCES:
+                fail(
+                    f"{prefix} weighted_mean requires weight_source in "
+                    f"{sorted(AGGREGATION_WEIGHT_SOURCES)}, got {weight_source!r}"
+                )
+        else:
+            if has_weight_source and weight_source not in AGGREGATION_WEIGHT_SOURCES:
+                fail(
+                    f"{prefix} {fn!r} invalid weight_source {weight_source!r} "
+                    f"(omit when unweighted, or choose from {sorted(AGGREGATION_WEIGHT_SOURCES)})"
+                )
         if (
-            weight_source == "other" or step["function"] in {"composite", "other"}
+            weight_source == "other" or fn in {"composite", "other"}
         ) and not step.get("details"):
-            fail(f"{prefix} weight_source 'other' requires details")
+            fail(f"{prefix} weight_source 'other' or function {fn!r} requires details")
+        if step["function"] in {"mean_rank", "median_rank"}:
+            tie_handling = step.get("tie_handling")
+            if not isinstance(tie_handling, str) or tie_handling not in V3_TIE_HANDLINGS:
+                fail(
+                    f"{prefix} rank function {step['function']!r} requires "
+                    f"tie_handling in {sorted(V3_TIE_HANDLINGS)}, got {tie_handling!r}"
+                )
+            if tie_handling == "other" and not str(step.get("details") or "").strip():
+                fail(f"{prefix} tie_handling 'other' requires details")
+        elif "tie_handling" in step:
+            fail(
+                f"{prefix} tie_handling is only allowed on rank aggregation "
+                f"functions ('mean_rank' or 'median_rank'), got {step['function']!r}"
+            )
 
 
 def post_metric_status(protocol: dict[str, Any], *, path: Path) -> str:
@@ -1209,7 +1259,7 @@ def validate_protocol(
     unknown_evidence = set(protocol["evidence"]) - evidence_ids
     if unknown_evidence:
         fail(f"{path}: protocol {protocol['id']} has unknown evidence {unknown_evidence}")
-    if protocol["population"] not in POPULATIONS:
+    if protocol["population"] not in LEGACY_POPULATIONS:
         fail(f"{path}: protocol {protocol['id']} invalid population")
     family = protocol.get("metric_family")
     if family not in METRIC_FAMILIES | {None}:
@@ -1256,7 +1306,7 @@ def validate_protocol(
         fail(f"{path}: protocol {protocol['id']} invalid feature_set")
     if feature_k_bin(protocol) not in FEATURE_K_BINS | {None}:
         fail(f"{path}: protocol {protocol['id']} invalid derived feature_k_bin")
-    if protocol["space"] not in SPACES:
+    if protocol["space"] not in LEGACY_SPACES:
         fail(f"{path}: protocol {protocol['id']} invalid space")
     weighting = protocol.get("weighting", "uniform")
     if weighting not in FEATURE_WEIGHTINGS:
@@ -2466,7 +2516,14 @@ V3_REPRESENTATION_OPERATIONS = {
     "sum_counts_across_cells", "mean_expression_across_cells", "normalize_counts",
     "log_transform", "z_score_features", "subtract_reference", "embed",
     "compute_differential_expression", "compute_gene_variance",
-    "compute_cell_state_composition", "other",
+    "compute_gene_other_stat", "compute_cell_state_composition", "other",
+}
+V3_GENE_OTHER_STATS = {"skewness", "excess_kurtosis", "zero_count"}
+V3_GENE_OTHER_STAT_ALLOWED_KEYS = {
+    "operation",
+    "statistic",
+    "details",
+    "evidence",
 }
 V3_NORMALIZE_COUNTS_METHODS = {
     "total_count", "transcripts_per_million",
@@ -2475,7 +2532,9 @@ V3_NORMALIZE_COUNTS_METHODS = {
 V3_NORMALIZE_COUNTS_TARGET_STRATEGIES = {
     "fixed", "median_input_total", "not_applicable", "unknown", "other",
 }
-V3_EMBED_TARGET_SPACES = {"PCA", "NLE", "FM", "BIO", "OTHER"}
+V3_EMBED_TARGET_SPACES = {
+    "pca", "nonlinear_latent", "foundation_model", "biological_program", "other",
+}
 V3_EMBED_ENRICHMENT_METHODS = HIT_TRUTH_SCORE_METHODS - {
     "direct_measurement", "other",
 }
@@ -2544,7 +2603,7 @@ V3_MATRIX_REFERENCE_LABELS = {
     "additive_single_perturbations": "additive-single-centered",
     "other": "other-centered",
 }
-V3_FEATURE_SETS = {"All", "HVG", "HEG", "DEG", "Curated", "Other"}
+V3_FEATURE_SETS = {"all", "hvg", "heg", "deg", "curated", "other"}
 V3_TARGET_GENE_POLICIES = {
     "ordinary", "exclude_own_target", "exclude_all_panel_targets",
     "force_include_target", "not_applicable", "unspecified",
@@ -2575,8 +2634,17 @@ V3_FEATURE_DE_RANKING_COMPATIBILITY = {
     "effect": {"effect", "effect_size"},
     "other": {"other", "unknown"},
 }
-V3_WEIGHTINGS = {"uniform", "continuous"}
-V3_WEIGHT_SOURCES = {"DE_statistic", "effect_magnitude", "variance_ratio", "other"}
+V3_WEIGHTING_SCHEMES = {"unweighted", "weighted"}
+V3_WEIGHT_SOURCES = {"de_statistic", "effect_magnitude", "variance_ratio", "other"}
+V3_WEIGHTED_REQUIRED_KEYS = {
+    "scheme",
+    "weight_source",
+    "reference_population",
+    "data",
+    "transform",
+}
+V3_WEIGHTED_ALLOWED_KEYS = V3_WEIGHTED_REQUIRED_KEYS | {"details"}
+V3_METRIC_SCOPE_KINDS = {"within_or_general", "cross_perturbation"}
 V3_CELL_SAMPLE_SIZE_POLICIES = {
     "matched_equal",
     "independent_cap",
@@ -2627,10 +2695,10 @@ V3_DISCREPANCY_RANKING_IMPACTS = {
 }
 V3_DISCREPANCY_KEYS = {"kinds", "ranking_impact", "evidence", "summary"}
 V3_CROSS_METHODS = {
-    "observed_query_rank", "predicted_query_rank", "neighborhood_agreement",
-    "reference_cluster_assignment_agreement", "independent_partition_agreement",
-    "similarity_matrix_agreement", "cross_perturbation_effect_size_agreement",
-    "perturbation_hit_retrieval",
+    "observed_query_rank", "predicted_query_rank", "unspecified_query_rank",
+    "neighborhood_agreement", "reference_cluster_assignment_agreement",
+    "independent_partition_agreement", "similarity_matrix_agreement",
+    "cross_perturbation_effect_size_agreement", "perturbation_hit_retrieval",
 }
 V3_COMPARISON_AXES = {
     "across_features_per_condition",
@@ -2649,16 +2717,17 @@ V3_CROSS_CONDITION_AXES = {
     "other",
 }
 V3_DISCRIMINATION_DISTANCE_METRICS = {
-    "l1",
-    "euclidean",
+    "l1_distance",
+    "mae",
+    "l2_distance",
+    "squared_euclidean_distance",
     "mse",
     "rmse",
-    "squared_euclidean",
-    "cosine",
+    "cosine_distance",
+    "cosine_similarity",
     "pearson",
-    "energy",
-    "mae",
-    "topk_recall",
+    "energy_distance",
+    "topk_overlap",
     "unspecified",
 }
 V3_DISCRIMINATION_CANDIDATE_POOLS = {
@@ -2670,15 +2739,16 @@ V3_DISCRIMINATION_CANDIDATE_POOLS = {
     "other",
     "unspecified",
 }
-V3_DISCRIMINATION_TIE_HANDLINGS = {
-    "strict",
-    "inclusive",
-    "midrank",
-    "index_order",
-    "random_shuffle",
+V3_TIE_HANDLINGS = {
+    "best_rank",
+    "worst_rank",
+    "average_rank",
+    "ordinal",
+    "random",
     "other",
     "unspecified",
 }
+V3_DISCRIMINATION_TIE_HANDLINGS = V3_TIE_HANDLINGS
 V3_DISCRIMINATION_RANK_DENOMINATORS = {
     "n",
     "n_minus_1",
@@ -2691,56 +2761,19 @@ V3_DISCRIMINATION_METRICS = {
     "retrieval_median_rank",
     "retrieval_reciprocal_rank",
 }
-V3_DISCRIMINATION_DISTANCE_FAMILY_COMPATIBILITY = {
-    "l1": {
-        "transposed-retrieval-rank-MAE",
-        "scldm-l1-retrieval-unspecified",
-        "retrieval-top1-MAE",
-    },
-    "mae": {
-        "transposed-retrieval-rank-MAE",
-        "retrieval-top1-MAE",
-    },
-    "euclidean": {
-        "transposed-retrieval-rank-MSE",
-        "transposed-retrieval-median-rank-MSE",
-        "transposed-retrieval-top5-MSE",
-    },
-    "mse": {
-        "transposed-retrieval-rank-MSE",
-        "transposed-retrieval-median-rank-MSE",
-        "transposed-retrieval-top5-MSE",
-    },
-    "rmse": {
-        "transposed-retrieval-rank-MSE",
-        "retrieval-rank-rmse",
-    },
-    "squared_euclidean": {
-        "transposed-retrieval-rank-MSE",
-        "transposed-retrieval-median-rank-MSE",
-        "transposed-retrieval-top5-MSE",
-    },
-    "cosine": {
-        "transposed-retrieval-rank-cosine",
-        "transposed-retrieval-median-rank-cosine",
-        "transposed-retrieval-reciprocal-rank-cosine",
-        "transposed-retrieval-top1-cosine",
-        "transposed-retrieval-top5-cosine",
-        "transposed-retrieval-top10-cosine",
-        "retrieval-rank-cosine",
-    },
-    "pearson": {
-        "transposed-retrieval-rank-pearson",
-    },
-    "energy": {
-        "retrieval-rank-energy",
-    },
-    "topk_recall": {
-        "retrieval-rank-topk-recall",
-    },
-    "unspecified": {
-        "transposed-retrieval-rank-unspecified",
-    },
+V3_DISCRIMINATION_DISTANCE_GROUPS = {
+    "l1_distance": "mae",
+    "mae": "mae",
+    "l2_distance": "mse",
+    "squared_euclidean_distance": "mse",
+    "mse": "mse",
+    "rmse": "mse",
+    "cosine_distance": "cosine",
+    "cosine_similarity": "cosine",
+    "pearson": "pearson",
+    "energy_distance": "energy",
+    "topk_overlap": "topk-recall",
+    "unspecified": "unspecified",
 }
 V3_REPORTING_STATUSES = {"encoded", "unresolved", "not_publicly_documented"}
 V3_DE_STATISTICAL_TEST_METHODS = {
@@ -2769,6 +2802,26 @@ V3_DE_OBJECTS = {
     "continuous_evidence", "ranked_genes", "binary_calls", "signed_classes",
     "top_k_set",
 }
+V3_DE_TARGET_CLASSES = {"up", "down", "unchanged"}
+V3_DE_POLARITY_REQUIRED_METRICS = {"f1", "precision", "recall"}
+V3_DE_JOINT_MULTICLASS_METRICS = {
+    "macro_f1",
+    "accuracy",
+    "balanced_accuracy",
+    "direction_accuracy",
+    "direction_error",
+    "opposite_direction_fraction",
+    "direction_fidelity_yield",
+    "direction_reach_at_fixed_purity",
+    "pattern_consistency",
+}
+V3_DE_OBJECT_MATRIX_SLUGS = {
+    "continuous_evidence": "de-score",
+    "ranked_genes": "de-ranking",
+    "top_k_set": "deg-set",
+    "binary_calls": "deg-set",
+    "signed_classes": "deg-direction",
+}
 V3_PROTOCOL_FIELDS = [
     "protocol_id", "work_id", "paper", "record_type", "role", "coverage",
     "reporting_tiers", "contexts", "datasets", "datasets_reported",
@@ -2794,10 +2847,10 @@ V3_PROTOCOL_FIELDS = [
     "cell_sample_size_equal_guaranteed", "cell_sample_size_details",
     "cell_sample_size_evidence_ids", "cell_sample_size_confidence",
     "cell_sample_size_unresolved_reason", "metric_family", "metric_reported", "metric_canonical",
-    "ranking_equivalence_family", "wide_display_family",
+    "wide_display_family",
     "comparison_axis",
     "cross_perturbation_group", "cross_perturbation_method",
-    "discrimination_distance_metric", "discrimination_candidate_pool",
+    "discrimination_distance_metric", "discrimination_top_k", "discrimination_candidate_pool",
     "discrimination_tie_handling", "discrimination_rank_denominator",
     "discrimination_details", "hit_target",
     "hit_truth_source", "hit_truth_score_method", "hit_truth_resource",
@@ -2835,47 +2888,109 @@ V3_PROTOCOL_CONTEXT_FIELDS = [
 ]
 
 
-def v3_load_registries() -> tuple[dict[str, dict[str, Any]], set[str]]:
+def v3_load_registries() -> dict[str, dict[str, Any]]:
     metric_path = ROOT / "metric_registry.yaml"
-    equivalence_path = ROOT / "ranking_equivalence_registry.yaml"
     metric_doc = yaml.safe_load(metric_path.read_text())
-    equivalence_doc = yaml.safe_load(equivalence_path.read_text())
-    if metric_doc.get("version") != "3.0" or equivalence_doc.get("version") != "3.0":
-        fail("v3 metric registries must declare version 3.0")
+    if metric_doc.get("version") != "4.0":
+        fail("metric_registry.yaml must declare version 4.0")
     metrics = {item["id"]: item for item in metric_doc["metrics"]}
-    equivalences = {
-        item["id"] for item in equivalence_doc["ranking_equivalence_families"]
-    }
     if len(metrics) != len(metric_doc["metrics"]):
         fail(f"{metric_path}: duplicate metric id")
     for metric_id, item in metrics.items():
-        allowed = item.get("allowed_ranking_equivalence_families")
-        wide = item.get("wide_display_families")
-        if not isinstance(allowed, list) or not allowed or set(allowed) - equivalences:
-            fail(f"{metric_path}: metric {metric_id} has invalid equivalence families")
-        if not isinstance(wide, list) or len(wide) not in {1, len(allowed)}:
+        if not re.fullmatch(r"[a-z][a-z0-9_]*", str(metric_id)):
             fail(
-                f"{metric_path}: metric {metric_id} must provide either one shared "
-                "wide family or one per allowed equivalence"
+                f"{metric_path}: metric id {metric_id!r} must be lowercase_snake_case"
             )
-    displays_by_equivalence: dict[str, set[str]] = defaultdict(set)
-    for item in metrics.values():
-        allowed = item["allowed_ranking_equivalence_families"]
-        wide = item["wide_display_families"]
-        resolved = wide * len(allowed) if len(wide) == 1 else wide
-        for equivalence, display in zip(allowed, resolved, strict=True):
-            displays_by_equivalence[equivalence].add(display)
-    conflicts = {
-        equivalence: sorted(displays)
-        for equivalence, displays in displays_by_equivalence.items()
-        if len(displays) > 1
-    }
-    if conflicts:
+        label = item.get("label")
+        if not isinstance(label, str) or not label.strip():
+            fail(f"{metric_path}: metric {metric_id} requires non-empty label")
+        definition = item.get("definition")
+        if not isinstance(definition, str) or not definition.strip():
+            fail(f"{metric_path}: metric {metric_id} requires non-empty definition")
+        if definition.strip().startswith("Controlled canonical metric key"):
+            fail(
+                f"{metric_path}: metric {metric_id} uses placeholder definition; "
+                "provide a concise mathematical definition"
+            )
+        if item.get("scope_kind") not in V3_METRIC_SCOPE_KINDS:
+            fail(
+                f"{metric_path}: metric {metric_id} must set scope_kind in "
+                f"{sorted(V3_METRIC_SCOPE_KINDS)}, got {item.get('scope_kind')!r}"
+            )
+        if "allowed_ranking_equivalence_families" in item or "wide_display_families" in item:
+            fail(
+                f"{metric_path}: metric {metric_id} uses retired "
+                "allowed_ranking_equivalence_families / wide_display_families keys"
+            )
+        if metric_id in V3_DISCRIMINATION_METRICS:
+            if item.get("wide_display_derivation") != "perturbation_discrimination":
+                fail(
+                    f"{metric_path}: discrimination metric {metric_id} must set "
+                    "wide_display_derivation='perturbation_discrimination'"
+                )
+            if "wide_display_family" in item:
+                fail(
+                    f"{metric_path}: discrimination metric {metric_id} cannot set "
+                    "fixed wide_display_family"
+                )
+        else:
+            wide = item.get("wide_display_family")
+            if not isinstance(wide, str) or not wide.strip():
+                fail(
+                    f"{metric_path}: metric {metric_id} must provide a non-empty "
+                    "wide_display_family string"
+                )
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", wide):
+                fail(
+                    f"{metric_path}: metric {metric_id} wide_display_family "
+                    f"{wide!r} must be lowercase-kebab-case"
+                )
+            if "wide_display_derivation" in item:
+                fail(
+                    f"{metric_path}: non-discrimination metric {metric_id} cannot "
+                    "set wide_display_derivation"
+                )
+    unregistered_distances = (
+        V3_DISCRIMINATION_DISTANCE_METRICS - {"unspecified"} - set(metrics)
+    )
+    if unregistered_distances:
         fail(
-            f"{metric_path}: ranking-equivalence families have inconsistent "
-            f"wide display names: {conflicts}"
+            f"{metric_path}: V3_DISCRIMINATION_DISTANCE_METRICS contains keys "
+            f"absent from metric_registry.yaml: {sorted(unregistered_distances)}"
         )
-    return metrics, equivalences
+    if set(V3_DISCRIMINATION_DISTANCE_GROUPS) != V3_DISCRIMINATION_DISTANCE_METRICS:
+        fail("V3_DISCRIMINATION_DISTANCE_GROUPS must cover V3_DISCRIMINATION_DISTANCE_METRICS")
+    return metrics
+
+
+def v3_derive_wide_display_family(
+    protocol: dict[str, Any], metric: dict[str, Any]
+) -> str:
+    metric_id = protocol["metric_canonical"]
+    if metric_id not in V3_DISCRIMINATION_METRICS:
+        return metric["wide_display_family"]
+    method = protocol["cross_perturbation_method"]
+    if method == "predicted_query_rank":
+        prefix = "transposed-retrieval"
+    elif method == "observed_query_rank":
+        prefix = "retrieval"
+    elif method == "unspecified_query_rank":
+        prefix = "unspecified-retrieval"
+    else:
+        fail(f"Unsupported perturbation_discrimination method {method!r}")
+    block = protocol["perturbation_discrimination"]
+    if metric_id == "perturbation_discrimination_score":
+        summary = "rank"
+    elif metric_id == "retrieval_median_rank":
+        summary = "median-rank"
+    elif metric_id == "retrieval_reciprocal_rank":
+        summary = "reciprocal-rank"
+    elif metric_id == "topk_retrieval_accuracy":
+        summary = f"top{block['top_k']}"
+    else:
+        fail(f"Unsupported discrimination metric {metric_id!r}")
+    dist_group = V3_DISCRIMINATION_DISTANCE_GROUPS[block["distance_metric"]]
+    return f"{prefix}-{summary}-{dist_group}"
 
 
 def v3_validate_evidence_links(
@@ -3023,9 +3138,47 @@ def v3_validate_representation(
                     f"{path}: {owner} step {index} embed with method={embed_method!r} "
                     f"and fit_scope={fit_scope!r} requires non-empty details"
                 )
+        if operation == "compute_gene_other_stat":
+            extra = set(step.keys()) - V3_GENE_OTHER_STAT_ALLOWED_KEYS
+            if extra:
+                fail(
+                    f"{path}: {owner} step {index} compute_gene_other_stat has "
+                    f"unsupported keys {sorted(extra)}"
+                )
+            stat = step.get("statistic")
+            if stat not in V3_GENE_OTHER_STATS:
+                fail(
+                    f"{path}: {owner} step {index} compute_gene_other_stat invalid "
+                    f"statistic {stat!r}"
+                )
+            if "details" in step and (
+                not isinstance(step["details"], str) or not step["details"].strip()
+            ):
+                fail(
+                    f"{path}: {owner} step {index} compute_gene_other_stat details "
+                    "must be a non-empty string"
+                )
+    if (
+        output.get("population") == "gene_other_stat"
+        and input_state.get("population") != "gene_other_stat"
+        and not any(
+            step.get("operation") == "compute_gene_other_stat"
+            for step in block["steps"]
+        )
+    ):
+        fail(
+            f"{path}: {owner} output population 'gene_other_stat' requires "
+            "a compute_gene_other_stat step"
+        )
 
 
-def v3_validate_de(definition: dict[str, Any], *, path: Path, owner: str) -> None:
+def v3_validate_de(
+    definition: dict[str, Any],
+    *,
+    path: Path,
+    owner: str,
+    allow_target_class: bool = False,
+) -> None:
     checks = (
         ("method", V3_DE_METHODS),
         ("reference_population", REFERENCE_BASES),
@@ -3037,12 +3190,42 @@ def v3_validate_de(definition: dict[str, Any], *, path: Path, owner: str) -> Non
     for field, vocabulary in checks:
         if definition.get(field) not in vocabulary:
             fail(f"{path}: {owner} invalid {field}")
+    if "target_class" in definition:
+        if not allow_target_class:
+            fail(
+                f"{path}: {owner} cannot set target_class "
+                "(only allowed on protocol-level de_definition)"
+            )
+        target_class = definition["target_class"]
+        if not isinstance(target_class, str) or target_class not in V3_DE_TARGET_CLASSES:
+            fail(f"{path}: {owner} invalid target_class {target_class!r}")
+        if definition.get("evaluated_object") != "signed_classes":
+            fail(
+                f"{path}: {owner} target_class={target_class!r} requires "
+                "evaluated_object='signed_classes'"
+            )
     thresholds = definition.get("thresholds")
     if not isinstance(thresholds, list):
         fail(f"{path}: {owner} thresholds must be a list")
     ranking_basis = definition.get("ranking_basis")
     if ranking_basis is not None and ranking_basis not in V3_DE_RANKING_BASES:
         fail(f"{path}: {owner} invalid ranking_basis")
+    tie_handling = definition.get("tie_handling")
+    if tie_handling is not None:
+        if not isinstance(tie_handling, str) or tie_handling not in V3_TIE_HANDLINGS:
+            fail(f"{path}: {owner} invalid tie_handling {tie_handling!r}")
+        if (
+            definition.get("top_k") is None
+            and definition.get("evaluated_object") not in {"ranked_genes", "top_k_set"}
+        ):
+            fail(
+                f"{path}: {owner} tie_handling requires top_k or "
+                "evaluated_object in {'ranked_genes', 'top_k_set'}"
+            )
+        if tie_handling == "other" and not str(
+            definition.get("ranking_details") or definition.get("details") or ""
+        ).strip():
+            fail(f"{path}: {owner} tie_handling='other' requires details")
     method = definition["method"]
     multiple_testing = definition["multiple_testing"]
     if method == "effect_size_only":
@@ -3301,7 +3484,7 @@ def v3_validate_cell_sample_size(
     evidence_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> None:
     protocol_id = protocol["id"]
-    is_sc = protocol["observed_representation"]["output"]["population"] == "SC"
+    is_sc = protocol["observed_representation"]["output"]["population"] == "single_cell"
     has_block = "cell_sample_size" in protocol and protocol["cell_sample_size"] is not None
     if is_sc and not has_block:
         fail(
@@ -3425,7 +3608,7 @@ def v3_validate_perturbation_discrimination(
         "tie_handling",
         "rank_denominator",
     }
-    allowed = required | {"details"}
+    allowed = required | {"details", "top_k"}
     missing = required - block.keys()
     if missing:
         fail(
@@ -3489,10 +3672,10 @@ def v3_validate_perturbation_discrimination(
             "value 'other' requires details"
         )
     method = protocol.get("cross_perturbation_method")
-    if method not in {"predicted_query_rank", "observed_query_rank"}:
+    if method not in {"predicted_query_rank", "observed_query_rank", "unspecified_query_rank"}:
         fail(
             f"{path}: protocol {protocol_id} perturbation_discrimination requires "
-            "cross_perturbation_method in {'predicted_query_rank', 'observed_query_rank'}"
+            "cross_perturbation_method in {'predicted_query_rank', 'observed_query_rank', 'unspecified_query_rank'}"
         )
     metric_id = protocol["metric_canonical"]
     if metric_id not in V3_DISCRIMINATION_METRICS:
@@ -3511,26 +3694,22 @@ def v3_validate_perturbation_discrimination(
             f"{path}: protocol {protocol_id} {metric_id} requires "
             f"rank_denominator='not_applicable', got {rank_denominator!r}"
         )
-    equivalence = protocol["ranking_equivalence_family"]
-    compatible = V3_DISCRIMINATION_DISTANCE_FAMILY_COMPATIBILITY[distance_metric]
-    if equivalence not in compatible:
+    if metric_id == "topk_retrieval_accuracy":
+        if "top_k" not in block:
+            fail(
+                f"{path}: protocol {protocol_id} topk_retrieval_accuracy requires "
+                "perturbation_discrimination.top_k"
+            )
+        top_k = block["top_k"]
+        if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k <= 0:
+            fail(
+                f"{path}: protocol {protocol_id} invalid perturbation_discrimination."
+                f"top_k {top_k!r} (expected positive integer)"
+            )
+    elif "top_k" in block:
         fail(
-            f"{path}: protocol {protocol_id} perturbation_discrimination."
-            f"distance_metric={distance_metric!r} conflicts with "
-            f"ranking_equivalence_family={equivalence!r}"
-        )
-    if method == "predicted_query_rank" and not (
-        equivalence.startswith("transposed-retrieval-")
-        or equivalence == "scldm-l1-retrieval-unspecified"
-    ):
-        fail(
-            f"{path}: protocol {protocol_id} predicted_query_rank conflicts with "
-            f"ranking_equivalence_family={equivalence!r}"
-        )
-    if method == "observed_query_rank" and not equivalence.startswith("retrieval-"):
-        fail(
-            f"{path}: protocol {protocol_id} observed_query_rank conflicts with "
-            f"ranking_equivalence_family={equivalence!r}"
+            f"{path}: protocol {protocol_id} {metric_id} cannot set "
+            "perturbation_discrimination.top_k"
         )
 
 
@@ -3619,16 +3798,20 @@ def v3_validate_code_review_discrepancy(
 def v3_validate_protocol(
     protocol: dict[str, Any], *, path: Path, context_ids: set[str],
     evidence_ids: set[str], metrics: dict[str, dict[str, Any]],
-    equivalences: set[str],
     evidence_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> None:
     required = {
         "id", "contexts", "observed_representation", "predicted_representation",
         "comparison_features", "feature_weighting", "metric_family",
-        "metric_reported", "metric_canonical", "ranking_equivalence_family",
+        "metric_reported", "metric_canonical",
         "reference_population", "comparison_axis", "code_review", "evidence",
         "confidence",
     }
+    if "ranking_equivalence_family" in protocol:
+        fail(
+            f"{path}: protocol {protocol.get('id')} sets retired field "
+            "ranking_equivalence_family"
+        )
     missing = required - protocol.keys()
     if missing:
         fail(f"{path}: protocol {protocol.get('id')} missing {sorted(missing)}")
@@ -3728,15 +3911,15 @@ def v3_validate_protocol(
                 f"{path}: protocol {protocol['id']} invalid target_gene_policy backfill "
                 f"{backfill!r} (expected string in {sorted(V3_TARGET_POLICY_BACKFILL)})"
             )
-        if features.get("feature_set") == "All" and features.get("k") is None:
+        if features.get("feature_set") == "all" and features.get("k") is None:
             if exclusion_stage in {"before_feature_selection", "after_feature_selection"}:
                 fail(
-                    f"{path}: protocol {protocol['id']} feature_set=All without k cannot have "
+                    f"{path}: protocol {protocol['id']} feature_set=all without k cannot have "
                     f"exclusion_stage={exclusion_stage!r} (expected 'not_applicable')"
                 )
             if backfill in {"yes", "no"}:
                 fail(
-                    f"{path}: protocol {protocol['id']} feature_set=All without k cannot have "
+                    f"{path}: protocol {protocol['id']} feature_set=all without k cannot have "
                     f"backfill={backfill!r} (expected 'not_applicable')"
                 )
     else:
@@ -3748,8 +3931,8 @@ def v3_validate_protocol(
     v3_validate_feature_universe(
         features, path=path, owner=f"protocol {protocol['id']}"
     )
-    if features.get("feature_set") == "DEG" and not features.get("de_definition"):
-        fail(f"{path}: protocol {protocol['id']} DEG features require de_definition")
+    if features.get("feature_set") == "deg" and not features.get("de_definition"):
+        fail(f"{path}: protocol {protocol['id']} deg features require de_definition")
     if features.get("de_definition"):
         v3_validate_de(
             features["de_definition"], path=path,
@@ -3758,11 +3941,11 @@ def v3_validate_protocol(
         v3_validate_feature_de_ranking_consistency(
             features, path=path, owner=f"protocol {protocol['id']}"
         )
-    weighting = protocol["feature_weighting"]
-    if weighting.get("weighting") not in V3_WEIGHTINGS:
-        fail(f"{path}: protocol {protocol['id']} invalid weighting")
-    if weighting["weighting"] == "continuous" and weighting.get("weight_source") not in V3_WEIGHT_SOURCES:
-        fail(f"{path}: protocol {protocol['id']} continuous weighting needs source")
+    v3_validate_feature_weighting(
+        protocol.get("feature_weighting"),
+        path=path,
+        protocol_id=protocol["id"],
+    )
     v3_validate_cell_sample_size(
         protocol,
         path=path,
@@ -3770,11 +3953,8 @@ def v3_validate_protocol(
         evidence_by_id=evidence_by_id,
     )
     metric_id = protocol["metric_canonical"]
-    equivalence = protocol["ranking_equivalence_family"]
-    if metric_id not in metrics or equivalence not in equivalences:
-        fail(f"{path}: protocol {protocol['id']} uses unregistered metric")
-    if equivalence not in metrics[metric_id]["allowed_ranking_equivalence_families"]:
-        fail(f"{path}: protocol {protocol['id']} metric/equivalence mismatch")
+    if metric_id not in metrics:
+        fail(f"{path}: protocol {protocol['id']} uses unregistered metric {metric_id!r}")
     if protocol["reference_population"] not in REFERENCE_BASES:
         fail(f"{path}: protocol {protocol['id']} invalid reference_population")
     v3_validate_reference_construction(
@@ -3802,8 +3982,26 @@ def v3_validate_protocol(
     )
     is_de_protocol = (
         protocol["metric_family"] == "differential_expression"
-        or protocol["observed_representation"]["output"]["population"] == "DE"
+        or protocol["observed_representation"]["output"]["population"] == "differential_expression"
     )
+    obs_pop = protocol["observed_representation"]["output"]["population"]
+    pred_pop = protocol["predicted_representation"]["output"]["population"]
+    if obs_pop == "gene_other_stat" and pred_pop == "gene_other_stat":
+        obs_stats = [
+            s.get("statistic")
+            for s in protocol["observed_representation"]["steps"]
+            if s.get("operation") == "compute_gene_other_stat"
+        ]
+        pred_stats = [
+            s.get("statistic")
+            for s in protocol["predicted_representation"]["steps"]
+            if s.get("operation") == "compute_gene_other_stat"
+        ]
+        if obs_stats and pred_stats and obs_stats[-1] != pred_stats[-1]:
+            fail(
+                f"{path}: protocol {protocol['id']} observed and predicted "
+                f"compute_gene_other_stat statistics differ ({obs_stats[-1]!r} vs {pred_stats[-1]!r})"
+            )
     if protocol.get("de_definition") and not is_de_protocol:
         fail(
             f"{path}: non-DE protocol {protocol['id']} cannot set top-level "
@@ -3816,10 +4014,29 @@ def v3_validate_protocol(
             "de_definition"
         )
     if protocol.get("de_definition"):
+        de_def = protocol["de_definition"]
         v3_validate_de(
-            protocol["de_definition"], path=path,
+            de_def, path=path,
             owner=f"protocol {protocol['id']} DE definition",
+            allow_target_class=True,
         )
+        if (
+            de_def["evaluated_object"] == "signed_classes"
+            and metric_id in V3_DE_POLARITY_REQUIRED_METRICS
+            and not de_def.get("target_class")
+        ):
+            fail(
+                f"{path}: protocol {protocol['id']} signed_classes with "
+                f"metric_canonical={metric_id!r} requires de_definition.target_class"
+            )
+        if (
+            de_def.get("target_class") is not None
+            and metric_id in V3_DE_JOINT_MULTICLASS_METRICS
+        ):
+            fail(
+                f"{path}: protocol {protocol['id']} joint multi-class metric "
+                f"{metric_id!r} cannot set de_definition.target_class"
+            )
     axis = protocol["comparison_axis"]
     if axis not in V3_COMPARISON_AXES:
         fail(f"{path}: protocol {protocol['id']} invalid comparison_axis {axis!r}")
@@ -3912,6 +4129,63 @@ def v3_centering(protocol: dict[str, Any]) -> str:
     return "other"
 
 
+def v3_validate_feature_weighting(
+    weighting: Any, *, path: Path, protocol_id: str
+) -> None:
+    if not isinstance(weighting, dict):
+        fail(f"{path}: protocol {protocol_id} feature_weighting must be a mapping")
+    if "weighting" in weighting:
+        fail(
+            f"{path}: protocol {protocol_id} uses retired key "
+            "feature_weighting.weighting; use feature_weighting.scheme "
+            "('unweighted' or 'weighted')"
+        )
+    scheme = weighting.get("scheme")
+    if scheme not in V3_WEIGHTING_SCHEMES:
+        fail(
+            f"{path}: protocol {protocol_id} invalid feature_weighting.scheme "
+            f"{scheme!r} (expected one of {sorted(V3_WEIGHTING_SCHEMES)})"
+        )
+    if scheme == "unweighted":
+        extra = set(weighting.keys()) - {"scheme"}
+        if extra:
+            fail(
+                f"{path}: unweighted protocol {protocol_id} cannot set "
+                f"feature_weighting keys {sorted(extra)}"
+            )
+        return
+    missing = V3_WEIGHTED_REQUIRED_KEYS - set(weighting.keys())
+    if missing:
+        fail(
+            f"{path}: weighted protocol {protocol_id} feature_weighting missing "
+            f"{sorted(missing)}"
+        )
+    extra = set(weighting.keys()) - V3_WEIGHTED_ALLOWED_KEYS
+    if extra:
+        fail(
+            f"{path}: weighted protocol {protocol_id} feature_weighting has "
+            f"unsupported keys {sorted(extra)}"
+        )
+    if weighting["weight_source"] not in V3_WEIGHT_SOURCES:
+        fail(
+            f"{path}: weighted protocol {protocol_id} invalid weight_source "
+            f"{weighting['weight_source']!r}"
+        )
+    for text_key in ("reference_population", "data", "transform"):
+        if not isinstance(weighting[text_key], str) or not weighting[text_key].strip():
+            fail(
+                f"{path}: weighted protocol {protocol_id} feature_weighting.{text_key} "
+                "must be a non-empty string"
+            )
+
+
+def _gene_other_stat_slug(protocol: dict[str, Any]) -> str | None:
+    for step in reversed(protocol["observed_representation"].get("steps") or []):
+        if step.get("operation") == "compute_gene_other_stat" and step.get("statistic"):
+            return str(step["statistic"])
+    return None
+
+
 def v3_matrix_column(
     protocol: dict[str, Any], metric: dict[str, Any], evaluation_sampling: str = ""
 ) -> str:
@@ -3923,23 +4197,34 @@ def v3_matrix_column(
     if feature_k_bin(protocol):
         feature += f"-{feature_k_bin(protocol)}"
     weighting = protocol["feature_weighting"]
-    weight = weighting["weighting"]
+    weight = weighting["scheme"]
     if weighting.get("weight_source"):
         weight += f"-{weighting['weight_source']}"
-    index = metric["allowed_ranking_equivalence_families"].index(
-        protocol["ranking_equivalence_family"]
-    )
-    wide_families = metric["wide_display_families"]
-    wide_family = wide_families[0] if len(wide_families) == 1 else wide_families[index]
-    parts = [
-        output["population"],
+    wide_family = v3_derive_wide_display_family(protocol, metric)
+    parts = [output["population"]]
+    if output["population"] == "differential_expression" or protocol.get("de_definition"):
+        de_def = protocol.get("de_definition") or {}
+        eval_obj = de_def.get("evaluated_object")
+        if eval_obj in V3_DE_OBJECT_MATRIX_SLUGS:
+            parts.append(V3_DE_OBJECT_MATRIX_SLUGS[eval_obj])
+    elif output["population"] == "single_cell":
+        fam = protocol.get("metric_family")
+        if fam == "marginal_distribution":
+            parts.append("marginal")
+        elif fam == "joint_distribution":
+            parts.append("joint")
+    elif output["population"] == "gene_other_stat":
+        stat_slug = _gene_other_stat_slug(protocol)
+        if stat_slug:
+            parts.append(stat_slug)
+    parts.extend([
         output["space"],
         V3_MATRIX_REFERENCE_LABELS[protocol["reference_population"]],
         feature,
         f"target-{features['target_gene_policy']['policy']}",
         weight,
         wide_family,
-    ]
+    ])
     axis = protocol.get("comparison_axis")
     if protocol.get("cross_perturbation_group"):
         parts.append(protocol["cross_perturbation_group"])
@@ -3948,7 +4233,7 @@ def v3_matrix_column(
     elif axis:
         default_axis = (
             "across_cells_and_features_per_condition"
-            if output["population"] == "SC"
+            if output["population"] == "single_cell"
             else "across_features_per_condition"
         )
         if axis != default_axis:
@@ -3959,7 +4244,7 @@ def v3_matrix_column(
 
 
 def main() -> None:
-    metrics, equivalences = v3_load_registries()
+    metrics = v3_load_registries()
     literature = load_public_catalog(WORK_REGISTRY_PATH)
     dataset_map = load_dataset_identifier_map()
     provisional = load_provisional_dataset_ids()
@@ -4055,7 +4340,6 @@ def main() -> None:
             v3_validate_protocol(
                 protocol, path=path, context_ids=set(contexts),
                 evidence_ids=set(evidence), metrics=metrics,
-                equivalences=equivalences,
                 evidence_by_id=evidence,
             )
             protocol_id = f"{citekey}__{protocol['id']}"
@@ -4131,11 +4415,7 @@ def main() -> None:
             features = protocol["comparison_features"]
             weighting = protocol["feature_weighting"]
             review = protocol["code_review"]
-            wide_index = metric["allowed_ranking_equivalence_families"].index(
-                protocol["ranking_equivalence_family"]
-            )
-            wide_families = metric["wide_display_families"]
-            wide = wide_families[0] if len(wide_families) == 1 else wide_families[wide_index]
+            wide = v3_derive_wide_display_family(protocol, metric)
             protocol_rows.append({
                 "protocol_id": protocol_id,
                 "work_id": paper["work_id"],
@@ -4278,7 +4558,7 @@ def main() -> None:
                 "target_policy_unresolved_reason": joined(
                     features["target_gene_policy"].get("unresolved_reason")
                 ),
-                "weighting": weighting["weighting"],
+                "weighting": weighting["scheme"],
                 "weight_source": joined(weighting.get("weight_source")),
                 "weight_reference": joined(weighting.get("reference_population")),
                 "weight_data": joined(weighting.get("data")),
@@ -4318,13 +4598,17 @@ def main() -> None:
                 "metric_family": protocol["metric_family"],
                 "metric_reported": protocol["metric_reported"],
                 "metric_canonical": protocol["metric_canonical"],
-                "ranking_equivalence_family": protocol["ranking_equivalence_family"],
                 "wide_display_family": wide,
                 "comparison_axis": protocol["comparison_axis"],
                 "cross_perturbation_group": joined(protocol.get("cross_perturbation_group")),
                 "cross_perturbation_method": joined(protocol.get("cross_perturbation_method")),
                 "discrimination_distance_metric": (
                     protocol["perturbation_discrimination"]["distance_metric"]
+                    if isinstance(protocol.get("perturbation_discrimination"), dict)
+                    else ""
+                ),
+                "discrimination_top_k": (
+                    joined(protocol["perturbation_discrimination"].get("top_k"))
                     if isinstance(protocol.get("perturbation_discrimination"), dict)
                     else ""
                 ),

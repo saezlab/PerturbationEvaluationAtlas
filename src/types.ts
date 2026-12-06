@@ -89,7 +89,6 @@ export interface Protocol {
   metric_family: string
   metric_reported: string
   metric_canonical: string
-  ranking_equivalence_family: string
   wide_display_family: string
   matrix_column: string
   confidence: string
@@ -99,6 +98,7 @@ export interface Protocol {
   cross_perturbation_group: string
   cross_perturbation_method?: string
   discrimination_distance_metric?: string
+  discrimination_top_k: string
   discrimination_candidate_pool?: string
   discrimination_tie_handling?: string
   discrimination_rank_denominator?: string

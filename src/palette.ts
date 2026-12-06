@@ -1,7 +1,8 @@
-// Small, cohesive 5-hue translucent palette designed to stay calm in both light
-// and dark themes so the matrix cells remain the visual focal point.
+// Small, cohesive calm palette designed for both light and dark themes so the
+// matrix cells remain the visual focal point.
 const BLUE = '#5B8DB8'
 const TEAL = '#4F9A88'
+const SAGE = '#6A9478'
 const AMBER = '#C68B4B'
 const CORAL = '#C56B6B'
 const CORAL_STRONG = '#D45A5A'
@@ -26,11 +27,12 @@ export const COLORS: Record<string, Record<string, string>> = {
     other: NEUTRAL,
   },
   population: {
-    PBULK: BLUE,
-    DE: AMBER,
-    SC: TEAL,
-    COMP: PLUM,
-    VAR: CORAL,
+    pseudobulk: BLUE,
+    differential_expression: AMBER,
+    single_cell: TEAL,
+    cell_composition: PLUM,
+    gene_var: CORAL,
+    gene_other_stat: SAGE,
     other: NEUTRAL,
   },
   referencePopulation: {
@@ -48,12 +50,12 @@ export const COLORS: Record<string, Record<string, string>> = {
     Other: NEUTRAL,
   },
   featureSet: {
-    All: TEAL,
-    DEG: AMBER,
-    HVG: BLUE,
-    HEG: PLUM,
-    Curated: CORAL,
-    Other: NEUTRAL,
+    all: NEUTRAL,
+    deg: AMBER,
+    hvg: BLUE,
+    heg: PLUM,
+    curated: CORAL,
+    other: NEUTRAL,
   },
   deObject: {
     'N/A': NEUTRAL,
@@ -84,16 +86,16 @@ export const COLORS: Record<string, Record<string, string>> = {
     'truth-set-sized': '#6E8290',
   },
   space: {
-    GEX: BLUE,
-    PCA: PLUM,
-    NLE: CORAL,
-    FM: TEAL,
-    BIO: AMBER,
-    OTHER: NEUTRAL,
-    NR: NEUTRAL,
+    gene_expression: BLUE,
+    pca: PLUM,
+    nonlinear_latent: CORAL,
+    foundation_model: TEAL,
+    biological_program: AMBER,
+    other: NEUTRAL,
+    not_applicable: NEUTRAL,
   },
   weighting: {
-    uniform: NEUTRAL,
+    unweighted: NEUTRAL,
     weighted: AMBER,
   },
   targetPolicy: {
@@ -117,7 +119,14 @@ export const TAXONOMY_COLORS = {
 export type BandTone = 'normal' | 'recessed' | 'unspecified'
 
 export function bandValueTone(value: string): BandTone {
-  if (value === 'N/A' || value === 'not_applicable' || value === 'NR') return 'recessed'
+  if (
+    value === 'N/A'
+    || value === 'not_applicable'
+    || value === 'all'
+    || value === 'unweighted'
+  ) {
+    return 'recessed'
+  }
   if (value === 'unspecified' || value === 'Pending evidence review') return 'unspecified'
   return 'normal'
 }

@@ -143,8 +143,8 @@ protocols:
   - dasatinib_halcinonide_unseen_doses
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -161,22 +161,22 @@ protocols:
       evidence: *id001
     - operation: compute_cell_state_composition
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: unknown
       details: D-SPIN gene-program state representation over 3,287 HVGs; reviewed evidence does not establish whether
         gene programs were inferred exclusively on the training subset or on the full dosage-combination dataset.
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id001
     details: 3,287 HVGs are library-size normalized and log transformed, then represented by D-SPIN gene-program
       states
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -193,20 +193,20 @@ protocols:
       evidence: *id002
     - operation: compute_cell_state_composition
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: unknown
       details: D-SPIN gene-program state representation over 3,287 HVGs; reviewed evidence does not establish whether
         gene programs were inferred exclusively on the training subset or on the full dosage-combination dataset.
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id002
     details: 3,287 HVGs are library-size normalized and log transformed, then represented by D-SPIN gene-program
       states
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: D-SPIN/Leiden cell-subtype proportions
     target_gene_policy:
       policy: not_applicable
@@ -214,11 +214,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: cosine similarity of cell subtype distributions
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -239,8 +238,8 @@ protocols:
   - dasatinib_halcinonide_unseen_doses
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -259,22 +258,22 @@ protocols:
       - context
       - perturbation
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: unknown
       details: D-SPIN gene-program state representation over 3,287 HVGs; reviewed evidence does not establish whether
         gene programs were inferred exclusively on the training subset or on the full dosage-combination dataset.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id001
     details: 3,287 HVGs are library-size normalized and log transformed, then represented by D-SPIN gene-program
       states
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -294,20 +293,20 @@ protocols:
       - context
       - perturbation
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: unknown
       details: D-SPIN gene-program state representation over 3,287 HVGs; reviewed evidence does not establish whether
         gene programs were inferred exclusively on the training subset or on the full dosage-combination dataset.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id003
     details: 3,287 HVGs are library-size normalized and log transformed, then represented by D-SPIN gene-program
       states
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: D-SPIN gene-program coordinates derived from the 3,287-HVG expression space
     target_gene_policy:
       policy: not_applicable
@@ -315,11 +314,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Euclidean norm of gene-program mean difference
-  metric_canonical: l2
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -340,8 +338,8 @@ protocols:
   - dasatinib_halcinonide_unseen_doses
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -356,22 +354,22 @@ protocols:
       pseudocount: 1
       evidence: *id001
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: unknown
       details: D-SPIN gene-program state representation over 3,287 HVGs; reviewed evidence does not establish whether
         gene programs were inferred exclusively on the training subset or on the full dosage-combination dataset.
     output:
-      population: SC
-      space: BIO
+      population: single_cell
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id001
     details: 3,287 HVGs are library-size normalized and log transformed, then represented by D-SPIN gene-program
       states
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -387,20 +385,20 @@ protocols:
       pseudocount: 1
       evidence: *id004
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: unknown
       details: D-SPIN gene-program state representation over 3,287 HVGs; reviewed evidence does not establish whether
         gene programs were inferred exclusively on the training subset or on the full dosage-combination dataset.
     output:
-      population: SC
-      space: BIO
+      population: single_cell
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id004
     details: 3,287 HVGs are library-size normalized and log transformed, then represented by D-SPIN gene-program
       states
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: complete cross-correlation matrix of D-SPIN gene-program coordinates
     target_gene_policy:
       policy: not_applicable
@@ -408,7 +406,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 1000000
@@ -423,8 +421,7 @@ protocols:
     confidence: explicit
   metric_family: joint_distribution
   metric_reported: Frobenius norm of cross-correlation-matrix difference
-  metric_canonical: frobenius_distance
-  ranking_equivalence_family: frobenius-distance
+  metric_canonical: correlation_matrix_frobenius_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -445,8 +442,8 @@ protocols:
   - dasatinib_halcinonide_unseen_doses
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -461,22 +458,22 @@ protocols:
       pseudocount: 1
       evidence: *id001
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: unknown
       details: D-SPIN gene-program state representation over 3,287 HVGs; reviewed evidence does not establish whether
         gene programs were inferred exclusively on the training subset or on the full dosage-combination dataset.
     output:
-      population: SC
-      space: BIO
+      population: single_cell
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id001
     details: 3,287 HVGs are library-size normalized and log transformed, then represented by D-SPIN gene-program
       states
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -492,20 +489,20 @@ protocols:
       pseudocount: 1
       evidence: *id005
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: unknown
       details: D-SPIN gene-program state representation over 3,287 HVGs; reviewed evidence does not establish whether
         gene programs were inferred exclusively on the training subset or on the full dosage-combination dataset.
     output:
-      population: SC
-      space: BIO
+      population: single_cell
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id005
     details: 3,287 HVGs are library-size normalized and log transformed, then represented by D-SPIN gene-program
       states
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: D-SPIN discrete gene-program states occurring at least five times among one million MCMC samples
     target_gene_policy:
       policy: not_applicable
@@ -513,7 +510,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 1000000
@@ -528,8 +525,7 @@ protocols:
     confidence: explicit
   metric_family: joint_distribution
   metric_reported: entropy-regularized Sinkhorn OT distance
-  metric_canonical: sinkhorn
-  ranking_equivalence_family: sinkhorn
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -564,7 +560,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - dosage_cosine_reporting
     confidence: explicit
@@ -584,7 +579,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - dosage_error_reporting
     confidence: explicit
@@ -603,7 +597,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - dosage_error_reporting
     confidence: explicit
@@ -622,7 +615,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - dosage_error_reporting
     confidence: explicit

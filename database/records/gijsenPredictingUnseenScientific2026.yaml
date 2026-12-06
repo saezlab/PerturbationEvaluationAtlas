@@ -232,8 +232,8 @@ protocols:
   - norman_cold_start_double_perturbations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -244,8 +244,8 @@ protocols:
       - norman_control_means_code
       - norman_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_design
@@ -255,8 +255,8 @@ protocols:
       centroids directly in gene space.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -273,8 +273,8 @@ protocols:
       - norman_evaluation_code
       - norman_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_design
@@ -284,7 +284,7 @@ protocols:
     details: 192 generated cell draws per condition are averaged in standardized 500D PCA space and linearly decoded
       to the 5,045-gene log-expression space for evaluation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -296,11 +296,10 @@ protocols:
         (lines 13-57), predictions are decoded into the full 5,045-gene log-expression space and scored across all
         5,045 genes without excluding the perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: normalized endpoint error E_end
-  metric_canonical: normalized_root_mean_squared_error
-  ranking_equivalence_family: squared-error
+  metric_canonical: rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -341,17 +340,17 @@ protocols:
   - norman_fold_split_code
   - norman_config_eval
   confidence: code_backed
-  details: RMS prediction error in decoded 5,045-gene log-expression space divided by the RMS observed response
-    relative to unperturbed control (truth[:, 0] enters the denominator only). Eight generated batches of 24
-    cells (192 draws) are averaged in 500D PCA space and linearly decoded before metric computation.
+  details: Per-pair RMSE in decoded 5,045-gene log-expression space, divided per perturbation by the observed response
+    RMSE relative to unperturbed control in the reporting pipeline (truth[:, 0] enters the denominator only). Eight
+    generated batches of 24 cells (192 draws) are averaged in 500D PCA space and linearly decoded before metric computation.
 - id: normalized_interaction_error
   contexts:
   - norman_graph_supported_double_perturbations
   - norman_cold_start_double_perturbations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -370,8 +369,8 @@ protocols:
       - interaction_metric_code
       - norman_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_design
@@ -383,8 +382,8 @@ protocols:
       space and combined into the additive-interaction contrast I_AB = mu_AB - mu_A - mu_B + mu_0.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -410,8 +409,8 @@ protocols:
       - norman_evaluation_code
       - norman_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_design
@@ -424,7 +423,7 @@ protocols:
       to 5,045-gene log-expression space, and combined with observed single and control centroids for the anchored
       interaction vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -436,11 +435,10 @@ protocols:
         (lines 13-57), predictions are decoded into the full 5,045-gene log-expression space and scored across all
         5,045 genes without excluding the perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: relative interaction error E_I
-  metric_canonical: normalized_interaction_l2_error
-  ranking_equivalence_family: squared-error
+  metric_canonical: rmse
   comparison_axis: across_features_per_condition
   reference_population: additive_single_perturbations
   reference_construction:
@@ -499,16 +497,17 @@ protocols:
   - norman_fold_split_code
   - norman_config_eval
   confidence: code_backed
-  details: L2 error between predicted and observed anchored interaction vectors divided by the observed interaction
-    norm; a zero-interaction predictor scores 1.
+  details: Per-pair RMSE (equivalently L2 error up to 1/sqrt(d), which cancels in baseline normalization) between predicted
+    and observed anchored interaction vectors, divided per perturbation by the zero-interaction (additive single-perturbation)
+    baseline RMSE in the reporting pipeline; a zero-interaction predictor scores 1.
 - id: interaction_recovery_alpha
   contexts:
   - norman_graph_supported_double_perturbations
   - norman_cold_start_double_perturbations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -527,8 +526,8 @@ protocols:
       - interaction_metric_code
       - norman_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_design
@@ -540,8 +539,8 @@ protocols:
       space and combined into the additive-interaction contrast I_AB = mu_AB - mu_A - mu_B + mu_0.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -567,8 +566,8 @@ protocols:
       - norman_evaluation_code
       - norman_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_design
@@ -581,7 +580,7 @@ protocols:
       to 5,045-gene log-expression space, and combined with observed single and control centroids for the anchored
       interaction vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -593,11 +592,10 @@ protocols:
         (lines 13-57), predictions are decoded into the full 5,045-gene log-expression space and scored across all
         5,045 genes without excluding the perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: interaction recovery alpha
-  metric_canonical: interaction_projection_gain
-  ranking_equivalence_family: interaction-recovery-gain
+  metric_canonical: uncentered_projection_slope
   comparison_axis: across_features_per_condition
   reference_population: additive_single_perturbations
   reference_construction:
@@ -663,8 +661,8 @@ protocols:
   - norman_cold_start_double_perturbations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -683,8 +681,8 @@ protocols:
       - interaction_metric_code
       - norman_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_design
@@ -696,8 +694,8 @@ protocols:
       space and combined into the additive-interaction contrast I_AB = mu_AB - mu_A - mu_B + mu_0.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -723,8 +721,8 @@ protocols:
       - norman_evaluation_code
       - norman_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - single_cell_design
@@ -737,7 +735,7 @@ protocols:
       to 5,045-gene log-expression space, and combined with observed single and control centroids for the anchored
       interaction vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -749,11 +747,10 @@ protocols:
         (lines 13-57), predictions are decoded into the full 5,045-gene log-expression space and scored across all
         5,045 genes without excluding the perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: interaction hallucination beta
-  metric_canonical: orthogonal_interaction_energy
-  ranking_equivalence_family: interaction-orthogonal-energy
+  metric_canonical: relative_orthogonal_residual
   comparison_axis: across_features_per_condition
   reference_population: additive_single_perturbations
   reference_construction:
@@ -820,10 +817,24 @@ reporting_pipelines:
   - normalized_endpoint_error
   status: encoded
   steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - perturbation
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - normalized_error_metrics
+    - interaction_metric_code
+    confidence: code_backed
+    details: For each held-out double perturbation, divide endpoint prediction RMSE by the no-change baseline RMSE
+      RMS(Y - Y_0) relative to unperturbed control (relative(predicted[:, 3] - truth[:, 3], truth[:, 3] - truth[:,
+      0]) in src/intflow/interaction.py#L13-L56).
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - norman_reporting_code
     - norman_fold_split_code
@@ -837,13 +848,14 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - empirical_reporting
     - sampling_and_seed_reduction
     confidence: explicit
     details: Mean (and SD) of the cross-fold pooled medians across three training seeds.
   evidence:
+  - normalized_error_metrics
+  - interaction_metric_code
   - empirical_reporting
   - norman_reporting_code
   - norman_fold_split_code
@@ -860,10 +872,24 @@ reporting_pipelines:
   - normalized_interaction_error
   status: encoded
   steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - perturbation
+    negative_reference: additive_single_perturbations
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - normalized_error_metrics
+    - interaction_metric_code
+    confidence: code_backed
+    details: For each held-out double perturbation, divide anchored interaction RMSE by the zero-interaction (additive
+      single-perturbation) baseline RMSE ||I||_2 / sqrt(d) (relative(fn(predicted) - true_interaction, true_interaction)
+      in src/intflow/interaction.py#L13-L56).
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - norman_reporting_code
     - norman_fold_split_code
@@ -880,13 +906,14 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - empirical_reporting
     - sampling_and_seed_reduction
     confidence: explicit
     details: Mean (and SD) of the cross-fold pooled (support, subset) medians across three training seeds.
   evidence:
+  - normalized_error_metrics
+  - interaction_metric_code
   - empirical_reporting
   - norman_reporting_code
   - norman_fold_split_code
@@ -907,7 +934,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - norman_reporting_code
     - norman_fold_split_code
@@ -924,7 +950,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - empirical_reporting
     - sampling_and_seed_reduction
@@ -951,7 +976,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - norman_reporting_code
     - norman_fold_split_code
@@ -968,7 +992,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - empirical_reporting
     - sampling_and_seed_reduction

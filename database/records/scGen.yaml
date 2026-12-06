@@ -255,8 +255,8 @@ protocols:
   - salmonella_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -267,8 +267,8 @@ protocols:
       - preprocessing
       - scgen_mean_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -276,8 +276,8 @@ protocols:
     details: per-cell count normalization, highly variable gene selection, and log transformation
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -288,15 +288,15 @@ protocols:
       - preprocessing
       - scgen_mean_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
     - scgen_mean_metric_code
     details: per-cell count normalization, highly variable gene selection, and log transformation
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: dataset-specific 6998 or 7000
     target_gene_policy:
       policy: not_applicable
@@ -304,11 +304,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (all genes)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -332,8 +331,8 @@ protocols:
   - salmonella_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -344,8 +343,8 @@ protocols:
       - preprocessing
       - scgen_mean_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -353,8 +352,8 @@ protocols:
     details: per-cell count normalization, highly variable gene selection, and log transformation
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -365,15 +364,15 @@ protocols:
       - preprocessing
       - scgen_mean_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
     - scgen_mean_metric_code
     details: per-cell count normalization, highly variable gene selection, and log transformation
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed-response Scanpy Wilcoxon statistic against controls
     k: 100
@@ -398,11 +397,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (top 100 DEGs)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -445,8 +443,8 @@ protocols:
   - hagai_unseen_species
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -458,8 +456,8 @@ protocols:
       - scgen_fig5_reg_mean_code
       - scgen_mean_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -469,8 +467,8 @@ protocols:
       and log base undocumented in paper and omitted from DataDownloader.py)
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -482,8 +480,8 @@ protocols:
       - scgen_fig5_reg_mean_code
       - scgen_mean_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -492,7 +490,7 @@ protocols:
     details: pre-normalized log-transformed expression across 6,619 1-to-1 orthologs (raw normalization target_sum
       and log base undocumented in paper and omitted from DataDownloader.py)
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 6619
     target_gene_policy:
       policy: not_applicable
@@ -500,11 +498,10 @@ protocols:
       evidence: []
       details: Cross-species LPS6 stimulation has no single-gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (all 6,619 orthologs)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -526,8 +523,8 @@ protocols:
   - hagai_unseen_species
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -539,8 +536,8 @@ protocols:
       - scgen_fig5_reg_mean_code
       - scgen_mean_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -550,8 +547,8 @@ protocols:
       and log base undocumented in paper and omitted from DataDownloader.py)
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -563,8 +560,8 @@ protocols:
       - scgen_fig5_reg_mean_code
       - scgen_mean_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -573,7 +570,7 @@ protocols:
     details: pre-normalized log-transformed expression across 6,619 1-to-1 orthologs (raw normalization target_sum
       and log base undocumented in paper and omitted from DataDownloader.py)
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed rat LPS6 vs control Scanpy Wilcoxon top-100 DEGs (no pred_stim leakage)
     k: 100
@@ -596,11 +593,10 @@ protocols:
       evidence: []
       details: Cross-species LPS6 stimulation has no single-gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (top 100 DEGs, single-pass)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -628,7 +624,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - statistics
     confidence: explicit
@@ -648,7 +643,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - statistics
     confidence: explicit

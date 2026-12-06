@@ -273,8 +273,8 @@ protocols:
   - sciplex3_random_heldout_cell_line_drug_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -298,8 +298,8 @@ protocols:
       - preprocessing_and_de
       - pseudobulk_aggregation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_de
@@ -309,8 +309,8 @@ protocols:
       default), natural log1p-transformed, unified to 19,264 genes, and averaged within each (cell line, drug) condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -321,8 +321,8 @@ protocols:
       - reconstruction_metrics
       - reconstruction_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_de
@@ -332,18 +332,17 @@ protocols:
       and baselines) whose model-specific output transformations are external to the pinned evaluation scripts,
       then averaged to condition pseudobulks on the log-normalized scale.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE across all genes
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -367,8 +366,8 @@ protocols:
   - sciplex3_random_heldout_cell_line_drug_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -392,8 +391,8 @@ protocols:
       - preprocessing_and_de
       - pseudobulk_aggregation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_de
@@ -403,8 +402,8 @@ protocols:
       default), natural log1p-transformed, unified to 19,264 genes, and averaged within each (cell line, drug) condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -415,8 +414,8 @@ protocols:
       - reconstruction_metrics
       - reconstruction_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_de
@@ -426,18 +425,17 @@ protocols:
       and baselines) whose model-specific output transformations are external to the pinned evaluation scripts,
       then averaged to condition pseudobulks on the log-normalized scale.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC across all genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -462,8 +460,8 @@ protocols:
   - sciplex3_random_heldout_cell_line_drug_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -487,8 +485,8 @@ protocols:
       - preprocessing_and_de
       - pseudobulk_aggregation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_de
@@ -498,8 +496,8 @@ protocols:
       default), natural log1p-transformed, unified to 19,264 genes, and averaged within each (cell line, drug) condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -510,8 +508,8 @@ protocols:
       - reconstruction_metrics
       - reconstruction_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_de
@@ -521,7 +519,7 @@ protocols:
       and baselines) whose model-specific output transformations are external to the pinned evaluation scripts,
       then averaged to condition pseudobulks on the log-normalized scale.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: The canonical definition follows the paper's observed adjusted-p-value ranking against time-matched
       DMSO controls. The first public code instead orders absolute Scanpy scores and takes the first 20 names without
@@ -550,11 +548,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE across top-20 DE genes
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -589,8 +586,8 @@ protocols:
   - sciplex3_random_heldout_cell_line_drug_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -614,8 +611,8 @@ protocols:
       - preprocessing_and_de
       - pseudobulk_aggregation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_de
@@ -625,8 +622,8 @@ protocols:
       default), natural log1p-transformed, unified to 19,264 genes, and averaged within each (cell line, drug) condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -637,8 +634,8 @@ protocols:
       - reconstruction_metrics
       - reconstruction_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_de
@@ -648,7 +645,7 @@ protocols:
       and baselines) whose model-specific output transformations are external to the pinned evaluation scripts,
       then averaged to condition pseudobulks on the log-normalized scale.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: The canonical definition follows the paper's observed adjusted-p-value ranking against time-matched
       DMSO controls. The first public code instead orders absolute Scanpy scores and takes the first 20 names without
@@ -677,11 +674,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC across top-20 DE genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -720,8 +716,8 @@ protocols:
   - norman_double_pert_0_of_2_seen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -742,8 +738,8 @@ protocols:
       evidence:
       - preprocessing_and_de
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_de
@@ -753,8 +749,8 @@ protocols:
       and no Norman 2019 script exists in the inspected repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -764,15 +760,15 @@ protocols:
       evidence:
       - norman_extdata_fig2
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - norman_extdata_fig2
     details: Evaluates GEARS, GEARS Optimized, and (for 2/2 seen double perturbations) an Additive baseline on Norman
       2019; Norman 2019 training/prediction scripts are absent from the inspected repository.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
     details: Top 20 differentially expressed genes on Norman 2019 (Extended Data Fig. 2c); Online Methods specifies
       Scanpy rank_genes_groups ranked by adjusted p-value for the study generally, but does not verify whether Norman
@@ -802,11 +798,10 @@ protocols:
       unresolved_reason: Online Methods does not state whether perturbed target genes were retained or excluded when
         selecting Norman 2019 top-20 DEGs, and no Norman 2019 evaluation script exists in the inspected repository.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (top20 DE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -827,8 +822,8 @@ protocols:
   - norman_double_pert_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -855,8 +850,8 @@ protocols:
       - preprocessing_and_de
       - norman_extdata_fig2
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_de
@@ -865,8 +860,8 @@ protocols:
       pseudobulk expression, but does not separately document Norman 2019 gene filtering or split construction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -883,8 +878,8 @@ protocols:
       - preprocessing_and_de
       - norman_extdata_fig2
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_de
@@ -892,7 +887,7 @@ protocols:
     details: Evaluates Additive (sum of individual perturbation predictions), GEARS, and GEARS Optimized on Norman
       2019 double perturbations; exact Norman 2019 prediction scripts are absent from the inspected repository.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Extended Data Fig. 2b summarizes regression slopes across all genes for all double perturbations in Norman
       2019; exact gene-universe count (19,264 unified genes vs GEARS subset) is undocumented in v1.
     target_gene_policy:
@@ -905,11 +900,10 @@ protocols:
       unresolved_reason: Online Methods does not state whether perturbed target genes were retained or excluded in Norman
         2019 LFC regression slopes, and no Norman 2019 evaluation script exists in the inspected repository.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Slopes of predicted vs. measured log fold changes
-  metric_canonical: response_scale_factor
-  ranking_equivalence_family: response-scale-factor
+  metric_canonical: ols_regression_slope
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

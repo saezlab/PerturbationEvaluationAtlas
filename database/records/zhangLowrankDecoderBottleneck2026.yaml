@@ -151,8 +151,8 @@ protocols:
   - four_line_few_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -183,8 +183,8 @@ protocols:
       - pseudobulk_code
       details: Observed control mean in target cell line.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - score
@@ -195,8 +195,8 @@ protocols:
       restricted to 2,000 HVGs, averaged per perturbation, and centered by the observed cell-line control mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -213,8 +213,8 @@ protocols:
       - pseudobulk_code
       details: Model prediction for the control condition.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - score
@@ -224,7 +224,7 @@ protocols:
     details: Average S=64 predicted post-perturbation profiles in 2,000-HVG log1p(cp10k) space and subtract the model's
       predicted control mean (Table 4 notes scVI was scored against a separately built observed response).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The 2,000 evaluation HVGs used for the matched comparisons.
     target_gene_policy:
       policy: ordinary
@@ -238,7 +238,7 @@ protocols:
         target gene.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 64
@@ -252,7 +252,6 @@ protocols:
   metric_family: centroid
   metric_reported: Pearson delta correlation (PDC)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -299,7 +298,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - report
     confidence: explicit
@@ -307,7 +305,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - report
     confidence: explicit

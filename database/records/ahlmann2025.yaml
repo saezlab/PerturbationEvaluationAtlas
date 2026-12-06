@@ -439,13 +439,13 @@ protocols:
   - norman_heldout_double
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -453,20 +453,20 @@ protocols:
     details: GEARS-provided log-transformed condition pseudobulk expression; upstream normalization is not restated.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
     - single_benchmark_design
     details: Predicted log-transformed condition pseudobulk expression; upstream normalization is not restated.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: mean expression in control-condition pseudobulk, descending
     k: 1000
     target_gene_policy:
@@ -482,11 +482,10 @@ protocols:
         descending (expr_rank <= 1000) and joining all predictions and observations on those 1,000 control-HEG genes
         without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2 distance (called root mean squared error in Methods)
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -518,8 +517,8 @@ protocols:
   - norman_heldout_double
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -531,8 +530,8 @@ protocols:
       - single_control_heg_code
       - double_control_baseline_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -543,8 +542,8 @@ protocols:
       normalization is not restated.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -556,8 +555,8 @@ protocols:
       - single_control_heg_code
       - double_control_baseline_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -567,7 +566,7 @@ protocols:
     details: Predicted log-transformed condition pseudobulk expression minus the shared ground-truth ctrl baseline;
       upstream normalization is not restated.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: mean expression in control-condition pseudobulk, descending
     k: 1000
     target_gene_policy:
@@ -583,11 +582,10 @@ protocols:
         descending (expr_rank <= 1000) and joining all predictions and observations on those 1,000 control-HEG genes
         without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -630,13 +628,13 @@ protocols:
   - norman_heldout_double
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -647,13 +645,13 @@ protocols:
       control-HEG ranks (sel_ranks spanning 1 to 19,264).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -663,7 +661,7 @@ protocols:
     details: Predicted log-transformed condition pseudobulk expression evaluated cumulatively across top-n control-HEG
       ranks (sel_ranks spanning 1 to 19,264).
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: Stratified cumulative top-n panels ranked by ground-truth control expression descending across sel_ranks
       = 1..100 (step 1), 101..1,000 (step 10), and 1,001..19,264 (step 100) in Extended Data Figs. 2b and 8b.
     target_gene_policy:
@@ -675,11 +673,10 @@ protocols:
       details: Cumulative top-n joins all predictions and observations on expr_rank without excluding or force-including
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Stratified L2 prediction error (genes sorted by expression)
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -702,13 +699,13 @@ protocols:
   - norman_heldout_double
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -720,13 +717,13 @@ protocols:
       by observed |observed - baseline| descending.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -736,7 +733,7 @@ protocols:
     details: Predicted log-transformed condition pseudobulk expression (uncentered), ordered along sel_ranks by
       observed |observed - baseline| descending for cumulative L2 sqrt(cumsum((prediction - observed)^2)).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     de_definition:
       method: effect_size_only
@@ -761,11 +758,10 @@ protocols:
     details: Stratified cumulative top-n panels ranked by observed absolute differential expression |observed - baseline|
       in Extended Data Figs. 2b and 8b.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Stratified L2 prediction error (genes sorted by differential expression)
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -800,8 +796,8 @@ protocols:
   - norman_heldout_double
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -813,8 +809,8 @@ protocols:
       - gi_methods
       - gi_pred_add_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -824,8 +820,8 @@ protocols:
       62 held-out double perturbations per partition.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -836,8 +832,8 @@ protocols:
       - gi_methods
       - gi_pred_add_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -846,7 +842,7 @@ protocols:
     details: Predicted double-perturbation deviation from the observed additive expectation across top-1,000 control
       HEGs and 62 held-out double perturbations per partition.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     k: 1000
     target_gene_policy:
       policy: ordinary
@@ -858,11 +854,10 @@ protocols:
     details: Top-1,000 ground-truth control HEGs evaluated jointly across all held-out double perturbations per seed
       for genetic-interaction classification.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Non-additive interaction AUPRC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_conditions_and_features
   reference_population: additive_single_perturbations
   reference_construction:
@@ -894,8 +889,8 @@ protocols:
   - norman_heldout_double
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -907,8 +902,8 @@ protocols:
       - gi_methods
       - gi_pred_add_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -918,8 +913,8 @@ protocols:
       62 held-out double perturbations per partition.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -930,8 +925,8 @@ protocols:
       - gi_methods
       - gi_pred_add_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -940,7 +935,7 @@ protocols:
     details: Predicted double-perturbation deviation from the observed additive expectation across top-1,000 control
       HEGs and 62 held-out double perturbations per partition.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     k: 1000
     target_gene_policy:
       policy: ordinary
@@ -952,11 +947,10 @@ protocols:
     details: Top-1,000 ground-truth control HEGs evaluated jointly across all held-out double perturbations per seed
       for genetic-interaction classification.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Non-additive interaction AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: additive_single_perturbations
   reference_construction:
@@ -993,7 +987,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - pooled_reporting_code
     - double_pooled_reporting_code
@@ -1029,7 +1022,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - fig2c_forest_caption
     - single_fig2c_ratio_code
@@ -1052,7 +1044,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - pooled_reporting_code
     - double_pooled_reporting_code
@@ -1072,7 +1063,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - stratified_single_code
     - stratified_double_code
@@ -1092,7 +1082,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - stratified_single_code
     - stratified_double_code
@@ -1112,7 +1101,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - gi_auprc_auroc_code
     confidence: code_backed
@@ -1129,7 +1117,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - gi_auprc_auroc_code
     confidence: code_backed

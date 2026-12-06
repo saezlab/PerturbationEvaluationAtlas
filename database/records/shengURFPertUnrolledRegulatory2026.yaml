@@ -347,8 +347,8 @@ protocols:
   - replogle_comb_unseen_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -366,8 +366,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -377,15 +377,15 @@ protocols:
       Wilcoxon DE against pooled control cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -395,7 +395,7 @@ protocols:
       zeroed in training inputs/targets in main_single.py/main_comb.py); eval_main.py runs Scanpy Wilcoxon DE against
       shared observed controls.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -423,11 +423,10 @@ protocols:
         does not remove target genes from DE ranking (while main_single.py/main_comb.py zero target gene entries in
         training inputs/targets).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: C-DEGs (top-100)
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -497,8 +496,8 @@ protocols:
   - replogle_comb_unseen_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -521,8 +520,8 @@ protocols:
       reference_population: control
       details: subtracts pooled observed control mean np.mean(X_ctrl, axis=0)
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -531,8 +530,8 @@ protocols:
       Wilcoxon DEGs, averaged per perturbation, and centered to ctrl_mean_vec.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -543,8 +542,8 @@ protocols:
       reference_population: control
       details: subtracts shared observed control mean ctrl_mean_vec
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -553,7 +552,7 @@ protocols:
     details: URFPert predicts single-cell log1p(10,000) expression, averages across cells per perturbation, and subtracts
       the shared observed ctrl_mean_vec.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -580,11 +579,10 @@ protocols:
       details: eval_main.py retains all top-100 DEGs without excluding target genes (while main_single.py/main_comb.py
         zero target gene entries in training inputs/targets).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta PCC (top-100 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -637,8 +635,8 @@ protocols:
   - replogle_comb_unseen_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -654,8 +652,8 @@ protocols:
       evidence:
       - appendix_h_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -663,13 +661,13 @@ protocols:
     details: Preprocessed 10,000-UMI log1p single-cell expression subsetted to the top-100 observed Wilcoxon DEGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -678,7 +676,7 @@ protocols:
     details: URFPert outputs single-cell log1p(10,000) profiles directly on the training 5,000-HVG panel subsetted
       to the top-100 observed Wilcoxon DEGs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -704,7 +702,7 @@ protocols:
       details: eval_main.py evaluates all top-100 DEGs without excluding target genes (while main_single.py/main_comb.py
         zero target gene entries in training inputs/targets).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 2000
@@ -720,7 +718,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-Dist (top-100 DEGs)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -766,8 +763,8 @@ protocols:
   - replogle_comb_unseen_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -783,8 +780,8 @@ protocols:
       evidence:
       - appendix_h_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -792,13 +789,13 @@ protocols:
     details: Preprocessed 10,000-UMI log1p single-cell expression subsetted to the top-100 observed Wilcoxon DEGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -807,7 +804,7 @@ protocols:
     details: URFPert outputs single-cell log1p(10,000) profiles directly on the training 5,000-HVG panel subsetted
       to the top-100 observed Wilcoxon DEGs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 100
     feature_ranking_basis: significance
     de_definition:
@@ -834,7 +831,7 @@ protocols:
       details: Top-100 Wilcoxon DEGs are taken directly from rank_genes_groups without excluding target genes (while
         main_single.py/main_comb.py zero target gene entries in training inputs/targets).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: main_single.py and main_comb.py generate one predicted cell per observed test cell, and eval_main.evaluate
@@ -848,8 +845,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: W-Dist (top-100 DEGs)
-  metric_canonical: sinkhorn_wasserstein
-  ranking_equivalence_family: sinkhorn-wasserstein
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -900,8 +896,8 @@ protocols:
   - replogle_comb_unseen_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -921,8 +917,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -931,8 +927,8 @@ protocols:
       perturbation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -940,8 +936,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -950,7 +946,7 @@ protocols:
     details: URFPert outputs single-cell log1p(10,000) profiles subsetted to top-100 observed Wilcoxon DEGs and averaged
       per perturbation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -976,11 +972,10 @@ protocols:
       details: eval_main.py evaluates all top-100 DEGs without excluding target genes (while main_single.py/main_comb.py
         zero target gene entries in training inputs/targets).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (top-100 DEGs)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1024,8 +1019,8 @@ protocols:
   - replogle_comb_unseen_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1043,8 +1038,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -1054,15 +1049,15 @@ protocols:
       + BH FDR < 0.05 against ctrl_expr.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -1071,7 +1066,7 @@ protocols:
     details: URFPert outputs predicted single-cell log1p(10,000) expression; eval_des.py runs Wilcoxon rank-sum +
       BH FDR < 0.05 against shared observed ctrl_expr.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: observed significant DEG count
     de_definition:
@@ -1103,11 +1098,10 @@ protocols:
       details: eval_des.py evaluates all 5,000 genes without excluding target genes (while main_single.py/main_comb.py
         zero target gene entries in training inputs/targets).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DES (all genes)
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1177,8 +1171,8 @@ protocols:
   - replogle_comb_unseen_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1201,8 +1195,8 @@ protocols:
       reference_population: control
       details: subtracts pooled observed control mean np.mean(X_ctrl, axis=0)
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -1211,8 +1205,8 @@ protocols:
       to ctrl_mean_vec.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1223,8 +1217,8 @@ protocols:
       reference_population: control
       details: subtracts shared observed control mean ctrl_mean_vec
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -1233,7 +1227,7 @@ protocols:
     details: URFPert outputs single-cell log1p(10,000) profiles on 5,000 HVGs, averages per perturbation, and subtracts
       shared observed ctrl_mean_vec.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     details: All 5,000 training-selected HVGs with mandatory retention of target genes (Appendix H).
     target_gene_policy:
@@ -1246,11 +1240,10 @@ protocols:
       details: eval_main.py evaluates all 5,000 panel genes without target-gene filtering (while main_single.py/main_comb.py
         zero target gene entries in training inputs/targets).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta PCC (all genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1299,8 +1292,8 @@ protocols:
   - replogle_comb_unseen_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1316,8 +1309,8 @@ protocols:
       evidence:
       - appendix_h_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -1325,13 +1318,13 @@ protocols:
     details: Preprocessed 10,000-UMI log1p single-cell expression across all 5,000 training HVGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -1339,7 +1332,7 @@ protocols:
     - code_urfpert_dist_and_agg
     details: URFPert outputs single-cell log1p(10,000) profiles directly on all 5,000 HVGs.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     details: All 5,000 training-selected HVGs with mandatory retention of target genes (Appendix H).
     target_gene_policy:
@@ -1352,7 +1345,7 @@ protocols:
       details: eval_main.py evaluates all 5,000 panel genes without target-gene filtering (while main_single.py/main_comb.py
         zero target gene entries in training inputs/targets).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 2000
@@ -1368,7 +1361,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-Dist (all genes)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1410,8 +1402,8 @@ protocols:
   - replogle_comb_unseen_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1431,8 +1423,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -1440,8 +1432,8 @@ protocols:
     details: Preprocessed 10,000-UMI log1p expression across all 5,000 training HVGs, averaged per perturbation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1449,8 +1441,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - appendix_h_preprocessing
@@ -1458,7 +1450,7 @@ protocols:
     - code_urfpert_mse_pearson
     details: URFPert outputs single-cell log1p(10,000) profiles across all 5,000 HVGs, averaged per perturbation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     details: All 5,000 training-selected HVGs with mandatory retention of target genes (Appendix H).
     target_gene_policy:
@@ -1471,11 +1463,10 @@ protocols:
       details: eval_main.py evaluates all 5,000 panel genes without target-gene filtering (while main_single.py/main_comb.py
         zero target gene entries in training inputs/targets).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (all genes)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1528,7 +1519,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_urfpert_dist_and_agg
     - code_urfpert_eval_des_ctrl
@@ -1537,7 +1527,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel_overview
     confidence: explicit
@@ -1565,7 +1554,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_urfpert_dist_and_agg
     - code_urfpert_eval_des_ctrl
@@ -1574,7 +1562,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel_overview
     confidence: explicit
@@ -1602,7 +1589,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_urfpert_dist_and_agg
     - code_urfpert_eval_des_ctrl
@@ -1611,7 +1597,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel_overview
     confidence: explicit
@@ -1639,7 +1624,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_urfpert_dist_and_agg
     - code_urfpert_eval_des_ctrl
@@ -1648,7 +1632,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel_overview
     confidence: explicit
@@ -1676,7 +1659,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_urfpert_dist_and_agg
     - code_urfpert_eval_des_ctrl
@@ -1685,7 +1667,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel_overview
     confidence: explicit

@@ -1,0 +1,1665 @@
+paper:
+  work_id: lit_01M95ZJDWY4CASFY1N86KQ799J
+  citekey: dongCausallyStructuredDifferential2026
+  role: model_paper
+  record_type: paper
+coverage: Tables 1–4 and Appendix E cover unseen genes, pooled and stratified Norman perturbations, drug pairs,
+  held-out PBMC cell types and RPE1 group-mean MSE. Training losses and regulatory-structure assessments are outside
+  the prediction protocol set.
+contexts:
+- id: rpe1_single
+  datasets:
+  - replogle2022_rpe1_essential
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  split_provenance: Withhold target identities from training and validation.
+  dataset_selections:
+    replogle2022_rpe1_essential:
+      subset_scope: selected
+      subset_details: RPE1 processed screen, including 163 held-out target genes in seed 0.
+  evidence:
+  - singles
+  - screens
+- id: k562_single
+  datasets:
+  - replogle2022_k562_essential
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  split_provenance: Withhold target identities from training and validation.
+  dataset_selections:
+    replogle2022_k562_essential:
+      subset_scope: selected
+      subset_details: Processed K562 essential screen, 68,716 cells and 413 reported conditions.
+  evidence:
+  - singles
+  - screens
+- id: norman_pooled
+  datasets:
+  - norman2019
+  intervention_compositions:
+  - genetic: 1
+  - genetic: 2
+  target_context_data: perturbation_responses_available
+  split_provenance: Condition holdout with singletons and combinations pooled.
+  dataset_selections:
+    norman2019:
+      subset_scope: selected
+      subset_details: Main Tables 2 and 4.
+  evidence:
+  - splits
+  - ap
+  composition_reporting: pooled
+- id: norman_single
+  datasets:
+  - norman2019
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  split_provenance: Unseen singleton stratum.
+  dataset_selections:
+    norman2019:
+      subset_scope: selected
+      subset_details: Appendix E.1, Table 12.
+  evidence:
+  - norman
+- id: candidate_0
+  datasets:
+  - norman2019
+  intervention_compositions:
+  - genetic: 2
+  target_context_data: perturbation_responses_available
+  split_provenance: 0 of 2 constituent genes in the initial training-gene set before validation is removed. Final
+    singleton support is unresolved.
+  dataset_selections:
+    norman2019:
+      subset_scope: selected
+      subset_details: Table 12, combo_seen0.
+  evidence:
+  - splits
+  - norman
+- id: candidate_1
+  datasets:
+  - norman2019
+  intervention_compositions:
+  - genetic: 2
+  target_context_data: perturbation_responses_available
+  split_provenance: 1 of 2 constituent genes in the initial training-gene set before validation is removed. Final
+    singleton support is unresolved.
+  dataset_selections:
+    norman2019:
+      subset_scope: selected
+      subset_details: Table 12, combo_seen1.
+  evidence:
+  - splits
+  - norman
+- id: candidate_2
+  datasets:
+  - norman2019
+  intervention_compositions:
+  - genetic: 2
+  target_context_data: perturbation_responses_available
+  split_provenance: 2 of 2 constituent genes in the initial training-gene set before validation is removed. Final
+    singleton support is unresolved.
+  dataset_selections:
+    norman2019:
+      subset_scope: selected
+      subset_details: Table 12, combo_seen2.
+  evidence:
+  - splits
+  - norman
+- id: norman_seen_singletons
+  datasets:
+  - norman2019
+  intervention_compositions:
+  - genetic: 2
+  target_context_data: perturbation_responses_available
+  split_provenance: Withhold pairs for which both singletons are in the actual training set.
+  dataset_selections:
+    norman2019:
+      subset_scope: selected
+      subset_details: Separate 37-pair panel per seed, Table 13.
+  evidence:
+  - norman
+  target_context_combination_component_support:
+    available:
+      genetic: 2
+- id: drug_pairs
+  datasets:
+  - lotfollahi2023_sciplex_combo
+  intervention_compositions:
+  - chemical: 2
+  target_context_data: perturbation_responses_available
+  split_provenance: Withhold exact drug pairs. Constituent visibility varies by seed.
+  dataset_selections:
+    lotfollahi2023_sciplex_combo:
+      subset_scope: selected
+      subset_details: A549 two-drug combinations in Table 2.
+  evidence:
+  - splits
+  - screens
+- id: pbmc_cell_type
+  datasets:
+  - kaggle2023_single_cell_perturbations
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: controls_only
+  split_provenance: Leave one of six cell types out. Use its controls as prediction inputs.
+  dataset_selections:
+    kaggle2023_single_cell_perturbations:
+      subset_scope: selected
+      subset_details: Six leave-one-cell-type-out folds per seed, Table 3.
+  evidence:
+  - splits
+evidence:
+- id: screens
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 510
+  line_end: 529
+  locator: Section 4.1 and Appendix D.1, Table 8
+  excerpt: RPE1
+  interpretation: The processed matrices contain 2,429 RPE1 genes, 2,302 K562 genes, 2,069 Norman genes and 2,000
+    genes per chemical screen.
+- id: main_tables
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 180
+  line_end: 276
+  locator: Section 4, Tables 1–4
+  excerpt: Performance comparison across single-gene perturbation datasets
+  interpretation: Tables 1 and 2 report PDS, DEG Overlap and Pearson Delta. Table 3 reports only Pearson Delta for
+    PBMC, and Table 4 reports genetic DEG AP.
+- id: singles
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 661
+  line_end: 668
+  locator: Appendix D.6, Tables 9–10
+  excerpt: neither the final training nor validation conditions
+  interpretation: In the two Replogle screens, all target genes in test are absent from training and validation.
+- id: splits
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 666
+  line_end: 668
+  locator: Appendix D.6
+  excerpt: the initial candidate training-gene set
+  interpretation: Norman stratifies by membership before validation. Sci-Plex withholds drug pairs. PBMC permits
+    controls from the withheld cell type.
+- id: norman
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 694
+  line_end: 719
+  locator: Appendix E.1, Tables 11–13
+  excerpt: whose constituent single-gene perturbations are available in training
+  interpretation: Table 12 separates candidate-set strata. Table 13 uses an independent both-singletons-observed
+    design.
+- id: pds
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 567
+  line_end: 599
+  locator: Appendix D.3, PDS
+  excerpt: the exact-string mask used by the evaluator
+  interpretation: Use L1 on absolute control-relative pseudobulks, sort candidate distances, and score 1 minus the
+    zero-based rank divided by candidate count.
+- id: overlap
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 601
+  line_end: 616
+  locator: Appendix D.3, DEG Overlap
+  excerpt: ranked by absolute log-fold change
+  interpretation: Test real and generated cells against controls. Divide overlap with the truncated significant
+    predicted list by the number of observed DEGs.
+- id: pearson
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 620
+  line_end: 636
+  locator: Appendix D.3, Pearson Delta
+  excerpt: the two control means coincide
+  interpretation: Pearson across genes of the two group-mean deviations from a common control, averaged over conditions.
+- id: ap
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 618
+  line_end: 618
+  locator: Table 4 and Appendix D.3
+  excerpt: average the gene classifier scores across cells
+  interpretation: Per-condition average precision over gene-level labels. Table 4 reports it on Replogle and Norman.
+- id: labels
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 646
+  line_end: 646
+  locator: Appendix D.4
+  excerpt: to mark positive genes
+  interpretation: Observed DE labels use Scanpy t-test_overestim_var at adjusted p ≤ 0.01.
+- id: ablation
+  source_type: paper
+  source_url: https://openreview.net/forum?id=v30gAQvUAX
+  document_sha256: 2db7a1a4f738c88e8e2609c525ca0f2a4979010006c6b5e8fe3183bb5f1fd91d
+  line_start: 811
+  line_end: 823
+  locator: Appendix E.5–E.6, Tables 16–17
+  excerpt: MSE is computed between predicted and observed group-mean expression profiles
+  interpretation: Table 16 adds group-mean MSE. Table 17 changes the scored RPE1 gene set as well as the input genes.
+- id: runner
+  source_type: code
+  repo_url: https://github.com/fdu-wangfeilab/scPertCRL
+  commit: d8eac0366049802ee76a20bb8f09b49ee52dad41
+  file_path: exps/eval.py
+  permalink: https://github.com/fdu-wangfeilab/scPertCRL/blob/d8eac0366049802ee76a20bb8f09b49ee52dad41/exps/eval.py#L15-L34
+  excerpt: discrimination_score_l1
+  interpretation: The released runner concatenates identical observed controls on both sides and selects CellEval
+    mean statistics. Appendix D.3 documents the specific formulas.
+protocols:
+- id: pearson_genetic
+  contexts:
+  - rpe1_single
+  - k562_single
+  - norman_pooled
+  - norman_single
+  - candidate_0
+  - candidate_1
+  - candidate_2
+  - norman_seen_singletons
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pearson
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pearson
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: unspecified
+      confidence: uncertain
+      evidence:
+      - pearson
+      details: The paper does not establish how directly targeted genes enter the final score in this arm.
+      unresolved_reason: The paper does not establish how directly targeted genes enter the final score in this
+        arm.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Pearson Delta
+  metric_canonical: pearson
+  reference_population: control
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - pearson
+  - screens
+  - runner
+  - main_tables
+  confidence: explicit
+  details: Pearson correlation of mean predicted and observed gene-level shifts from the common control.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - pearson
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: pearson_chemical
+  contexts:
+  - drug_pairs
+  - pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pearson
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pearson
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: The intervention is chemical and the score has no directly targeted gene to mask.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Pearson Delta
+  metric_canonical: pearson
+  reference_population: control
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - pearson
+  - screens
+  - runner
+  - main_tables
+  confidence: explicit
+  details: Pearson correlation of mean predicted and observed gene-level shifts from the common control.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - pearson
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: pds_rpe1
+  contexts:
+  - rpe1_single
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    - operation: other
+      details: Take each gene’s absolute mean shift.
+      evidence:
+      - pds
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pds
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    - operation: other
+      details: Take each gene’s absolute mean shift.
+      evidence:
+      - pds
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pds
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: ordinary
+      confidence: explicit
+      evidence:
+      - pds
+      details: Appendix D.3 documents that the query-label mask leaves all scoring genes in this arm.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: PDS
+  metric_canonical: perturbation_discrimination_score
+  reference_population: control
+  comparison_axis: across_conditions
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - pds
+  - screens
+  - runner
+  - main_tables
+  confidence: explicit
+  details: Predict-to-observed L1 retrieval on absolute shifts. A target is masked only on exact string match to
+    the complete query label. GENE+ctrl does not match GENE.
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: predicted_query_rank
+  perturbation_discrimination:
+    distance_metric: l1_distance
+    candidate_pool: held_out_only
+    tie_handling: ordinal
+    rank_denominator: n
+    details: Shared non-control labels in the two evaluation files, ordered by argsort.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - pds
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: pds_genetic
+  contexts:
+  - k562_single
+  - norman_pooled
+  - norman_single
+  - candidate_0
+  - candidate_1
+  - candidate_2
+  - norman_seen_singletons
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    - operation: other
+      details: Take each gene’s absolute mean shift.
+      evidence:
+      - pds
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pds
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    - operation: other
+      details: Take each gene’s absolute mean shift.
+      evidence:
+      - pds
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pds
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: unspecified
+      confidence: uncertain
+      evidence:
+      - pds
+      details: The paper does not establish how directly targeted genes enter the final score in this arm.
+      unresolved_reason: The paper does not establish how directly targeted genes enter the final score in this
+        arm.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: PDS
+  metric_canonical: perturbation_discrimination_score
+  reference_population: control
+  comparison_axis: across_conditions
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - pds
+  - screens
+  - runner
+  - main_tables
+  confidence: explicit
+  details: Predict-to-observed L1 retrieval on absolute shifts. A target is masked only on exact string match to
+    the complete query label. GENE+ctrl does not match GENE.
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: predicted_query_rank
+  perturbation_discrimination:
+    distance_metric: l1_distance
+    candidate_pool: held_out_only
+    tie_handling: ordinal
+    rank_denominator: n
+    details: Shared non-control labels in the two evaluation files, ordered by argsort.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - pds
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: pds_chemical
+  contexts:
+  - drug_pairs
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    - operation: other
+      details: Take each gene’s absolute mean shift.
+      evidence:
+      - pds
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pds
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    - operation: other
+      details: Take each gene’s absolute mean shift.
+      evidence:
+      - pds
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pds
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: The intervention is chemical and the score has no directly targeted gene to mask.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: PDS
+  metric_canonical: perturbation_discrimination_score
+  reference_population: control
+  comparison_axis: across_conditions
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - pds
+  - screens
+  - runner
+  - main_tables
+  confidence: explicit
+  details: Predict-to-observed L1 retrieval on absolute shifts. A target is masked only on exact string match to
+    the complete query label. GENE+ctrl does not match GENE.
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: predicted_query_rank
+  perturbation_discrimination:
+    distance_metric: l1_distance
+    candidate_pool: held_out_only
+    tie_handling: ordinal
+    rank_denominator: n
+    details: Shared non-control labels in the two evaluation files, ordered by argsort.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - pds
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: overlap_genetic
+  contexts:
+  - rpe1_single
+  - k562_single
+  - norman_pooled
+  - norman_single
+  - candidate_0
+  - candidate_1
+  - candidate_2
+  - norman_seen_singletons
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - overlap
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - overlap
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: unspecified
+      confidence: uncertain
+      evidence:
+      - overlap
+      details: The paper does not establish how directly targeted genes enter the final score in this arm.
+      unresolved_reason: The paper does not establish how directly targeted genes enter the final score in this
+        arm.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: differential_expression
+  metric_reported: DEG Overlap
+  metric_canonical: set_overlap_at_truth_size
+  reference_population: control
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - overlap
+  - screens
+  - runner
+  - main_tables
+  confidence: explicit
+  details: Divide intersection size by observed DEG count. Assign zero when a significant list is absent.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: unknown
+    evidence_basis: adjusted_p_value
+    evaluated_object: top_k_set
+    thresholds:
+    - quantity: adjusted_p_value
+      operator: lt
+      value: 0.05
+    ranking_basis: effect_size
+    applies_to: both
+    details: Select significant genes on each side. Truncate predicted genes at the observed set size after sorting
+      by absolute log fold change.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - overlap
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: overlap_chemical
+  contexts:
+  - drug_pairs
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - overlap
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - overlap
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: not_applicable
+      confidence: explicit
+      evidence: []
+      details: The intervention is chemical and the score has no directly targeted gene to mask.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: differential_expression
+  metric_reported: DEG Overlap
+  metric_canonical: set_overlap_at_truth_size
+  reference_population: control
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - overlap
+  - screens
+  - runner
+  - main_tables
+  confidence: explicit
+  details: Divide intersection size by observed DEG count. Assign zero when a significant list is absent.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: unknown
+    evidence_basis: adjusted_p_value
+    evaluated_object: top_k_set
+    thresholds:
+    - quantity: adjusted_p_value
+      operator: lt
+      value: 0.05
+    ranking_basis: effect_size
+    applies_to: both
+    details: Select significant genes on each side. Truncate predicted genes at the observed set size after sorting
+      by absolute log fold change.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - overlap
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: deg_ap
+  contexts:
+  - rpe1_single
+  - k562_single
+  - norman_pooled
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - ap
+    - labels
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: not_applicable
+    steps:
+    - operation: other
+      details: Average per-cell classifier scores for each gene.
+      evidence:
+      - ap
+      - labels
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - ap
+    - labels
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: unspecified
+      confidence: uncertain
+      evidence:
+      - ap
+      details: The paper does not establish how directly targeted genes enter the final score in this arm.
+      unresolved_reason: The paper does not establish how directly targeted genes enter the final score in this
+        arm.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: differential_expression
+  metric_reported: AP
+  metric_canonical: average_precision
+  reference_population: control
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: no_verifiable_code
+    details: Inspected the released runner and classification helper. They expose CellEval and AUROC, respectively.
+      The implementation of the reported classifier AP was not located.
+  evidence:
+  - ap
+  - labels
+  - main_tables
+  confidence: explicit
+  details: Score each gene using its mean classifier output and compute average precision against the observed binary
+    labels.
+  de_definition:
+    method: t_test_overestim_var
+    reference_population: control
+    multiple_testing: unknown
+    evidence_basis: adjusted_p_value
+    evaluated_object: binary_calls
+    thresholds:
+    - quantity: adjusted_p_value
+      operator: le
+      value: 0.01
+    applies_to: observed
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: observed_only
+    confidence: explicit
+    evidence:
+    - ap
+    - labels
+    details: Controls define observed labels. The predicted side supplies classifier scores.
+- id: branch_mse
+  contexts:
+  - rpe1_single
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - ablation
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - ablation
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All coordinates of the reported scoring representation.
+    target_gene_policy:
+      policy: unspecified
+      confidence: uncertain
+      evidence:
+      - screens
+      details: The paper does not establish how directly targeted genes enter the final score in this arm.
+      unresolved_reason: The paper does not establish how directly targeted genes enter the final score in this
+        arm.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: MSE
+  metric_canonical: mse
+  reference_population: none
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - ablation
+  - runner
+  confidence: explicit
+  details: Uncentered MSE over the two condition-mean expression profiles.
+- id: pds_rpe1_panel_1554
+  contexts:
+  - rpe1_single
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    - operation: other
+      details: Take each gene’s absolute mean shift.
+      evidence:
+      - pds
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pds
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    - operation: other
+      details: Take each gene’s absolute mean shift.
+      evidence:
+      - pds
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pds
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All 1,554 genes in this RPE1 gene-panel sensitivity run in Table 17.
+    target_gene_policy:
+      policy: ordinary
+      confidence: explicit
+      evidence:
+      - pds
+      details: Appendix D.3 documents that the query-label mask leaves all scoring genes in this arm.
+    k: 1554
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: PDS
+  metric_canonical: perturbation_discrimination_score
+  reference_population: control
+  comparison_axis: across_conditions
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - ablation
+  - pds
+  - screens
+  - runner
+  confidence: explicit
+  details: Predict-to-observed L1 retrieval on absolute shifts. A target is masked only on exact string match to
+    the complete query label. GENE+ctrl does not match GENE.
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: predicted_query_rank
+  perturbation_discrimination:
+    distance_metric: l1_distance
+    candidate_pool: held_out_only
+    tie_handling: ordinal
+    rank_denominator: n
+    details: Shared non-control labels in the two evaluation files, ordered by argsort.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - pds
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: overlap_genetic_panel_1554
+  contexts:
+  - rpe1_single
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - overlap
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - overlap
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All 1,554 genes in this RPE1 gene-panel sensitivity run in Table 17.
+    target_gene_policy:
+      policy: unspecified
+      confidence: uncertain
+      evidence:
+      - screens
+      details: The paper does not establish how directly targeted genes enter the final score in this arm.
+      unresolved_reason: The paper does not establish how directly targeted genes enter the final score in this
+        arm.
+    k: 1554
+  feature_weighting:
+    scheme: unweighted
+  metric_family: differential_expression
+  metric_reported: DEG Overlap
+  metric_canonical: set_overlap_at_truth_size
+  reference_population: control
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - ablation
+  - overlap
+  - screens
+  - runner
+  confidence: explicit
+  details: Divide intersection size by observed DEG count. Assign zero when a significant list is absent.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: unknown
+    evidence_basis: adjusted_p_value
+    evaluated_object: top_k_set
+    thresholds:
+    - quantity: adjusted_p_value
+      operator: lt
+      value: 0.05
+    ranking_basis: effect_size
+    applies_to: both
+    details: Select significant genes on each side. Truncate predicted genes at the observed set size after sorting
+      by absolute log fold change.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - overlap
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: pearson_genetic_panel_1554
+  contexts:
+  - rpe1_single
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pearson
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pearson
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All 1,554 genes in this RPE1 gene-panel sensitivity run in Table 17.
+    target_gene_policy:
+      policy: unspecified
+      confidence: uncertain
+      evidence:
+      - screens
+      details: The paper does not establish how directly targeted genes enter the final score in this arm.
+      unresolved_reason: The paper does not establish how directly targeted genes enter the final score in this
+        arm.
+    k: 1554
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Pearson Delta
+  metric_canonical: pearson
+  reference_population: control
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - ablation
+  - pearson
+  - screens
+  - runner
+  confidence: explicit
+  details: Pearson correlation of mean predicted and observed gene-level shifts from the common control.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - pearson
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: pds_rpe1_panel_5000
+  contexts:
+  - rpe1_single
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    - operation: other
+      details: Take each gene’s absolute mean shift.
+      evidence:
+      - pds
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pds
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    - operation: other
+      details: Take each gene’s absolute mean shift.
+      evidence:
+      - pds
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pds
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All 5,000 genes in this RPE1 gene-panel sensitivity run in Table 17.
+    target_gene_policy:
+      policy: ordinary
+      confidence: explicit
+      evidence:
+      - pds
+      details: Appendix D.3 documents that the query-label mask leaves all scoring genes in this arm.
+    k: 5000
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: PDS
+  metric_canonical: perturbation_discrimination_score
+  reference_population: control
+  comparison_axis: across_conditions
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - ablation
+  - pds
+  - screens
+  - runner
+  confidence: explicit
+  details: Predict-to-observed L1 retrieval on absolute shifts. A target is masked only on exact string match to
+    the complete query label. GENE+ctrl does not match GENE.
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: predicted_query_rank
+  perturbation_discrimination:
+    distance_metric: l1_distance
+    candidate_pool: held_out_only
+    tie_handling: ordinal
+    rank_denominator: n
+    details: Shared non-control labels in the two evaluation files, ordered by argsort.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - pds
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: overlap_genetic_panel_5000
+  contexts:
+  - rpe1_single
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - overlap
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - overlap
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All 5,000 genes in this RPE1 gene-panel sensitivity run in Table 17.
+    target_gene_policy:
+      policy: unspecified
+      confidence: uncertain
+      evidence:
+      - screens
+      details: The paper does not establish how directly targeted genes enter the final score in this arm.
+      unresolved_reason: The paper does not establish how directly targeted genes enter the final score in this
+        arm.
+    k: 5000
+  feature_weighting:
+    scheme: unweighted
+  metric_family: differential_expression
+  metric_reported: DEG Overlap
+  metric_canonical: set_overlap_at_truth_size
+  reference_population: control
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - ablation
+  - overlap
+  - screens
+  - runner
+  confidence: explicit
+  details: Divide intersection size by observed DEG count. Assign zero when a significant list is absent.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: unknown
+    evidence_basis: adjusted_p_value
+    evaluated_object: top_k_set
+    thresholds:
+    - quantity: adjusted_p_value
+      operator: lt
+      value: 0.05
+    ranking_basis: effect_size
+    applies_to: both
+    details: Select significant genes on each side. Truncate predicted genes at the observed set size after sorting
+      by absolute log fold change.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - overlap
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+- id: pearson_genetic_panel_5000
+  contexts:
+  - rpe1_single
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pearson
+    - screens
+    details: ''
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+    - operation: subtract_reference
+      reference_population: control
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - pearson
+    - screens
+    details: ''
+  comparison_features:
+    feature_set: all
+    details: All 5,000 genes in this RPE1 gene-panel sensitivity run in Table 17.
+    target_gene_policy:
+      policy: unspecified
+      confidence: uncertain
+      evidence:
+      - screens
+      details: The paper does not establish how directly targeted genes enter the final score in this arm.
+      unresolved_reason: The paper does not establish how directly targeted genes enter the final score in this
+        arm.
+    k: 5000
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Pearson Delta
+  metric_canonical: pearson
+  reference_population: control
+  comparison_axis: across_features_per_condition
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - runner
+    details: Pinned author implementation identifies the scoring operation.
+  evidence:
+  - ablation
+  - pearson
+  - screens
+  - runner
+  confidence: explicit
+  details: Pearson correlation of mean predicted and observed gene-level shifts from the common control.
+  reference_construction:
+    matching_policy: matched
+    matching_factors:
+    - other
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - pearson
+    - screens
+    details: Evaluate predicted and observed profiles against the corresponding observed control pool.
+reporting_pipelines:
+- id: condition_then_seed
+  label: Mean across conditions and seeds
+  inputs:
+  - pearson_genetic
+  - pearson_chemical
+  - pds_rpe1
+  - pds_genetic
+  - pds_chemical
+  - overlap_genetic
+  - overlap_chemical
+  - deg_ap
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - splits
+    - pds
+    - pearson
+    - ap
+    confidence: explicit
+    details: Average distinct test conditions within each reported split or subgroup.
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - splits
+    - pds
+    - pearson
+    - ap
+    confidence: explicit
+    details: Average across five seeds. The tables also report the between-run standard deviation.
+  evidence:
+  - splits
+  - pds
+  - pearson
+  - ap
+  confidence: explicit

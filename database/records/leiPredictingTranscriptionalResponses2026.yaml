@@ -90,16 +90,16 @@ protocols:
   - tahoe_unseen_compounds
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: vehicle-control pseudobulk used by the Tahoe response release
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_metrics
@@ -107,23 +107,23 @@ protocols:
     details: Tahoe-100M control-referenced pseudobulk deltas on a fixed 2,000-gene panel
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: vehicle-control pseudobulk used by the Tahoe response release
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_metrics
     - data_versions
     details: Tahoe-100M control-referenced pseudobulk deltas on a fixed 2,000-gene panel
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: fixed 2,000-gene Tahoe evaluation panel
     k: 2000
     target_gene_policy:
@@ -132,11 +132,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: line-macro Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -181,7 +180,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_metrics
     - line_macro_code

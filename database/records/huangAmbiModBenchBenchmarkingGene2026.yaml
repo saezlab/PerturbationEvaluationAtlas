@@ -81,8 +81,8 @@ protocols:
   - rpe1_gene_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -92,8 +92,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Mean stored counts in perturbed cells minus the shared mean of stored counts across all non-targeting
       control cells in the 4,063-gene intersection.
@@ -101,14 +101,14 @@ protocols:
     - rpe1
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: counts
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: All six benchmarked predictors (training mean, zero, nearest embedding, ridge, kernel ridge, and spectrally
       normalized response network) are fitted on and directly output pseudobulk count-difference response vectors
@@ -118,7 +118,7 @@ protocols:
     - score
     - paired
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: 100 strongest absolute observed changes from 4,063 scored genes with deterministic lexical tie breaking.
       Membership does not depend on a significance test.
     k: 100
@@ -146,11 +146,10 @@ protocols:
         masking the perturbed target gene; inspecting the anonymous ambimod-4D5B release (rebuttal/round6/scripts/r6_common.py:L207-215)
         confirms dk() sorts all 4,063 common genes ordinarily.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: D100 direction agreement
-  metric_canonical: direction_agreement
-  ranking_equivalence_family: direction-agreement
+  metric_canonical: direction_accuracy
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -200,7 +199,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Average the paired differences over 1,308 target–split observations. Express the result in percentage
       points. Use 10,000 target-cluster bootstrap draws for 95% intervals (Section 4.2).
     evidence:

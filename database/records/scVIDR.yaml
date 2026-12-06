@@ -74,8 +74,8 @@ protocols:
   - tcdd_mouse_liver_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -85,8 +85,8 @@ protocols:
       evidence:
       - scvidr_r2_utils_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The TCDD evaluation uses the top 5,000 highly variable genes and a separate top-100 DEG subset; scores
       compare predicted and observed mean expression.
@@ -94,8 +94,8 @@ protocols:
     - scvidr_r2_utils_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -105,15 +105,15 @@ protocols:
       evidence:
       - scvidr_r2_utils_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The TCDD evaluation uses the top 5,000 highly variable genes and a separate top-100 DEG subset; scores
       compare predicted and observed mean expression.
     evidence:
     - scvidr_r2_utils_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -121,11 +121,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (HVGs)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -145,8 +144,8 @@ protocols:
   - tcdd_mouse_liver_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -156,8 +155,8 @@ protocols:
       evidence:
       - scvidr_r2_utils_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The TCDD evaluation uses the top 5,000 highly variable genes and a separate top-100 DEG subset; scores
       compare predicted and observed mean expression.
@@ -165,8 +164,8 @@ protocols:
     - scvidr_r2_utils_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -176,15 +175,15 @@ protocols:
       evidence:
       - scvidr_r2_utils_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The TCDD evaluation uses the top 5,000 highly variable genes and a separate top-100 DEG subset; scores
       compare predicted and observed mean expression.
     evidence:
     - scvidr_r2_utils_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 100 DEGs per cell type selected via sc.tl.rank_genes_groups(groupby='dose', method='wilcoxon')
       comparing dose 30 against control dose 0.
@@ -209,11 +208,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (top 100 DEGs)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -238,7 +236,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_definition
     - scvidr_r2_utils_code
@@ -261,7 +258,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_definition
     - scvidr_r2_utils_code

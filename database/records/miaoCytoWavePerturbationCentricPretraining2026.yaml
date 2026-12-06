@@ -87,8 +87,8 @@ protocols:
   - heldout_dataset_finetuning
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -107,16 +107,16 @@ protocols:
       details: one matched control cell sampled from the same experimental condition and metadata group for each
         perturbed test cell
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: per-cell library-size normalization to the dataset median followed by log1p transformation and cross-species
       orthology mapping
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -135,14 +135,14 @@ protocols:
       details: one matched control cell sampled from the same experimental condition and metadata group for each
         perturbed test cell
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id002
     details: per-cell library-size normalization to the dataset median followed by log1p transformation and cross-species
       orthology mapping
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -155,7 +155,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: explicit
@@ -166,7 +166,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Delta PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_cell
   reference_population: control
   reference_construction:
@@ -204,8 +203,8 @@ protocols:
   - heldout_dataset_finetuning
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -222,16 +221,16 @@ protocols:
       details: one matched control cell sampled from the same experimental condition and metadata group for each
         perturbed test cell
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: per-cell library-size normalization to the dataset median followed by log1p transformation and cross-species
       orthology mapping
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -250,14 +249,14 @@ protocols:
       details: one matched control cell sampled from the same experimental condition and metadata group for each
         perturbed test cell
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id003
     details: per-cell library-size normalization to the dataset median followed by log1p transformation and cross-species
       orthology mapping
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: 20 largest absolute ground-truth cell-level changes relative to the sampled matched control
     k: 20
@@ -286,7 +285,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: explicit
@@ -297,7 +296,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Delta PCC20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_cell
   reference_population: control
   reference_construction:
@@ -335,8 +333,8 @@ protocols:
   - heldout_dataset_finetuning
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -349,16 +347,16 @@ protocols:
       pseudocount: 1
       evidence: *id001
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: per-cell library-size normalization to the dataset median followed by log1p transformation and cross-species
       orthology mapping
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -373,14 +371,14 @@ protocols:
       pseudocount: 1
       evidence: *id004
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id004
     details: per-cell library-size normalization to the dataset median followed by log1p transformation and cross-species
       orthology mapping
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: genes with nonzero expression in either the matched control or ground-truth perturbed cell
     target_gene_policy:
       policy: unspecified
@@ -394,7 +392,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: explicit
@@ -404,7 +402,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review:
@@ -430,7 +427,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -438,7 +434,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - task_and_datasets
     confidence: explicit
@@ -456,7 +451,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -464,7 +458,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - task_and_datasets
     confidence: explicit
@@ -482,7 +475,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -490,7 +482,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - task_and_datasets
     confidence: explicit

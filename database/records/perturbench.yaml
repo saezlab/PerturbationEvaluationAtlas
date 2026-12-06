@@ -715,8 +715,8 @@ protocols:
   - op3_covariate_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -732,8 +732,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Appendix D.3 states per-cell scaling to 10,000 followed by log1p for log-normalized models, whereas
       released preprocess.py calls sc.pp.normalize_total(adata) without target_sum (median total count); additionally,
@@ -743,8 +743,8 @@ protocols:
     - preprocess_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -752,8 +752,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Because use_counts is False across benchmark data configs (data/modules.py#L76-L81 deletes layers['counts']),
       models operate directly on and output predicted log1p-normalized expression without a count-to-log transform at evaluation time; evaluation averages predicted cells per (covariate, perturbation).
@@ -761,7 +761,7 @@ protocols:
     - no_count_input_config_code
     - base_eval_wiring_code
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs per-condition top25 DE genes and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -772,11 +772,10 @@ protocols:
         feature matrix, not only a model-input vocabulary. For genetic contexts the applicable perturbation gene
         or genes are unioned; non-genetic contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -808,8 +807,8 @@ protocols:
   - op3_covariate_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -828,8 +827,8 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Appendix D.3 states per-cell scaling to 10,000 followed by log1p for log-normalized models, whereas
       released preprocess.py calls sc.pp.normalize_total(adata) without target_sum (median total count); additionally,
@@ -839,8 +838,8 @@ protocols:
     - preprocess_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -851,8 +850,8 @@ protocols:
       reference_population: control
       details: observed covariate-matched control cells concatenated onto predicted_adata in base.py#L213-L224
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Because use_counts is False across benchmark data configs (data/modules.py#L76-L81 deletes layers['counts']),
       models output predicted log1p-normalized expression directly; evaluation concatenates observed covariate-matched control cells and computes log2 fold-changes against shared controls.
@@ -860,7 +859,7 @@ protocols:
     - no_count_input_config_code
     - base_eval_wiring_code
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs per-condition top25 DE genes and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -871,11 +870,10 @@ protocols:
         feature matrix, not only a model-input vocabulary. For genetic contexts the applicable perturbation gene
         or genes are unioned; non-genetic contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: cosine similarity
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -933,8 +931,8 @@ protocols:
   - op3_covariate_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -950,8 +948,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Appendix D.3 states per-cell scaling to 10,000 followed by log1p for log-normalized models, whereas
       released preprocess.py calls sc.pp.normalize_total(adata) without target_sum (median total count); additionally,
@@ -961,8 +959,8 @@ protocols:
     - preprocess_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -970,8 +968,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Because use_counts is False across benchmark data configs (data/modules.py#L76-L81 deletes layers['counts']),
       models operate directly on and output predicted log1p-normalized expression without a count-to-log transform at evaluation time; evaluation averages predicted cells per (covariate, perturbation).
@@ -979,7 +977,7 @@ protocols:
     - no_count_input_config_code
     - base_eval_wiring_code
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs per-condition top25 DE genes and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -990,11 +988,10 @@ protocols:
         feature matrix, not only a model-input vocabulary. For genetic contexts the applicable perturbation gene
         or genes are unioned; non-genetic contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: retrieval-rank-rmse
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1021,7 +1018,7 @@ protocols:
   perturbation_discrimination:
     distance_metric: rmse
     candidate_pool: held_out_only
-    tie_handling: random_shuffle
+    tie_handling: random
     rank_denominator: n_minus_1
 - id: rank_cosine_logfc
   contexts:
@@ -1033,8 +1030,8 @@ protocols:
   - op3_covariate_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1053,8 +1050,8 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Appendix D.3 states per-cell scaling to 10,000 followed by log1p for log-normalized models, whereas
       released preprocess.py calls sc.pp.normalize_total(adata) without target_sum (median total count); additionally,
@@ -1064,8 +1061,8 @@ protocols:
     - preprocess_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1076,8 +1073,8 @@ protocols:
       reference_population: control
       details: observed covariate-matched control cells concatenated onto predicted_adata in base.py#L213-L224
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Because use_counts is False across benchmark data configs (data/modules.py#L76-L81 deletes layers['counts']),
       models output predicted log1p-normalized expression directly; evaluation concatenates observed covariate-matched control cells and computes log2 fold-changes against shared controls.
@@ -1085,7 +1082,7 @@ protocols:
     - no_count_input_config_code
     - base_eval_wiring_code
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs per-condition top25 DE genes and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -1096,11 +1093,10 @@ protocols:
         feature matrix, not only a model-input vocabulary. For genetic contexts the applicable perturbation gene
         or genes are unioned; non-genetic contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: cosine rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1151,9 +1147,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: observed_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
     candidate_pool: held_out_only
-    tie_handling: random_shuffle
+    tie_handling: random
     rank_denominator: n_minus_1
 - id: energy_gex
   contexts:
@@ -1165,8 +1161,8 @@ protocols:
   - op3_covariate_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1178,8 +1174,8 @@ protocols:
       base: e
       pseudocount: 1
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Appendix D.3 states per-cell scaling to 10,000 followed by log1p for log-normalized models, whereas
       released preprocess.py calls sc.pp.normalize_total(adata) without target_sum (median total count); additionally,
@@ -1189,13 +1185,13 @@ protocols:
     - preprocess_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     details: Because use_counts is False across benchmark data configs (data/modules.py#L76-L81 deletes layers['counts']),
       models output predicted single-cell log1p-normalized expression directly for MMD/energy-distance evaluation.
@@ -1203,7 +1199,7 @@ protocols:
     - no_count_input_config_code
     - pb_sc_aggregation_code
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs per-condition top25 DE genes and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -1214,7 +1210,7 @@ protocols:
         feature matrix, not only a model-input vocabulary. For genetic contexts the applicable perturbation gene
         or genes are unioned; non-genetic contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 1000
@@ -1232,7 +1228,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1268,8 +1263,8 @@ protocols:
   - op3_covariate_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1281,14 +1276,14 @@ protocols:
       base: e
       pseudocount: 1
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 256
       fit_scope: observed_data
       details: 256 PCs fitted to ground-truth test cells.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Appendix D.3 states per-cell scaling to 10,000 followed by log1p for log-normalized models, whereas
       released preprocess.py calls sc.pp.normalize_total(adata) without target_sum (median total count); additionally,
@@ -1298,19 +1293,19 @@ protocols:
     - preprocess_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 256
       fit_scope: observed_data
       details: 256 PCs fitted to ground-truth test cells (paper Section 4.2.2 intended definition; pinned base.py#L235 + evaluation.py#L136 executes n_comps=100 per 400-row chunk).
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     details: Because use_counts is False across benchmark data configs (data/modules.py#L76-L81 deletes layers['counts']),
       models output predicted single-cell log1p-normalized expression directly before projection onto observed-data PCs.
@@ -1318,7 +1313,7 @@ protocols:
     - no_count_input_config_code
     - base_eval_wiring_code
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs per-condition top25 DE genes and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -1329,7 +1324,7 @@ protocols:
         feature matrix, not only a model-input vocabulary. For genetic contexts the applicable perturbation gene
         or genes are unioned; non-genetic contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 1000
@@ -1347,7 +1342,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1390,8 +1384,8 @@ protocols:
   - op3_covariate_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1405,8 +1399,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Appendix D.3 states per-cell scaling to 10,000 followed by log1p for log-normalized models, whereas
       released preprocess.py calls sc.pp.normalize_total(adata) without target_sum (median total count); additionally,
@@ -1416,15 +1410,15 @@ protocols:
     - preprocess_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     details: Because use_counts is False across benchmark data configs (data/modules.py#L76-L81 deletes layers['counts']),
       models output predicted single-cell log1p-normalized expression directly; DE testing compares predicted cells against shared observed covariate-matched controls concatenated in base.py#L213-L224.
@@ -1432,7 +1426,7 @@ protocols:
     - no_count_input_config_code
     - base_eval_wiring_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Scanpy rank_genes_groups t-score
     k: 20
@@ -1459,11 +1453,10 @@ protocols:
       details: The top-20 observed/predicted DE rankings are selected ordinarily; the dataset-level HVG+DEG+target
         union does not force the target into this final top-20 comparison set.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG recall
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1540,8 +1533,8 @@ protocols:
   - op3_covariate_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1557,8 +1550,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Appendix D.3 states per-cell scaling to 10,000 followed by log1p for log-normalized models, whereas
       released preprocess.py calls sc.pp.normalize_total(adata) without target_sum (median total count); additionally,
@@ -1568,8 +1561,8 @@ protocols:
     - preprocess_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1577,8 +1570,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Because use_counts is False across benchmark data configs (data/modules.py#L76-L81 deletes layers['counts']),
       models operate directly on and output predicted log1p-normalized expression without a count-to-log transform at evaluation time; evaluation averages predicted cells per (covariate, perturbation).
@@ -1586,7 +1579,7 @@ protocols:
     - no_count_input_config_code
     - base_eval_wiring_code
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs per-condition top25 DE genes and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -1597,11 +1590,10 @@ protocols:
         feature matrix, not only a model-input vocabulary. For genetic contexts the applicable perturbation gene
         or genes are unioned; non-genetic contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE transposed rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1628,7 +1620,7 @@ protocols:
   perturbation_discrimination:
     distance_metric: rmse
     candidate_pool: held_out_only
-    tie_handling: random_shuffle
+    tie_handling: random
     rank_denominator: n_minus_1
 - id: matrix_distance_cosine
   contexts:
@@ -1640,8 +1632,8 @@ protocols:
   - op3_covariate_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1660,8 +1652,8 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Appendix D.3 states per-cell scaling to 10,000 followed by log1p for log-normalized models, whereas
       released preprocess.py calls sc.pp.normalize_total(adata) without target_sum (median total count); additionally,
@@ -1671,8 +1663,8 @@ protocols:
     - preprocess_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1683,8 +1675,8 @@ protocols:
       reference_population: control
       details: controls (standalone matrix-distance script absent from pinned repository)
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Because use_counts is False across benchmark data configs (data/modules.py#L76-L81 deletes layers['counts']),
       models output log1p-normalized expression directly; however, standalone Frobenius matrix-distance code is absent from the pinned repository so reference pairing and pseudocount handling remain unverified by code.
@@ -1692,7 +1684,7 @@ protocols:
     - collapse_diagnostics
     - no_count_input_config_code
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs per-condition top25 DE genes and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -1703,11 +1695,10 @@ protocols:
         feature matrix, not only a model-input vocabulary. For genetic contexts the applicable perturbation gene
         or genes are unioned; non-genetic contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: matrix distance
-  metric_canonical: frobenius_similarity_matrix_distance
-  ranking_equivalence_family: similarity-matrix-frobenius
+  metric_canonical: cosine_similarity_matrix_frobenius
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1749,7 +1740,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation_code
     confidence: code_backed
@@ -1766,7 +1756,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation_code
     confidence: code_backed
@@ -1783,7 +1772,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - rank_aggregation_code
     confidence: code_backed
@@ -1800,7 +1788,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - rank_aggregation_code
     confidence: code_backed
@@ -1817,7 +1804,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation_code
     confidence: code_backed
@@ -1834,7 +1820,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation_code
     confidence: code_backed
@@ -1851,7 +1836,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation_code
     confidence: code_backed
@@ -1868,7 +1852,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - rank_aggregation_code
     confidence: code_backed

@@ -201,8 +201,8 @@ protocols:
   - sciplex_gxe_unseen_gene_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -220,8 +220,8 @@ protocols:
       - metric_definitions
       - benchmark_scope
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -231,8 +231,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -250,8 +250,8 @@ protocols:
       - metric_definitions
       - benchmark_scope
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -260,7 +260,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -273,7 +273,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Paper specifies a deterministic matched 32-cell cap only for the native gene-drug combination context,
@@ -295,7 +295,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -325,8 +324,8 @@ protocols:
   - sciplex_gxe_unseen_gene_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -352,8 +351,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -363,8 +362,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -390,8 +389,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -400,7 +399,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -413,11 +412,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Effect Score (PES)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -450,9 +448,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: n
   details: For each predicted control-centered mean response, rank the matching observation among all observed responses
     by Euclidean distance with average-rank ties, transform to (N-rank+1)/N, then average conditions.
@@ -468,8 +466,8 @@ protocols:
   - sciplex_gxe_unseen_gene_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -495,8 +493,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -506,8 +504,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -533,8 +531,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -543,7 +541,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -556,11 +554,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -604,8 +601,8 @@ protocols:
   - sciplex_gxe_unseen_gene_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -631,8 +628,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -642,8 +639,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -669,8 +666,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -679,7 +676,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -692,11 +689,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pert r
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -736,8 +732,8 @@ protocols:
   - xatlas_hct116_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -755,8 +751,8 @@ protocols:
       - metric_definitions
       - benchmark_scope
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -766,8 +762,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -785,8 +781,8 @@ protocols:
       - metric_definitions
       - benchmark_scope
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -795,7 +791,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: training-only single-cell expression variance within the shared gene universe, mapped to each dataset
     k: 200
     target_gene_policy:
@@ -809,7 +805,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Neither the manuscript nor the inference-only UPM repository specifies cell-count matching or subsampling
@@ -825,7 +821,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD on HVG200 panel
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -847,8 +842,8 @@ protocols:
   - xatlas_hct116_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -866,8 +861,8 @@ protocols:
       - metric_definitions
       - benchmark_scope
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -877,8 +872,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -896,8 +891,8 @@ protocols:
       - metric_definitions
       - benchmark_scope
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -906,7 +901,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: training-only single-cell expression variance within the shared gene universe, mapped to each dataset
     k: 2000
     target_gene_policy:
@@ -920,7 +915,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Neither the manuscript nor the inference-only UPM repository specifies cell-count matching or subsampling
@@ -936,7 +931,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD on HVG2000 panel
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -958,8 +952,8 @@ protocols:
   - xatlas_hct116_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -985,8 +979,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -996,8 +990,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1023,8 +1017,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1033,7 +1027,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: training-only single-cell expression variance within the shared gene universe, mapped to each dataset
     k: 200
     target_gene_policy:
@@ -1047,11 +1041,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PES on HVG200 panel
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1078,9 +1071,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: n
   details: For each predicted control-centered mean response, rank the matching observation among all observed responses
     by Euclidean distance with average-rank ties, transform to (N-rank+1)/N, then average conditions.
@@ -1091,8 +1084,8 @@ protocols:
   - xatlas_hct116_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1118,8 +1111,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1129,8 +1122,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1156,8 +1149,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1166,7 +1159,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: training-only single-cell expression variance within the shared gene universe, mapped to each dataset
     k: 2000
     target_gene_policy:
@@ -1180,11 +1173,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PES on HVG2000 panel
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1211,9 +1203,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: n
   details: For each predicted control-centered mean response, rank the matching observation among all observed responses
     by Euclidean distance with average-rank ties, transform to (N-rank+1)/N, then average conditions.
@@ -1224,8 +1216,8 @@ protocols:
   - xatlas_hct116_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1251,8 +1243,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1262,8 +1254,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1289,8 +1281,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1299,7 +1291,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: training-only single-cell expression variance within the shared gene universe, mapped to each dataset
     k: 200
     target_gene_policy:
@@ -1313,11 +1305,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson on HVG200 panel
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1350,8 +1341,8 @@ protocols:
   - xatlas_hct116_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1377,8 +1368,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1388,8 +1379,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1415,8 +1406,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1425,7 +1416,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: training-only single-cell expression variance within the shared gene universe, mapped to each dataset
     k: 2000
     target_gene_policy:
@@ -1439,11 +1430,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson on HVG2000 panel
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1476,8 +1466,8 @@ protocols:
   - xatlas_hct116_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1503,8 +1493,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1514,8 +1504,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1541,8 +1531,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1551,7 +1541,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: training-only single-cell expression variance within the shared gene universe, mapped to each dataset
     k: 200
     target_gene_policy:
@@ -1565,11 +1555,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pert r on HVG200 panel
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1603,8 +1592,8 @@ protocols:
   - xatlas_hct116_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1630,8 +1619,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1641,8 +1630,8 @@ protocols:
       populations
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1668,8 +1657,8 @@ protocols:
       details: observed and predicted matched controls centered separately unless a benchmark shares one observed
         control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_definitions
@@ -1678,7 +1667,7 @@ protocols:
       and predicted matched-control means separately, while single-cell energy distance uses uncentered post-perturbation
       populations
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: training-only single-cell expression variance within the shared gene universe, mapped to each dataset
     k: 2000
     target_gene_policy:
@@ -1692,11 +1681,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pert r on HVG2000 panel
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1733,7 +1721,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1752,7 +1739,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1771,7 +1757,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1790,7 +1775,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1810,7 +1794,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1827,7 +1810,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1844,7 +1826,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1861,7 +1842,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1878,7 +1858,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1895,7 +1874,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1912,7 +1890,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1930,7 +1907,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit

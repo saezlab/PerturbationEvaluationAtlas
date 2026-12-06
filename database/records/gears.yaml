@@ -283,8 +283,8 @@ protocols:
   - replogle_rpe1_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -316,8 +316,8 @@ protocols:
       - figure_caption
       - inference_metric_evaluation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - figure_caption
@@ -329,8 +329,8 @@ protocols:
       averaging, control subtraction, or DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -341,8 +341,8 @@ protocols:
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure_caption
@@ -350,7 +350,7 @@ protocols:
     details: Compared models (GEARS, CPA, and baseline predictors) generate post-perturbation predictions directly
       on the log1p median-normalized scale via heterogeneous model architectures.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -359,11 +359,10 @@ protocols:
       details: deeper_analysis (gears/inference.py) computes pearson_delta across the full evaluated gene vector
         (test_res['pred'][p_idx].mean(0) - ctrl[0]) without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -393,8 +392,8 @@ protocols:
   - replogle_rpe1_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -420,8 +419,8 @@ protocols:
       - figure_caption
       - inference_metric_evaluation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - figure_caption
@@ -433,8 +432,8 @@ protocols:
       averaging, control subtraction, or DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -442,8 +441,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure_caption
@@ -451,7 +450,7 @@ protocols:
     details: Compared models (GEARS, CPA, and baseline predictors) generate post-perturbation predictions directly
       on the log1p median-normalized scale via heterogeneous model architectures.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute Scanpy t-test score; dropout-filtered
     k: 20
@@ -478,11 +477,10 @@ protocols:
         select the top 20 t-test DE genes from rank_genes_groups_cov_all / top_non_dropout_de_20 without excluding
         or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -505,8 +503,8 @@ protocols:
   - replogle_rpe1_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -530,8 +528,8 @@ protocols:
       - figure_caption
       - inference_metric_evaluation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - figure_caption
@@ -544,15 +542,15 @@ protocols:
       averaging, control subtraction, or DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure_caption
@@ -561,7 +559,7 @@ protocols:
     details: Compared models (GEARS, CPA, and baseline predictors) generate post-perturbation predictions directly
       on the log1p median-normalized scale via heterogeneous model architectures.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute Scanpy t-test score
     k: 20
@@ -588,11 +586,10 @@ protocols:
         select the top 20 t-test DE genes from rank_genes_groups_cov_all / top_non_dropout_de_20 without excluding
         or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: fraction opposite direction
   metric_canonical: opposite_direction_fraction
-  ranking_equivalence_family: opposite-direction-fraction
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -639,8 +636,8 @@ protocols:
   - norman_unseen_genetic__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -664,8 +661,8 @@ protocols:
       - deg_overlap
       - jaccard_de_test_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - deg_overlap
@@ -678,15 +675,15 @@ protocols:
       averaging, control subtraction, or DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - deg_overlap
@@ -695,7 +692,7 @@ protocols:
     details: Compared models (GEARS, CPA, and baseline predictors) generate post-perturbation predictions directly
       on the log1p median-normalized scale via heterogeneous model architectures.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: mean log-normalized count >0.01 prefilter
     de_definition:
@@ -717,11 +714,10 @@ protocols:
       details: run_DE_test and filter_summaries (paper/Ext_Fig_2.ipynb) prefilter genes with mean expression > 0.01
         and call DEGs via diffxpy rank_test (|log2FC| > 1, q < 0.05) without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -770,8 +766,8 @@ protocols:
   - replogle_k562_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -797,8 +793,8 @@ protocols:
       - figure_caption
       - inference_metric_evaluation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - supplementary_mse
@@ -810,8 +806,8 @@ protocols:
       averaging, control subtraction, or DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -819,8 +815,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - supplementary_mse
@@ -828,7 +824,7 @@ protocols:
     details: Compared models (GEARS, CPA, and baseline predictors) generate post-perturbation predictions directly
       on the log1p median-normalized scale via heterogeneous model architectures.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -853,11 +849,10 @@ protocols:
       details: deeper_analysis (gears/inference.py) slices the top 100 or top 200 DE gene indices directly from
         rank_genes_groups_cov_all[:100] and [:200] without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -877,8 +872,8 @@ protocols:
   - replogle_k562_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -904,8 +899,8 @@ protocols:
       - figure_caption
       - inference_metric_evaluation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - supplementary_mse
@@ -917,8 +912,8 @@ protocols:
       averaging, control subtraction, or DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -926,8 +921,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - supplementary_mse
@@ -935,7 +930,7 @@ protocols:
     details: Compared models (GEARS, CPA, and baseline predictors) generate post-perturbation predictions directly
       on the log1p median-normalized scale via heterogeneous model architectures.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 200
     de_definition:
@@ -960,11 +955,10 @@ protocols:
       details: deeper_analysis (gears/inference.py) slices the top 100 or top 200 DE gene indices directly from
         rank_genes_groups_cov_all[:100] and [:200] without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -989,7 +983,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation_code
     confidence: code_backed
@@ -1005,7 +998,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation_code
     confidence: code_backed
@@ -1035,7 +1027,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation_code
     confidence: code_backed
@@ -1051,7 +1042,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - jaccard_aggregation_code
     confidence: code_backed
@@ -1069,7 +1059,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - supplementary_mse_metric_list_code
     - supplementary_metric_aggregation_code
@@ -1088,7 +1077,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - supplementary_mse_metric_list_code
     - supplementary_metric_aggregation_code

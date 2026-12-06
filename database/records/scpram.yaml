@@ -267,8 +267,8 @@ protocols:
   - kaggle_belinostat_unseen_donor
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -279,8 +279,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -291,8 +291,8 @@ protocols:
       rewrite lacking dataset-specific training drivers).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -305,8 +305,8 @@ protocols:
       - r2_code
       - scpram_predict_output_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -316,18 +316,17 @@ protocols:
       at 80% and averaged across cells; upstream training expression scale remains partially ambiguous across
       scGen vs Scanpy datasets.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: determination coefficient of gene-expression mean, all genes
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -349,8 +348,8 @@ protocols:
   - kang_pbmc_ifnb_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -361,8 +360,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -371,8 +370,8 @@ protocols:
       repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -384,8 +383,8 @@ protocols:
       - r2_code
       - scpram_predict_output_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -394,7 +393,7 @@ protocols:
     details: Decoded single-cell expression profiles are resampled at 80% and averaged across cells on the observed
       top-100 DEGs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific Scanpy Wilcoxon ranking versus control
     k: 100
@@ -418,11 +417,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: determination coefficient of gene-expression mean, top 100 DEGs
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -440,8 +438,8 @@ protocols:
   - kaggle_belinostat_unseen_donor
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_gene_variance
@@ -450,8 +448,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -461,8 +459,8 @@ protocols:
       shows normalize_per_cell/log1p/scale/clip, while dataset-specific training drivers are absent in v0.1.0).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_gene_variance
@@ -472,8 +470,8 @@ protocols:
       - r2_code
       - scpram_predict_output_code
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -481,18 +479,17 @@ protocols:
     - r2_code
     details: Decoded single-cell predictions are resampled at 80% and converted to per-gene sample variances (ddof=1).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: determination coefficient of gene-expression variance, all genes
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -516,8 +513,8 @@ protocols:
   - kang_pbmc_ifnb_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_gene_variance
@@ -527,8 +524,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -537,8 +534,8 @@ protocols:
       repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_gene_variance
@@ -549,8 +546,8 @@ protocols:
       - r2_code
       - scpram_predict_output_code
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -559,7 +556,7 @@ protocols:
     details: Decoded single-cell predictions are resampled at 80% and converted to per-gene sample variances (ddof=1)
       on the observed top-100 DEGs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific Scanpy Wilcoxon ranking versus control
     k: 100
@@ -583,11 +580,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: determination coefficient of gene-expression variance, top 100 DEGs
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -607,13 +603,13 @@ protocols:
   - kaggle_belinostat_unseen_donor
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -623,13 +619,13 @@ protocols:
       v0.1.0 rewrite lacking dataset-specific driver scripts).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -637,14 +633,14 @@ protocols:
     details: Decoded single-cell expression matrices from scPRAM models.py#L316-L321; upstream dataset scaling remains
       partial across scGen vs Scanpy inputs.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Translates all control cells of the held-out cell type/species (n_pred = n_ctrl) and passes all predicted
@@ -658,8 +654,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: Wasserstein distance, all genes
-  metric_canonical: sum_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: sum_wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -687,13 +682,13 @@ protocols:
   - kaggle_belinostat_unseen_donor
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -702,13 +697,13 @@ protocols:
       preprocessing (commit 3f49034 is a v0.1.0 rewrite lacking dataset-specific driver scripts).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets
@@ -716,7 +711,7 @@ protocols:
     details: Decoded single-cell expression matrices from scPRAM models.py#L316-L321; upstream dataset scaling remains
       partial across scGen vs Scanpy inputs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific Scanpy Wilcoxon ranking versus control
     k: 100
@@ -740,7 +735,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Translates all control cells of the held-out cell type/species (n_pred = n_ctrl) and passes all predicted
@@ -754,8 +749,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: Wasserstein distance, top 100 DEGs
-  metric_canonical: sum_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: sum_wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -784,8 +778,8 @@ protocols:
   - hagai_lps_cross_species
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
@@ -794,8 +788,8 @@ protocols:
       - deg_results
       - common_deg_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - deg_results
@@ -805,8 +799,8 @@ protocols:
       Observed stimulated cells are compared against matched cell-type/species controls via Wilcoxon rank-sum test.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
@@ -815,8 +809,8 @@ protocols:
       - deg_results
       - common_deg_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - deg_results
@@ -825,7 +819,7 @@ protocols:
     details: Predicted cells are compared against the same matched cell-type/species controls via Wilcoxon rank-sum
       test in evaluate.py#L122-L127.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: separate predicted-versus-control and observed-versus-control Scanpy Wilcoxon rankings
     k: 100
@@ -849,11 +843,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: number of common top-100 DEGs
-  metric_canonical: intersection_count
-  ranking_equivalence_family: topk-overlap
+  metric_canonical: topk_overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -907,7 +900,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_code
     confidence: code_backed
@@ -925,7 +917,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_code
     confidence: code_backed
@@ -942,7 +933,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_code
     confidence: code_backed
@@ -960,7 +950,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - r2_code
     confidence: code_backed

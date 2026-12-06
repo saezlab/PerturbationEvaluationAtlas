@@ -93,19 +93,19 @@ protocols:
   - unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: scFoundation
       dimensions: 3072
       fit_scope: pretrained
     output:
-      population: SC
-      space: FM
+      population: single_cell
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - objects
@@ -116,13 +116,13 @@ protocols:
     details: Compare treated-cell populations with the diagonal-inclusive sum of five Gaussian kernels.
   predicted_representation:
     input_state:
-      population: SC
-      space: FM
+      population: single_cell
+      space: foundation_model
       expression_scale: not_applicable
     steps: []
     output:
-      population: SC
-      space: FM
+      population: single_cell
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - objects
@@ -132,7 +132,7 @@ protocols:
     - estimator
     details: The model provides predicted cell embeddings or their mean displacement from the starting population.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 3,072 latent coordinates of the frozen encoder.
     target_gene_policy:
       policy: not_applicable
@@ -145,11 +145,10 @@ protocols:
       - estimator
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -179,12 +178,12 @@ protocols:
   - unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: scFoundation
       dimensions: 3072
@@ -196,8 +195,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - objects
@@ -207,14 +206,14 @@ protocols:
     details: Compare directions of predicted and observed mean latent shifts.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - objects
@@ -223,7 +222,7 @@ protocols:
     - unit
     details: The model provides predicted cell embeddings or their mean displacement from the starting population.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 3,072 latent coordinates of the frozen encoder.
     target_gene_policy:
       policy: not_applicable
@@ -235,11 +234,10 @@ protocols:
       - unit
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Transition cosine
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -271,12 +269,12 @@ protocols:
   - unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: scFoundation
       dimensions: 3072
@@ -288,8 +286,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - objects
@@ -299,14 +297,14 @@ protocols:
     details: Mean squared discrepancy between mean latent shift vectors across embedding dimensions.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     evidence:
     - objects
@@ -315,7 +313,7 @@ protocols:
     - unit
     details: The model provides predicted cell embeddings or their mean displacement from the starting population.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 3,072 latent coordinates of the frozen encoder.
     target_gene_policy:
       policy: not_applicable
@@ -327,11 +325,10 @@ protocols:
       - unit
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:

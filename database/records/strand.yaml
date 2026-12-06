@@ -185,8 +185,8 @@ protocols:
   - combined_zero_shot_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -209,8 +209,8 @@ protocols:
       - preprocessing
       - metric_definitions
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -220,8 +220,8 @@ protocols:
       normalization), followed by the protocol's specified aggregation, centering, DE, or 50-PC PCA step.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -232,8 +232,8 @@ protocols:
       - preprocessing
       - metric_definitions
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -242,7 +242,7 @@ protocols:
       the log1p-CP10k scale via heterogeneous model parameterizations and upstream input pipelines before protocol
       aggregation or scoring.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -256,11 +256,10 @@ protocols:
         (benchmark/STACK/05_evaluate.sh) while omitting standalone pseudobulk R2 and absolute-delta Pearson evaluators,
         so final-panel target-gene handling cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -285,8 +284,8 @@ protocols:
   - heldout_cell_line
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -314,8 +313,8 @@ protocols:
       evidence:
       - metric_definitions
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -325,8 +324,8 @@ protocols:
       normalization), followed by the protocol's specified aggregation, centering, DE, or 50-PC PCA step.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -342,8 +341,8 @@ protocols:
       evidence:
       - metric_definitions
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -352,7 +351,7 @@ protocols:
       the log1p-CP10k scale via heterogeneous model parameterizations and upstream input pipelines before protocol
       aggregation or scoring.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -366,11 +365,10 @@ protocols:
         (benchmark/STACK/05_evaluate.sh) while omitting standalone pseudobulk R2 and absolute-delta Pearson evaluators,
         so final-panel target-gene handling cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -407,8 +405,8 @@ protocols:
   - heldout_cell_line
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -428,8 +426,8 @@ protocols:
       evidence:
       - metric_definitions
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -439,8 +437,8 @@ protocols:
       normalization), followed by the protocol's specified aggregation, centering, DE, or 50-PC PCA step.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -448,8 +446,8 @@ protocols:
       evidence:
       - metric_definitions
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -458,7 +456,7 @@ protocols:
       the log1p-CP10k scale via heterogeneous model parameterizations and upstream input pipelines before protocol
       aggregation or scoring.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: intersection of observed and predicted adjusted-p-value-below-0.05 DEG sets
     de_definition:
@@ -488,11 +486,10 @@ protocols:
         (benchmark/STACK/05_evaluate.sh) while omitting standalone pseudobulk R2 and absolute-delta Pearson evaluators,
         so final-panel target-gene handling cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction Match
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -545,8 +542,8 @@ protocols:
   - combined_zero_shot_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -566,8 +563,8 @@ protocols:
       evidence:
       - metric_definitions
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -577,8 +574,8 @@ protocols:
       normalization), followed by the protocol's specified aggregation, centering, DE, or 50-PC PCA step.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -586,8 +583,8 @@ protocols:
       evidence:
       - metric_definitions
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -596,7 +593,7 @@ protocols:
       the log1p-CP10k scale via heterogeneous model parameterizations and upstream input pipelines before protocol
       aggregation or scoring.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted genes ranked separately by absolute log-fold change
     de_definition:
@@ -623,11 +620,10 @@ protocols:
         (benchmark/STACK/05_evaluate.sh) while omitting standalone pseudobulk R2 and absolute-delta Pearson evaluators,
         so final-panel target-gene handling cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@N
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -677,8 +673,8 @@ protocols:
   - combined_zero_shot_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -698,8 +694,8 @@ protocols:
       evidence:
       - metric_definitions
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -709,8 +705,8 @@ protocols:
       normalization), followed by the protocol's specified aggregation, centering, DE, or 50-PC PCA step.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -718,8 +714,8 @@ protocols:
       evidence:
       - metric_definitions
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -728,7 +724,7 @@ protocols:
       the log1p-CP10k scale via heterogeneous model parameterizations and upstream input pipelines before protocol
       aggregation or scoring.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted genes ranked separately by absolute log-fold change
     de_definition:
@@ -755,11 +751,10 @@ protocols:
         (benchmark/STACK/05_evaluate.sh) while omitting standalone pseudobulk R2 and absolute-delta Pearson evaluators,
         so final-panel target-gene handling cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@N
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -810,8 +805,8 @@ protocols:
   - combined_zero_shot_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -839,8 +834,8 @@ protocols:
       evidence:
       - metric_definitions
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -850,8 +845,8 @@ protocols:
       normalization), followed by the protocol's specified aggregation, centering, DE, or 50-PC PCA step.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -867,8 +862,8 @@ protocols:
       evidence:
       - metric_definitions
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -877,7 +872,7 @@ protocols:
       the log1p-CP10k scale via heterogeneous model parameterizations and upstream input pipelines before protocol
       aggregation or scoring.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -891,11 +886,10 @@ protocols:
         (benchmark/STACK/05_evaluate.sh) while omitting standalone pseudobulk R2 and absolute-delta Pearson evaluators,
         so final-panel target-gene handling cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Discrimination Score (Cosine)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -924,7 +918,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -937,8 +931,8 @@ protocols:
   - combined_zero_shot_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -954,7 +948,7 @@ protocols:
       evidence:
       - preprocessing
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: training_split
@@ -963,8 +957,8 @@ protocols:
       - metric_definitions
       - strand_edist_pca50_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -975,12 +969,12 @@ protocols:
       normalization), followed by the protocol's specified aggregation, centering, DE, or 50-PC PCA step.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: training_split
@@ -989,8 +983,8 @@ protocols:
       - metric_definitions
       - strand_edist_pca50_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -999,7 +993,7 @@ protocols:
       the log1p-CP10k scale via heterogeneous model parameterizations and upstream input pipelines before protocol
       aggregation or scoring.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1015,7 +1009,7 @@ protocols:
         only implements control-referenced locus-scan impact scores; because the benchmark 50-PC PCA projection
         and evaluation script is omitted, target-gene handling in the gene matrix entering PCA cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 256
@@ -1030,7 +1024,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-Distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1054,8 +1047,8 @@ protocols:
   - combined_zero_shot_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1078,8 +1071,8 @@ protocols:
       - preprocessing
       - metric_definitions
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1089,8 +1082,8 @@ protocols:
       normalization), followed by the protocol's specified aggregation, centering, DE, or 50-PC PCA step.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1101,8 +1094,8 @@ protocols:
       - preprocessing
       - metric_definitions
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1111,7 +1104,7 @@ protocols:
       the log1p-CP10k scale via heterogeneous model parameterizations and upstream input pipelines before protocol
       aggregation or scoring.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1125,11 +1118,10 @@ protocols:
         (benchmark/STACK/05_evaluate.sh) while omitting standalone pseudobulk R2 and absolute-delta Pearson evaluators,
         so final-panel target-gene handling cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pseudo-bulk mean R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1156,7 +1148,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - primary_reporting
@@ -1174,7 +1165,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - primary_reporting
@@ -1192,7 +1182,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - primary_reporting
@@ -1210,7 +1199,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - primary_reporting
@@ -1228,7 +1216,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - primary_reporting
@@ -1246,7 +1233,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - primary_reporting
@@ -1266,7 +1252,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - primary_reporting

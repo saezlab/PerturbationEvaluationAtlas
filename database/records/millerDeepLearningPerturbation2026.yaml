@@ -857,8 +857,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -884,8 +884,8 @@ protocols:
       - metric_panel
       - code_csb_rev_baselines
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -895,13 +895,13 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -913,7 +913,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -926,11 +926,10 @@ protocols:
         | set(perts))), and cellsimbench/core/metrics_engine.py scores that complete common_var_names matrix directly
         without excluding target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -956,8 +955,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -983,8 +982,8 @@ protocols:
       - metric_panel
       - code_csb_rev_baselines
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -994,13 +993,13 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1012,7 +1011,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -1025,11 +1024,10 @@ protocols:
         | set(perts))), and cellsimbench/core/metrics_engine.py scores that complete common_var_names matrix directly
         without excluding target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1055,8 +1053,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1082,8 +1080,8 @@ protocols:
       - metric_panel
       - code_csb_rev_baselines
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1093,13 +1091,13 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1111,7 +1109,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -1124,15 +1122,14 @@ protocols:
         MSE and weighted R2 over that complete common_var_names matrix using precomputed DE weights without excluding
         target genes.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: perturbation-versus-rest
     data: observed ground-truth split-half
     transform: abs-minmax-square-sum-normalize
   metric_family: centroid
   metric_reported: WMSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1166,8 +1163,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1193,8 +1190,8 @@ protocols:
       - metric_panel
       - code_csb_rev_baselines
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1204,13 +1201,13 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1222,7 +1219,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -1236,15 +1233,14 @@ protocols:
         implements wmae in cellsimbench/core/data_manager.py (lines 42-58) and evaluates it in cellsimbench/core/metrics_engine.py
         (line 162) over the complete common_var_names matrix without excluding target genes.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: perturbation-versus-rest
     data: observed ground-truth split-half
     transform: abs-minmax-square-sum-normalize
   metric_family: centroid
   metric_reported: weighted MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1276,8 +1272,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1310,8 +1306,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1321,8 +1317,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1332,8 +1328,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1345,7 +1341,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -1358,11 +1354,10 @@ protocols:
         | set(perts))), and cellsimbench/core/metrics_engine.py scores that complete common_var_names matrix directly
         without excluding target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson(Delta Ctrl)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1404,8 +1399,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1438,8 +1433,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1449,8 +1444,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1460,8 +1455,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1473,7 +1468,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -1486,11 +1481,10 @@ protocols:
         | set(perts))), and cellsimbench/core/metrics_engine.py scores that complete common_var_names matrix directly
         without excluding target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson(Delta Pert)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1529,8 +1523,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1563,8 +1557,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1574,8 +1568,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1585,8 +1579,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1598,7 +1592,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -1611,11 +1605,10 @@ protocols:
         | set(perts))), and cellsimbench/core/metrics_engine.py scores that complete common_var_names matrix directly
         without excluding target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2(Delta Ctrl)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1657,8 +1650,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1691,8 +1684,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1702,8 +1695,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1713,8 +1706,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1726,7 +1719,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -1739,11 +1732,10 @@ protocols:
         | set(perts))), and cellsimbench/core/metrics_engine.py scores that complete common_var_names matrix directly
         without excluding target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2(Delta Pert)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1782,8 +1774,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1816,8 +1808,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1827,8 +1819,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1838,8 +1830,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1851,7 +1843,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -1864,15 +1856,14 @@ protocols:
         MSE and weighted R2 over that complete common_var_names matrix using precomputed DE weights without excluding
         target genes.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: perturbation-versus-rest
     data: observed ground-truth split-half
     transform: abs-minmax-square
   metric_family: centroid
   metric_reported: weighted R2(Delta Ctrl)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1921,8 +1912,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1955,8 +1946,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1966,8 +1957,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1977,8 +1968,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1990,7 +1981,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -2003,15 +1994,14 @@ protocols:
         MSE and weighted R2 over that complete common_var_names matrix using precomputed DE weights without excluding
         target genes.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: perturbation-versus-rest
     data: observed ground-truth split-half
     transform: abs-minmax-square
   metric_family: centroid
   metric_reported: weighted R2(Delta Pert)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -2057,8 +2047,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2084,8 +2074,8 @@ protocols:
       - metric_panel
       - code_csb_rev_baselines
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2095,13 +2085,13 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -2113,7 +2103,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -2126,11 +2116,10 @@ protocols:
         computes Euclidean NIR and Manhattan PDS over that complete common_var_names matrix without excluding target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: normalized inverse rank (NIR)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -2153,9 +2142,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
   details: For each predicted profile, rank its matching observed profile among all observed perturbations using Euclidean
     distance; report normalized inverse rank.
@@ -2165,8 +2154,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2192,8 +2181,8 @@ protocols:
       - metric_panel
       - code_csb_rev_baselines
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2203,13 +2192,13 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -2221,7 +2210,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -2234,11 +2223,10 @@ protocols:
         computes Euclidean NIR and Manhattan PDS over that complete common_var_names matrix without excluding target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbation discrimination score (PDS)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -2261,9 +2249,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
   details: Equivalent retrieval direction and normalization to NIR, using Manhattan rather than Euclidean distance.
 - id: mse_top100_de
@@ -2272,8 +2260,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2299,8 +2287,8 @@ protocols:
       - metric_panel
       - code_csb_rev_baselines
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2310,13 +2298,13 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -2328,7 +2316,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-rest adjusted p-value ascending
     k: 100
@@ -2355,11 +2343,10 @@ protocols:
       details: metrics_engine.py#L87-L195 and data_manager.py#L273-L321 evaluate all common_var_names / top-100 DEGs
         without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE on top 100 DEGs
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2389,8 +2376,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2416,8 +2403,8 @@ protocols:
       - metric_panel
       - code_csb_rev_baselines
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2427,13 +2414,13 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -2445,7 +2432,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-rest adjusted p-value ascending
     k: 100
@@ -2472,11 +2459,10 @@ protocols:
       details: metrics_engine.py#L87-L195 and data_manager.py#L273-L321 evaluate all common_var_names / top-100 DEGs
         without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE on top 100 DEGs
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2506,8 +2492,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2540,8 +2526,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2551,8 +2537,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -2562,8 +2548,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -2575,7 +2561,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-rest adjusted p-value ascending
     k: 100
@@ -2602,11 +2588,10 @@ protocols:
       details: metrics_engine.py#L87-L195 and data_manager.py#L273-L321 evaluate all common_var_names / top-100 DEGs
         without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson(Delta Ctrl) on top 100 DEGs
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2652,8 +2637,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2686,8 +2671,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2697,8 +2682,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -2708,8 +2693,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -2721,7 +2706,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-rest adjusted p-value ascending
     k: 100
@@ -2748,11 +2733,10 @@ protocols:
       details: metrics_engine.py#L87-L195 and data_manager.py#L273-L321 evaluate all common_var_names / top-100 DEGs
         without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson(Delta Pert) on top 100 DEGs
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -2795,8 +2779,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2829,8 +2813,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2840,8 +2824,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -2851,8 +2835,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -2864,7 +2848,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-rest adjusted p-value ascending
     k: 100
@@ -2891,11 +2875,10 @@ protocols:
       details: metrics_engine.py#L87-L195 and data_manager.py#L273-L321 evaluate all common_var_names / top-100 DEGs
         without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2(Delta Ctrl) on top 100 DEGs
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2941,8 +2924,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2975,8 +2958,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -2986,8 +2969,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -2997,8 +2980,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -3010,7 +2993,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-rest adjusted p-value ascending
     k: 100
@@ -3037,11 +3020,10 @@ protocols:
       details: metrics_engine.py#L87-L195 and data_manager.py#L273-L321 evaluate all common_var_names / top-100 DEGs
         without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2(Delta Pert) on top 100 DEGs
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -3084,8 +3066,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3118,7 +3100,7 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: GO Biological Process 2023
       fit_scope: not_applicable
@@ -3131,8 +3113,8 @@ protocols:
       - code_csb_rev_gsea
       - code_csb_rev_gsea_dispatch
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -3143,8 +3125,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -3154,7 +3136,7 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: GO Biological Process 2023
       fit_scope: not_applicable
@@ -3167,8 +3149,8 @@ protocols:
       - code_csb_rev_gsea
       - code_csb_rev_gsea_dispatch
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -3181,7 +3163,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: GO Biological Process gene set collection (5,407 terms; Enrichr 2023) represented by normalized enrichment
       scores (Methods L243 inconsistently mentions 50 Hallmark pathways; pinned code loads MSigDB_Hallmark_2020.txt instead).
     target_gene_policy:
@@ -3194,11 +3176,10 @@ protocols:
       details: metrics_engine.py#L204-L222 passes all common_var_names delta values into _gsea_worker without excluding
         or force-including perturbed target genes inside the pathway gene-set comparison.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: pathway recovery Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -3255,8 +3236,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3289,8 +3270,8 @@ protocols:
       - code_csb_rev_all_metrics
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -3300,8 +3281,8 @@ protocols:
       comprising the top 8,192 HVGs plus perturbed genes
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -3311,8 +3292,8 @@ protocols:
       - reference_means
       - code_csb_rev_delta_pairing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -3324,7 +3305,7 @@ protocols:
       average predicted cells inside their Docker wrappers prior to scoring; remains partial because internal model architectures
       differ.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -3339,11 +3320,10 @@ protocols:
         not explicitly establish whether perturbed target genes were retained or excluded when constructing the RBO kNN
         distance matrix.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: neighborhood recovery rank-biased overlap
   metric_canonical: rank_biased_overlap
-  ranking_equivalence_family: neighborhood-agreement-rbo
   comparison_axis: across_conditions
   reference_population: training_perturbations
   reference_construction:
@@ -3376,8 +3356,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3412,8 +3392,8 @@ protocols:
       - code_csb_rev_deg_directions
       - code_csb_rev_gt_deg_calling
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -3424,8 +3404,8 @@ protocols:
       over the union of the top 8,192 HVGs and perturbed genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -3437,8 +3417,8 @@ protocols:
       - code_csb_rev_delta_pairing
       - code_csb_rev_deg_recovery_call
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -3448,7 +3428,7 @@ protocols:
       (PBULK) predictions across the dataset HVG-plus-target panel and subtracts fold dataset_mean into pred_deltas_mean;
       remains partial because internal model architectures differ.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-rest adjusted p-value ascending (Extended Data Fig. 8B top-100 DEG caption;
       commit 424270d originally used full pvals_adj < 0.05 deg_mask_all before commit c49517d switched the commented
@@ -3480,11 +3460,10 @@ protocols:
       details: get_deg_mask and get_deg_directions align DEGs across common_var_names (top 8,192 HVGs union perturbed
         genes) without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG Recovery(Delta Pert)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -3558,7 +3537,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3574,7 +3552,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3590,7 +3567,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3609,7 +3585,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3627,7 +3602,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3643,7 +3617,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3659,7 +3632,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3675,7 +3647,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3691,7 +3662,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3710,7 +3680,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3729,7 +3698,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3745,7 +3713,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3761,7 +3728,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3777,7 +3743,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3793,7 +3758,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3809,7 +3773,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3825,7 +3788,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3841,7 +3803,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3857,7 +3818,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3873,7 +3833,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3889,7 +3848,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3928,7 +3886,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -3967,7 +3924,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4006,7 +3962,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4045,7 +4000,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4084,7 +4038,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4123,7 +4076,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4162,7 +4114,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4201,7 +4152,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4240,7 +4190,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4279,7 +4228,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4318,7 +4266,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4357,7 +4304,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4396,7 +4342,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4435,7 +4380,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4474,7 +4418,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4513,7 +4456,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4552,7 +4494,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4591,7 +4532,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4630,7 +4570,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting
     confidence: explicit
@@ -4690,7 +4629,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - forest_plot_methods
     - forest_plot_ext_figs_6_7
@@ -4732,7 +4670,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - forest_plot_paper
     - forest_plot_methods
@@ -4775,7 +4712,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - forest_plot_methods
     - forest_plot_ext_figs_6_7
@@ -4818,7 +4754,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - forest_plot_paper
     - forest_plot_methods
@@ -4863,7 +4798,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - forest_plot_paper
     - forest_plot_methods
@@ -4906,7 +4840,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - forest_plot_methods
     - forest_plot_ext_figs_6_7
@@ -4948,7 +4881,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - forest_plot_methods
     - forest_plot_ext_figs_6_7
@@ -4990,7 +4922,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - forest_plot_methods
     - pathway_recovery_fig_s9
@@ -5031,7 +4962,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - forest_plot_methods
     - neighborhood_rbo_forest_paper

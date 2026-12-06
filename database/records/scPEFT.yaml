@@ -153,8 +153,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -164,8 +164,8 @@ protocols:
       evidence:
       - metric_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbation_methods
@@ -174,8 +174,8 @@ protocols:
       cell-level observed values within perturbation and does the same for cell-level predictions before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -185,8 +185,8 @@ protocols:
       evidence:
       - metric_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbation_methods
@@ -194,7 +194,7 @@ protocols:
     details: The paper defines log1p-normalized absolute expression as both input and target; the evaluator averages
       cell-level observed values within perturbation and does the same for cell-level predictions before scoring.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -204,11 +204,10 @@ protocols:
         are computed across the full gene vector (results['pred'], results['truth']) without excluding the perturbed
         target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -229,8 +228,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -240,8 +239,8 @@ protocols:
       evidence:
       - metric_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbation_methods
@@ -250,8 +249,8 @@ protocols:
       cell-level observed values within perturbation and does the same for cell-level predictions before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -261,8 +260,8 @@ protocols:
       evidence:
       - metric_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbation_methods
@@ -270,7 +269,7 @@ protocols:
     details: The paper defines log1p-normalized absolute expression as both input and target; the evaluator averages
       cell-level observed values within perturbation and does the same for cell-level predictions before scoring.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute Scanpy differential-expression statistic against matched controls
     k: 20
@@ -301,11 +300,10 @@ protocols:
         (rank_genes_groups_cov_all[pert_full_id][:20]) and scored without excluding or force-including the perturbed
         target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE_DE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -332,8 +330,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -343,8 +341,8 @@ protocols:
       evidence:
       - metric_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbation_methods
@@ -353,8 +351,8 @@ protocols:
       cell-level observed values within perturbation and does the same for cell-level predictions before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -364,8 +362,8 @@ protocols:
       evidence:
       - metric_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbation_methods
@@ -373,7 +371,7 @@ protocols:
     details: The paper defines log1p-normalized absolute expression as both input and target; the evaluator averages
       cell-level observed values within perturbation and does the same for cell-level predictions before scoring.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -383,11 +381,10 @@ protocols:
         are computed across the full gene vector (results['pred'], results['truth']) without excluding the perturbed
         target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -409,8 +406,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -420,8 +417,8 @@ protocols:
       evidence:
       - metric_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbation_methods
@@ -430,8 +427,8 @@ protocols:
       cell-level observed values within perturbation and does the same for cell-level predictions before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -441,8 +438,8 @@ protocols:
       evidence:
       - metric_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbation_methods
@@ -450,7 +447,7 @@ protocols:
     details: The paper defines log1p-normalized absolute expression as both input and target; the evaluator averages
       cell-level observed values within perturbation and does the same for cell-level predictions before scoring.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute Scanpy differential-expression statistic against matched controls
     k: 20
@@ -481,11 +478,10 @@ protocols:
         (rank_genes_groups_cov_all[pert_full_id][:20]) and scored without excluding or force-including the perturbed
         target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -515,7 +511,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_implementation_code
     confidence: code_backed
@@ -532,7 +527,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_implementation_code
     confidence: code_backed
@@ -549,7 +543,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_implementation_code
     confidence: code_backed
@@ -566,7 +559,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_implementation_code
     confidence: code_backed

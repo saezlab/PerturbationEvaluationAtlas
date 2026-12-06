@@ -492,8 +492,8 @@ protocols:
   - single_gene_perturbation_disjoint_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -504,8 +504,8 @@ protocols:
       - bootstrap_preprocessing
       - pseudobulk_response_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pseudobulk_task
@@ -515,8 +515,8 @@ protocols:
       once to form the observed pseudobulk treatment-effect vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -526,8 +526,8 @@ protocols:
       - pseudobulk_task
       - pseudobulk_response_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pseudobulk_task
@@ -535,7 +535,7 @@ protocols:
     details: Predicted log-expression condition means are control-referenced once on the same gene panel; no evaluation-time
       log transform is applied.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute observed differential expression
     k: 20
@@ -565,11 +565,10 @@ protocols:
         the 5,000-HVG universe without dropping the perturbed target gene, and the top-20 ranked DEGs (values[:20])
         are scored directly.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Relative MSE (top-20 DE)
-  metric_canonical: no_change_normalized_mse
-  ranking_equivalence_family: squared-error
+  metric_canonical: mse
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -612,15 +611,17 @@ protocols:
   - relative_mse_code
   - presage_degs_code
   confidence: code_backed
-  details: The paper writes a perturbation-specific ratio, whereas the released evaluator aggregates numerator and
-    denominator across the fold before division; this record follows the executed code.
+  details: Pooled top-20 DEG MSE across held-out perturbations within each test fold, normalized at the dataset-fold
+    level by the pooled no-change (predict-zero) top-20 DEG MSE in the reporting pipeline (the paper writes a perturbation-specific
+    ratio, whereas the released evaluator sums numerator and denominator across the fold before division; this record
+    follows the executed code).
 - id: cosine_top20_de_pert_centered
   contexts:
   - single_gene_perturbation_disjoint_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -636,8 +637,8 @@ protocols:
       - cosine_code
       - cosine_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pseudobulk_task
@@ -648,8 +649,8 @@ protocols:
       response mean before cosine comparison.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -665,8 +666,8 @@ protocols:
       - cosine_code
       - cosine_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pseudobulk_task
@@ -676,7 +677,7 @@ protocols:
     details: Predicted log-expression condition means receive the same control and observed-training-mean centering
       before cosine comparison.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute observed differential expression
     k: 20
@@ -706,11 +707,10 @@ protocols:
         the 5,000-HVG universe without dropping the perturbed target gene, and the top-20 ranked DEGs (values[:20])
         are scored directly.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine similarity (top-20 DE)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -762,8 +762,8 @@ protocols:
   - single_gene_perturbation_disjoint_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -773,7 +773,7 @@ protocols:
       - pseudobulk_task
       - pseudobulk_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: observed_data
@@ -781,8 +781,8 @@ protocols:
       evidence:
       - phenocopy_representation_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - pseudobulk_task
@@ -792,8 +792,8 @@ protocols:
       that coordinate system is not shared with predictions.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -803,7 +803,7 @@ protocols:
       - pseudobulk_task
       - pseudobulk_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: other
@@ -812,8 +812,8 @@ protocols:
       evidence:
       - phenocopy_representation_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - pseudobulk_task
@@ -822,7 +822,7 @@ protocols:
     details: Predicted control-referenced GEX pseudobulks are fit and transformed in a separate PCA+sphering space
       before within-space cosine relations are compared with the observed relations.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: PRESAGE processed gene panel
     k: 5000
     target_gene_policy:
@@ -834,11 +834,10 @@ protocols:
         across all 5,000 HVGs are projected to 100 principal components and sphered before computing pairwise cosine
         similarities, with no target-gene exclusion or forced inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Phenocopy AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -880,8 +879,8 @@ protocols:
   - single_gene_perturbation_disjoint_cv
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -891,7 +890,7 @@ protocols:
       - pseudobulk_task
       - pseudobulk_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: observed_data
@@ -899,8 +898,8 @@ protocols:
       evidence:
       - phenocopy_representation_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - pseudobulk_task
@@ -910,8 +909,8 @@ protocols:
       that coordinate system is not shared with predictions.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -921,7 +920,7 @@ protocols:
       - pseudobulk_task
       - pseudobulk_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: other
@@ -930,8 +929,8 @@ protocols:
       evidence:
       - phenocopy_representation_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - pseudobulk_task
@@ -940,7 +939,7 @@ protocols:
     details: Predicted control-referenced GEX pseudobulks are fit and transformed in a separate PCA+sphering space
       before within-space cosine relations are compared with the observed relations.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: PRESAGE processed gene panel
     k: 5000
     target_gene_policy:
@@ -952,11 +951,10 @@ protocols:
         across all 5,000 HVGs are projected to 100 principal components and sphered before computing pairwise cosine
         similarities, with no target-gene exclusion or forced inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Phenocopy Recall@10
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -998,8 +996,8 @@ protocols:
   - openproblems_cross_cell_type_2k_hvg
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1030,8 +1028,8 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - openproblems_methods
@@ -1041,8 +1039,8 @@ protocols:
       against same-donor DMSO target cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1066,8 +1064,8 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
@@ -1075,7 +1073,7 @@ protocols:
     details: Predicted cells span OT-PCA regression (with executed n_pca=100 vs paper n_pca=50) and STACK zero-shot
       generation intersected with 2k HVGs before cell-eval scoring.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 seurat_v3 HVGs from sc_counts.h5ad (intersected with STACK's 15,012-gene vocabulary during
       cell-eval alignment).
@@ -1085,11 +1083,10 @@ protocols:
       evidence: []
       details: Small-molecule chemical perturbations (143 drugs); no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1147,8 +1144,8 @@ protocols:
   - openproblems_cross_cell_type_2k_hvg
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1171,8 +1168,8 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
@@ -1181,8 +1178,8 @@ protocols:
     details: Delegated to external unpinned cell-eval MetricsEvaluator.compute(profile='full').
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1197,14 +1194,14 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
     - openproblems_celleval_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Significant DEGs determined inside unpinned external cell-eval MetricsEvaluator (de_spearman_sig).
     de_definition:
@@ -1224,11 +1221,10 @@ protocols:
       evidence: []
       details: Small-molecule chemical perturbations (143 drugs); no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1292,8 +1288,8 @@ protocols:
   - openproblems_cross_cell_type_2k_hvg
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1316,8 +1312,8 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
@@ -1325,8 +1321,8 @@ protocols:
     - openproblems_celleval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1341,14 +1337,14 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
     - openproblems_celleval_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Sign agreement on significant DEGs via unpinned external cell-eval de_direction_match.
     de_definition:
@@ -1367,11 +1363,10 @@ protocols:
       evidence: []
       details: Small-molecule chemical perturbations (143 drugs); no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE direction match
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1431,8 +1426,8 @@ protocols:
   - openproblems_cross_cell_type_2k_hvg
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1455,8 +1450,8 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
@@ -1464,8 +1459,8 @@ protocols:
     - openproblems_celleval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1480,14 +1475,14 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
     - openproblems_celleval_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed vs predicted significant DEG set recall via unpinned external cell-eval de_sig_genes_recall.
     de_definition:
@@ -1506,11 +1501,10 @@ protocols:
       evidence: []
       details: Small-molecule chemical perturbations (143 drugs); no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE significant gene recall
-  metric_canonical: set_overlap
-  ranking_equivalence_family: deg-set-overlap
+  metric_canonical: recall
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1570,8 +1564,8 @@ protocols:
   - openproblems_cross_cell_type_2k_hvg
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1602,8 +1596,8 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
@@ -1611,8 +1605,8 @@ protocols:
     - openproblems_celleval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1635,14 +1629,14 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
     - openproblems_celleval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1650,16 +1644,15 @@ protocols:
       evidence: []
       details: Small-molecule chemical perturbations (143 drugs); no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Discrimination score
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -1712,8 +1705,8 @@ protocols:
   - openproblems_cross_cell_type_2k_hvg
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1737,8 +1730,8 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
@@ -1746,8 +1739,8 @@ protocols:
     - openproblems_celleval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -1757,15 +1750,15 @@ protocols:
       - openproblems_metrics
       - openproblems_celleval_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - openproblems_methods
     - openproblems_metrics
     - openproblems_celleval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1773,7 +1766,7 @@ protocols:
       evidence: []
       details: Small-molecule chemical perturbations (143 drugs); no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     confidence: uncertain
@@ -1787,7 +1780,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Pearson E-distance
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions
   cross_perturbation_group: effect_size
   cross_perturbation_method: cross_perturbation_effect_size_agreement
@@ -1842,8 +1834,8 @@ protocols:
   - cd4_gw_within_donor
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1867,8 +1859,8 @@ protocols:
       - cd4_gw_methods
       - pseudobulk_response_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - cd4_gw_task
@@ -1879,8 +1871,8 @@ protocols:
       HVG, on-target genes) panel (D1 8,918 genes; D2 8,913 genes) and control-subtracted.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1890,14 +1882,14 @@ protocols:
       - cd4_gw_methods
       - pseudobulk_response_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - cd4_gw_methods
     - pseudobulk_response_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 20
     details: Top-20 genes per perturbation from precomputed top-3,000 genes by absolute DESeq2 log-fold-change
@@ -1924,11 +1916,10 @@ protocols:
       details: On-target genes of significant perturbations are explicitly included in the donor gene panel and
         not masked from top-20 DEG evaluation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Rel. MSE
-  metric_canonical: no_change_normalized_mse
-  ranking_equivalence_family: squared-error
+  metric_canonical: mse
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1968,13 +1959,15 @@ protocols:
   - cd4_gw_table_code
   - cd4_gw_dump_code
   confidence: code_backed
+  details: Pooled top-20 DEG MSE across held-out perturbations within each donor-by-fold split, normalized at the
+    dataset-fold level by the pooled no-change (predict-zero) top-20 DEG MSE in the reporting pipeline.
 - id: cd4_gw_cosine_top20_de_pert_centered
   contexts:
   - cd4_gw_within_donor
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2004,8 +1997,8 @@ protocols:
       - cosine_code
       - cosine_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - cd4_gw_task
@@ -2013,8 +2006,8 @@ protocols:
     - cosine_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -2030,14 +2023,14 @@ protocols:
       - cosine_code
       - cosine_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - cd4_gw_methods
     - cosine_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 20
     details: Top-20 genes per perturbation from precomputed top-3,000 absolute DESeq2 logFC restricted to the
@@ -2063,11 +2056,10 @@ protocols:
       - cosine_code
       details: On-target genes are retained in the donor panel and not excluded from top-20 DEGs.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -2111,8 +2103,8 @@ protocols:
   - cd4_gw_within_donor
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2136,7 +2128,7 @@ protocols:
       - cd4_gw_methods
       - pseudobulk_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: observed_data
@@ -2144,16 +2136,16 @@ protocols:
       evidence:
       - phenocopy_representation_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - cd4_gw_methods
     - phenocopy_representation_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -2163,7 +2155,7 @@ protocols:
       - cd4_gw_methods
       - pseudobulk_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: other
@@ -2171,14 +2163,14 @@ protocols:
       evidence:
       - phenocopy_representation_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - cd4_gw_methods
     - phenocopy_representation_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8918
     details: Donor-specific union of top-3,000 HVGs and on-target significant genes (D1 8,918 genes; D2 8,913
       genes).
@@ -2190,11 +2182,10 @@ protocols:
       - phenocopy_representation_code
       details: On-target genes are included in the donor panel and retained in PCA+sphering.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions
   cross_perturbation_group: relational_structure
   cross_perturbation_method: neighborhood_agreement
@@ -2228,8 +2219,8 @@ protocols:
   - cd4_gw_within_donor
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2253,7 +2244,7 @@ protocols:
       - cd4_gw_methods
       - pseudobulk_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: observed_data
@@ -2261,16 +2252,16 @@ protocols:
       evidence:
       - phenocopy_representation_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - cd4_gw_methods
     - phenocopy_representation_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -2280,7 +2271,7 @@ protocols:
       - cd4_gw_methods
       - pseudobulk_response_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: other
@@ -2288,14 +2279,14 @@ protocols:
       evidence:
       - phenocopy_representation_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - cd4_gw_methods
     - phenocopy_representation_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8918
     details: Donor-specific union of top-3,000 HVGs and on-target significant genes (D1 8,918 genes; D2 8,913
       genes).
@@ -2307,11 +2298,10 @@ protocols:
       - phenocopy_representation_code
       details: On-target genes retained in donor panel and PCA+sphering.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Recall@10
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_conditions
   cross_perturbation_group: relational_structure
   cross_perturbation_method: neighborhood_agreement
@@ -2347,24 +2337,29 @@ reporting_pipelines:
   - relative_mse_top20_de
   status: encoded
   steps:
-  - operation: aggregation
-    unit: perturbation
-    function: weighted_mean
-    weight_source: observed_perturbation_strength
+  - operation: baseline_normalization
+    reference_scope:
+    - dataset
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
     evidence:
+    - metric_definitions
     - relative_mse_code
     confidence: code_backed
-    details: Equivalent to weighting each perturbation-specific error ratio by its observed top-20 no-change MSE,
-      then dividing the summed error by the summed no-change error.
+    details: Within each dataset test fold, divide the summed (equivalently mean) top-20 DEG MSE across held-out
+      perturbations by the summed no-change (predict-zero) top-20 DEG MSE (mse / norm in presage_evaluation_suite.py#L236-L275).
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_reporting
     confidence: explicit
   evidence:
   - fold_reporting
+  - metric_definitions
   - relative_mse_code
   confidence: code_backed
 - id: cosine_top20_de_pert_centered__reported
@@ -2376,14 +2371,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cosine_code
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_reporting
     confidence: explicit
@@ -2400,7 +2393,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - phenocopy_metrics_code
     confidence: code_backed
@@ -2408,7 +2400,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_reporting
     confidence: explicit
@@ -2425,7 +2416,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - phenocopy_metrics_code
     confidence: code_backed
@@ -2433,7 +2423,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_reporting
     confidence: explicit
@@ -2457,7 +2446,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean_rank
-    weight_source: uniform
+    tie_handling: average_rank
     evidence:
     - borda_code
     confidence: code_backed
@@ -2483,7 +2472,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - openproblems_celleval_code
     confidence: code_backed
@@ -2491,7 +2479,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - openproblems_task
     - openproblems_table_code
@@ -2516,7 +2503,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - openproblems_celleval_code
     confidence: code_backed
@@ -2524,7 +2510,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - openproblems_methods
     - openproblems_table_code
@@ -2549,7 +2534,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - openproblems_fig5
     - openproblems_context_sweep_code
@@ -2563,10 +2547,44 @@ reporting_pipelines:
   - openproblems_context_sweep_code
   - openproblems_context_sweep_dump_code
   confidence: code_backed
-- id: cd4_gw_metrics__reported
-  label: Reported CD4 GW within-donor Table 2 metrics
+- id: cd4_gw_relative_mse_top20_de__reported
+  label: Reported CD4 GW within-donor Table 2 Rel. MSE
   inputs:
   - cd4_gw_relative_mse_top20_de
+  status: encoded
+  steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - dataset
+    negative_reference: no_change
+    formula: ratio_to_baseline
+    orientation: lower_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - metric_definitions
+    - relative_mse_code
+    confidence: code_backed
+    details: Within each donor-by-fold split, divide the summed (equivalently mean) top-20 DEG MSE across held-out
+      perturbations by the summed no-change (predict-zero) top-20 DEG MSE (mse / norm in presage_evaluation_suite.py#L236-L275).
+  - operation: aggregation
+    unit: fold
+    function: mean
+    evidence:
+    - cd4_gw_task
+    - cd4_gw_table_code
+    confidence: code_backed
+    details: Mean +/- std across 2 donors x 5 folds (10 runs per model, omitting Bootstrap) in Table 2.
+  evidence:
+  - cd4_gw_task
+  - metric_definitions
+  - relative_mse_code
+  - cd4_gw_table_code
+  - cd4_gw_dump_code
+  confidence: code_backed
+- id: cd4_gw_metrics__reported
+  label: Reported CD4 GW within-donor Table 2 cosine and phenocopy metrics
+  inputs:
   - cd4_gw_cosine_top20_de_pert_centered
   - cd4_gw_phenocopy_mad4_auroc
   - cd4_gw_phenocopy_recall_at_10
@@ -2574,19 +2592,16 @@ reporting_pipelines:
   steps:
   - operation: aggregation
     unit: perturbation
-    function: other
-    weight_source: other
+    function: mean
     evidence:
-    - relative_mse_code
     - cosine_code
     - phenocopy_metrics_code
     confidence: code_backed
-    details: Within-fold evaluation uses observed-strength weighting for relative MSE, uniform mean across test
-      perturbations for cosine, and uniform mean across eligible training anchors for phenocopy AUROC and Recall@10.
+    details: Within-fold evaluation uses uniform mean across test perturbations for cosine and uniform mean across
+      eligible training anchors for phenocopy AUROC and Recall@10.
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - cd4_gw_task
     - cd4_gw_table_code

@@ -171,8 +171,8 @@ protocols:
   - kang_b_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -201,8 +201,8 @@ protocols:
       - equation
       - centering_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Scale raw counts from adata.layers['counts'] to 10,000 per cell, apply natural log1p, average the B-cell
       population, and subtract the shared mean of unperturbed B cells (in code, the control centroid is subtracted per
@@ -215,8 +215,8 @@ protocols:
     - score_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -231,8 +231,8 @@ protocols:
       - equation
       - centering_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Predicted single-cell profiles are loaded in log1p(cp10k) space, averaged across cells after fold-matched
       resampling, and centered by the shared observed mean of unperturbed B cells (subtracted per cell before averaging).
@@ -241,7 +241,7 @@ protocols:
     - centering_code
     - score_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The Kang input contains 5,000 highly variable genes; the generic Pearson-delta equation specifies no
       further subset.
     k: 5000
@@ -251,7 +251,7 @@ protocols:
       evidence: []
       details: There is no perturbed gene for this intervention.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: code_backed
@@ -261,8 +261,7 @@ protocols:
       is resampled to n_test cells via adata_sample before averaging and scoring (assessment.py#L1824-L1841).
   metric_family: centroid
   metric_reported: Pearson delta
-  metric_canonical: pearson_correlation
-  ranking_equivalence_family: pearson
+  metric_canonical: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -320,7 +319,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     details: Average the repeated CrossSplit evaluation scores within the B-cell intervention.
     evidence:
     - figure_2a

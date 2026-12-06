@@ -29,6 +29,9 @@ from database.build import (
     V3_CELL_SAMPLE_SIZE_POLICIES,
     V3_CELL_SAMPLE_SIZE_SUBSTANTIVE_POLICIES,
     V3_COMPARISON_AXES,
+    V3_DE_JOINT_MULTICLASS_METRICS,
+    V3_DE_POLARITY_REQUIRED_METRICS,
+    V3_DE_TARGET_CLASSES,
     V3_DISCREPANCY_KINDS,
     V3_DISCREPANCY_RANKING_IMPACTS,
     V3_DISCRIMINATION_CANDIDATE_POOLS,
@@ -65,15 +68,19 @@ FIELDS = [
 ]
 
 FAMILY_POPULATIONS = {
-    "centroid": {"PBULK", "VAR"},
-    "marginal_distribution": {"SC"},
-    "joint_distribution": {"SC"},
-    "differential_expression": {"DE"},
-    "composition": {"COMP"},
+    "centroid": {"pseudobulk", "gene_var", "gene_other_stat"},
+    "marginal_distribution": {"single_cell"},
+    "joint_distribution": {"single_cell"},
+    "differential_expression": {"differential_expression"},
+    "composition": {"cell_composition"},
 }
 
 CROSS_METHODS = {
-    "perturbation_discrimination": {"observed_query_rank", "predicted_query_rank"},
+    "perturbation_discrimination": {
+        "observed_query_rank",
+        "predicted_query_rank",
+        "unspecified_query_rank",
+    },
     "relational_structure": {
         "neighborhood_agreement",
         "reference_cluster_assignment_agreement",
@@ -98,7 +105,7 @@ MANUALLY_REVIEWED_EVIDENCE = {
 
 def has_explicit_de_transition(block: dict[str, Any]) -> bool:
     """Recognize ordered source-backed transitions into a DE/effect representation."""
-    if block["input_state"]["population"] == "DE":
+    if block["input_state"]["population"] == "differential_expression":
         return True
     for step in block["steps"]:
         if step["operation"] == "compute_differential_expression":
@@ -120,10 +127,14 @@ TOKEN_STOP = {
 
 
 def semantic_tokens(protocol: dict[str, Any]) -> set[str]:
-    text = " ".join(
-        str(protocol.get(field, ""))
-        for field in ("metric_reported", "metric_canonical", "ranking_equivalence_family")
-    ).lower()
+    disc = protocol.get("perturbation_discrimination") or {}
+    de_def = protocol.get("de_definition") or {}
+    text = " ".join([
+        str(protocol.get("metric_reported", "")),
+        str(protocol.get("metric_canonical", "")),
+        str(disc.get("distance_metric", "")) if isinstance(disc, dict) else "",
+        str(de_def.get("target_class", "")) if isinstance(de_def, dict) else "",
+    ]).lower()
     return {
         token
         for token in re.findall(r"[a-z0-9]+", text)
@@ -138,7 +149,6 @@ def review_protocol(
     evidence: dict[str, dict[str, Any]],
     pipelines: list[dict[str, Any]],
     metrics: dict[str, dict[str, Any]],
-    equivalences: set[str],
     supported_code: set[str],
 ) -> dict[str, str]:
     protocol_id = f"{citekey}__{protocol['id']}"
@@ -178,7 +188,7 @@ def review_protocol(
     observed_output = observed["output"]
     predicted_output = predicted["output"]
     cross_arm_fm_scalar = (
-        predicted_output == {"population": "PBULK", "space": "FM"}
+        predicted_output == {"population": "pseudobulk", "space": "foundation_model"}
         and protocol.get("metric_canonical") in {"spearman", "pearson", "kendall"}
         and (
             protocol.get("cross_perturbation_group") == "effect_size"
@@ -196,26 +206,33 @@ def review_protocol(
         side_population = side_output["population"]
         side_space = side_output["space"]
         operations = [step["operation"] for step in block["steps"]]
-        if side_population == "VAR" and "compute_gene_variance" not in operations:
+        if side_population == "gene_var" and "compute_gene_variance" not in operations:
             representation_ok = False
             issues.append(f"representation:{side_name}_missing_variance_step")
         if (
-            side_population == "COMP"
-            and block["input_state"]["population"] != "COMP"
+            side_population == "gene_other_stat"
+            and block["input_state"]["population"] != "gene_other_stat"
+            and "compute_gene_other_stat" not in operations
+        ):
+            representation_ok = False
+            issues.append(f"representation:{side_name}_missing_other_stat_step")
+        if (
+            side_population == "cell_composition"
+            and block["input_state"]["population"] != "cell_composition"
             and "compute_cell_state_composition" not in operations
         ):
             representation_ok = False
             issues.append(f"representation:{side_name}_missing_composition_step")
         if (
-            side_population == "DE"
+            side_population == "differential_expression"
             and not has_explicit_de_transition(block)
         ):
             representation_ok = False
             issues.append(f"representation:{side_name}_missing_de_step")
         if (
-            side_space not in {"GEX", "NR", block["input_state"]["space"]}
+            side_space not in {"gene_expression", "not_applicable", block["input_state"]["space"]}
             and "embed" not in operations
-            and not (side_population == "COMP" and "compute_cell_state_composition" in operations)
+            and not (side_population == "cell_composition" and "compute_cell_state_composition" in operations)
         ):
             representation_ok = False
             issues.append(f"representation:{side_name}_missing_embedding_step")
@@ -251,21 +268,21 @@ def review_protocol(
     features = protocol["comparison_features"]
     weighting = protocol["feature_weighting"]
     feature_ok = True
-    if features["feature_set"] == "DEG" and not features.get("de_definition"):
+    if features["feature_set"] == "deg" and not features.get("de_definition"):
         feature_ok = False
         issues.append("features:deg_without_definition")
-    # ``All`` may still have an exact panel size (for example all 976 assayed
+    # ``all`` may still have an exact panel size (for example all 976 assayed
     # genes).  The v3 rule is only that the derived wide table must not turn
     # that count into a top-K bin.
-    if features["feature_set"] != "DEG" and features.get("feature_ranking_basis"):
+    if features["feature_set"] != "deg" and features.get("feature_ranking_basis"):
         feature_ok = False
         issues.append("features:ranking_basis_without_deg")
-    if weighting["weighting"] == "uniform" and weighting.get("weight_source"):
+    if weighting.get("scheme") == "unweighted" and weighting.get("weight_source"):
         feature_ok = False
-        issues.append("weighting:uniform_with_source")
-    if weighting["weighting"] == "continuous" and not weighting.get("weight_source"):
+        issues.append("weighting:unweighted_with_source")
+    if weighting.get("scheme") == "weighted" and not weighting.get("weight_source"):
         feature_ok = False
-        issues.append("weighting:continuous_without_source")
+        issues.append("weighting:weighted_without_source")
     tp_raw = features.get("target_gene_policy")
     tp = tp_raw if isinstance(tp_raw, dict) else {}
     target_policy = tp.get("policy")
@@ -298,7 +315,7 @@ def review_protocol(
 
     css_raw = protocol.get("cell_sample_size")
     css_ok = True
-    if population == "SC" and not isinstance(css_raw, dict):
+    if population == "single_cell" and not isinstance(css_raw, dict):
         css_ok = False
         issues.append("cell_sample_size:missing_on_sc")
     elif isinstance(css_raw, dict):
@@ -412,16 +429,31 @@ def review_protocol(
 
     metric_ok = True
     metric_id = protocol["metric_canonical"]
-    equivalence = protocol["ranking_equivalence_family"]
-    if metric_id not in metrics or equivalence not in equivalences:
+    if "ranking_equivalence_family" in protocol:
+        metric_ok = False
+        issues.append("metric:retired_ranking_equivalence_family")
+    if metric_id not in metrics:
         metric_ok = False
         issues.append("metric:unregistered")
-    elif equivalence not in metrics[metric_id]["allowed_ranking_equivalence_families"]:
-        metric_ok = False
-        issues.append("metric:equivalence_mismatch")
     if population not in FAMILY_POPULATIONS.get(protocol["metric_family"], set()):
         metric_ok = False
         issues.append("metric:family_population_mismatch")
+    de_raw = protocol.get("de_definition")
+    if isinstance(de_raw, dict):
+        tc = de_raw.get("target_class")
+        if tc is not None:
+            if tc not in V3_DE_TARGET_CLASSES or de_raw.get("evaluated_object") != "signed_classes":
+                metric_ok = False
+                issues.append("de:invalid_target_class")
+            elif metric_id in V3_DE_JOINT_MULTICLASS_METRICS:
+                metric_ok = False
+                issues.append("de:target_class_on_joint_metric")
+        elif (
+            de_raw.get("evaluated_object") == "signed_classes"
+            and metric_id in V3_DE_POLARITY_REQUIRED_METRICS
+        ):
+            metric_ok = False
+            issues.append("de:missing_target_class")
 
     axis = protocol.get("comparison_axis")
     group = protocol.get("cross_perturbation_group")
@@ -452,6 +484,21 @@ def review_protocol(
         issues.append("cross:across_conditions_without_group")
     if group == "perturbation_discrimination":
         pd_block = protocol.get("perturbation_discrimination")
+        top_k_ok = (
+            isinstance(pd_block, dict)
+            and (
+                (
+                    protocol.get("metric_canonical") == "topk_retrieval_accuracy"
+                    and isinstance(pd_block.get("top_k"), int)
+                    and not isinstance(pd_block.get("top_k"), bool)
+                    and pd_block["top_k"] > 0
+                )
+                or (
+                    protocol.get("metric_canonical") != "topk_retrieval_accuracy"
+                    and "top_k" not in pd_block
+                )
+            )
+        )
         if (
             not isinstance(pd_block, dict)
             or pd_block.get("distance_metric") not in V3_DISCRIMINATION_DISTANCE_METRICS
@@ -459,6 +506,7 @@ def review_protocol(
             or pd_block.get("tie_handling") not in V3_DISCRIMINATION_TIE_HANDLINGS
             or pd_block.get("rank_denominator") not in V3_DISCRIMINATION_RANK_DENOMINATORS
             or protocol.get("metric_canonical") not in V3_DISCRIMINATION_METRICS
+            or not top_k_ok
         ):
             cross_ok = False
             issues.append("cross:invalid_perturbation_discrimination")
@@ -546,9 +594,7 @@ def review_protocol(
 
 def main() -> None:
     metric_doc = yaml.safe_load((ROOT / "metric_registry.yaml").read_text())
-    equivalence_doc = yaml.safe_load((ROOT / "ranking_equivalence_registry.yaml").read_text())
     metrics = {item["id"]: item for item in metric_doc["metrics"]}
-    equivalences = {item["id"] for item in equivalence_doc["ranking_equivalence_families"]}
     with CODE_AUDIT.open(newline="") as handle:
         supported_code = {
             row["evidence_id"]
@@ -570,7 +616,6 @@ def main() -> None:
                     evidence=evidence,
                     pipelines=pipelines,
                     metrics=metrics,
-                    equivalences=equivalences,
                     supported_code=supported_code,
                 )
             )

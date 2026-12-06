@@ -57,13 +57,13 @@ protocols:
   - hspc_tf_knockout_downstream_lineages
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbation_benchmark
@@ -71,20 +71,20 @@ protocols:
       is restricted to observed DEGs
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbation_benchmark
     details: log-normalized counts; observed DEGs use Wilcoxon tests with BH correction and adjusted p<0.05; evaluation
       is restricted to observed DEGs
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon BH-adjusted p<0.05 DEGs
     de_definition:
@@ -113,11 +113,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: balanced accuracy
   metric_canonical: balanced_accuracy
-  ranking_equivalence_family: balanced-accuracy
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -161,13 +160,13 @@ protocols:
   - hspc_tf_knockout_downstream_lineages
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbation_benchmark
@@ -175,20 +174,20 @@ protocols:
       is restricted to observed DEGs
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbation_benchmark
     details: log-normalized counts; observed DEGs use Wilcoxon tests with BH correction and adjusted p<0.05; evaluation
       is restricted to observed DEGs
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon BH-adjusted p<0.05 DEGs
     de_definition:
@@ -217,11 +216,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: F1 macro
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -269,7 +267,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - perturbation_benchmark
     confidence: explicit
@@ -286,7 +283,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - perturbation_benchmark
     confidence: explicit

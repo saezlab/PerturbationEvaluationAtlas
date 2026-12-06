@@ -60,13 +60,13 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - task_definition
@@ -74,20 +74,20 @@ protocols:
       adjusted-p-value, log-fold-change, and base-mean thresholds
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_definition
     details: consumes Tahoe-100M precomputed treated-control pseudobulk DE statistics; gene-level labels use fixed
       adjusted-p-value, log-fold-change, and base-mean thresholds
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: one queried target gene per cell-line and compound condition
     target_gene_policy:
       policy: not_applicable
@@ -95,11 +95,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Accuracy
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -131,7 +130,7 @@ protocols:
     reference_population: control
     multiple_testing: unknown
     evidence_basis: mixed
-    evaluated_object: signed_classes
+    evaluated_object: binary_calls
     thresholds:
     - quantity: adjusted_p_value
       operator: lte
@@ -161,33 +160,33 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: consumes Tahoe-100M precomputed treated-control pseudobulk DE statistics; gene-level labels use fixed
       adjusted-p-value, log-fold-change, and base-mean thresholds
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_definition
     details: consumes Tahoe-100M precomputed treated-control pseudobulk DE statistics; gene-level labels use fixed
       adjusted-p-value, log-fold-change, and base-mean thresholds
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: one queried target gene per cell-line and compound condition
     target_gene_policy:
       policy: not_applicable
@@ -195,11 +194,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -229,7 +227,7 @@ protocols:
     reference_population: control
     multiple_testing: unknown
     evidence_basis: mixed
-    evaluated_object: signed_classes
+    evaluated_object: binary_calls
     thresholds:
     - quantity: adjusted_p_value
       operator: lte
@@ -257,33 +255,33 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: consumes Tahoe-100M precomputed treated-control pseudobulk DE statistics; gene-level labels use fixed
       adjusted-p-value, log-fold-change, and base-mean thresholds
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_definition
     details: consumes Tahoe-100M precomputed treated-control pseudobulk DE statistics; gene-level labels use fixed
       adjusted-p-value, log-fold-change, and base-mean thresholds
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: one queried target gene per cell-line and compound condition
     target_gene_policy:
       policy: not_applicable
@@ -291,11 +289,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DIR Accuracy
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -343,33 +340,33 @@ protocols:
   - tahoe_heldout_cell_lines
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: consumes Tahoe-100M precomputed treated-control pseudobulk DE statistics; gene-level labels use fixed
       adjusted-p-value, log-fold-change, and base-mean thresholds
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_definition
     details: consumes Tahoe-100M precomputed treated-control pseudobulk DE statistics; gene-level labels use fixed
       adjusted-p-value, log-fold-change, and base-mean thresholds
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: one queried target gene per cell-line and compound condition
     target_gene_policy:
       policy: not_applicable
@@ -377,11 +374,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DIR Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:

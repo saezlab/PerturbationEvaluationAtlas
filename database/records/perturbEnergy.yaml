@@ -497,8 +497,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -522,8 +522,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -540,8 +540,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -551,8 +551,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -564,7 +564,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -575,11 +575,10 @@ protocols:
       - metrics_group_code
       details: group_metrics evaluates all 2,000 retained panel genes without removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -636,8 +635,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -666,8 +665,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -684,8 +683,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -700,8 +699,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -713,7 +712,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -724,11 +723,10 @@ protocols:
       - metrics_group_code
       details: group_metrics evaluates all 2,000 retained panel genes without removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDCorr
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -803,8 +801,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -828,8 +826,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -846,8 +844,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -857,8 +855,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -870,7 +868,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -881,11 +879,10 @@ protocols:
       - metrics_group_code
       details: group_metrics evaluates all 2,000 retained panel genes without removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -942,8 +939,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -972,8 +969,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -990,8 +987,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1006,8 +1003,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1019,7 +1016,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -1030,11 +1027,10 @@ protocols:
       - metrics_group_code
       details: group_metrics evaluates all 2,000 retained panel genes without removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: LFCSpear
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1102,8 +1098,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1132,8 +1128,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1150,8 +1146,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1166,8 +1162,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1179,7 +1175,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -1190,11 +1186,10 @@ protocols:
       - metrics_group_code
       details: group_metrics evaluates all 2,000 retained panel genes without removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: LogFC-cos
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1262,8 +1257,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1292,8 +1287,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1310,8 +1305,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1326,8 +1321,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1339,7 +1334,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -1350,11 +1345,10 @@ protocols:
       - metrics_group_code
       details: group_metrics evaluates all 2,000 retained panel genes without removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DirAgr
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1423,8 +1417,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1453,8 +1447,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1471,8 +1465,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1487,8 +1481,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1500,7 +1494,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -1513,11 +1507,10 @@ protocols:
       details: runner.py passes full 2,000-gene control-centered delta vectors into perturbation_discrimination without removing
         or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS-l1
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1580,9 +1573,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: cross_context_pooled
-    tie_handling: strict
+    tie_handling: best_rank
     rank_denominator: n_minus_1
   details: For each predicted effect, count the fraction of nonmatching observed effects with smaller L1 distance than the
     matched truth; lower is better.
@@ -1594,8 +1587,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1624,8 +1617,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1642,8 +1635,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1658,8 +1651,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1671,7 +1664,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -1684,11 +1677,10 @@ protocols:
       details: runner.py passes full 2,000-gene control-centered delta vectors into perturbation_discrimination without removing
         or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS-l2
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1751,9 +1743,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: cross_context_pooled
-    tie_handling: strict
+    tie_handling: best_rank
     rank_denominator: n_minus_1
   details: For each predicted effect, count the fraction of nonmatching observed effects with smaller Euclidean distance than
     the matched truth; Euclidean and MSE induce the same candidate ranking at fixed dimension.
@@ -1765,8 +1757,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1795,8 +1787,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1813,8 +1805,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1829,8 +1821,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1842,7 +1834,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -1855,11 +1847,10 @@ protocols:
       details: runner.py passes full 2,000-gene control-centered delta vectors into perturbation_discrimination without removing
         or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS-cos
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1922,9 +1913,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: cross_context_pooled
-    tie_handling: strict
+    tie_handling: best_rank
     rank_denominator: n_minus_1
   details: For each predicted effect, count the fraction of nonmatching observed effects with smaller cosine distance than
     the matched truth.
@@ -1936,8 +1927,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1957,8 +1948,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1974,15 +1965,15 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -1994,7 +1985,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 'Top-50 DEGs inside the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for
       Norman2019): observed two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak; predicted genes ranked
@@ -2022,15 +2013,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEPrec
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2115,8 +2105,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2136,8 +2126,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -2153,15 +2143,15 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -2173,7 +2163,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 'Top-50 DEGs inside the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for
       Norman2019): observed two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak; predicted genes ranked
@@ -2201,15 +2191,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DERec
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2294,8 +2283,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2315,8 +2304,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -2332,15 +2321,15 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -2352,7 +2341,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: 'Top-50 DEGs inside the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for
       Norman2019): observed two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak; predicted genes ranked
@@ -2380,15 +2369,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEOverlap
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2472,8 +2460,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2493,8 +2481,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -2510,15 +2498,15 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -2530,7 +2518,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: All 2,000 panel genes (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019) are scored
       continuously by |d_p| against binary positive labels defined by the top-50 observed two-sided asymptotic Mann-Whitney
@@ -2558,15 +2546,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2651,8 +2638,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2672,8 +2659,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -2689,15 +2676,15 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -2709,7 +2696,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: All 2,000 panel genes (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019) are scored
       continuously by |d_p| against binary positive labels defined by the top-50 observed two-sided asymptotic Mann-Whitney
@@ -2737,15 +2724,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2830,8 +2816,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2855,8 +2841,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -2873,8 +2859,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2884,8 +2870,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -2897,7 +2883,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -2908,11 +2894,10 @@ protocols:
       - metrics_group_code
       details: group_metrics evaluates all 2,000 retained panel genes without removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2969,8 +2954,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2994,8 +2979,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3012,8 +2997,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -3023,8 +3008,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3036,7 +3021,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -3047,11 +3032,10 @@ protocols:
       - metrics_group_code
       details: group_metrics evaluates all 2,000 retained panel genes without removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3108,8 +3092,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3133,8 +3117,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3151,8 +3135,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -3162,8 +3146,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3175,7 +3159,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -3186,11 +3170,10 @@ protocols:
       - metrics_group_code
       details: group_metrics evaluates all 2,000 retained panel genes without removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3247,8 +3230,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3266,8 +3249,8 @@ protocols:
       - datasets_and_preprocessing
       - prepare_preprocess_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3283,13 +3266,13 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3300,7 +3283,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -3313,7 +3296,7 @@ protocols:
       details: group_metrics passes full 2,000-gene single-cell matrices into energy_distance and sinkhorn_divergence without
         removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 512
@@ -3328,7 +3311,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: EDist
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3388,8 +3370,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3407,8 +3389,8 @@ protocols:
       - datasets_and_preprocessing
       - prepare_preprocess_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3424,13 +3406,13 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3441,7 +3423,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000-gene panel from PerturbDiff selected_genes/*.pkl for Replogle, PBMC, and Tahoe100M (mapped to token IDs
       in Tahoe100M), and scanpy.pp.highly_variable_genes across all splits for Norman2019.
     k: 2000
@@ -3454,7 +3436,7 @@ protocols:
       details: group_metrics passes full 2,000-gene single-cell matrices into energy_distance and sinkhorn_divergence without
         removing or masking the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 256
@@ -3470,7 +3452,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sinkhorn
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3534,8 +3515,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3559,8 +3540,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3577,8 +3558,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -3588,8 +3569,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3601,7 +3582,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-50 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -3627,15 +3608,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE (true top-50 DEGs)
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3695,8 +3675,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3720,8 +3700,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3738,8 +3718,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -3749,8 +3729,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3762,7 +3742,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-50 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -3788,15 +3768,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE (true top-50 DEGs)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3855,8 +3834,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3880,8 +3859,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3898,8 +3877,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -3909,8 +3888,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -3922,7 +3901,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-50 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -3948,15 +3927,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC (true top-50 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -4016,8 +3994,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4041,8 +4019,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4059,8 +4037,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -4070,8 +4048,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4083,7 +4061,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-50 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -4109,15 +4087,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (true top-50 DEGs)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -4176,8 +4153,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4201,8 +4178,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4219,8 +4196,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -4230,8 +4207,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4243,7 +4220,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-100 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -4269,15 +4246,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE (true top-100 DEGs)
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -4336,8 +4312,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4361,8 +4337,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4379,8 +4355,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -4390,8 +4366,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4403,7 +4379,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-100 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -4429,15 +4405,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE (true top-100 DEGs)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -4496,8 +4471,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4521,8 +4496,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4539,8 +4514,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -4550,8 +4525,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4563,7 +4538,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-100 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -4589,15 +4564,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC (true top-100 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -4656,8 +4630,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4681,8 +4655,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4699,8 +4673,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -4710,8 +4684,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4723,7 +4697,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-100 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -4749,15 +4723,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (true top-100 DEGs)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -4816,8 +4789,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4841,8 +4814,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4859,8 +4832,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -4870,8 +4843,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -4883,7 +4856,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-200 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -4909,15 +4882,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE (true top-200 DEGs)
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -4976,8 +4948,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5001,8 +4973,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -5019,8 +4991,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -5030,8 +5002,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -5043,7 +5015,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-200 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -5069,15 +5041,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE (true top-200 DEGs)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -5136,8 +5107,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5161,8 +5132,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -5179,8 +5150,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -5190,8 +5161,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -5203,7 +5174,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-200 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -5229,15 +5200,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC (true top-200 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -5296,8 +5266,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5321,8 +5291,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -5339,8 +5309,8 @@ protocols:
       normalize_total(1e4)+log1p followed by top 2,000 Scanpy HVGs.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -5350,8 +5320,8 @@ protocols:
       evidence:
       - metrics_group_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_and_preprocessing
@@ -5363,7 +5333,7 @@ protocols:
       panel and output predicted single-cell expression directly in log1p(CP10K) scale (Decoder uses a linear output layer
       with no count normalization or log1p post-processing).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed top-200 DEGs (two-sided asymptotic Mann-Whitney U p-value then |delta_obs| tiebreak) selected within
       the 2,000-gene panel (PerturbDiff .pkl panels for Replogle/PBMC/Tahoe100M; Scanpy HVGs for Norman2019).
@@ -5389,15 +5359,14 @@ protocols:
       - metrics_group_code
       details: deg.py ranks all 2,000 panel genes by Mann-Whitney U p-value (|delta| tiebreak) and group_metrics evaluates
         the resulting top-k DE sets without removing or masking the perturbed target gene.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (true top-200 DEGs)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -5458,7 +5427,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5479,7 +5447,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5500,7 +5467,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5521,7 +5487,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5542,7 +5507,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5563,7 +5527,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5584,7 +5547,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5605,7 +5567,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5626,7 +5587,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5647,7 +5607,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5668,7 +5627,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5689,7 +5647,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5710,7 +5667,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5731,7 +5687,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5752,7 +5707,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5773,7 +5727,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5794,7 +5747,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5815,7 +5767,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5836,7 +5787,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5857,7 +5807,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5878,7 +5827,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5899,7 +5847,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5920,7 +5867,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5941,7 +5887,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5962,7 +5907,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -5983,7 +5927,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -6004,7 +5947,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code
@@ -6025,7 +5967,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - common_construction
     - metrics_pds_summarise_code

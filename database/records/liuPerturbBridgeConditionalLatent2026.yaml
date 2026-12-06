@@ -147,8 +147,8 @@ protocols:
   - norman_unseen_target_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -170,8 +170,8 @@ protocols:
       evidence:
       - cell_eval_v082_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark
@@ -181,8 +181,8 @@ protocols:
       pseudobulk mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -190,8 +190,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -199,7 +199,7 @@ protocols:
       (PerturbBridge, GEARS, Biolord, PerturbNet, scGPT, Departures, PRnet, chemCPA) use heterogeneous internal
       generation pipelines and no PerturbBridge author code is released.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: dataset-specific Scanpy highly variable genes following PerturbNet preprocessing
     k: dataset-specific 2279 or 5087
     target_gene_policy:
@@ -212,11 +212,10 @@ protocols:
         (src/cell_eval/metrics/_de.py lines 78-147) evaluate the HVG panel or observed Wilcoxon DEGs directly without
         excluding perturbed target genes on Norman (and across all HVG/DEG features on the chemical Sci-Plex3 context).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -241,8 +240,8 @@ protocols:
   - norman_unseen_target_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -264,8 +263,8 @@ protocols:
       evidence:
       - cell_eval_v082_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark
@@ -275,8 +274,8 @@ protocols:
       pseudobulk mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -284,8 +283,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -293,7 +292,7 @@ protocols:
       (PerturbBridge, GEARS, Biolord, PerturbNet, scGPT, Departures, PRnet, chemCPA) use heterogeneous internal
       generation pipelines and no PerturbBridge author code is released.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: dataset-specific Scanpy highly variable genes following PerturbNet preprocessing
     k: dataset-specific 2279 or 5087
     target_gene_policy:
@@ -306,11 +305,10 @@ protocols:
         (src/cell_eval/metrics/_de.py lines 78-147) evaluate the HVG panel or observed Wilcoxon DEGs directly without
         excluding perturbed target genes on Norman (and across all HVG/DEG features on the chemical Sci-Plex3 context).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -335,8 +333,8 @@ protocols:
   - norman_unseen_target_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -363,8 +361,8 @@ protocols:
       evidence:
       - cell_eval_v082_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark
@@ -374,8 +372,8 @@ protocols:
       pseudobulk mean minus matched control pseudobulk mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -386,8 +384,8 @@ protocols:
       reference_population: control
       details: matched dataset controls inherited from the Cell-Eval preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -395,7 +393,7 @@ protocols:
       (PerturbBridge, GEARS, Biolord, PerturbNet, scGPT, Departures, PRnet, chemCPA) use heterogeneous internal
       generation pipelines and no PerturbBridge author code is released.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: dataset-specific Scanpy highly variable genes following PerturbNet preprocessing
     k: dataset-specific 2279 or 5087
     target_gene_policy:
@@ -408,11 +406,10 @@ protocols:
         (src/cell_eval/metrics/_de.py lines 78-147) evaluate the HVG panel or observed Wilcoxon DEGs directly without
         excluding perturbed target genes on Norman (and across all HVG/DEG features on the chemical Sci-Plex3 context).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pear Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -447,8 +444,8 @@ protocols:
   - norman_unseen_target_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -466,8 +463,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -476,15 +473,15 @@ protocols:
       is unpinned.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -492,7 +489,7 @@ protocols:
       (PerturbBridge, GEARS, Biolord, PerturbNet, scGPT, Departures, PRnet, chemCPA) use heterogeneous internal
       generation pipelines and no PerturbBridge author code is released.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed-response genes with Cell-Eval FDR below 0.05
     de_definition:
@@ -520,11 +517,10 @@ protocols:
         (src/cell_eval/metrics/_de.py lines 78-147) evaluate the HVG panel or observed Wilcoxon DEGs directly without
         excluding perturbed target genes on Norman (and across all HVG/DEG features on the chemical Sci-Plex3 context).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DirM
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -577,8 +573,8 @@ protocols:
   - norman_unseen_target_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -596,8 +592,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -606,15 +602,15 @@ protocols:
       is unpinned.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -622,7 +618,7 @@ protocols:
       (PerturbBridge, GEARS, Biolord, PerturbNet, scGPT, Departures, PRnet, chemCPA) use heterogeneous internal
       generation pipelines and no PerturbBridge author code is released.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed-response genes with Cell-Eval FDR below 0.05
     de_definition:
@@ -650,11 +646,10 @@ protocols:
         (src/cell_eval/metrics/_de.py lines 78-147) evaluate the HVG panel or observed Wilcoxon DEGs directly without
         excluding perturbed target genes on Norman (and across all HVG/DEG features on the chemical Sci-Plex3 context).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: SpLFC
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -707,8 +702,8 @@ protocols:
   - norman_unseen_target_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -735,8 +730,8 @@ protocols:
       evidence:
       - cell_eval_v082_pds_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark
@@ -746,8 +741,8 @@ protocols:
       pseudobulk mean minus matched control pseudobulk mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -758,8 +753,8 @@ protocols:
       reference_population: control
       details: matched dataset controls inherited from the Cell-Eval preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -767,7 +762,7 @@ protocols:
       (PerturbBridge, GEARS, Biolord, PerturbNet, scGPT, Departures, PRnet, chemCPA) use heterogeneous internal
       generation pipelines and no PerturbBridge author code is released.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: dataset-specific Scanpy highly variable genes following PerturbNet preprocessing
     k: dataset-specific 2279 or 5087
     target_gene_policy:
@@ -782,11 +777,10 @@ protocols:
         != p)) on genetic perturbations; for the chemical Sci-Plex3 context, no gene coordinate matches the compound
         label.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS_L1
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -815,9 +809,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: Predicted-query retrieval against all observed control-centered perturbation means using L1 distance
     and score 1-rank/N. The proxy excludes a target feature only when the perturbation label exactly matches a gene,
@@ -828,8 +822,8 @@ protocols:
   - norman_unseen_target_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -856,8 +850,8 @@ protocols:
       evidence:
       - cell_eval_v082_pds_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark
@@ -867,8 +861,8 @@ protocols:
       pseudobulk mean minus matched control pseudobulk mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -879,8 +873,8 @@ protocols:
       reference_population: control
       details: matched dataset controls inherited from the Cell-Eval preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -888,7 +882,7 @@ protocols:
       (PerturbBridge, GEARS, Biolord, PerturbNet, scGPT, Departures, PRnet, chemCPA) use heterogeneous internal
       generation pipelines and no PerturbBridge author code is released.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: dataset-specific Scanpy highly variable genes following PerturbNet preprocessing
     k: dataset-specific 2279 or 5087
     target_gene_policy:
@@ -903,11 +897,10 @@ protocols:
         != p)) on genetic perturbations; for the chemical Sci-Plex3 context, no gene coordinate matches the compound
         label.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS_L2
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -936,9 +929,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: Predicted-query retrieval against all observed control-centered perturbation means using Euclidean distance
     and score 1-rank/N. The proxy excludes a target feature only when the perturbation label exactly matches a gene.
@@ -948,8 +941,8 @@ protocols:
   - norman_unseen_target_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -976,8 +969,8 @@ protocols:
       evidence:
       - cell_eval_v082_pds_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark
@@ -987,8 +980,8 @@ protocols:
       pseudobulk mean minus matched control pseudobulk mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -999,8 +992,8 @@ protocols:
       reference_population: control
       details: matched dataset controls inherited from the Cell-Eval preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark
@@ -1008,7 +1001,7 @@ protocols:
       (PerturbBridge, GEARS, Biolord, PerturbNet, scGPT, Departures, PRnet, chemCPA) use heterogeneous internal
       generation pipelines and no PerturbBridge author code is released.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: dataset-specific Scanpy highly variable genes following PerturbNet preprocessing
     k: dataset-specific 2279 or 5087
     target_gene_policy:
@@ -1023,11 +1016,10 @@ protocols:
         != p)) on genetic perturbations; for the chemical Sci-Plex3 context, no gene coordinate matches the compound
         label.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS_cos
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1056,9 +1048,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: Predicted-query retrieval against all observed control-centered perturbation means using cosine distance
     and score 1-rank/N. The proxy excludes a target feature only when the perturbation label exactly matches a gene.
@@ -1072,7 +1064,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v082_version
     - cell_eval_v082_aggregation_code
@@ -1092,7 +1083,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v082_version
     - cell_eval_v082_aggregation_code
@@ -1112,7 +1102,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v082_version
     - cell_eval_v082_aggregation_code
@@ -1132,7 +1121,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v082_version
     - cell_eval_v082_aggregation_code
@@ -1152,7 +1140,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v082_version
     - cell_eval_v082_aggregation_code
@@ -1172,7 +1159,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v082_version
     - cell_eval_v082_aggregation_code
@@ -1192,7 +1178,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v082_version
     - cell_eval_v082_aggregation_code
@@ -1212,7 +1197,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v082_version
     - cell_eval_v082_aggregation_code

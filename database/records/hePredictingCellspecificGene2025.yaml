@@ -221,8 +221,8 @@ protocols:
   - k562_cross_cell_type_from_rpe1_ko_impact
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -239,8 +239,8 @@ protocols:
       - perturbseq_ko_impact_eval
       - perturbseq_fig5_caption
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbseq_datasets_and_counts
@@ -251,8 +251,8 @@ protocols:
       normalized or log-transformed prior to pseudobulk aggregation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -270,8 +270,8 @@ protocols:
       - perturbseq_ko_impact_eval
       - perturbseq_fig5_caption
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbseq_datasets_and_counts
@@ -280,7 +280,7 @@ protocols:
     details: DKO outputs L1-normalized relative expression summing to 1 per cell, averaged to a predicted pseudobulk
       per perturbation and compared to the shared observed control pseudobulk via Bray-Curtis dissimilarity.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained genes in the Perturb-seq expression matrix entering the Bray-Curtis pseudobulk comparison.
     target_gene_policy:
       policy: unspecified
@@ -293,11 +293,10 @@ protocols:
       unresolved_reason: Manuscript specifies target exclusion for mouse KO gene-delta comparisons (line 54) but does
         not state whether the target gene is masked when computing Perturb-seq Bray-Curtis dissimilarities (lines 66-68).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman correlation (KO impact)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   cross_perturbation_group: effect_size
   cross_perturbation_method: cross_perturbation_effect_size_agreement
@@ -329,8 +328,8 @@ protocols:
   - k562_cross_cell_type_from_rpe1_ko_impact
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -347,8 +346,8 @@ protocols:
       - perturbseq_ko_impact_eval
       - perturbseq_fig5_caption
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbseq_datasets_and_counts
@@ -359,8 +358,8 @@ protocols:
       specified.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -378,8 +377,8 @@ protocols:
       - perturbseq_ko_impact_eval
       - perturbseq_fig5_caption
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - perturbseq_datasets_and_counts
@@ -388,7 +387,7 @@ protocols:
     details: DKO outputs L1-normalized relative expression summing to 1 per cell, averaged to a predicted pseudobulk
       per perturbation and scored against the shared observed control pseudobulk by Bray-Curtis dissimilarity.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All retained genes in the Perturb-seq expression matrix entering the Bray-Curtis pseudobulk comparison.
     target_gene_policy:
       policy: unspecified
@@ -400,11 +399,10 @@ protocols:
       unresolved_reason: Manuscript specifies target exclusion for mouse KO gene-delta comparisons (line 54) but does
         not state whether the target gene is masked when computing Perturb-seq Bray-Curtis dissimilarities (lines 66-68).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: AUROC (high-impact KO genes)
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions
   cross_perturbation_group: hit_retrieval
   cross_perturbation_method: perturbation_hit_retrieval
@@ -441,8 +439,8 @@ protocols:
   - mouse_in_vivo_ko_response
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -471,8 +469,8 @@ protocols:
       - mouse_ko_eval_design
       - mouse_ko_fig4_caption
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - mouse_ko_cohorts_and_preprocessing
@@ -482,8 +480,8 @@ protocols:
       averaged per condition, and centered on the cohort's pre-KO mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -500,8 +498,8 @@ protocols:
       - mouse_ko_eval_design
       - mouse_ko_fig4_caption
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbseq_datasets_and_counts
@@ -510,7 +508,7 @@ protocols:
     details: DKO outputs L1-normalized relative expression summing to 1 per cell, averaged across predicted post-KO
       cells and centered by subtracting the same observed pre-KO baseline used on the observed side.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All genes passing the >=20% cell-prevalence filter in each cohort, excluding the knocked-out target gene.
     target_gene_policy:
       policy: exclude_own_target
@@ -522,11 +520,10 @@ protocols:
       details: Line 54 explicitly excludes the KO target gene when summarizing gene-level expression changes across the
         full filtered gene panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman correlation (gene-level change)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -556,8 +553,8 @@ protocols:
   - mouse_in_vivo_ko_response
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -578,8 +575,8 @@ protocols:
       - mouse_ko_eval_design
       - mouse_ko_fig4_caption
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - mouse_ko_cohorts_and_preprocessing
@@ -589,8 +586,8 @@ protocols:
       post-KO minus pre-KO mean difference.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: compute_differential_expression
@@ -599,8 +596,8 @@ protocols:
       - mouse_ko_eval_design
       - mouse_ko_fig4_caption
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbseq_datasets_and_counts
@@ -609,7 +606,7 @@ protocols:
     details: DKO L1-normalized predictions averaged per cohort, minus the same observed pre-KO baseline, ranked descending
       by absolute predicted difference.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: variable
     details: Top-k genes ranked independently by absolute predicted and observed post-KO minus pre-KO mean change across
@@ -638,11 +635,10 @@ protocols:
       details: Line 54 excludes the KO target gene from the gene-level change computation before ranking and top-k
         truncation, so k non-target genes are retained.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-k overlap
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

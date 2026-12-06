@@ -344,8 +344,8 @@ protocols:
   - replogle_nadig_panel_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -369,8 +369,8 @@ protocols:
       reference_population: control
       details: batch- and context-matched negative controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
@@ -378,8 +378,8 @@ protocols:
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -403,15 +403,15 @@ protocols:
       reference_population: control
       details: batch- and context-matched negative controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
     details: expression deltas are differences of library-size-normalized log1p pseudobulks; DE views use pdex log2
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: ordinary
@@ -424,11 +424,10 @@ protocols:
         and pass D_true and D_pred directly to pearson_delta (rhaister/state_metrics.py) across all 2,000 genes
         without target-gene exclusion; chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -480,8 +479,8 @@ protocols:
   - replogle_nadig_panel_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -505,8 +504,8 @@ protocols:
       reference_population: control
       details: batch- and context-matched negative controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
@@ -514,8 +513,8 @@ protocols:
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -539,15 +538,15 @@ protocols:
       reference_population: control
       details: batch- and context-matched negative controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
     details: expression deltas are differences of library-size-normalized log1p pseudobulks; DE views use pdex log2
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: ordinary
@@ -560,11 +559,10 @@ protocols:
         pred_deltas) on raw (n_perts, n_genes) arrays and computes L1 pairwise_distances across all 2,000 static
         panel genes with no target-gene masking; chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbation discrimination
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -605,9 +603,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: cross_context_pooled
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: For each predicted context-perturbation delta on the executed shared-gene intersection of the nominal
     static 2,000-gene list, rank its matching observed row among all observed test rows by L1 distance and return
@@ -620,8 +618,8 @@ protocols:
   - replogle_nadig_panel_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -640,8 +638,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
@@ -649,8 +647,8 @@ protocols:
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -669,15 +667,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
     details: expression deltas are differences of library-size-normalized log1p pseudobulks; DE views use pdex log2
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: ordinary
@@ -690,11 +688,10 @@ protocols:
         across all 2,000 static panel genes per perturbation without target-gene exclusion; chemical contexts have
         no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR-AUC of differential-expression classification
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -757,8 +754,8 @@ protocols:
   - replogle_nadig_panel_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -777,8 +774,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
@@ -786,8 +783,8 @@ protocols:
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -806,15 +803,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
     details: expression deltas are differences of library-size-normalized log1p pseudobulks; DE views use pdex log2
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed two-sided Mann-Whitney U-test BH-FDR below 0.05
     de_definition:
@@ -841,11 +838,10 @@ protocols:
         filter the 2,000-gene DE table to observed FDR < 0.05 genes and correlate fold_change values without target-gene
         exclusion; chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman LFC
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -897,8 +893,8 @@ protocols:
   - replogle_nadig_panel_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -917,8 +913,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
@@ -926,8 +922,8 @@ protocols:
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -946,15 +942,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
     details: expression deltas are differences of library-size-normalized log1p pseudobulks; DE views use pdex log2
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted BH-FDR below 0.05, each ranked by absolute log2 fold change
     de_definition:
@@ -982,11 +978,10 @@ protocols:
         observed and predicted 2,000-gene DE tables at FDR < 0.05 and rank by abs_log2_fold_change without target-gene
         exclusion; chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1045,8 +1040,8 @@ protocols:
   - replogle_nadig_panel_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1065,8 +1060,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
@@ -1074,8 +1069,8 @@ protocols:
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1094,15 +1089,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - summary_statistics
     details: expression deltas are differences of library-size-normalized log1p pseudobulks; DE views use pdex log2
       fold changes and two-sided Mann-Whitney U-test p-values with BH-FDR correction
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted two-sided Mann-Whitney U-test BH-FDR below 0.05
     de_definition:
@@ -1129,11 +1124,10 @@ protocols:
         significant DE genes (FDR < 0.05) across the 2,000-gene panel per perturbation without target-gene exclusion;
         chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman effect size
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1188,7 +1182,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - within_split_aggregation_code
     confidence: code_backed
@@ -1197,7 +1190,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - across_split_aggregation_code
     confidence: code_backed
@@ -1215,7 +1207,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - within_split_aggregation_code
     confidence: code_backed
@@ -1224,7 +1215,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - across_split_aggregation_code
     confidence: code_backed
@@ -1242,7 +1232,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - within_split_aggregation_code
     confidence: code_backed
@@ -1251,7 +1240,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - across_split_aggregation_code
     confidence: code_backed
@@ -1269,7 +1257,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - within_split_aggregation_code
     confidence: code_backed
@@ -1278,7 +1265,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - across_split_aggregation_code
     confidence: code_backed
@@ -1296,7 +1282,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - within_split_aggregation_code
     confidence: code_backed
@@ -1305,7 +1290,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - across_split_aggregation_code
     confidence: code_backed
@@ -1323,7 +1307,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - across_split_aggregation_code
     confidence: code_backed

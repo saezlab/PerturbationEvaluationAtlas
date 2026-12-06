@@ -120,8 +120,8 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
@@ -129,8 +129,8 @@ protocols:
       evidence:
       - ternary_label_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_task
@@ -140,8 +140,8 @@ protocols:
       scale is not restated, so the full representation pipeline remains partial.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
@@ -149,8 +149,8 @@ protocols:
       evidence:
       - metric_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_task
@@ -159,7 +159,7 @@ protocols:
       its sign where absolute magnitude is strictly greater than 0.27 and 0 otherwise. The external models' upstream
       output scales remain inherited and are not restated.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -171,11 +171,10 @@ protocols:
         genes) and computes f1_score(Y_true.flatten(), Y.flatten(), average='macro') over all cell-by-gene columns
         without dropping or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: data consistency F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:

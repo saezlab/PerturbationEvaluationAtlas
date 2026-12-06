@@ -247,8 +247,8 @@ protocols:
   - replogle_k562_essential_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -259,8 +259,8 @@ protocols:
       - eval_perturb_all_genes_code
       - cellplm_perturbation_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - perturbation_design
@@ -271,8 +271,8 @@ protocols:
       target, and the cross-model shared-gene-intersection script is not released.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -281,15 +281,15 @@ protocols:
       - perturbation
       evidence: *id002
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-level predicted expression vectors from scGPT-spatial and CellPLM are passed in test_res and aggregated
       per perturbation condition inside external GEARS compute_metrics; upstream normalization and GenePT-w/scELMo
       shared-intersection evaluation scripts are not pinned.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all genes in the per-dataset intersection of the dataset gene space and every evaluated model's gene
       vocabulary or embedding space
     target_gene_policy:
@@ -305,11 +305,10 @@ protocols:
         excluding perturbed targets; exact internal GEARS compute_metrics handling and the GenePT-w/scELMo/shared-intersection
         scripts are external or absent from the pinned repository.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -336,8 +335,8 @@ protocols:
   - replogle_k562_essential_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -346,8 +345,8 @@ protocols:
       - perturbation
       evidence: *id002
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-processed cell-level expression vectors are passed in test_res and aggregated per perturbation
@@ -355,8 +354,8 @@ protocols:
       target, and the cross-model shared-gene-intersection script is not released.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -365,15 +364,15 @@ protocols:
       - perturbation
       evidence: *id002
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-level predicted expression vectors from scGPT-spatial and CellPLM are passed in test_res and aggregated
       per perturbation condition inside external GEARS compute_metrics; upstream normalization and GenePT-w/scELMo
       shared-intersection evaluation scripts are not pinned.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed per-perturbation differential-expression ranking supplied by the GEARS dataset; the statistical
       test is not restated
@@ -408,11 +407,10 @@ protocols:
         evaluation script, so target-gene handling inside the top-20 DE panel cannot be verified from pinned code
         or manuscript text.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE DE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -437,8 +435,8 @@ protocols:
   - replogle_k562_essential_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -447,8 +445,8 @@ protocols:
       - perturbation
       evidence: *id002
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-processed cell-level expression vectors are passed in test_res and aggregated per perturbation
@@ -456,8 +454,8 @@ protocols:
       target, and the cross-model shared-gene-intersection script is not released.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -466,15 +464,15 @@ protocols:
       - perturbation
       evidence: *id002
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-level predicted expression vectors from scGPT-spatial and CellPLM are passed in test_res and aggregated
       per perturbation condition inside external GEARS compute_metrics; upstream normalization and GenePT-w/scELMo
       shared-intersection evaluation scripts are not pinned.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all genes in the per-dataset intersection of the dataset gene space and every evaluated model's gene
       vocabulary or embedding space
     target_gene_policy:
@@ -490,11 +488,10 @@ protocols:
         excluding perturbed targets; exact internal GEARS compute_metrics handling and the GenePT-w/scELMo/shared-intersection
         scripts are external or absent from the pinned repository.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -521,8 +518,8 @@ protocols:
   - replogle_k562_essential_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -531,8 +528,8 @@ protocols:
       - perturbation
       evidence: *id002
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-processed cell-level expression vectors are passed in test_res and aggregated per perturbation
@@ -540,8 +537,8 @@ protocols:
       target, and the cross-model shared-gene-intersection script is not released.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -550,15 +547,15 @@ protocols:
       - perturbation
       evidence: *id002
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-level predicted expression vectors from scGPT-spatial and CellPLM are passed in test_res and aggregated
       per perturbation condition inside external GEARS compute_metrics; upstream normalization and GenePT-w/scELMo
       shared-intersection evaluation scripts are not pinned.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed per-perturbation differential-expression ranking supplied by the GEARS dataset; the statistical
       test is not restated
@@ -593,11 +590,10 @@ protocols:
         evaluation script, so target-gene handling inside the top-20 DE panel cannot be verified from pinned code
         or manuscript text.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -622,8 +618,8 @@ protocols:
   - replogle_k562_essential_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -638,8 +634,8 @@ protocols:
       - perturbation_design
       - eval_perturb_metrics_call_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-processed cell-level expression vectors are passed in test_res, aggregated per perturbation condition,
@@ -647,8 +643,8 @@ protocols:
       upstream normalization and the cross-model shared-gene-intersection script are not pinned.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -663,8 +659,8 @@ protocols:
       - perturbation_design
       - eval_perturb_metrics_call_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-level predicted expression vectors from scGPT-spatial and CellPLM are passed in test_res, aggregated
@@ -672,7 +668,7 @@ protocols:
       scgpt_spatial compute_perturbation_metrics; upstream normalization and GenePT-w/scELMo shared-intersection
       scripts are not pinned.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: all genes in the per-dataset intersection of the dataset gene space and every evaluated model's gene
       vocabulary or embedding space
     target_gene_policy:
@@ -688,11 +684,10 @@ protocols:
         excluding perturbed targets and pass test_res to compute_perturbation_metrics and deeper_analysis; exact internal
         package handling and GenePT-w/scELMo/shared-intersection scripts remain unpinned.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -731,8 +726,8 @@ protocols:
   - replogle_k562_essential_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -747,8 +742,8 @@ protocols:
       - perturbation_design
       - eval_perturb_metrics_call_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: GEARS-processed cell-level expression vectors are passed in test_res, aggregated per perturbation condition,
@@ -756,8 +751,8 @@ protocols:
       upstream normalization and the cross-model shared-gene-intersection script are not pinned.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -772,8 +767,8 @@ protocols:
       - perturbation_design
       - eval_perturb_metrics_call_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cell-level predicted expression vectors from scGPT-spatial and CellPLM are passed in test_res, aggregated
@@ -781,7 +776,7 @@ protocols:
       scgpt_spatial compute_perturbation_metrics; upstream normalization and GenePT-w/scELMo shared-intersection
       scripts are not pinned.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed per-perturbation differential-expression ranking supplied by the GEARS dataset; the statistical
       test is not restated
@@ -816,11 +811,10 @@ protocols:
         evaluation script, so target-gene handling inside the top-20 DE panel cannot be verified from pinned code
         or manuscript text.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -860,7 +854,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - perturbation_design
     confidence: explicit
@@ -877,7 +870,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - perturbation_design
     confidence: explicit
@@ -894,7 +886,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - perturbation_design
     confidence: explicit
@@ -911,7 +902,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - perturbation_design
     confidence: explicit
@@ -928,7 +918,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - perturbation_design
     confidence: explicit
@@ -945,7 +934,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - perturbation_design
     confidence: explicit

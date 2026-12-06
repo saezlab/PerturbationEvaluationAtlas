@@ -292,8 +292,8 @@ protocols:
   - norman_zbtb25_ptpn12_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -309,8 +309,8 @@ protocols:
       - norman_pseudobulk_bootstrap_metrics_code
       - norman_bootstrap_call_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing
@@ -320,8 +320,8 @@ protocols:
       from prep_pertb_data.ipynb is omitted.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -337,8 +337,8 @@ protocols:
       - norman_pseudobulk_bootstrap_metrics_code
       - norman_bootstrap_call_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing
@@ -346,7 +346,7 @@ protocols:
     details: Generated single-cell log-expression vectors averaged per bootstrap resample and centered on the shared
       observed control mean train_adata[Group==0]; the script deriving the 203-gene object is omitted.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 203
     target_gene_policy:
       policy: unspecified
@@ -365,11 +365,10 @@ protocols:
         genes (ZBTB25 and PTPN12) were force-included, excluded, or selected ordinarily cannot be verified from
         pinned code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -423,8 +422,8 @@ protocols:
   - norman_zbtb25_ptpn12_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -440,8 +439,8 @@ protocols:
       - norman_pseudobulk_bootstrap_metrics_code
       - norman_bootstrap_call_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing
@@ -451,8 +450,8 @@ protocols:
       from prep_pertb_data.ipynb is omitted.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -468,8 +467,8 @@ protocols:
       - norman_pseudobulk_bootstrap_metrics_code
       - norman_bootstrap_call_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing
@@ -477,7 +476,7 @@ protocols:
     details: Generated single-cell log-expression vectors averaged per bootstrap resample and centered on the shared
       observed control mean train_adata[Group==0]; the script deriving the 203-gene object is omitted.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 203
     target_gene_policy:
       policy: unspecified
@@ -496,11 +495,10 @@ protocols:
         genes (ZBTB25 and PTPN12) were force-included, excluded, or selected ordinarily cannot be verified from
         pinned code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -555,8 +553,8 @@ protocols:
   - norman_zbtb25_ptpn12_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -573,8 +571,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing
@@ -583,8 +581,8 @@ protocols:
       and sign-compared across the 203 genes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -601,8 +599,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing
@@ -610,7 +608,7 @@ protocols:
     details: generated single-cell log-expression averaged per bootstrap resample, control-centered, and sign-compared
       across the 203 genes
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 203
     target_gene_policy:
       policy: unspecified
@@ -629,11 +627,10 @@ protocols:
         genes (ZBTB25 and PTPN12) were force-included, excluded, or selected ordinarily cannot be verified from
         pinned code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: fraction of genes with opposite predicted expression changes
   metric_canonical: opposite_direction_fraction
-  ranking_equivalence_family: opposite-direction-fraction
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -690,8 +687,8 @@ protocols:
   - sciplex_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -714,8 +711,8 @@ protocols:
       evidence:
       - sciplex_unseen_drug_execution_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_preprocessing
@@ -725,8 +722,8 @@ protocols:
       pooling all held-out test cells per split.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -736,8 +733,8 @@ protocols:
       evidence:
       - sciplex_unseen_drug_execution_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_preprocessing
@@ -746,7 +743,7 @@ protocols:
       drug_dose (MLPModel.py overwrites x_start with concat(control_feature, drug_dose), preventing test-expression
       leakage) and pools all generated cells per split.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 200
     target_gene_policy:
       policy: not_applicable
@@ -754,11 +751,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: other
   reference_population: none
   code_review:
@@ -781,8 +777,8 @@ protocols:
   - sciplex_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -805,8 +801,8 @@ protocols:
       evidence:
       - sciplex_unseen_drug_execution_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_preprocessing
@@ -816,8 +812,8 @@ protocols:
       pooling all held-out test cells per split.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -827,8 +823,8 @@ protocols:
       evidence:
       - sciplex_unseen_drug_execution_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - paper_preprocessing
@@ -837,7 +833,7 @@ protocols:
       drug_dose (MLPModel.py overwrites x_start with concat(control_feature, drug_dose), preventing test-expression
       leakage) and pools all generated cells per split.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 200
     target_gene_policy:
       policy: not_applicable
@@ -845,11 +841,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: other
   reference_population: none
   code_review:
@@ -883,8 +878,8 @@ protocols:
   - glioblastoma_unseen_drug_cell_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -900,8 +895,8 @@ protocols:
       evidence:
       - glioblastoma_preprocessing_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing
@@ -911,20 +906,20 @@ protocols:
       be verified because squidiff_on_gbm.ipynb is an empty stub.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing
     details: normalized and log-transformed expression followed by task-specific highly variable or curated gene
       panels; squidiff_on_gbm.ipynb is an empty stub so exact prediction aggregation remains unresolved.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 250 Seurat HVGs plus 13 marker genes (CD14, AIF1, TYROBP, CD163, PLP1, MBP, MAG, SOX10, CD44, VIM,
       GFAP, TOP2A, MKI67) from prep_drug_screen_data.ipynb (250-263 deduplicated genes); exact final k and any
       additional filtering in the empty squidiff_on_gbm.ipynb stub remain unresolved.
@@ -934,11 +929,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -964,7 +958,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - norman_task
     - norman_pseudobulk_bootstrap_metrics_code
@@ -983,7 +976,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - norman_task
     - norman_pseudobulk_bootstrap_metrics_code
@@ -1002,7 +994,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - norman_task
     - norman_direction_bootstrap_code
@@ -1022,7 +1013,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex_task
     - sciplex_unseen_drug_execution_code
@@ -1042,7 +1032,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex_task
     - sciplex_unseen_drug_execution_code

@@ -375,13 +375,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -389,13 +389,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - genetic_design
@@ -405,7 +405,7 @@ protocols:
       test pairs receive the training positive rate in the released evaluator; no expression-scale transform or
       DE recomputation is applied to these probabilities.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 'Response-aware evaluation pairs: positives use the DESeq2 rule; each positive is paired with two same-readout
       negatives from other perturbations with adjusted P > 0.1.'
     de_definition:
@@ -440,11 +440,10 @@ protocols:
         test splits (599-638 rows per cell line in unseen-pert; 1,577 rows in cross-cellline tables), and ember/eval/run_pairs.py
         and ember/eval/pairs.py score all rows without excluding self-targets.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: pooled AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -501,13 +500,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -515,13 +514,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - genetic_design
@@ -531,7 +530,7 @@ protocols:
       test pairs receive the training positive rate in the released evaluator; no expression-scale transform or
       DE recomputation is applied to these probabilities.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 'Response-aware evaluation pairs: positives use the DESeq2 rule; each positive is paired with two same-readout
       negatives from other perturbations with adjusted P > 0.1.'
     de_definition:
@@ -566,11 +565,10 @@ protocols:
         test splits (599-638 rows per cell line in unseen-pert; 1,577 rows in cross-cellline tables), and ember/eval/run_pairs.py
         and ember/eval/pairs.py score all rows without excluding self-targets.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: pooled AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -627,13 +625,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -641,13 +639,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - genetic_design
@@ -657,7 +655,7 @@ protocols:
       test pairs receive the training positive rate in the released evaluator; no expression-scale transform or
       DE recomputation is applied to these probabilities.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 'Response-aware evaluation pairs: positives use the DESeq2 rule; each positive is paired with two same-readout
       negatives from other perturbations with adjusted P > 0.1.'
     de_definition:
@@ -692,11 +690,10 @@ protocols:
         test splits (599-638 rows per cell line in unseen-pert; 1,577 rows in cross-cellline tables), and ember/eval/run_pairs.py
         and ember/eval/pairs.py score all rows without excluding self-targets.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: per-perturbation AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -755,13 +752,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -769,13 +766,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - genetic_design
@@ -785,7 +782,7 @@ protocols:
       test pairs receive the training positive rate in the released evaluator; no expression-scale transform or
       DE recomputation is applied to these probabilities.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 'Response-aware evaluation pairs: positives use the DESeq2 rule; each positive is paired with two same-readout
       negatives from other perturbations with adjusted P > 0.1.'
     de_definition:
@@ -820,11 +817,10 @@ protocols:
         test splits (599-638 rows per cell line in unseen-pert; 1,577 rows in cross-cellline tables), and ember/eval/run_pairs.py
         and ember/eval/pairs.py score all rows without excluding self-targets.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: per-perturbation AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -884,13 +880,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -898,13 +894,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -912,7 +908,7 @@ protocols:
       repository does not include the top-k budget-analysis implementation, so exact missing-score and tie handling
       remain unresolved.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Full eligible positive/negative readout pool ranked by predicted differential-expression probability;
       retain the top 10 readout genes per perturbation.
@@ -952,11 +948,10 @@ protocols:
         Methods do not specify whether self-target (pert == gene) readout genes were excluded or retained in the
         ranked pool.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@10 readout genes
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1011,13 +1006,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1025,13 +1020,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1039,7 +1034,7 @@ protocols:
       repository does not include the top-k budget-analysis implementation, so exact missing-score and tie handling
       remain unresolved.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Full eligible positive/negative readout pool ranked by predicted differential-expression probability;
       retain the top 20 readout genes per perturbation.
@@ -1079,11 +1074,10 @@ protocols:
         Methods do not specify whether self-target (pert == gene) readout genes were excluded or retained in the
         ranked pool.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@20 readout genes
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1137,13 +1131,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1151,13 +1145,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1165,7 +1159,7 @@ protocols:
       repository does not include the top-k budget-analysis implementation, so exact missing-score and tie handling
       remain unresolved.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Full eligible positive/negative readout pool ranked by predicted differential-expression probability;
       retain the top 50 readout genes per perturbation.
@@ -1205,11 +1199,10 @@ protocols:
         Methods do not specify whether self-target (pert == gene) readout genes were excluded or retained in the
         ranked pool.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@50 readout genes
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1263,13 +1256,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1277,13 +1270,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1291,7 +1284,7 @@ protocols:
       repository does not include the top-k budget-analysis implementation, so exact missing-score and tie handling
       remain unresolved.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Full eligible positive/negative readout pool ranked by predicted differential-expression probability;
       retain the top 100 readout genes per perturbation.
@@ -1331,11 +1324,10 @@ protocols:
         Methods do not specify whether self-target (pert == gene) readout genes were excluded or retained in the
         ranked pool.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@100 readout genes
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1389,13 +1381,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1403,13 +1395,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1417,7 +1409,7 @@ protocols:
       repository does not include the top-k budget-analysis implementation, so exact missing-score and tie handling
       remain unresolved.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Full eligible positive/negative readout pool ranked by predicted differential-expression probability;
       retain the top 10 readout genes per perturbation.
@@ -1457,11 +1449,10 @@ protocols:
         Methods do not specify whether self-target (pert == gene) readout genes were excluded or retained in the
         ranked pool.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Recall@10 readout genes
   metric_canonical: recall_at_k
-  ranking_equivalence_family: recall-at-k
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1515,13 +1506,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1529,13 +1520,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1543,7 +1534,7 @@ protocols:
       repository does not include the top-k budget-analysis implementation, so exact missing-score and tie handling
       remain unresolved.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Full eligible positive/negative readout pool ranked by predicted differential-expression probability;
       retain the top 20 readout genes per perturbation.
@@ -1583,11 +1574,10 @@ protocols:
         Methods do not specify whether self-target (pert == gene) readout genes were excluded or retained in the
         ranked pool.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Recall@20 readout genes
   metric_canonical: recall_at_k
-  ranking_equivalence_family: recall-at-k
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1641,13 +1631,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1655,13 +1645,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1669,7 +1659,7 @@ protocols:
       repository does not include the top-k budget-analysis implementation, so exact missing-score and tie handling
       remain unresolved.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Full eligible positive/negative readout pool ranked by predicted differential-expression probability;
       retain the top 50 readout genes per perturbation.
@@ -1709,11 +1699,10 @@ protocols:
         Methods do not specify whether self-target (pert == gene) readout genes were excluded or retained in the
         ranked pool.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Recall@50 readout genes
   metric_canonical: recall_at_k
-  ranking_equivalence_family: recall-at-k
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1767,13 +1756,13 @@ protocols:
   - genetic_joint_unseen_cell_line_and_perturbation
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1781,13 +1770,13 @@ protocols:
       a DE representation, so no log, z-score, or additional DE operation is applied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - genetic_design
@@ -1795,7 +1784,7 @@ protocols:
       repository does not include the top-k budget-analysis implementation, so exact missing-score and tie handling
       remain unresolved.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Full eligible positive/negative readout pool ranked by predicted differential-expression probability;
       retain the top 100 readout genes per perturbation.
@@ -1835,11 +1824,10 @@ protocols:
         Methods do not specify whether self-target (pert == gene) readout genes were excluded or retained in the
         ranked pool.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Recall@100 readout genes
   metric_canonical: recall_at_k
-  ranking_equivalence_family: recall-at-k
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1891,8 +1879,8 @@ protocols:
   - lincs_unseen_drug
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -1903,8 +1891,8 @@ protocols:
       - drug_design
       - drug_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -1915,8 +1903,8 @@ protocols:
       mean over training drugs before correlation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -1927,8 +1915,8 @@ protocols:
       - drug_design
       - drug_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -1938,7 +1926,7 @@ protocols:
       conflicts with the article's level-5 moderated-z-score target description. It then subtracts the same per-gene
       mean over training drugs before correlation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 964
     target_gene_policy:
       policy: not_applicable
@@ -1946,11 +1934,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbed-reference Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1998,14 +1985,14 @@ protocols:
   - lincs_unseen_drug
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2016,14 +2003,14 @@ protocols:
       applies no additional runtime subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2033,7 +2020,7 @@ protocols:
       conflicts with the article's level-5 moderated-z-score target description. The raw/control-reference protocol
       applies no additional runtime subtraction.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 964
     target_gene_policy:
       policy: not_applicable
@@ -2041,11 +2028,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: control-reference Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2093,8 +2079,8 @@ protocols:
   - tahoe_unseen_drug
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -2105,8 +2091,8 @@ protocols:
       - drug_design
       - drug_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2116,8 +2102,8 @@ protocols:
       It then subtracts the same per-gene mean over training drugs before correlation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -2128,8 +2114,8 @@ protocols:
       - drug_design
       - drug_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2138,7 +2124,7 @@ protocols:
     details: The official evaluator consumes observed and predicted Tahoe DESeq2 pseudobulk log2-fold changes directly.
       It then subtracts the same per-gene mean over training drugs before correlation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 1,024 highly variable genes computed on Tahoe control cells and restricted to embedded genes
     k: 1024
     target_gene_policy:
@@ -2147,11 +2133,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbed-reference Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -2189,14 +2174,14 @@ protocols:
   - tahoe_unseen_drug
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2206,14 +2191,14 @@ protocols:
       The raw/control-reference protocol applies no additional runtime subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2222,7 +2207,7 @@ protocols:
     details: The official evaluator consumes observed and predicted Tahoe DESeq2 pseudobulk log2-fold changes directly.
       The raw/control-reference protocol applies no additional runtime subtraction.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 1,024 highly variable genes computed on Tahoe control cells and restricted to embedded genes
     k: 1024
     target_gene_policy:
@@ -2231,11 +2216,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: control-reference Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2273,8 +2257,8 @@ protocols:
   - lincs_unseen_drug
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -2285,8 +2269,8 @@ protocols:
       - drug_design
       - drug_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2297,8 +2281,8 @@ protocols:
       mean over training drugs before Spearman correlation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -2309,8 +2293,8 @@ protocols:
       - drug_design
       - drug_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2320,7 +2304,7 @@ protocols:
       conflicts with the article's level-5 moderated-z-score target description. It then subtracts the same per-gene
       mean over training drugs before Spearman correlation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 964
     target_gene_policy:
       policy: not_applicable
@@ -2328,11 +2312,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbed-reference Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -2381,14 +2364,14 @@ protocols:
   - lincs_unseen_drug
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2399,14 +2382,14 @@ protocols:
       applies no additional runtime subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2416,7 +2399,7 @@ protocols:
       conflicts with the article's level-5 moderated-z-score target description. The raw/control-reference protocol
       applies no additional runtime subtraction.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 964
     target_gene_policy:
       policy: not_applicable
@@ -2424,11 +2407,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: control-reference Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2478,8 +2460,8 @@ protocols:
   - tahoe_unseen_drug
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -2490,8 +2472,8 @@ protocols:
       - drug_design
       - drug_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2501,8 +2483,8 @@ protocols:
       It then subtracts the same per-gene mean over training drugs before Spearman correlation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -2513,8 +2495,8 @@ protocols:
       - drug_design
       - drug_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2523,7 +2505,7 @@ protocols:
     details: The official evaluator consumes observed and predicted Tahoe DESeq2 pseudobulk log2-fold changes directly.
       It then subtracts the same per-gene mean over training drugs before Spearman correlation.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 1,024 highly variable genes computed on Tahoe control cells and restricted to embedded genes
     k: 1024
     target_gene_policy:
@@ -2532,11 +2514,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbed-reference Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -2575,14 +2556,14 @@ protocols:
   - tahoe_unseen_drug
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2592,14 +2573,14 @@ protocols:
       The raw/control-reference protocol applies no additional runtime subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - drug_design
@@ -2608,7 +2589,7 @@ protocols:
     details: The official evaluator consumes observed and predicted Tahoe DESeq2 pseudobulk log2-fold changes directly.
       The raw/control-reference protocol applies no additional runtime subtraction.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 1,024 highly variable genes computed on Tahoe control cells and restricted to embedded genes
     k: 1024
     target_gene_policy:
@@ -2617,11 +2598,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: control-reference Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2666,7 +2646,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2684,7 +2663,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2702,7 +2680,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     - per_perturbation_metric_code
@@ -2712,7 +2689,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2731,7 +2707,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     - per_perturbation_metric_code
@@ -2741,7 +2716,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2760,14 +2734,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2785,14 +2757,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2810,14 +2780,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2835,14 +2803,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2860,14 +2826,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2885,14 +2849,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2910,14 +2872,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2935,14 +2895,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_design
     confidence: explicit
@@ -2960,7 +2918,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_group_metric_code
@@ -2970,7 +2927,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_metric_code
@@ -2991,7 +2947,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_group_metric_code
@@ -3001,7 +2956,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_metric_code
@@ -3022,7 +2976,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_group_metric_code
@@ -3032,7 +2985,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_metric_code
@@ -3053,7 +3005,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_group_metric_code
@@ -3063,7 +3014,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_metric_code
@@ -3084,7 +3034,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_supplement_table_s7
@@ -3095,7 +3044,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_supplement_table_s7
@@ -3117,7 +3065,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_supplement_table_s7
@@ -3128,7 +3075,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_supplement_table_s7
@@ -3150,7 +3096,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_supplement_table_s7
@@ -3161,7 +3106,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_supplement_table_s7
@@ -3183,7 +3127,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_supplement_table_s7
@@ -3194,7 +3137,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - drug_design
     - drug_supplement_table_s7

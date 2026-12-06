@@ -117,7 +117,10 @@ rules:
   context: k562_unseen_gene_full
   dataset: replogle2022_k562_essential
   default: main
-  overrides: {per_class_precision_full: supplementary}
+  overrides:
+    per_class_precision_full_up: supplementary
+    per_class_precision_full_down: supplementary
+    per_class_precision_full_unchanged: supplementary
   evidence: [reported_metrics, full_metric_table]
   details: Precision appears only in Appendix Table 2; recall, balanced accuracy, and F1 are foregrounded in the main results.
 - paper: sunRethinkingPerturbationPrediction2026
@@ -125,7 +128,10 @@ rules:
   context: k562_unseen_gene_perturbqa
   dataset: replogle2022_k562_gwps
   default: main
-  overrides: {per_class_precision_perturbqa: supplementary}
+  overrides:
+    per_class_precision_perturbqa_up: supplementary
+    per_class_precision_perturbqa_down: supplementary
+    per_class_precision_perturbqa_unchanged: supplementary
   evidence: [reported_metrics, appendix_precision_recall_figures]
   details: "PerturbQA K562 uses genome-scale replogle2022_k562_gwps; Figure 1(a) recall and Section 3 up-regulated F1 are main results while Appendix Figure 3(a) precision is supplementary."
 - {paper: txpert, year: 2025, context: replogle_k562_essential_unseen_gene, dataset: replogle2022_k562_essential, default: main, evidence: [single_gene_results]}
@@ -154,3 +160,4 @@ rules:
 - {paper: goudarziMultiomicsCausalDeep2026, year: 2026, context: k562_targets, dataset: replogle2022_k562_essential, default: main, evidence: [dataset, figure], details: "Main figures report centered Pearson delta and target retrieval on Replogle K562 essential."}
 - {paper: weiCAPRAPredictsSinglecell2026, year: 2026, context: reported_response_panel, dataset: replogle2022_k562_essential, default: main, overrides: {perturbed_reference_pcc_top20: supplementary, perturbed_reference_pcc_top100: main, perturbed_reference_pcc_all: supplementary, centroid_accuracy: supplementary, centroid_top5_retrieval: supplementary, centroid_median_rank: supplementary, ttest_jaccard_top20: supplementary, ttest_jaccard_top50: supplementary, ttest_jaccard_top100: main, ttest_jaccard_top200: supplementary, ttest_jaccard_top500: supplementary, delta_jaccard_top20: supplementary, delta_jaccard_top50: supplementary, delta_jaccard_top100: main, delta_jaccard_top200: supplementary, delta_jaccard_top500: supplementary, affected_gene_average_precision_top100: supplementary}, evidence: [panel, perturbed_reference, affected_gene_recovery], details: Main Figures 2-4 foreground Top-100 PCC-delta, perturbed-reference specificity, and Top-100 affected-gene recovery; threshold sensitivity and rank diagnostics are supporting analyses.}
 - {paper: yuInDyVAEInteractionDependencyaware2027, year: 2027, context: reported_response_panel, dataset: replogle2022_k562_essential, default: main, overrides: {response_strength_spearman: supplementary, direction_concordance_top50: supplementary, nonadditive_pearson: supplementary, nonadditive_spearman: supplementary, nonadditive_r2: supplementary, nonadditive_jaccard_top50: supplementary, nonadditive_direction_top50: supplementary}, evidence: [datasets_and_splits, response_metrics], details: Main quantitative tables report ATE Pearson, ATE R2, and Jaccard@50; response-strength and Norman-only non-additive analyses are supporting panels.}
+- {paper: dongCausallyStructuredDifferential2026, year: 2026, context: k562_single, dataset: replogle2022_k562_essential, default: main, evidence: [main_tables, screens], details: Tables 1 and 4 report all four scores for this arm.}

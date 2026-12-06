@@ -38,7 +38,7 @@ const BAND_CONFIG: Record<MatrixBandKey, {
   },
   weighting: {
     label: 'Feature weighting', colorKey: 'weighting',
-    description: 'Whether features contribute uniformly or receive unequal weights.',
+    description: 'Whether features are unweighted or receive unequal weights.',
   },
   metric: {
     label: 'Metric', colorKey: 'metricGroup',

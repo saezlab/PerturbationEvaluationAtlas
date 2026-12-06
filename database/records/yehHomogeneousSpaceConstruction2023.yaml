@@ -177,8 +177,8 @@ protocols:
   - haber_salmonella_withheld_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -186,8 +186,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset
@@ -199,8 +199,8 @@ protocols:
       normalization target unspecified) and averages across perturbed cells per withheld cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -208,8 +208,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset
@@ -219,7 +219,7 @@ protocols:
     details: INVAE decodes perturbed single-cell expression in the normalized 2,000-HVG space and averages across predicted
       cells per withheld cell type.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -229,11 +229,10 @@ protocols:
     details: 2,000 HVGs loaded from kang_normalized.h5ad (and trvae_reproducibility Haber files), though Sections 3.1-3.2
       describe them as highly expressed genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R-squared between mean expression profiles
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -269,8 +268,8 @@ protocols:
   - hagai_lps_withheld_species
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -278,8 +277,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - lps_dataset
@@ -289,8 +288,8 @@ protocols:
       count normalization target unspecified), averaged across perturbed cells per withheld species.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -298,8 +297,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - lps_dataset
@@ -307,7 +306,7 @@ protocols:
     details: INVAE decodes perturbed single-cell expression in the normalized 2,000-HVG space and averages across predicted
       cells per withheld species.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -316,11 +315,10 @@ protocols:
       details: No directly targeted gene in cross-species LPS stimulation.
     details: 2,000 highly variable genes selected from 6,619 genes (Section 3.3).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R-squared between mean expression profiles (LPS)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -344,8 +342,8 @@ protocols:
   - hagai_lps_withheld_species
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -353,8 +351,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig3_fig4_all_benchmarks
@@ -365,8 +363,8 @@ protocols:
       and averaged across perturbed cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -374,15 +372,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - fig3_fig4_all_benchmarks
     details: Predicted single-cell expression subsetted to the top 100 DEGs and averaged across cells per withheld
       context.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 100
     feature_ranking_basis: other
     de_definition:
@@ -406,11 +404,10 @@ protocols:
       details: No directly targeted gene in IFN-beta, H. poly, Salmonella, or LPS stimulation benchmarks.
     details: Top 100 DEGs per withheld cell type or species; DE calling method and ranking rule remain unspecified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R-squared on top 100 DEGs
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -437,7 +434,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - table5_ablation_avg
     - fig3_fig4_all_benchmarks
@@ -446,7 +442,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - table5_ablation_avg
     confidence: explicit

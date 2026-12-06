@@ -2,7 +2,7 @@
 
 Feature selection determines which genes or transformed features contribute to evaluation. Feature weighting retains a feature set but changes the contribution of individual features.
 
-Common selections include all measured genes, highly expressed genes, highly variable genes, differentially expressed genes, known target genes, and fixed model-output panels. Weights may be uniform or derived from effect sizes, significance, pathway membership, reliability, or other prior information.
+Common selections include all measured genes, highly expressed genes, highly variable genes, differentially expressed genes, known target genes, and fixed model-output panels. Protocols may be unweighted or weight features by effect sizes, significance, pathway membership, reliability, or other prior information.
 
 Target-gene handling is an independent feature-selection choice. A benchmark may treat the perturbation target like any other gene, remove only the current target, remove every gene in the perturbation panel, or force the target into an HVG/DEG panel. These choices produce different evaluation protocols even when the metric and nominal feature count match.
 

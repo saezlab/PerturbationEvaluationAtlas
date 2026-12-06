@@ -268,8 +268,8 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -279,8 +279,8 @@ protocols:
       evidence:
       - rmse_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -292,8 +292,8 @@ protocols:
       (2,000 genes) without re-applying log1p; upstream H5AD normalization remains undocumented in the repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -303,8 +303,8 @@ protocols:
       evidence:
       - rmse_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -314,7 +314,7 @@ protocols:
       L221-L222, L290-L291) on the same dataset-specific processed expression scale, then averaged within each held-out
       condition; upstream H5AD normalization remains undocumented.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -323,11 +323,10 @@ protocols:
       details: Pinned test.py evaluates the full retained gene matrix on Adamson and Norman without excluding perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE (All)
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -354,8 +353,8 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -365,8 +364,8 @@ protocols:
       evidence:
       - rmse_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -378,8 +377,8 @@ protocols:
       (2,000 genes) without re-applying log1p; upstream H5AD normalization remains undocumented in the repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -389,8 +388,8 @@ protocols:
       evidence:
       - rmse_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -400,7 +399,7 @@ protocols:
       L221-L222, L290-L291) on the same dataset-specific processed expression scale, then averaged within each held-out
       condition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 20 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] (Adamson and Norman, filtered
       to the retained gene universe) and adata.uns['lincs_DEGs'] (sci-Plex3); the repository does not regenerate
@@ -428,11 +427,10 @@ protocols:
       details: Pinned test.py filters rank_genes_groups_cov_all to the retained gene list and slices the first 20
         entries without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE (DE20)
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -461,8 +459,8 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -472,8 +470,8 @@ protocols:
       evidence:
       - rmse_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -485,8 +483,8 @@ protocols:
       (2,000 genes) without re-applying log1p; upstream H5AD normalization remains undocumented in the repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -496,8 +494,8 @@ protocols:
       evidence:
       - rmse_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -507,7 +505,7 @@ protocols:
       L221-L222, L290-L291) on the same dataset-specific processed expression scale, then averaged within each held-out
       condition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 40 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] (Adamson and Norman, filtered
       to the retained gene universe) and adata.uns['lincs_DEGs'] (sci-Plex3); the repository does not regenerate
@@ -535,11 +533,10 @@ protocols:
       details: Pinned test.py filters rank_genes_groups_cov_all to the retained gene list and slices the first 40
         entries without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE (DE40)
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -568,13 +565,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -586,13 +583,13 @@ protocols:
       (2,000 genes) without re-applying log1p; upstream H5AD normalization remains undocumented in the repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -602,7 +599,7 @@ protocols:
       L221-L222, L290-L291) on the same dataset-specific processed expression scale; upstream H5AD normalization remains
       undocumented.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -611,7 +608,7 @@ protocols:
       details: Pinned test.py evaluates the full retained gene matrix on Adamson and Norman without excluding perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -632,7 +629,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance (All)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -670,13 +666,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -688,13 +684,13 @@ protocols:
       (2,000 genes) without re-applying log1p; upstream H5AD normalization remains undocumented in the repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -704,7 +700,7 @@ protocols:
       L221-L222, L290-L291) on the same dataset-specific processed expression scale; upstream H5AD normalization remains
       undocumented.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 20 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] (Adamson and Norman, filtered
       to the retained gene universe) and adata.uns['lincs_DEGs'] (sci-Plex3); the repository does not regenerate
@@ -732,7 +728,7 @@ protocols:
       details: Pinned test.py filters rank_genes_groups_cov_all to the retained gene list and slices the first 20
         entries without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -753,7 +749,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance (DE20)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -793,13 +788,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -811,13 +806,13 @@ protocols:
       (2,000 genes) without re-applying log1p; upstream H5AD normalization remains undocumented in the repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -827,7 +822,7 @@ protocols:
       L221-L222, L290-L291) on the same dataset-specific processed expression scale; upstream H5AD normalization remains
       undocumented.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 40 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] (Adamson and Norman, filtered
       to the retained gene universe) and adata.uns['lincs_DEGs'] (sci-Plex3); the repository does not regenerate
@@ -855,7 +850,7 @@ protocols:
       details: Pinned test.py filters rank_genes_groups_cov_all to the retained gene list and slices the first 40
         entries without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -876,7 +871,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance (DE40)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -916,13 +910,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -935,13 +929,13 @@ protocols:
       (2,000 genes) without re-applying log1p; upstream H5AD normalization remains undocumented in the repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -952,7 +946,7 @@ protocols:
       L221-L222, L290-L291) on the same dataset-specific processed expression scale; upstream H5AD normalization remains
       undocumented.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -961,7 +955,7 @@ protocols:
       details: Pinned test.py evaluates all retained genes on Adamson and Norman without excluding perturbed target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -980,8 +974,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: EMD (All)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1006,13 +999,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1025,13 +1018,13 @@ protocols:
       (2,000 genes) without re-applying log1p; upstream H5AD normalization remains undocumented in the repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1042,7 +1035,7 @@ protocols:
       L221-L222, L290-L291) on the same dataset-specific processed expression scale; upstream H5AD normalization remains
       undocumented.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 20 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] (Adamson and Norman, filtered
       to the retained gene universe) and adata.uns['lincs_DEGs'] (sci-Plex3); the repository does not regenerate
@@ -1070,7 +1063,7 @@ protocols:
       details: Pinned test.py filters rank_genes_groups_cov_all to the retained gene list and slices the first 20
         entries without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -1089,8 +1082,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: EMD (DE20)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1118,13 +1110,13 @@ protocols:
   - sciplex3_random_condition_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1137,13 +1129,13 @@ protocols:
       (2,000 genes) without re-applying log1p; upstream H5AD normalization remains undocumented in the repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_code
@@ -1154,7 +1146,7 @@ protocols:
       L221-L222, L290-L291) on the same dataset-specific processed expression scale; upstream H5AD normalization remains
       undocumented.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 40 precomputed DEGs sliced from adata.uns['rank_genes_groups_cov_all'] (Adamson and Norman, filtered
       to the retained gene universe) and adata.uns['lincs_DEGs'] (sci-Plex3); the repository does not regenerate
@@ -1182,7 +1174,7 @@ protocols:
       details: Pinned test.py filters rank_genes_groups_cov_all to the retained gene list and slices the first 40
         entries without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 100
@@ -1201,8 +1193,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: EMD (DE40)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1232,7 +1223,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction_code
     confidence: code_backed
@@ -1252,7 +1242,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction_code
     confidence: code_backed
@@ -1271,7 +1260,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction_code
     confidence: code_backed
@@ -1290,7 +1278,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction_code
     confidence: code_backed
@@ -1310,7 +1297,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction_code
     confidence: code_backed
@@ -1329,7 +1315,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction_code
     confidence: code_backed
@@ -1348,7 +1333,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction_code
     confidence: code_backed
@@ -1367,7 +1351,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction_code
     confidence: code_backed
@@ -1386,7 +1369,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_reduction_code
     confidence: code_backed

@@ -267,8 +267,8 @@ protocols:
   - norman_unseen_perturbation_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -292,8 +292,8 @@ protocols:
       - metric_table
       - tdc_centroid
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw single-cell counts are library-size normalized to the median total count (sc.pp.normalize_total),
       natural log1p-transformed (sc.pp.log1p), subset to 5,000 HVGs, and averaged per held-out perturbation condition
@@ -304,13 +304,13 @@ protocols:
     - tdc_centroid
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: GenePerturbGroup.evaluate receives condition-indexed predicted post-perturbation expression centroids
       in the same 5,000-HVG natural log-normalized expression space.
@@ -318,13 +318,13 @@ protocols:
     - metric_table
     - tdc_centroid
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Twenty observed genes from the perturbation-specific ranking recomputed by PerturbOutcome.get_DE_genes
       within the 5,000-HVG universe using Scanpy t-test scores ranked by descending absolute statistic without
       dropout filtering.
     k: 20
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: expression_variance
     de_definition:
@@ -353,11 +353,10 @@ protocols:
         without excluding or force-including the perturbed target gene, and GenePerturbGroup.evaluate (tdc/benchmark_group/geneperturb_group.py)
         slices the first 20 entries j[:20] directly for MSE@20DEG.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE@20DEG
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -405,8 +404,8 @@ protocols:
   - sciplex2_unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -417,8 +416,8 @@ protocols:
       - sciplex2_method
       - sciplex2_gdrive_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Paper Section 3.2.2 evaluates all-genes R^2 comparing observed sciPlex2 measurements with counterfactual
       predictions; exact expression scaling, normalization, and cell-pooling granularity reside in the uninspected
@@ -428,13 +427,13 @@ protocols:
     - sciplex2_gdrive_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: unknown
     details: Section 3.2.2 and Table 3 report all-genes counterfactual R^2 for ChemCPA across unseen sciPlex2
       drugs, but whether external Google Drive script run_chemical_sc.py (Appendix 7.3.5) outputs condition-level
@@ -444,7 +443,7 @@ protocols:
     - sciplex2_table
     - sciplex2_gdrive_code
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -453,11 +452,10 @@ protocols:
       details: Chemical perturbation benchmark on sciPlex2 evaluating R^2 across all genes; perturbations are small
         molecules rather than genetic targets.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R^2 (unseen perturbations)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -486,7 +484,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     details: Unweighted mean over held-out test perturbation conditions (mse_20_de = np.mean(mse_20_de) in GenePerturbGroup.evaluate).
     evidence:
     - tdc_scorer

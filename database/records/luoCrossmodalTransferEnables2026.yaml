@@ -213,14 +213,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -230,14 +230,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -247,7 +247,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 20
@@ -271,11 +271,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top20 Pearson r
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -311,14 +310,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -328,14 +327,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -345,7 +344,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 20
@@ -369,11 +368,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top20 Spearman rho
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -409,14 +407,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -426,14 +424,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -443,7 +441,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 20
@@ -467,11 +465,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top20 MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -505,14 +502,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -522,14 +519,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -539,7 +536,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 20
@@ -563,11 +560,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top20 MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -601,14 +597,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -618,14 +614,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -635,7 +631,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 50
@@ -659,11 +655,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top50 Pearson r
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -697,14 +692,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -714,14 +709,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -731,7 +726,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 50
@@ -755,11 +750,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top50 Spearman rho
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -793,14 +787,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -810,14 +804,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -827,7 +821,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 50
@@ -851,11 +845,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top50 MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -889,14 +882,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -906,14 +899,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -923,7 +916,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 50
@@ -947,11 +940,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top50 MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -985,14 +977,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1002,14 +994,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1019,7 +1011,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 100
@@ -1043,11 +1035,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top100 Pearson r
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1081,14 +1072,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1098,14 +1089,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1115,7 +1106,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 100
@@ -1139,11 +1130,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top100 Spearman rho
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1177,14 +1167,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1194,14 +1184,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1211,7 +1201,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 100
@@ -1235,11 +1225,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top100 MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1273,14 +1262,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1290,14 +1279,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1307,7 +1296,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 100
@@ -1331,11 +1320,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top100 MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1369,14 +1357,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1386,14 +1374,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1403,7 +1391,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate measured and predicted largest absolute signed-response sets
     k: 20
@@ -1427,11 +1415,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top20 recall
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1465,14 +1452,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1482,14 +1469,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1499,7 +1486,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate measured and predicted largest absolute signed-response sets
     k: 50
@@ -1523,11 +1510,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top50 recall
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1561,14 +1547,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1578,14 +1564,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1595,7 +1581,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate measured and predicted largest absolute signed-response sets
     k: 100
@@ -1619,11 +1605,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top100 recall
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1657,14 +1642,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1674,14 +1659,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1691,7 +1676,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate measured and predicted largest signed responses
     k: 20
@@ -1715,11 +1700,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Positive precision Top20
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1753,14 +1737,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1770,14 +1754,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1787,7 +1771,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate measured and predicted largest signed responses
     k: 50
@@ -1811,11 +1795,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Positive precision Top50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1849,14 +1832,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1866,14 +1849,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1883,7 +1866,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate measured and predicted largest signed responses
     k: 100
@@ -1907,11 +1890,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Positive precision Top100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1945,14 +1927,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1962,14 +1944,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -1979,7 +1961,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate measured and predicted smallest signed responses
     k: 20
@@ -2003,11 +1985,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Negative precision Top20
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2041,14 +2022,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2058,14 +2039,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2075,7 +2056,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate measured and predicted smallest signed responses
     k: 50
@@ -2099,11 +2080,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Negative precision Top50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2137,14 +2117,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2154,14 +2134,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2171,7 +2151,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate measured and predicted smallest signed responses
     k: 100
@@ -2195,11 +2175,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Negative precision Top100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2233,14 +2212,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2250,14 +2229,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2267,7 +2246,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: largest absolute measured target-context responses
     k: 20
@@ -2291,11 +2270,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Sign20
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2329,14 +2307,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2346,14 +2324,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2363,7 +2341,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 976
     target_gene_policy:
       policy: not_applicable
@@ -2371,11 +2349,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: all-gene correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2421,14 +2398,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2438,14 +2415,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2455,7 +2432,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 20
     details: Top 20 genes ranked per drug by absolute observed moderated z-score response magnitude via np.argpartition(np.abs(y), -20, axis=1).
@@ -2479,11 +2456,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top20 RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2523,14 +2499,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2540,14 +2516,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2557,7 +2533,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 50
     details: Top 50 genes ranked per drug by absolute observed moderated z-score response magnitude via np.argpartition(np.abs(y), -50, axis=1).
@@ -2581,11 +2557,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top50 RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2625,14 +2600,14 @@ protocols:
   - external_context_drug_prediction
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2642,14 +2617,14 @@ protocols:
       without further control subtraction.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_data
@@ -2659,7 +2634,7 @@ protocols:
     details: Model-predicted signed response profiles on the same fixed 976-gene panel; the scoring code compares
       them directly with the prepared measured responses.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 100
     details: Top 100 genes ranked per drug by absolute observed moderated z-score response magnitude via np.argpartition(np.abs(y), -100, axis=1).
@@ -2683,11 +2658,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Top100 RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2731,7 +2705,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2739,7 +2712,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2747,7 +2719,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2764,7 +2735,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2772,7 +2742,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2780,7 +2749,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2797,7 +2765,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2805,7 +2772,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2813,7 +2779,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2830,7 +2795,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2838,7 +2802,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2846,7 +2809,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2863,7 +2825,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2871,7 +2832,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2879,7 +2839,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2896,7 +2855,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2904,7 +2862,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2912,7 +2869,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2929,7 +2885,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2937,7 +2892,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2945,7 +2899,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2962,7 +2915,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2970,7 +2922,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2978,7 +2929,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -2995,7 +2945,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3003,7 +2952,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3011,7 +2959,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3028,7 +2975,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3036,7 +2982,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3044,7 +2989,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3061,7 +3005,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3069,7 +3012,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3077,7 +3019,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3094,7 +3035,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3102,7 +3042,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3110,7 +3049,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3127,7 +3065,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3135,7 +3072,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3143,7 +3079,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3160,7 +3095,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3168,7 +3102,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3176,7 +3109,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3193,7 +3125,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3201,7 +3132,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3209,7 +3139,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3226,7 +3155,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3234,7 +3162,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3242,7 +3169,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3259,7 +3185,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3267,7 +3192,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3275,7 +3199,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3292,7 +3215,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3300,7 +3222,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3308,7 +3229,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3325,7 +3245,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3333,7 +3252,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3341,7 +3259,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3358,7 +3275,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3366,7 +3282,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3374,7 +3289,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3391,7 +3305,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3399,7 +3312,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3407,7 +3319,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3424,7 +3335,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3432,7 +3342,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3440,7 +3349,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3457,7 +3365,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3465,7 +3372,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3473,7 +3379,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reduction_pipeline
     confidence: explicit
@@ -3510,7 +3415,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean_rank
-    weight_source: uniform
+    tie_handling: average_rank
     evidence:
     - reduction_pipeline
     - internal_reporting_code
@@ -3545,10 +3450,11 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean_rank
-    weight_source: uniform
+    tie_handling: average_rank
     evidence:
     - reduction_pipeline
-    confidence: explicit
+    - external_reporting_code
+    confidence: code_backed
     details: Rank methods per reported metric after target-context macro-averaging, then average twelve ranks equally.
   evidence:
   - reduction_pipeline
@@ -3566,7 +3472,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - adaptation_metric_code
     - adaptation_rmse_definition_code
@@ -3575,7 +3480,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - adaptation_metric_code
     - adaptation_ranking_code
@@ -3584,7 +3488,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - split_and_aggregation
     - adaptation_ranking_code
@@ -3593,7 +3496,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - split_and_aggregation
     - adaptation_ranking_code
@@ -3616,7 +3518,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - adaptation_metric_code
     - adaptation_rmse_definition_code
@@ -3625,7 +3526,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - adaptation_metric_code
     - adaptation_ranking_code
@@ -3634,7 +3534,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - split_and_aggregation
     - adaptation_ranking_code
@@ -3643,7 +3542,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - split_and_aggregation
     - adaptation_ranking_code
@@ -3666,7 +3564,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - adaptation_metric_code
     - adaptation_rmse_definition_code
@@ -3675,7 +3572,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - adaptation_metric_code
     - adaptation_ranking_code
@@ -3684,7 +3580,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - split_and_aggregation
     - adaptation_ranking_code
@@ -3693,7 +3588,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - split_and_aggregation
     - adaptation_ranking_code
@@ -3721,7 +3615,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - adaptation_metric_code
     - adaptation_rmse_definition_code
@@ -3730,7 +3623,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - adaptation_metric_code
     - adaptation_ranking_code
@@ -3739,7 +3631,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - split_and_aggregation
     - adaptation_ranking_code
@@ -3748,7 +3639,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - split_and_aggregation
     - adaptation_ranking_code
@@ -3758,7 +3648,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean_rank
-    weight_source: uniform
+    tie_handling: average_rank
     evidence:
     - split_and_aggregation
     - reduction_pipeline
@@ -3802,7 +3692,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - adaptation_metric_code
     - adaptation_rmse_definition_code
@@ -3811,7 +3700,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - adaptation_metric_code
     - adaptation_ranking_code
@@ -3820,7 +3708,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - split_and_aggregation
     - adaptation_ranking_code
@@ -3829,7 +3716,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - split_and_aggregation
     - adaptation_ranking_code
@@ -3838,7 +3724,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean_rank
-    weight_source: uniform
+    tie_handling: average_rank
     evidence:
     - split_and_aggregation
     - reduction_pipeline

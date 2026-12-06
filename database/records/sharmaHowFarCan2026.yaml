@@ -177,8 +177,10 @@ evidence:
   line_end: 489
   locator: Appendix D, Figure S3a
   excerpt: after removing the mean effect of all knockdowns
-  interpretation: Only agreement for left-out knockdowns (GenePert) and held-out lines with controls (State) qualifies.
-    The identification panel uses the opposite prediction direction.
+  interpretation: Only agreement for left-out knockdowns (GenePert) and held-out lines with controls (State) qualifies
+    (the identification panel uses the opposite prediction direction). Figure S3a labels the score as correlation
+    without restating the formula; we assign Pearson correlation as best guess by consistency with pearson_rows in
+    the main transfer benchmark, while keeping uncertain confidence because the Figure S3a script is omitted.
 - id: target_adaptation
   source_type: code
   repo_url: https://github.com/bach-zouk/BiPert
@@ -277,8 +279,8 @@ protocols:
   - orion_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -307,8 +309,8 @@ protocols:
       evidence:
       - control_halvings
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Subtract the control mean from one random half of target-line controls from the measured log-expression
       mean.
@@ -318,14 +320,14 @@ protocols:
     - target_adaptation
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Model directly predicts effects. Target observations used for fitting subtract the other control-half
       mean.
@@ -333,7 +335,7 @@ protocols:
     - transfer_design
     - target_adaptation
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -344,11 +346,10 @@ protocols:
     k: 2000
     details: Common 2,000-HVG benchmark panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: De-biased Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -385,8 +386,8 @@ protocols:
   - four_line_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -415,8 +416,8 @@ protocols:
       evidence:
       - control_halvings
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Subtract the control mean from one random half of target-line controls from the measured log-expression
       mean.
@@ -426,14 +427,14 @@ protocols:
     - target_adaptation
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Model directly predicts effects. Target observations used for fitting subtract the other control-half
       mean.
@@ -441,7 +442,7 @@ protocols:
     - transfer_design
     - target_adaptation
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: after_feature_selection
@@ -454,11 +455,10 @@ protocols:
     k: 2000
     details: Common 2,000-HVG benchmark panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -494,9 +494,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: best_rank
     rank_denominator: n
 - id: specific_code_pearson
   contexts:
@@ -504,8 +504,8 @@ protocols:
   - orion_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -539,8 +539,8 @@ protocols:
       evidence:
       - specific_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Full-control effect, then remove its projection on the shared axis estimated from observed knockdowns.
     evidence:
@@ -550,23 +550,23 @@ protocols:
     - specific_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: other
       details: Subtract projection onto the same observed target-line axis.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Predictions use the full control mean for the adaptation effects.
     evidence:
     - target_adaptation
     - specific_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -577,11 +577,10 @@ protocols:
     k: 2000
     details: Common 2,000-HVG benchmark panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Shared perturbation code correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -614,8 +613,8 @@ protocols:
   - genepert_target_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -627,30 +626,30 @@ protocols:
     - operation: other
       details: Subtract the mean knockdown effect in the evaluated collection.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compare deviations from the mean effect across knockdowns. Exact panel and centering pool are unresolved.
     evidence:
     - unseen_agreement
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
     - operation: other
       details: Remove the mean knockdown effect.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Predicted perturbation-specific component; the exact centering implementation was not located.
     evidence:
     - unseen_agreement
   comparison_features:
-    feature_set: Other
+    feature_set: other
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -663,11 +662,10 @@ protocols:
         in the model-specific evaluation gene panels.
     details: GenePert feature panel; the authors report different gene sets for the two models.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Agreement with the measured effect
-  metric_canonical: reported_correlation_unspecified
-  ranking_equivalence_family: bipert-agreement-unspecified
+  metric_canonical: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   reference_construction:
@@ -687,15 +685,16 @@ protocols:
   evidence:
   - unseen_agreement
   confidence: uncertain
-  details: GenePert unseen-condition agreement after removing the mean perturbation effect. Figure S3a specifies
-    correlation but gives no formula.
+  details: Best-guess Pearson correlation for GenePert unseen-condition agreement after removing the mean perturbation
+    effect (inferred from Figure S3a's correlation wording and pearson_rows in BiPert_transfer.ipynb; exact formula
+    and script are unreported).
 - id: centered_agreement_state
   contexts:
   - state_line_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -707,30 +706,30 @@ protocols:
     - operation: other
       details: Subtract the mean knockdown effect in the evaluated collection.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compare deviations from the mean effect across knockdowns. Exact panel and centering pool are unresolved.
     evidence:
     - unseen_agreement
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
     - operation: other
       details: Remove the mean knockdown effect.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Predicted perturbation-specific component; the exact centering implementation was not located.
     evidence:
     - unseen_agreement
   comparison_features:
-    feature_set: Other
+    feature_set: other
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -743,11 +742,10 @@ protocols:
         in the model-specific evaluation gene panels.
     details: State feature panel; the authors report different gene sets for the two models.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Agreement with the measured effect
-  metric_canonical: reported_correlation_unspecified
-  ranking_equivalence_family: bipert-agreement-unspecified
+  metric_canonical: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   reference_construction:
@@ -767,8 +765,9 @@ protocols:
   evidence:
   - unseen_agreement
   confidence: uncertain
-  details: State unseen-condition agreement after removing the mean perturbation effect. Figure S3a specifies correlation
-    but gives no formula.
+  details: Best-guess Pearson correlation for State unseen-condition agreement after removing the mean perturbation
+    effect (inferred from Figure S3a's correlation wording and pearson_rows in BiPert_transfer.ipynb; exact formula
+    and script are unreported).
 reporting_pipelines:
 - id: split_control_summary
   label: Mean transfer over split controls, lines and splits
@@ -780,7 +779,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - target_adaptation
     confidence: explicit
@@ -788,7 +786,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - target_adaptation
     - control_halvings
@@ -797,7 +794,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - forward_reports
     confidence: explicit
@@ -805,7 +801,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - forward_reports
     - target_adaptation
@@ -825,7 +820,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - forward_reports
     - target_adaptation
@@ -834,7 +828,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - forward_reports
     - target_adaptation
@@ -843,7 +836,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - forward_reports
     - target_adaptation

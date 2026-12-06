@@ -99,13 +99,13 @@ protocols:
   - norman_2_unseen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric
@@ -114,13 +114,13 @@ protocols:
       of cell and gene reduction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric
@@ -128,7 +128,7 @@ protocols:
     details: The source scores corresponding predictions and nonzero measured entries, without specifying the order
       of cell and gene reduction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Nonzero ground-truth expression entries.
     target_gene_policy:
       policy: unspecified
@@ -140,11 +140,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: rmse-unspecified-reduction
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -173,13 +172,13 @@ protocols:
   - norman_2_unseen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric
@@ -188,13 +187,13 @@ protocols:
       of cell and gene reduction.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric
@@ -202,7 +201,7 @@ protocols:
     details: The source scores corresponding predictions and nonzero measured entries, without specifying the order
       of cell and gene reduction.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 20 DE genes.
     target_gene_policy:
       policy: unspecified
@@ -227,11 +226,10 @@ protocols:
       top_k_rule: fixed
       details: Top 20 DE genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: rmse-unspecified-reduction
   comparison_axis: unresolved
   reference_population: none
   code_review:

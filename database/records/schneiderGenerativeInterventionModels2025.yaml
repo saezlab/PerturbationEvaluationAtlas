@@ -76,8 +76,8 @@ protocols:
   - four_drug_dose_extrapolation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -85,8 +85,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean marker expression across measured or sampled cells in the log1p, library-normalized sci-Plex feature
       space.
@@ -96,8 +96,8 @@ protocols:
     - mean_l2
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -105,8 +105,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean marker expression across measured or sampled cells in the log1p, library-normalized sci-Plex feature
       space.
@@ -115,7 +115,7 @@ protocols:
     - metric
     - mean_l2
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 50 strongest absolute marker scores selected after restricting to 1,000 HVGs. The paper does not specify
       the underlying marker test here.
     k: 50
@@ -125,11 +125,10 @@ protocols:
       evidence: []
       details: There is no perturbed gene for this intervention.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean distance
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:

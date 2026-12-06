@@ -245,8 +245,8 @@ protocols:
   - hagai_species_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -254,8 +254,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -266,8 +266,8 @@ protocols:
       context.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -275,8 +275,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -285,18 +285,17 @@ protocols:
     details: Predicted single-cell log-normalized profiles decoded from shifted query control cells are averaged across
       cells per held-out context.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: The scored features have no directly targeted gene in these biological stimulation benchmarks.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² mean (all genes)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -324,8 +323,8 @@ protocols:
   - hagai_species_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -333,8 +332,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -344,8 +343,8 @@ protocols:
       across stimulated cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -353,8 +352,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -363,7 +362,7 @@ protocols:
     details: Predicted single-cell log-normalized profiles subsetted to observed top-50 Wilcoxon DEGs and averaged across
       cells.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 50
     feature_ranking_basis: significance
     de_definition:
@@ -386,11 +385,10 @@ protocols:
       details: No directly targeted gene in these biological stimulation benchmarks.
     details: Top 50 observed Wilcoxon DEGs per held-out query context.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² mean (top 50 DEGs)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -425,13 +423,13 @@ protocols:
   - hagai_species_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -441,13 +439,13 @@ protocols:
       DEGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -456,7 +454,7 @@ protocols:
     details: Predicted single-cell distributions decoded from held-out query control cells on the top 50 observed Wilcoxon
       DEGs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 50
     feature_ranking_basis: significance
     de_definition:
@@ -479,7 +477,7 @@ protocols:
       details: No directly targeted gene in these biological stimulation benchmarks.
     details: Top 50 observed Wilcoxon DEGs selected per query context because MMD^2 is biased in high dimension.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: compute_full_metrics_for_one_result passes all predicted cells (1:1 from query controls) and all observed
@@ -491,7 +489,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD² (top 50 DEGs)
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -519,8 +516,8 @@ protocols:
   - hagai_species_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -528,8 +525,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -538,8 +535,8 @@ protocols:
     details: Inherited log-normalized Kang and Hagai matrices averaged across stimulated cells per context.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -547,8 +544,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -556,18 +553,17 @@ protocols:
     - code_mmd_and_l2
     details: Predicted single-cell log-normalized profiles averaged across cells per context.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No directly targeted gene in these biological stimulation benchmarks.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L² mean (all genes)
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -592,8 +588,8 @@ protocols:
   - hagai_species_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -602,8 +598,8 @@ protocols:
       - means
       details: np.var(x_stim, axis=0) uses NumPy default ddof=0 across stimulated cells per context.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -611,8 +607,8 @@ protocols:
     details: Per-gene biased sample variance (ddof=0) across stimulated cells in log-normalized space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -621,26 +617,25 @@ protocols:
       - means
       details: np.var(x_pred, axis=0) uses NumPy default ddof=0 across predicted cells per context.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
     - means
     details: Per-gene biased sample variance (ddof=0) across predicted cells in log-normalized space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No directly targeted gene in these biological stimulation benchmarks.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² var (all genes)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -665,8 +660,8 @@ protocols:
   - hagai_species_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -675,8 +670,8 @@ protocols:
       - means
       details: np.var(x_stim, axis=0) uses NumPy default ddof=0 across stimulated cells per context.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -685,8 +680,8 @@ protocols:
     details: Per-gene biased sample variance (ddof=0) across stimulated cells in log-normalized space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -695,8 +690,8 @@ protocols:
       - means
       details: np.var(x_pred, axis=0) uses NumPy default ddof=0 across predicted cells per context.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - datasets_preprocessing
@@ -704,18 +699,17 @@ protocols:
     - code_mmd_and_l2
     details: Per-gene biased sample variance (ddof=0) across predicted cells in log-normalized space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No directly targeted gene in these biological stimulation benchmarks.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L² var (all genes)
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -739,8 +733,8 @@ protocols:
   - jiang_ifngr2_cell_line_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -761,8 +755,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -771,8 +765,8 @@ protocols:
       log1p, then averaged across perturbed cells per held-out cell line.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -780,8 +774,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -789,7 +783,7 @@ protocols:
     details: Predicted single-cell profiles in the dataset's normalized log1p scale (upstream normalize_total target
       unspecified) averaged across cells per held-out cell line.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -799,11 +793,10 @@ protocols:
       details: across_cell_lines_result_plotting.py evaluates all genes without removing the knocked-down target gene
         IFNGR2.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² mean (all genes, Jiang cell-line transfer)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -825,8 +818,8 @@ protocols:
   - jiang_ifngr2_cell_line_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -843,8 +836,8 @@ protocols:
       evidence:
       - datasets_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -853,13 +846,13 @@ protocols:
       and log1p on the top 50 observed Wilcoxon DEGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
@@ -868,7 +861,7 @@ protocols:
     details: Predicted single-cell profiles in the dataset's normalized log1p scale on the top 50 observed Wilcoxon
       DEGs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 50
     feature_ranking_basis: significance
     de_definition:
@@ -893,7 +886,7 @@ protocols:
       details: Top-50 Wilcoxon DEGs do not exclude or force-include IFNGR2.
     details: Top 50 observed Wilcoxon DEGs per held-out cancer cell line.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: All predicted and observed IFNGR2-knockdown cells are passed to compute_mmd_loss without subsampling.
@@ -904,7 +897,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD² (top 50 DEGs, Jiang cell-line transfer)
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -939,7 +931,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - all_four_benchmarks
@@ -948,7 +939,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - all_four_benchmarks
@@ -974,7 +964,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - all_four_benchmarks
@@ -983,7 +972,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: other
-    weight_source: uniform
     evidence:
     - aggregation
     - all_four_benchmarks
@@ -1005,7 +993,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - score_m_paper
     - code_score_m_pipeline
@@ -1014,7 +1001,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - score_m_paper
     - code_score_m_pipeline
@@ -1039,7 +1025,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: composite
-    weight_source: uniform
     evidence:
     - score_m_paper
     - code_score_m_pipeline

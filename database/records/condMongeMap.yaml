@@ -172,8 +172,8 @@ protocols:
   - sciplex_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -195,8 +195,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -204,8 +204,8 @@ protocols:
       evaluation is decoded to 50 selected genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -227,15 +227,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
     details: Published SciPlex3 preprocessing with library-size normalization, filtering, log1p, and 1,000 HVGs;
       evaluation is decoded to 50 selected genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
     details: The code takes the first 50 available names from a precomputed per-drug rank_genes_groups list. The
       repository does not establish the ranking method, reference, evidence type, or multiple-testing rule; the
@@ -260,11 +260,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Coefficient of Determination between predicted and target feature means
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -291,8 +290,8 @@ protocols:
   - sciplex_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -310,8 +309,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -319,8 +318,8 @@ protocols:
       evaluation is decoded to 50 selected genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -338,15 +337,15 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
     details: Published SciPlex3 preprocessing with library-size normalization, filtering, log1p, and 1,000 HVGs;
       evaluation is decoded to 50 selected genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
     details: The code takes the first 50 available names from a precomputed per-drug rank_genes_groups list. The
       repository does not establish the ranking method, reference, evidence type, or multiple-testing rule; the
@@ -371,7 +370,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 512
@@ -386,8 +385,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: entropy-regularized Wasserstein distance
-  metric_canonical: entropy_regularized_wasserstein
-  ranking_equivalence_family: entropy-regularized-wasserstein
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -414,8 +412,8 @@ protocols:
   - sciplex_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -433,8 +431,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -442,8 +440,8 @@ protocols:
       evaluation is decoded to 50 selected genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -461,15 +459,15 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
     details: Published SciPlex3 preprocessing with library-size normalization, filtering, log1p, and 1,000 HVGs;
       evaluation is decoded to 50 selected genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
     details: The code takes the first 50 available names from a precomputed per-drug rank_genes_groups list. The
       repository does not establish the ranking method, reference, evidence type, or multiple-testing rule; the
@@ -494,7 +492,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 512
@@ -510,7 +508,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Maximum Mean Discrepancy
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -541,7 +538,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - batch_aggregation
     confidence: explicit
@@ -560,7 +556,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - batch_aggregation
     confidence: explicit
@@ -579,7 +574,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - batch_aggregation
     confidence: explicit

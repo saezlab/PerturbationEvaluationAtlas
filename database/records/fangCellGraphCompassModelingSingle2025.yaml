@@ -210,13 +210,13 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -227,13 +227,13 @@ protocols:
       (process_downstream.py) is absent from the pinned repository.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -241,8 +241,8 @@ protocols:
     - implementation
     - cgc_dataset_lmdb_code
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     details: All 5,045 columns in the test expression matrix are retained by reshape(-1); target genes receive
@@ -255,7 +255,7 @@ protocols:
       details: In pinned src/test_pert.py (lines 283-297), basic_metric flattens all columns of the test expression
         matrix via reshape(-1) without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -266,7 +266,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: mse_all
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -288,13 +287,13 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -304,13 +303,13 @@ protocols:
     - cgc_dataset_lmdb_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -319,9 +318,9 @@ protocols:
     - cgc_batch_pairing_code
     - cgc_dataset_lmdb_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 20
@@ -349,7 +348,7 @@ protocols:
       details: In pinned src/test_pert.py#L270-L297, basic_metric slices batch['de_idx'] (top 20 DEGs) and flattens
         via reshape(-1) without filtering out perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -360,7 +359,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: mse_de
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -384,13 +382,13 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -399,13 +397,13 @@ protocols:
     - cgc_dataset_lmdb_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -413,8 +411,8 @@ protocols:
     - implementation
     - cgc_dataset_lmdb_code
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     details: All 5,045 columns in the test expression matrix are retained by reshape(-1); target genes receive
@@ -427,7 +425,7 @@ protocols:
       details: In pinned src/test_pert.py (lines 283-297), basic_metric flattens all columns of the test expression
         matrix via reshape(-1) without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -438,7 +436,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: corr_all
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -460,13 +457,13 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -476,13 +473,13 @@ protocols:
     - cgc_dataset_lmdb_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -491,9 +488,9 @@ protocols:
     - cgc_batch_pairing_code
     - cgc_dataset_lmdb_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 20
@@ -521,7 +518,7 @@ protocols:
       details: In pinned src/test_pert.py#L270-L297, basic_metric slices batch['de_idx'] (top 20 DEGs) and flattens
         via reshape(-1) without filtering out perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -532,7 +529,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: corr_de
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -556,8 +552,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -567,8 +563,8 @@ protocols:
       - implementation
       - cgc_batch_pairing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -576,8 +572,8 @@ protocols:
     - cgc_batch_pairing_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -587,16 +583,16 @@ protocols:
       - implementation
       - cgc_batch_pairing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
     - implementation
     - cgc_batch_pairing_code
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     details: All 5,045 columns in the test expression matrix are retained by reshape(-1); target genes receive
@@ -609,7 +605,7 @@ protocols:
       details: In pinned src/test_pert.py (lines 283-297), basic_metric flattens all columns of the test expression
         matrix via reshape(-1) without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -620,7 +616,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: corr_delta_all
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -656,8 +651,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -667,8 +662,8 @@ protocols:
       - implementation
       - cgc_batch_pairing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -676,8 +671,8 @@ protocols:
     - cgc_batch_pairing_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -687,17 +682,17 @@ protocols:
       - implementation
       - cgc_batch_pairing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
     - implementation
     - cgc_batch_pairing_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 20
@@ -725,7 +720,7 @@ protocols:
       details: In pinned src/test_pert.py#L270-L297, basic_metric slices batch['de_idx'] (top 20 DEGs) and flattens
         via reshape(-1) without filtering out perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -736,7 +731,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: corr_delta_de
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -772,13 +766,13 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -788,21 +782,21 @@ protocols:
       function appears in pinned src/test_pert.py.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
     - fig5_panels_paper
     - cgc_dataset_lmdb_code
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     target_gene_policy:
@@ -816,7 +810,7 @@ protocols:
       unresolved_reason: Fig. 5c gene-wise correlation across cells has no corresponding implementation in pinned
         epang-ucas/Cell-Graph-Compass src/test_pert.py at commit e3a959d.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: explicit
@@ -827,7 +821,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: per-gene correlation coefficient
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: none
   code_review:
@@ -847,8 +840,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -858,8 +851,8 @@ protocols:
       - cgc_direction_code
       - cgc_batch_pairing_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -867,8 +860,8 @@ protocols:
     - cgc_direction_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -878,17 +871,17 @@ protocols:
       - cgc_direction_code
       - cgc_batch_pairing_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
     - fig5_panels_paper
     - cgc_direction_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 20
@@ -915,11 +908,10 @@ protocols:
       details: analyse_correct_direction slices the first 20 entries of rank_genes_groups_cov_all without removing
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: fraction of correct directions (DE20)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -976,8 +968,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -988,8 +980,8 @@ protocols:
       - cgc_direction_code
       - cgc_batch_pairing_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -997,8 +989,8 @@ protocols:
     - cgc_direction_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1009,17 +1001,17 @@ protocols:
       - cgc_direction_code
       - cgc_batch_pairing_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
     - fig5_panels_paper
     - cgc_direction_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 50
@@ -1046,11 +1038,10 @@ protocols:
       details: analyse_correct_direction slices the first 50 entries of rank_genes_groups_cov_all without removing
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: fraction of correct directions (DE50)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1106,8 +1097,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1118,8 +1109,8 @@ protocols:
       - cgc_direction_code
       - cgc_batch_pairing_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1127,8 +1118,8 @@ protocols:
     - cgc_direction_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1139,17 +1130,17 @@ protocols:
       - cgc_direction_code
       - cgc_batch_pairing_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
     - fig5_panels_paper
     - cgc_direction_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 100
@@ -1176,11 +1167,10 @@ protocols:
       details: analyse_correct_direction slices the first 100 entries of rank_genes_groups_cov_all without removing
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: fraction of correct directions (DE100)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1236,8 +1226,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1248,8 +1238,8 @@ protocols:
       - cgc_direction_code
       - cgc_batch_pairing_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1257,8 +1247,8 @@ protocols:
     - cgc_direction_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1269,17 +1259,17 @@ protocols:
       - cgc_direction_code
       - cgc_batch_pairing_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
     - fig5_panels_paper
     - cgc_direction_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 200
@@ -1306,11 +1296,10 @@ protocols:
       details: analyse_correct_direction slices the first 200 entries of rank_genes_groups_cov_all without removing
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: fraction of correct directions (DE200)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1366,8 +1355,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1380,8 +1369,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1390,8 +1379,8 @@ protocols:
     - gears_compute_metrics_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1404,8 +1393,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1413,8 +1402,8 @@ protocols:
     - cgc_gears_callsite_code
     - gears_compute_metrics_code
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     target_gene_policy:
@@ -1426,11 +1415,10 @@ protocols:
       details: gears.inference.compute_metrics averages all 5,045 gene columns per perturbation without excluding
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mse (pseudo-bulk)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1455,8 +1443,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1469,8 +1457,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1479,8 +1467,8 @@ protocols:
     - gears_compute_metrics_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1493,8 +1481,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1502,9 +1490,9 @@ protocols:
     - cgc_gears_callsite_code
     - gears_compute_metrics_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 20
@@ -1531,11 +1519,10 @@ protocols:
       details: gears.inference.compute_metrics evaluates pred_de vs truth_de (20 genes from batch['de_idx']) without
         removing perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mse_de (pseudo-bulk)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1559,8 +1546,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1573,8 +1560,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1583,8 +1570,8 @@ protocols:
     - gears_compute_metrics_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1597,8 +1584,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1606,8 +1593,8 @@ protocols:
     - cgc_gears_callsite_code
     - gears_compute_metrics_code
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     target_gene_policy:
@@ -1619,11 +1606,10 @@ protocols:
       details: gears.inference.compute_metrics computes Pearson correlation over all 5,045 gene columns per perturbation
         without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: corr (pseudo-bulk)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1647,8 +1633,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1661,8 +1647,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1671,8 +1657,8 @@ protocols:
     - gears_compute_metrics_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1685,8 +1671,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_compute_metrics_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1694,9 +1680,9 @@ protocols:
     - cgc_gears_callsite_code
     - gears_compute_metrics_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 20
@@ -1723,11 +1709,10 @@ protocols:
       details: gears.inference.compute_metrics evaluates pred_de vs truth_de (20 genes) without removing perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: corr_de (pseudo-bulk)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1751,8 +1736,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1771,8 +1756,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_deeper_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1781,8 +1766,8 @@ protocols:
     - gears_deeper_analysis_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1801,8 +1786,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_deeper_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1810,8 +1795,8 @@ protocols:
     - cgc_gears_callsite_code
     - gears_deeper_analysis_code
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     target_gene_policy:
@@ -1823,11 +1808,10 @@ protocols:
       details: gears.inference.deeper_analysis computes pearson_delta over all 5,045 genes without excluding perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: corr_delta (pseudo-bulk)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1861,8 +1845,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1880,8 +1864,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_deeper_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1890,8 +1874,8 @@ protocols:
     - gears_deeper_analysis_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1909,8 +1893,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_deeper_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -1918,9 +1902,9 @@ protocols:
     - cgc_gears_callsite_code
     - gears_deeper_analysis_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 20
@@ -1946,11 +1930,10 @@ protocols:
       details: gears.inference.deeper_analysis slices rank_genes_groups_cov_all[:20] without excluding perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: corr_delta_de (pseudo-bulk)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1985,8 +1968,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1996,8 +1979,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_deeper_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -2006,8 +1989,8 @@ protocols:
     - gears_deeper_analysis_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -2020,8 +2003,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_deeper_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -2029,9 +2012,9 @@ protocols:
     - cgc_gears_callsite_code
     - gears_deeper_analysis_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 20
@@ -2058,11 +2041,10 @@ protocols:
       details: deeper_analysis filters only all-zero truth DE20 genes (nonzero_des) without excluding perturbed target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: fraction in range (45-55)
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2098,8 +2080,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2109,8 +2091,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_deeper_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -2119,8 +2101,8 @@ protocols:
     - gears_deeper_analysis_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -2133,8 +2115,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_deeper_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -2142,9 +2124,9 @@ protocols:
     - cgc_gears_callsite_code
     - gears_deeper_analysis_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 20
@@ -2171,11 +2153,10 @@ protocols:
       details: deeper_analysis filters only all-zero truth DE20 genes (nonzero_des) without excluding perturbed target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: fraction in range (40-60)
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2210,8 +2191,8 @@ protocols:
   - norman_heldout_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -2221,8 +2202,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_deeper_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -2231,8 +2212,8 @@ protocols:
     - gears_deeper_analysis_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -2245,8 +2226,8 @@ protocols:
       - cgc_gears_callsite_code
       - gears_deeper_analysis_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - figure
@@ -2254,9 +2235,9 @@ protocols:
     - cgc_gears_callsite_code
     - gears_deeper_analysis_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5045
     feature_universe_ranking: unknown
     k: 20
@@ -2283,11 +2264,10 @@ protocols:
       details: deeper_analysis filters only all-zero truth DE20 genes (nonzero_des) without excluding perturbed target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: fraction in range (25-75)
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2327,7 +2307,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig5_panels_paper
     - gears_compute_metrics_code
@@ -2347,7 +2326,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig5_panels_paper
     - gears_compute_metrics_code
@@ -2367,7 +2345,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig5_panels_paper
     - gears_compute_metrics_code
@@ -2387,7 +2364,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig5_panels_paper
     - gears_compute_metrics_code
@@ -2407,7 +2383,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig5_panels_paper
     - gears_deeper_analysis_code
@@ -2427,7 +2402,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig5_panels_paper
     - gears_deeper_analysis_code
@@ -2447,7 +2421,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig5_panels_paper
     - gears_deeper_analysis_code
@@ -2466,7 +2439,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig5_panels_paper
     - gears_deeper_analysis_code
@@ -2485,7 +2457,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig5_panels_paper
     - gears_deeper_analysis_code

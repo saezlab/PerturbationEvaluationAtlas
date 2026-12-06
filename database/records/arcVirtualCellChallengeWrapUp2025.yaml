@@ -301,8 +301,8 @@ protocols:
   - vcc2025_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -325,8 +325,8 @@ protocols:
       - pdex_mann_whitney_code
       - pdex_bh_fdr_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - vcc2025_normalization_formula
@@ -336,8 +336,8 @@ protocols:
       U DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -360,8 +360,8 @@ protocols:
       - pdex_mann_whitney_code
       - pdex_bh_fdr_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval_normlog_code
@@ -370,7 +370,7 @@ protocols:
       skips _convert_to_normlog when guess_is_lognorm detects already log-normalized continuous submissions; submitted
       team predictions therefore have heterogeneous upstream scaling.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate observed and predicted strict BH-FDR<0.05 lists ranked by absolute log2 fold change (per-perturbation
       BH stated in vcc spec vs global BH pooling across all target-gene pairs executed in pdex)
@@ -400,11 +400,10 @@ protocols:
         rank and threshold Wilcoxon BH-FDR<0.05 DEGs (globally pooled across all target-gene pairs in pdex) across
         the evaluated gene universe without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Differential Expression Score (DES)
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -485,8 +484,8 @@ protocols:
   - vcc2025_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -516,8 +515,8 @@ protocols:
       - vcc2025_normalization_formula
       - cell_eval_pds
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - vcc2025_normalization_formula
@@ -527,8 +526,8 @@ protocols:
       U DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -556,8 +555,8 @@ protocols:
       evidence:
       - cell_eval_pds
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval_normlog_code
@@ -566,7 +565,7 @@ protocols:
       skips _convert_to_normlog when guess_is_lognorm detects already log-normalized continuous submissions; submitted
       team predictions therefore have heterogeneous upstream scaling.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: not_applicable
@@ -577,11 +576,10 @@ protocols:
       details: The current perturbation target gene is removed from the expression-space comparison before distance,
         set, or rank scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Discrimination Score (PDS)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -612,9 +610,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: Each signed predicted control-delta pseudobulk queries all signed observed control-delta pseudobulks
     by L1 distance; the literal target-gene coordinate is excluded and the match receives 1-r/N for zero-based rank
@@ -626,8 +624,8 @@ protocols:
   - vcc2025_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -651,8 +649,8 @@ protocols:
       - vcc2025_normalization_formula
       - cell_eval_mae_and_aggregation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - vcc2025_normalization_formula
@@ -662,8 +660,8 @@ protocols:
       U DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -686,8 +684,8 @@ protocols:
       evidence:
       - cell_eval_mae_and_aggregation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval_normlog_code
@@ -696,7 +694,7 @@ protocols:
       skips _convert_to_normlog when guess_is_lognorm detects already log-normalized continuous submissions; submitted
       team predictions therefore have heterogeneous upstream scaling.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -706,11 +704,10 @@ protocols:
         and src/cell_eval/metrics/_de.py) score the full evaluated gene universe without excluding perturbed target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean Absolute Error (MAE)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -735,8 +732,8 @@ protocols:
   - vcc2025_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -759,8 +756,8 @@ protocols:
       - pdex_mann_whitney_code
       - pdex_bh_fdr_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - vcc2025_normalization_formula
@@ -770,8 +767,8 @@ protocols:
       U DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -794,8 +791,8 @@ protocols:
       - pdex_mann_whitney_code
       - pdex_bh_fdr_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval_normlog_code
@@ -804,7 +801,7 @@ protocols:
       skips _convert_to_normlog when guess_is_lognorm detects already log-normalized continuous submissions; submitted
       team predictions therefore have heterogeneous upstream scaling.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate observed and predicted strict BH-FDR<0.05 lists ranked by absolute log2 fold change (per-perturbation
       BH stated in vcc spec vs global BH pooling across all target-gene pairs executed in pdex)
@@ -834,11 +831,10 @@ protocols:
         rank and threshold Wilcoxon BH-FDR<0.05 DEGs (globally pooled across all target-gene pairs in pdex) across
         the evaluated gene universe without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Differential Expression Score (DES), Generalist Prize
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -912,8 +908,8 @@ protocols:
   - vcc2025_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -943,8 +939,8 @@ protocols:
       - vcc2025_normalization_formula
       - cell_eval_pds
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - vcc2025_normalization_formula
@@ -954,8 +950,8 @@ protocols:
       U DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -983,8 +979,8 @@ protocols:
       evidence:
       - cell_eval_pds
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval_normlog_code
@@ -993,7 +989,7 @@ protocols:
       skips _convert_to_normlog when guess_is_lognorm detects already log-normalized continuous submissions; submitted
       team predictions therefore have heterogeneous upstream scaling.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: not_applicable
@@ -1004,11 +1000,10 @@ protocols:
       details: The current perturbation target gene is removed from the expression-space comparison before distance,
         set, or rank scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Discrimination Score (PDS), Generalist Prize
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1034,9 +1029,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: Raw, non-baseline-normalized signed L1 PDS used as one of seven Generalist ranking criteria. Note
     that vcc Behind the Data (6dda4d68...md:420) contains a prose typo writing |x_p - \bar{x}|, whereas the mathematical
@@ -1047,8 +1042,8 @@ protocols:
   - vcc2025_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1072,8 +1067,8 @@ protocols:
       - vcc2025_normalization_formula
       - cell_eval_mae_and_aggregation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - vcc2025_normalization_formula
@@ -1083,8 +1078,8 @@ protocols:
       U DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1107,8 +1102,8 @@ protocols:
       evidence:
       - cell_eval_mae_and_aggregation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval_normlog_code
@@ -1117,7 +1112,7 @@ protocols:
       skips _convert_to_normlog when guess_is_lognorm detects already log-normalized continuous submissions; submitted
       team predictions therefore have heterogeneous upstream scaling.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1127,11 +1122,10 @@ protocols:
         and src/cell_eval/metrics/_de.py) score the full evaluated gene universe without excluding perturbed target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean Absolute Error (MAE), Generalist Prize
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1151,8 +1145,8 @@ protocols:
   - vcc2025_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1182,8 +1176,8 @@ protocols:
       - vcc2025_normalization_formula
       - cell_eval_pds
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - vcc2025_normalization_formula
@@ -1193,8 +1187,8 @@ protocols:
       U DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1222,8 +1216,8 @@ protocols:
       evidence:
       - cell_eval_pearson_delta
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval_normlog_code
@@ -1232,7 +1226,7 @@ protocols:
       skips _convert_to_normlog when guess_is_lognorm detects already log-normalized continuous submissions; submitted
       team predictions therefore have heterogeneous upstream scaling.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1242,11 +1236,10 @@ protocols:
         and src/cell_eval/metrics/_de.py) score the full evaluated gene universe without excluding perturbed target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1275,8 +1268,8 @@ protocols:
   - vcc2025_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1299,8 +1292,8 @@ protocols:
       - pdex_mann_whitney_code
       - pdex_bh_fdr_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - vcc2025_normalization_formula
@@ -1310,8 +1303,8 @@ protocols:
       U DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1334,8 +1327,8 @@ protocols:
       - pdex_mann_whitney_code
       - pdex_bh_fdr_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval_normlog_code
@@ -1344,7 +1337,7 @@ protocols:
       skips _convert_to_normlog when guess_is_lognorm detects already log-normalized continuous submissions; submitted
       team predictions therefore have heterogeneous upstream scaling.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed BH-FDR below 0.05 (per-perturbation BH stated in vcc spec vs global BH pooling across all
       target-gene pairs executed in pdex)
@@ -1372,11 +1365,10 @@ protocols:
         rank and threshold Wilcoxon BH-FDR<0.05 DEGs (globally pooled across all target-gene pairs in pdex) across
         the evaluated gene universe without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation of log-fold change
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1446,8 +1438,8 @@ protocols:
   - vcc2025_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1470,8 +1462,8 @@ protocols:
       - pdex_mann_whitney_code
       - pdex_bh_fdr_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - vcc2025_normalization_formula
@@ -1481,8 +1473,8 @@ protocols:
       U DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1505,8 +1497,8 @@ protocols:
       - pdex_mann_whitney_code
       - pdex_bh_fdr_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval_normlog_code
@@ -1515,7 +1507,7 @@ protocols:
       skips _convert_to_normlog when guess_is_lognorm detects already log-normalized continuous submissions; submitted
       team predictions therefore have heterogeneous upstream scaling.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1525,11 +1517,10 @@ protocols:
         and src/cell_eval/metrics/_de.py) score the full evaluated gene universe without excluding perturbed target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Area under the precision-recall curve (AUPRC)
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1597,8 +1588,8 @@ protocols:
   - vcc2025_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1621,8 +1612,8 @@ protocols:
       - pdex_mann_whitney_code
       - pdex_bh_fdr_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - vcc2025_normalization_formula
@@ -1632,8 +1623,8 @@ protocols:
       U DE testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1656,8 +1647,8 @@ protocols:
       - pdex_mann_whitney_code
       - pdex_bh_fdr_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval_normlog_code
@@ -1666,7 +1657,7 @@ protocols:
       skips _convert_to_normlog when guess_is_lognorm detects already log-normalized continuous submissions; submitted
       team predictions therefore have heterogeneous upstream scaling.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     de_definition:
       method: wilcoxon_mann_whitney
@@ -1693,11 +1684,10 @@ protocols:
         rank and threshold Wilcoxon BH-FDR<0.05 DEGs (globally pooled across all target-gene pairs in pdex) across
         the evaluated gene universe without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation of effect size
-  metric_canonical: deg_count_spearman
-  ranking_equivalence_family: cross-perturbation-effect-size-agreement
+  metric_canonical: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1772,7 +1762,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation
     confidence: code_backed
@@ -1813,7 +1802,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation
     confidence: code_backed
@@ -1853,7 +1841,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation
     confidence: code_backed
@@ -1893,7 +1880,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_aggregation
     confidence: code_backed
@@ -1911,7 +1897,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_pds
     confidence: code_backed
@@ -1929,7 +1914,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_mae_and_aggregation
     confidence: code_backed
@@ -1947,7 +1931,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_pearson_delta
     confidence: code_backed
@@ -1965,7 +1948,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_spearman_lfc
     confidence: code_backed
@@ -1983,7 +1965,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_auprc
     confidence: code_backed
@@ -2004,7 +1985,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean
-    weight_source: uniform
     evidence:
     - vcc2025_scoring_formula
     - official_score_derivation
@@ -2040,7 +2020,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - official_wrap_metric_panel
     confidence: explicit

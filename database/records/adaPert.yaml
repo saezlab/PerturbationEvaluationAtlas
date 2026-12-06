@@ -331,8 +331,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -363,8 +363,8 @@ protocols:
       - cell_eval_bulk_anndata_code
       details: unstratified dataset-wide non-targeting control pool
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -375,8 +375,8 @@ protocols:
     details: log1p-transformed expression over 5,000 K562 HVGs; upstream library-size normalization target is not specified
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -393,8 +393,8 @@ protocols:
       - code_adapert_celleval_pearson_delta
       details: exact observed non-targeting control pool appended in scripts/get_predictions.py
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -406,7 +406,7 @@ protocols:
     - code_adapert_celleval_pearson_delta
     details: AdaPert emits single-cell predictions directly in pre-normalized log1p space (scripts/get_predictions.py#L50-L66), while baseline models vary (e.g., scVI uses a count decoder) and upstream library-size normalization target is unspecified.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -417,11 +417,10 @@ protocols:
       details: cell-eval pearson_delta (_generic_evaluation) evaluates all HVG panel genes without excluding or
         force-including target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson-Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -460,8 +459,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -492,8 +491,8 @@ protocols:
       - cell_eval_bulk_anndata_code
       details: unstratified dataset-wide non-targeting control pool
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -504,8 +503,8 @@ protocols:
     details: log1p-transformed expression over 3,352 RPE1 HVGs; upstream library-size normalization target is not specified
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -522,8 +521,8 @@ protocols:
       - code_adapert_celleval_pearson_delta
       details: exact observed non-targeting control pool appended in scripts/get_predictions.py
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -535,7 +534,7 @@ protocols:
     - code_adapert_celleval_pearson_delta
     details: AdaPert emits single-cell predictions directly in pre-normalized log1p space (scripts/get_predictions.py#L50-L66), while baseline models vary (e.g., scVI uses a count decoder) and upstream library-size normalization target is unspecified; released configs cover K562 only.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3352
     target_gene_policy:
       policy: ordinary
@@ -546,11 +545,10 @@ protocols:
       details: cell-eval pearson_delta (_generic_evaluation) evaluates all HVG panel genes without excluding or
         force-including target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson-Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -589,8 +587,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -621,8 +619,8 @@ protocols:
       - cell_eval_bulk_anndata_code
       details: unstratified dataset-wide non-targeting control pool; cell-eval discrimination_score uses abs(pert - control) effects (abs=True)
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -633,8 +631,8 @@ protocols:
     details: log1p-transformed expression over 5,000 K562 HVGs; upstream library-size normalization target is not specified
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -651,8 +649,8 @@ protocols:
       - code_adapert_celleval_pds
       details: exact observed non-targeting control pool appended in scripts/get_predictions.py; cell-eval discrimination_score uses abs(pert - control) effects (abs=True)
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -664,7 +662,7 @@ protocols:
     - code_adapert_celleval_pds
     details: AdaPert emits single-cell predictions directly in pre-normalized log1p space (scripts/get_predictions.py#L50-L66), while baseline models vary (e.g., scVI uses a count decoder) and upstream library-size normalization target is unspecified.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: exclude_own_target
@@ -677,11 +675,10 @@ protocols:
       details: cell-eval discrimination_score (_anndata.py#L133,L169-L171) defaults to exclude_target_gene=True,
         dropping data.genes == p before computing Manhattan distances.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Discrimination Score
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   response_transform: absolute
   reference_population: control
@@ -728,9 +725,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
     details: Computes L1 retrieval over absolute control-centered pseudobulk effects (abs=True) with own-target gene exclusion and np.argsort tie handling.
   details: For each predicted absolute control-delta pseudobulk, rank the matching observed response among all observed test
@@ -741,8 +738,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -773,8 +770,8 @@ protocols:
       - cell_eval_bulk_anndata_code
       details: unstratified dataset-wide non-targeting control pool; cell-eval discrimination_score uses abs(pert - control) effects (abs=True)
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -785,8 +782,8 @@ protocols:
     details: log1p-transformed expression over 3,352 RPE1 HVGs; upstream library-size normalization target is not specified
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -803,8 +800,8 @@ protocols:
       - code_adapert_celleval_pds
       details: exact observed non-targeting control pool appended in scripts/get_predictions.py; cell-eval discrimination_score uses abs(pert - control) effects (abs=True)
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -816,7 +813,7 @@ protocols:
     - code_adapert_celleval_pds
     details: AdaPert emits single-cell predictions directly in pre-normalized log1p space (scripts/get_predictions.py#L50-L66), while baseline models vary (e.g., scVI uses a count decoder) and upstream library-size normalization target is unspecified; released configs cover K562 only.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 3352
     target_gene_policy:
       policy: exclude_own_target
@@ -829,11 +826,10 @@ protocols:
       details: cell-eval discrimination_score (_anndata.py#L133,L169-L171) defaults to exclude_target_gene=True,
         dropping data.genes == p before computing Manhattan distances.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Discrimination Score
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   response_transform: absolute
   reference_population: control
@@ -880,9 +876,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
     details: Computes L1 retrieval over absolute control-centered pseudobulk effects (abs=True) with own-target gene exclusion and np.argsort tie handling.
   details: For each predicted absolute control-delta pseudobulk, rank the matching observed response among all observed test
@@ -894,8 +890,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -916,8 +912,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -928,15 +924,15 @@ protocols:
       target is not specified
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -946,7 +942,7 @@ protocols:
     - cell_eval_normlog_code
     details: AdaPert emits single-cell predictions directly in pre-normalized log1p space (scripts/get_predictions.py#L50-L66), while baseline models vary and upstream library-size normalization target is unspecified.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted Cell-Eval FDR < 0.05 genes ranked separately by absolute fold change
     k: 50
@@ -977,11 +973,10 @@ protocols:
         predicted DE results at FDR < 0.05 and ranks by abs_log2_fold_change without excluding the perturbed target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DES@50
   metric_canonical: recall_at_k
-  ranking_equivalence_family: recall-at-k
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1058,8 +1053,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1080,8 +1075,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -1092,15 +1087,15 @@ protocols:
       target is not specified
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -1110,7 +1105,7 @@ protocols:
     - cell_eval_normlog_code
     details: AdaPert emits single-cell predictions directly in pre-normalized log1p space (scripts/get_predictions.py#L50-L66), while baseline models vary and upstream library-size normalization target is unspecified.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed and predicted Cell-Eval FDR < 0.05 genes ranked separately by absolute fold change
     k: 100
@@ -1141,11 +1136,10 @@ protocols:
         predicted DE results at FDR < 0.05 and ranks by abs_log2_fold_change without excluding the perturbed target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DES@100
   metric_canonical: recall_at_k
-  ranking_equivalence_family: recall-at-k
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1220,8 +1214,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1242,8 +1236,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -1254,15 +1248,15 @@ protocols:
       target is not specified
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -1272,7 +1266,7 @@ protocols:
     - cell_eval_normlog_code
     details: AdaPert emits single-cell predictions directly in pre-normalized log1p space (scripts/get_predictions.py#L50-L66), while baseline models vary and upstream library-size normalization target is unspecified.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: count of Cell-Eval FDR < 0.05 genes per perturbation in observed and predicted DE tables
     de_definition:
@@ -1298,11 +1292,10 @@ protocols:
       details: cell-eval 0.5.43 DESpearmanSignificant, DESpearmanLFC, and DEDirectionMatch (src/cell_eval/metrics/_de.py)
         evaluate observed FDR < 0.05 DE genes across the HVG panel without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE-Spearman-sig
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1384,8 +1377,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1406,8 +1399,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -1418,15 +1411,15 @@ protocols:
       target is not specified
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -1436,7 +1429,7 @@ protocols:
     - cell_eval_normlog_code
     details: AdaPert emits single-cell predictions directly in pre-normalized log1p space (scripts/get_predictions.py#L50-L66), while baseline models vary and upstream library-size normalization target is unspecified.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Cell-Eval FDR < 0.05 genes
     de_definition:
@@ -1462,11 +1455,10 @@ protocols:
       details: cell-eval 0.5.43 DESpearmanSignificant, DESpearmanLFC, and DEDirectionMatch (src/cell_eval/metrics/_de.py)
         evaluate observed FDR < 0.05 DE genes across the HVG panel without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE-Spearman-lfc-sig
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1548,8 +1540,8 @@ protocols:
   - replogle_rpe1_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1570,8 +1562,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -1582,15 +1574,15 @@ protocols:
       target is not specified
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -1600,7 +1592,7 @@ protocols:
     - cell_eval_normlog_code
     details: AdaPert emits single-cell predictions directly in pre-normalized log1p space (scripts/get_predictions.py#L50-L66), while baseline models vary and upstream library-size normalization target is unspecified.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Cell-Eval FDR < 0.05 genes
     de_definition:
@@ -1626,11 +1618,10 @@ protocols:
       details: cell-eval 0.5.43 DESpearmanSignificant, DESpearmanLFC, and DEDirectionMatch (src/cell_eval/metrics/_de.py)
         evaluate observed FDR < 0.05 DE genes across the HVG panel without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Direction Match
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1698,8 +1689,8 @@ protocols:
   - replogle_k562_essential_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1720,8 +1711,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -1731,15 +1722,15 @@ protocols:
     details: log1p-transformed expression over 5,000 K562 HVGs; upstream library-size normalization target is not specified
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_scope
@@ -1749,7 +1740,7 @@ protocols:
     - cell_eval_normlog_code
     details: AdaPert emits single-cell predictions directly in pre-normalized log1p space (scripts/get_predictions.py#L50-L66), while upstream library-size normalization target is unspecified.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted Cell-Eval FDR < 0.05 genes
     de_definition:
@@ -1774,11 +1765,10 @@ protocols:
       - cell_eval_sig_genes_recall_code
       details: cell-eval 0.5.43 DESigGenesRecall (src/cell_eval/metrics/_de.py#L145-L178) filters observed and predicted DE tables at FDR < 0.05 without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Genes Recall
-  metric_canonical: set_overlap
-  ranking_equivalence_family: deg-set-overlap
+  metric_canonical: recall
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1845,7 +1835,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - global_results
     confidence: explicit
@@ -1861,7 +1850,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - global_results
     confidence: explicit
@@ -1877,7 +1865,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - global_results
     confidence: explicit
@@ -1894,7 +1881,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - global_results
     confidence: explicit
@@ -1911,7 +1897,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_evaluator
     - cell_eval_aggregation_code
@@ -1931,7 +1916,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_evaluator
     - cell_eval_aggregation_code
@@ -1951,7 +1935,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_evaluator
     - cell_eval_aggregation_code
@@ -1971,7 +1954,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_evaluator
     - cell_eval_aggregation_code

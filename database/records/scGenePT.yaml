@@ -219,8 +219,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -228,8 +228,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -238,8 +238,8 @@ protocols:
       count normalization target unspecified), then averaged across cells per perturbation in gears.inference.compute_metrics.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -247,8 +247,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -257,7 +257,7 @@ protocols:
     details: scGenePT emits single-cell predictions directly in GEARS log-normalized 5,000-HVG space and averages
       across predicted cells per perturbation in gears.inference.compute_metrics.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -270,11 +270,10 @@ protocols:
         full 5,000-gene mean expression vectors (results['pred'][p_idx].mean(0), results['truth'][p_idx].mean(0))
         without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE All
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -305,8 +304,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -314,8 +313,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -324,8 +323,8 @@ protocols:
       count normalization target unspecified), then averaged across cells per perturbation in gears.inference.compute_metrics.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -333,8 +332,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -343,7 +342,7 @@ protocols:
     details: scGenePT emits single-cell predictions directly in GEARS log-normalized 5,000-HVG space and averages
       across predicted cells per perturbation in gears.inference.compute_metrics.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific top 20 genes ranked by absolute Scanpy t-test score against matched controls
     k: 20
@@ -372,11 +371,10 @@ protocols:
         top-20 t-test DE genes from rank_genes_groups_cov_all) and compute pearsonr and mse without excluding or
         force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE Top20
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -411,8 +409,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -423,8 +421,8 @@ protocols:
       reference_population: control
       details: subtracts shared observed control pseudobulk ctrl[0] across all ctrl cells in adata
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -434,8 +432,8 @@ protocols:
       gears.inference.deeper_analysis.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -446,8 +444,8 @@ protocols:
       reference_population: control
       details: subtracts shared observed control pseudobulk ctrl[0] across all ctrl cells in adata
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -456,7 +454,7 @@ protocols:
     details: scGenePT emits single-cell predictions directly in GEARS log-normalized 5,000-HVG space, averages across
       predicted cells per perturbation, and subtracts the shared observed control pseudobulk ctrl[0].
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -468,11 +466,10 @@ protocols:
       details: deeper_analysis (gears/inference.py and utils/evaluation.py) computes pearson_delta across all 5,000
         genes (test_res['pred'][p_idx].mean(0) - ctrl[0]) without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Correlation Delta All
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -520,8 +517,8 @@ protocols:
   - adamson_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -532,8 +529,8 @@ protocols:
       reference_population: control
       details: subtracts shared observed control pseudobulk ctrl[0] across all ctrl cells in adata
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -543,8 +540,8 @@ protocols:
       gears.inference.deeper_analysis.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -555,8 +552,8 @@ protocols:
       reference_population: control
       details: subtracts shared observed control pseudobulk ctrl[0] across all ctrl cells in adata
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_splits
@@ -565,7 +562,7 @@ protocols:
     details: scGenePT emits single-cell predictions directly in GEARS log-normalized 5,000-HVG space, averages across
       predicted cells per perturbation, and subtracts the shared observed control pseudobulk ctrl[0].
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific top 20 genes ranked by absolute Scanpy t-test score against matched controls
     k: 20
@@ -594,11 +591,10 @@ protocols:
         in adata.uns['rank_genes_groups_cov_all'][pert2pert_full_id[pert]][:20]] and computes pearson_delta_de without
         excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Correlation Delta Top20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -654,7 +650,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mse_definition
     confidence: explicit
@@ -670,7 +665,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mse_definition
     confidence: explicit
@@ -686,7 +680,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_delta_definition
     - scgenept_evaluation_wrapper
@@ -704,7 +697,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pearson_delta_definition
     - scgenept_evaluation_wrapper

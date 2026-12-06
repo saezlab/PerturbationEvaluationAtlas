@@ -268,8 +268,8 @@ protocols:
   - sciplex3_heldout_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -289,8 +289,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -301,8 +301,8 @@ protocols:
       for Adamson/Replogle/sciPlex3), log1p-transformed, filtered to HVGs plus target genes, and averaged per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: other
@@ -316,8 +316,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -327,7 +327,7 @@ protocols:
       pseudobulk mean `np.average(X_pred, axis=0, weights=m_pred)` (`evals_new.py#L192`). Note `preprocess_Norman.ipynb`
       uses `n_comps=64` vs `100` PCs in Methods L208, and Adamson/Replogle/sciPlex3 scripts are absent from the repo.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: variable
     details: Highly variable genes plus perturbation targets (Fig. 3d labels 5,045 genes for Norman and 5,060 genes
       for Adamson).
@@ -339,11 +339,10 @@ protocols:
       details: '`WFRFM/src/evaluate/evals_new.py` evaluates every gene column in the aligned HVG matrix without excluding
         or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -373,8 +372,8 @@ protocols:
   - replogle_k562_unseen_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -394,8 +393,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -404,8 +403,8 @@ protocols:
       averaged per condition; Adamson/Replogle target library sizes are not stated.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: other
@@ -419,8 +418,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -428,7 +427,7 @@ protocols:
     details: Reconstructs predicted PCA particles to HVG GEX space (`inference.py#L103-L117`) and averages per condition;
       no uncentered Pearson evaluator exists in the repository.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: variable
     details: Highly variable genes plus perturbation targets (Fig. 3c,d).
     target_gene_policy:
@@ -444,11 +443,10 @@ protocols:
         evals_new.py, external_eval.py, DeepRUOT/eval*.py, and evaluation notebooks) omits an uncentered pseudobulk
         Pearson evaluator, and the manuscript does not specify target-gene handling for this metric.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -472,8 +470,8 @@ protocols:
   - pbmc_heldout_cytokines_seen_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -495,8 +493,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -505,8 +503,8 @@ protocols:
       log1p-transformed, filtered to HVGs, averaged per condition, and control-centered.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: other
@@ -522,8 +520,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -532,7 +530,7 @@ protocols:
     details: Reconstructs predicted PCA particles to HVG GEX space (`inference.py#L103-L117`), computes mass-weighted
       pseudobulk mean `np.average(X_pred, axis=0, weights=m_pred)`, and subtracts `mean_ctrl` (`evals_new.py#L168,L249-L250`).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: variable
     details: Highly variable genes plus perturbation targets (Fig. 3c,d, Fig. 4c, Fig. 6e).
     target_gene_policy:
@@ -543,11 +541,10 @@ protocols:
       details: '`WFRFM/src/evaluate/evals_new.py` evaluates every gene column in the aligned HVG matrix without excluding
         or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -601,8 +598,8 @@ protocols:
   - pbmc_heldout_cytokines_seen_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -622,8 +619,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -632,8 +629,8 @@ protocols:
       log1p-transformed, filtered to HVGs, and averaged per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: other
@@ -647,8 +644,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -657,7 +654,7 @@ protocols:
     details: Reconstructs predicted PCA particles to HVG GEX space and computes mass-weighted pseudobulk mean `np.average(X_pred,
       axis=0, weights=m_pred)` (`evals_new.py#L192`).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: variable
     details: Highly variable genes plus perturbation targets (Fig. 3c, Fig. 6e).
     target_gene_policy:
@@ -668,11 +665,10 @@ protocols:
       details: '`WFRFM/src/evaluate/evals_new.py` evaluates every gene column in the aligned HVG matrix without excluding
         or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean squared error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -708,8 +704,8 @@ protocols:
   - replogle_k562_unseen_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -729,8 +725,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -739,8 +735,8 @@ protocols:
       log1p-transformed, filtered to HVGs, and averaged per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: other
@@ -754,8 +750,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -764,7 +760,7 @@ protocols:
     details: Reconstructs predicted PCA particles to HVG GEX space and computes mass-weighted pseudobulk mean `np.average(X_pred,
       axis=0, weights=m_pred)` (`evals_new.py#L192`).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: variable
     details: Highly variable genes plus perturbation targets (Fig. 3c).
     target_gene_policy:
@@ -775,11 +771,10 @@ protocols:
       details: '`WFRFM/src/evaluate/evals_new.py` evaluates every gene column in the aligned HVG matrix without excluding
         or force-including perturbation targets.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean absolute error
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -803,8 +798,8 @@ protocols:
   - replogle_k562_unseen_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -820,8 +815,8 @@ protocols:
       evidence:
       - preprocessing_and_pca_methods
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -830,8 +825,8 @@ protocols:
       genes; Adamson/Replogle target library sizes are unstated.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: other
@@ -841,8 +836,8 @@ protocols:
       - preprocessing_and_pca_methods
       - code_pca_reconstruct
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -850,7 +845,7 @@ protocols:
     details: Reconstructs predicted PCA particles into log1p HVG GEX space; Sinkhorn W1 regularization and mass-resampling
       code is absent from `WFRFM/src/evaluate/`.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: variable
     details: Highly variable genes plus perturbation targets (Fig. 3c).
     target_gene_policy:
@@ -864,7 +859,7 @@ protocols:
         1D quantile wasserstein_mean in evals_new.py#L485-L556 and contains no Sinkhorn W1 evaluation script, leaving
         target-gene handling unverified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     confidence: uncertain
@@ -875,8 +870,7 @@ protocols:
       WFRFM/src/evaluate/evals_new.py contains no Sinkhorn W1 evaluator.
   metric_family: joint_distribution
   metric_reported: Sinkhorn W1
-  metric_canonical: sinkhorn_wasserstein
-  ranking_equivalence_family: sinkhorn-wasserstein
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -899,8 +893,8 @@ protocols:
   - replogle_k562_unseen_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -916,8 +910,8 @@ protocols:
       evidence:
       - preprocessing_and_pca_methods
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -926,8 +920,8 @@ protocols:
       genes; Adamson/Replogle target library sizes are unstated.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: other
@@ -937,8 +931,8 @@ protocols:
       - preprocessing_and_pca_methods
       - code_pca_reconstruct
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -946,7 +940,7 @@ protocols:
     details: Reconstructs predicted PCA particles into log1p HVG GEX space; Sinkhorn W2 regularization and mass-resampling
       code is absent from `WFRFM/src/evaluate/`.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: variable
     details: Highly variable genes plus perturbation targets (Fig. 3c).
     target_gene_policy:
@@ -959,7 +953,7 @@ protocols:
       unresolved_reason: QiangweiPeng/UPT at commit 276fee77a01ac5ced13f14864df0ca6664275093 contains no Sinkhorn W2
         evaluator in WFRFM/src/evaluate/, leaving target-gene handling unverified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     confidence: uncertain
@@ -970,8 +964,7 @@ protocols:
       WFRFM/src/evaluate/evals_new.py contains no Sinkhorn W2 evaluator.
   metric_family: joint_distribution
   metric_reported: Sinkhorn W2
-  metric_canonical: sinkhorn_wasserstein_2
-  ranking_equivalence_family: sinkhorn-wasserstein-2
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -990,8 +983,8 @@ protocols:
   - pbmc_heldout_cytokines_seen_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1007,7 +1000,7 @@ protocols:
       evidence:
       - preprocessing_and_pca_methods
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: other
@@ -1017,8 +1010,8 @@ protocols:
       - preprocessing_and_pca_methods
       - code_pca_preprocess
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -1029,13 +1022,13 @@ protocols:
       sciPlex3 preprocessing notebook is absent from the repo.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps: []
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -1044,7 +1037,7 @@ protocols:
     details: Model simulates particles directly in the 100-dimensional standardized PCA latent space; latent energy-distance
       mass-weighting/resampling script is absent from the repo.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 100-dimensional PCA latent coordinates derived from HVG space.
     target_gene_policy:
       policy: not_applicable
@@ -1052,7 +1045,7 @@ protocols:
       evidence: []
       details: Evaluated in 100-PC PCA latent coordinates rather than per-gene GEX features.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     confidence: uncertain
@@ -1066,7 +1059,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Latent energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1090,8 +1082,8 @@ protocols:
   - pbmc_heldout_cytokines_seen_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1107,7 +1099,7 @@ protocols:
       evidence:
       - preprocessing_and_pca_methods
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: other
@@ -1117,8 +1109,8 @@ protocols:
       - preprocessing_and_pca_methods
       - code_pca_preprocess
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -1129,13 +1121,13 @@ protocols:
       sciPlex3 preprocessing notebook is absent from the repo.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps: []
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_pca_methods
@@ -1144,7 +1136,7 @@ protocols:
     details: Model simulates particles directly in the 100-dimensional standardized PCA latent space; latent Wasserstein
       evaluator is absent from the repo.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 100-dimensional PCA latent coordinates derived from HVG space.
     target_gene_policy:
       policy: not_applicable
@@ -1152,7 +1144,7 @@ protocols:
       evidence: []
       details: Evaluated in 100-PC PCA latent coordinates rather than per-gene GEX features.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     confidence: uncertain
@@ -1166,7 +1158,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Latent Wasserstein distance
   metric_canonical: wasserstein
-  ranking_equivalence_family: wasserstein
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1187,8 +1178,8 @@ protocols:
   - pbmc_heldout_cytokines_seen_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1208,8 +1199,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_pca_methods
@@ -1219,8 +1210,8 @@ protocols:
       `min_mean=0.0125, max_mean=3, min_disp=0.25`) before pseudobulk averaging.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: other
@@ -1234,8 +1225,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_pca_methods
@@ -1244,7 +1235,7 @@ protocols:
     details: Reconstructs predicted 100-PC PCA particles into log1p HVG GEX space (`inference.py#L103-L117`) and
       computes mass-weighted pseudobulk mean (`evals_new.py#L192`).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 50
     details: Top-50 observed DEGs per group selected within the PBMC HVG universe (`min_mean=0.0125, max_mean=3, min_disp=0.25`)
@@ -1271,11 +1262,10 @@ protocols:
       details: '`evals_new.py#L216-L227` indexes directly into the aligned HVG matrix without excluding or force-including
         specific genes.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG50 R2 per cell type
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1306,8 +1296,8 @@ protocols:
   - pbmc_heldout_cytokines_seen_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1323,7 +1313,7 @@ protocols:
       evidence:
       - preprocessing_and_pca_methods
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: other
@@ -1339,8 +1329,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_pca_methods
@@ -1350,8 +1340,8 @@ protocols:
       context, and centered by `mu_control` (Methods L267-L276).
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1361,8 +1351,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - pbmc_cosine_gain_methods
@@ -1370,7 +1360,7 @@ protocols:
     details: Predicted 100-PC PCA states averaged per cytokine-donor-cell-type context and centered by `mu_control`;
       no per-cell-type PBMC cosine script is released in the repo.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 100-dimensional PCA response vectors (`Delta_true`, `Delta_pred`).
     target_gene_policy:
       policy: not_applicable
@@ -1378,11 +1368,10 @@ protocols:
       evidence: []
       details: Evaluated on 100-PC PCA response vectors rather than per-gene GEX features.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PBMC response-direction cosine
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1416,8 +1405,8 @@ protocols:
   - replogle_k562_unseen_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_cell_state_composition
@@ -1425,8 +1414,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - fig3_genetic_benchmark_caption
@@ -1435,8 +1424,8 @@ protocols:
       representation.'
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1444,15 +1433,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - fig3_genetic_benchmark_caption
     details: 'Temporary schema approximation: this step computes unconstrained predicted terminal mass ratio F_pred
       = mean(m_hat), not sum-to-one cell composition.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Condition-level population mass ratios across all evaluated conditions per dataset (Fig. 3e).
     target_gene_policy:
       policy: not_applicable
@@ -1461,11 +1450,10 @@ protocols:
       details: Evaluates condition-level total cell population mass / abundance ratio rather than per-gene expression
         vectors.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Mass-ratio Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: other
   reference_population: none
   code_review:
@@ -1486,8 +1474,8 @@ protocols:
   - replogle_k562_unseen_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: compute_cell_state_composition
@@ -1495,8 +1483,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - fig3_genetic_benchmark_caption
@@ -1505,8 +1493,8 @@ protocols:
       representation.'
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: standardized_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1514,15 +1502,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - fig3_genetic_benchmark_caption
     details: 'Temporary schema approximation: this step computes unconstrained predicted terminal mass ratio F_pred
       = mean(m_hat), not sum-to-one cell composition.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Condition-level population mass ratios across all evaluated conditions per dataset (Fig. 3e).
     target_gene_policy:
       policy: not_applicable
@@ -1531,11 +1519,10 @@ protocols:
       details: Evaluates condition-level total cell population mass / abundance ratio rather than per-gene expression
         vectors.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Mass-ratio Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: other
   reference_population: none
   code_review:
@@ -1565,7 +1552,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig3_genetic_benchmark_caption
     - code_population_average_metrics
@@ -1627,7 +1613,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: mean
-    weight_source: uniform
     details: Averaged across three donor-subset repeats for non-zero seen-donor settings (Fig. 6c caption L127).
     evidence:
     - pbmc_fig6_benchmark

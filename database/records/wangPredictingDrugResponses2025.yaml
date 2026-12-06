@@ -250,8 +250,8 @@ protocols:
   - sciplex3_unseen_cell_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -272,8 +272,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -281,8 +281,8 @@ protocols:
       Open Problems PBMC experiment retains all 18,211 genes before protocol-specific top-50 observed-DEG selection
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -303,15 +303,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
     details: total-count normalization followed by log transformation; sciPlex3 uses the top 5,000 HVGs, while the
       Open Problems PBMC experiment retains all 18,211 genes before protocol-specific top-50 observed-DEG selection
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 50 observed DEGs per cell-type-by-drug group from `sc.tl.rank_genes_groups(..., rankby_abs=True,
       n_genes=50)` (Scanpy default t-test ranked by absolute test statistic).
@@ -336,11 +336,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2
   metric_canonical: r2_clipped_at_zero
-  ranking_equivalence_family: clipped-r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -371,8 +370,8 @@ protocols:
   - pbmc_bench_cross_platform_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -397,8 +396,8 @@ protocols:
       details: matched cell-type control mean; in cross-platform transfer, the observed reference response comes
         from the matching Open Problems PBMC cell type
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -406,8 +405,8 @@ protocols:
       Open Problems PBMC experiment retains all 18,211 genes before protocol-specific top-50 observed-DEG selection
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -432,15 +431,15 @@ protocols:
       details: matched cell-type control mean; in cross-platform transfer, the observed reference response comes
         from the matching Open Problems PBMC cell type
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
     details: total-count normalization followed by log transformation; sciPlex3 uses the top 5,000 HVGs, while the
       Open Problems PBMC experiment retains all 18,211 genes before protocol-specific top-50 observed-DEG selection
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 50 observed DEGs per cell-type-by-drug group from `sc.tl.rank_genes_groups(..., rankby_abs=True,
       n_genes=50)` (Scanpy default t-test ranked by absolute test statistic).
@@ -465,11 +464,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pr_delta of log(FC)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -515,8 +513,8 @@ protocols:
   - pbmc_bench_cross_platform_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -541,8 +539,8 @@ protocols:
       details: matched cell-type control mean; in cross-platform transfer, the observed reference response comes
         from the matching Open Problems PBMC cell type
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -550,8 +548,8 @@ protocols:
       Open Problems PBMC experiment retains all 18,211 genes before protocol-specific top-50 observed-DEG selection
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -576,15 +574,15 @@ protocols:
       details: matched cell-type control mean; in cross-platform transfer, the observed reference response comes
         from the matching Open Problems PBMC cell type
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
     details: total-count normalization followed by log transformation; sciPlex3 uses the top 5,000 HVGs, while the
       Open Problems PBMC experiment retains all 18,211 genes before protocol-specific top-50 observed-DEG selection
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed treatment-versus-control t-test with Benjamini-Hochberg correction, ranked by absolute observed
       fold change
@@ -609,11 +607,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Sp of log(FC)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -650,8 +647,8 @@ protocols:
   - pbmc_bench_cross_platform_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -670,8 +667,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -679,8 +676,8 @@ protocols:
       Open Problems PBMC experiment retains all 18,211 genes before protocol-specific top-50 observed-DEG selection
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -699,15 +696,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
     details: total-count normalization followed by log transformation; sciPlex3 uses the top 5,000 HVGs, while the
       Open Problems PBMC experiment retains all 18,211 genes before protocol-specific top-50 observed-DEG selection
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed treatment-versus-control t-test with Benjamini-Hochberg correction, ranked by absolute observed
       fold change
@@ -732,11 +729,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction accuracy
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -792,8 +788,8 @@ protocols:
   - sciplex3_unseen_drugs_and_cell_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -810,8 +806,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -819,8 +815,8 @@ protocols:
       Open Problems PBMC experiment retains all 18,211 genes before protocol-specific top-50 observed-DEG selection
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -837,15 +833,15 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
     details: total-count normalization followed by log transformation; sciPlex3 uses the top 5,000 HVGs, while the
       Open Problems PBMC experiment retains all 18,211 genes before protocol-specific top-50 observed-DEG selection
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 50 observed DEGs per cell-type-by-drug group from `sc.tl.rank_genes_groups(..., rankby_abs=True,
       n_genes=50)` (Scanpy default t-test ranked by absolute test statistic).
@@ -870,7 +866,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Translates all control cells of the target cell type in the evaluation split (n_pred = n_ctrl) and
@@ -884,8 +880,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: Sinkhorn distance
-  metric_canonical: sinkhorn_distance
-  ranking_equivalence_family: sinkhorn-distance
+  metric_canonical: sinkhorn_divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -923,7 +918,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_calc_metrics_and_agg
     confidence: code_backed
@@ -942,7 +936,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_calc_metrics_and_agg
     confidence: code_backed
@@ -989,7 +982,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_calc_metrics_and_agg
     confidence: code_backed

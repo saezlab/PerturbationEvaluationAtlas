@@ -207,13 +207,13 @@ protocols:
   - op3_unseen_cell_context
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_representation
@@ -225,13 +225,13 @@ protocols:
       run_limma/config.vsh.yaml#L35-L38).
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_representation
@@ -240,18 +240,17 @@ protocols:
     details: Model predictions directly output the all-gene signed significance vector -log10(p-value) times sign(log-fold
       change) matching de_test$layers[["clipped_sign_log10_pval"]].
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean Row-wise Root Mean Squared Error (MRRMSE)
-  metric_canonical: mean_rowwise_rmse
-  ranking_equivalence_family: mean-rowwise-rmse
+  metric_canonical: rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -310,13 +309,13 @@ protocols:
   - op3_unseen_cell_context
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_representation
@@ -328,13 +327,13 @@ protocols:
       run_limma/config.vsh.yaml#L35-L38).
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_representation
@@ -343,18 +342,17 @@ protocols:
     details: Model predictions directly output the all-gene signed significance vector -log10(p-value) times sign(log-fold
       change) matching de_test$layers[["clipped_sign_log10_pval"]].
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean Row-wise MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -413,13 +411,13 @@ protocols:
   - op3_unseen_cell_context
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_representation
@@ -431,13 +429,13 @@ protocols:
       run_limma/config.vsh.yaml#L35-L38).
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_representation
@@ -446,18 +444,17 @@ protocols:
     details: Model predictions directly output the all-gene signed significance vector -log10(p-value) times sign(log-fold
       change) matching de_test$layers[["clipped_sign_log10_pval"]].
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mean Row-wise Cosine Similarity
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: mean-rowwise-cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -521,7 +518,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     - code_rowwise_error_metrics
@@ -560,7 +556,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     - code_rowwise_error_metrics
@@ -599,7 +594,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     - code_rowwise_cosine_metric
@@ -658,7 +652,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean
-    weight_source: uniform
     evidence:
     - benchmark_reporting
     - code_overall_summary

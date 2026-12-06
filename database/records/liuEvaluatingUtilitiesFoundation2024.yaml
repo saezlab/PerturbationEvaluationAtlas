@@ -180,13 +180,13 @@ protocols:
   - dixit2016
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -196,13 +196,13 @@ protocols:
     details: Uncentered predicted versus observed expression matrices for test cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -211,7 +211,7 @@ protocols:
     - test_loader
     details: Uncentered predicted versus observed expression matrices for test cells.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All genes.
     target_gene_policy:
       policy: ordinary
@@ -223,11 +223,10 @@ protocols:
         every column of the supplied expression matrix. Target presence depends on upstream panel filtering, and the
         imported final scorer is unavailable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: Mean Pearson correlation (MPC)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: other
   reference_population: none
   code_review:
@@ -269,13 +268,13 @@ protocols:
   - dixit2016
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -286,13 +285,13 @@ protocols:
     details: Uncentered predicted versus observed expression matrices for test cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -302,7 +301,7 @@ protocols:
     - de_subset
     details: Uncentered predicted versus observed expression matrices for test cells.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: DE indices supplied in each GEARS batch. When gene indices differ by perturbation the paper does not explain
       alignment before computing MPC.
     target_gene_policy:
@@ -328,11 +327,10 @@ protocols:
       applies_to: observed
       details: Indices supplied by the benchmark; the exact statistical test and selection size were not recovered.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: Mean Pearson correlation (MPC)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: other
   reference_population: none
   code_review:
@@ -376,13 +374,13 @@ protocols:
   - dixit2016
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -392,13 +390,13 @@ protocols:
     details: Uncentered predicted versus observed expression matrices for test cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -407,7 +405,7 @@ protocols:
     - test_loader
     details: Uncentered predicted versus observed expression matrices for test cells.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All genes.
     target_gene_policy:
       policy: ordinary
@@ -419,11 +417,10 @@ protocols:
         every column of the supplied expression matrix. Target presence depends on upstream panel filtering, and the
         imported final scorer is unavailable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -459,13 +456,13 @@ protocols:
   - dixit2016
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -476,13 +473,13 @@ protocols:
     details: Uncentered predicted versus observed expression matrices for test cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scores
@@ -492,7 +489,7 @@ protocols:
     - de_subset
     details: Uncentered predicted versus observed expression matrices for test cells.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: DE indices supplied in each GEARS batch. When gene indices differ by perturbation the paper does not explain
       alignment before computing MPC.
     target_gene_policy:
@@ -518,11 +515,10 @@ protocols:
       applies_to: observed
       details: Indices supplied by the benchmark; the exact statistical test and selection size were not recovered.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -568,7 +564,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - mpc
     - public_mpc

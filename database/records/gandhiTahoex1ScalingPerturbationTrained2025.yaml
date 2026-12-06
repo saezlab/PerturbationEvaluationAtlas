@@ -183,8 +183,8 @@ protocols:
   - downstream_withheld_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -193,8 +193,8 @@ protocols:
       details: Same-line DMSO controls pooled without matching the treatment plate.
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Tahoe treatment and control means are compared in the 2,000-HVG space.
     evidence:
@@ -202,8 +202,8 @@ protocols:
     - pearson
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -212,8 +212,8 @@ protocols:
       details: Same-line DMSO controls pooled without matching the treatment plate.
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: State Transition produces gene-space predictions from Tx1 control embeddings. The evaluator and any
       additional output preprocessing are unverified.
@@ -222,7 +222,7 @@ protocols:
     - model_output
     - pearson
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Previously selected Tahoe highly variable genes, evaluated on the downstream gene-space output.
     target_gene_policy:
       policy: not_applicable
@@ -231,10 +231,9 @@ protocols:
       details: Small-molecule treatment. The comparison has no genetically targeted transcript.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   metric_reported: Pearson ΔC with plate-unmatched controls
   reference_population: control
@@ -275,8 +274,8 @@ protocols:
   - downstream_withheld_lines
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: mean_expression_across_cells
@@ -285,8 +284,8 @@ protocols:
       details: Same-line DMSO controls from the same plate as the treated cells.
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Tahoe treatment and control means are compared in the 2,000-HVG space.
     evidence:
@@ -295,8 +294,8 @@ protocols:
     - matching
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -305,8 +304,8 @@ protocols:
       details: Same-line DMSO controls from the same plate as the treated cells.
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: State Transition produces gene-space predictions from Tx1 control embeddings. The evaluator and any
       additional output preprocessing are unverified.
@@ -315,7 +314,7 @@ protocols:
     - model_output
     - pearson
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Previously selected Tahoe highly variable genes, evaluated on the downstream gene-space output.
     target_gene_policy:
       policy: not_applicable
@@ -324,10 +323,9 @@ protocols:
       details: Small-molecule treatment. The comparison has no genetically targeted transcript.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   metric_reported: Pearson ΔC with same-plate controls
   reference_population: control
@@ -376,7 +374,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - panel
     confidence: explicit

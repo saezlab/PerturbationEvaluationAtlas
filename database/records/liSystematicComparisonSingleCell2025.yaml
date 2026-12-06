@@ -662,8 +662,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -689,8 +689,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -703,8 +703,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -728,8 +728,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -742,7 +742,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -754,11 +754,10 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench evaluation scripts score all columns
         of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (all genes)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -787,8 +786,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -810,8 +809,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -824,8 +823,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -845,8 +844,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -859,7 +858,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -888,11 +887,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (top 20 DEGs)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -918,8 +916,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -941,8 +939,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -955,8 +953,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -976,8 +974,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -990,7 +988,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -1019,11 +1017,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (top 50 DEGs)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1049,8 +1046,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1072,8 +1069,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1086,8 +1083,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1107,8 +1104,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1121,7 +1118,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -1150,11 +1147,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (top 100 DEGs)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1183,8 +1179,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1206,8 +1202,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1220,8 +1216,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1241,8 +1237,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1255,7 +1251,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -1267,11 +1263,10 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench evaluation scripts score all columns
         of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE (all genes)
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1300,8 +1295,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1323,8 +1318,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1337,8 +1332,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1358,8 +1353,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1372,7 +1367,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -1401,11 +1396,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE (top 20 DEGs)
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1431,8 +1425,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1454,8 +1448,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1468,8 +1462,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1489,8 +1483,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1503,7 +1497,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -1532,11 +1526,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE (top 50 DEGs)
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1562,8 +1555,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1585,8 +1578,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1599,8 +1592,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1620,8 +1613,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1634,7 +1627,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -1663,11 +1656,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE (top 100 DEGs)
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1696,8 +1688,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1719,8 +1711,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1733,8 +1725,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1754,8 +1746,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1768,7 +1760,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -1780,11 +1772,10 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench evaluation scripts score all columns
         of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE (all genes)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1813,8 +1804,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1836,8 +1827,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1850,8 +1841,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1871,8 +1862,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1885,7 +1876,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -1914,11 +1905,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE (top 20 DEGs)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1944,8 +1934,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1967,8 +1957,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1981,8 +1971,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2002,8 +1992,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2016,7 +2006,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -2045,11 +2035,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE (top 50 DEGs)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2075,8 +2064,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2098,8 +2087,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2112,8 +2101,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2133,8 +2122,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2147,7 +2136,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -2176,11 +2165,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE (top 100 DEGs)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2209,8 +2197,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2232,8 +2220,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2246,8 +2234,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2267,8 +2255,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2281,7 +2269,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -2293,11 +2281,10 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench evaluation scripts score all columns
         of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2 distance (all genes)
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2326,8 +2313,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2349,8 +2336,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2363,8 +2350,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2384,8 +2371,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2398,7 +2385,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -2427,11 +2414,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2 distance (top 20 DEGs)
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2457,8 +2443,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2480,8 +2466,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2494,8 +2480,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2515,8 +2501,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2529,7 +2515,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -2558,11 +2544,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2 distance (top 50 DEGs)
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2588,8 +2573,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2611,8 +2596,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2625,8 +2610,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2646,8 +2631,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2660,7 +2645,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -2689,11 +2674,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2 distance (top 100 DEGs)
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2722,8 +2706,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2745,8 +2729,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2759,8 +2743,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2780,8 +2764,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2794,7 +2778,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -2806,11 +2790,10 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench evaluation scripts score all columns
         of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (all genes)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2839,8 +2822,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2862,8 +2845,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2876,8 +2859,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2897,8 +2880,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2911,7 +2894,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -2940,11 +2923,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (top 20 DEGs)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2970,8 +2952,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2993,8 +2975,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3007,8 +2989,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3028,8 +3010,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3042,7 +3024,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -3071,11 +3053,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (top 50 DEGs)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3101,8 +3082,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3124,8 +3105,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3138,8 +3119,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3159,8 +3140,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3173,7 +3154,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -3202,11 +3183,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (top 100 DEGs)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3235,8 +3215,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3258,8 +3238,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3272,8 +3252,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3293,8 +3273,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3307,7 +3287,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -3319,11 +3299,10 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench evaluation scripts score all columns
         of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine similarity (all genes)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3352,8 +3331,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3375,8 +3354,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3389,8 +3368,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3410,8 +3389,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3424,7 +3403,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -3453,11 +3432,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine similarity (top 20 DEGs)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3483,8 +3461,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3506,8 +3484,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3520,8 +3498,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3541,8 +3519,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3555,7 +3533,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -3584,11 +3562,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine similarity (top 50 DEGs)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3614,8 +3591,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3637,8 +3614,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3651,8 +3628,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3672,8 +3649,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3686,7 +3663,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -3715,11 +3692,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine similarity (top 100 DEGs)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3748,8 +3724,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3771,8 +3747,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3785,8 +3761,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3806,8 +3782,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3820,7 +3796,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -3832,11 +3808,10 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench evaluation scripts score all columns
         of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation (all genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3865,8 +3840,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3888,8 +3863,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3902,8 +3877,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3923,8 +3898,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -3937,7 +3912,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -3966,11 +3941,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation (top 20 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3996,8 +3970,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4019,8 +3993,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4033,8 +4007,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4054,8 +4028,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4068,7 +4042,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -4097,11 +4071,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation (top 50 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -4127,8 +4100,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4150,8 +4123,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4164,8 +4137,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4185,8 +4158,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4199,7 +4172,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -4228,11 +4201,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation (top 100 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -4260,8 +4232,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4285,8 +4257,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4299,8 +4271,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4322,8 +4294,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4336,7 +4308,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -4348,11 +4320,10 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench evaluation scripts score all columns
         of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation delta (all genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -4391,8 +4362,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4416,8 +4387,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4430,8 +4401,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4453,8 +4424,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4467,7 +4438,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: code_backed
@@ -4478,11 +4449,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation delta (all genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -4526,8 +4496,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4551,8 +4521,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4565,8 +4535,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4588,8 +4558,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4602,7 +4572,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -4631,11 +4601,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation delta (top 20 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -4674,8 +4643,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4699,8 +4668,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4713,8 +4682,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4736,8 +4705,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4750,7 +4719,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -4777,11 +4746,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation delta (top 20 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -4822,8 +4790,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4847,8 +4815,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4861,8 +4829,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4884,8 +4852,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -4898,7 +4866,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -4927,11 +4895,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation delta (top 50 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -4970,8 +4937,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4995,8 +4962,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5009,8 +4976,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5032,8 +4999,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5046,7 +5013,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -5073,11 +5040,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation delta (top 50 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -5118,8 +5084,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5143,8 +5109,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5157,8 +5123,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5180,8 +5146,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5194,7 +5160,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -5223,11 +5189,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation delta (top 100 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -5266,8 +5231,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5291,8 +5256,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5305,8 +5270,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5328,8 +5293,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5342,7 +5307,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -5369,11 +5334,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation delta (top 100 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -5418,8 +5382,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5437,8 +5401,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5451,8 +5415,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5468,8 +5432,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5482,7 +5446,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -5494,7 +5458,7 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench evaluation scripts score all columns
         of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -5516,8 +5480,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: gene-wise RBF MMD (all genes)
-  metric_canonical: mean_marginal_biased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mean-marginal-mmd-rbf
+  metric_canonical: biased_singlebandwidth_rbf_mmd_squared
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -5545,8 +5508,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5564,8 +5527,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5578,8 +5541,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5595,8 +5558,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5609,7 +5572,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -5638,7 +5601,7 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -5660,8 +5623,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: gene-wise RBF MMD (top 20 DEGs)
-  metric_canonical: mean_marginal_biased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mean-marginal-mmd-rbf
+  metric_canonical: biased_singlebandwidth_rbf_mmd_squared
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -5686,8 +5648,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5705,8 +5667,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5719,8 +5681,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5736,8 +5698,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5750,7 +5712,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -5779,7 +5741,7 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -5801,8 +5763,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: gene-wise RBF MMD (top 50 DEGs)
-  metric_canonical: mean_marginal_biased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mean-marginal-mmd-rbf
+  metric_canonical: biased_singlebandwidth_rbf_mmd_squared
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -5827,8 +5788,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5846,8 +5807,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5860,8 +5821,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5877,8 +5838,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -5891,7 +5852,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -5920,7 +5881,7 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -5942,8 +5903,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: gene-wise RBF MMD (top 100 DEGs)
-  metric_canonical: mean_marginal_biased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mean-marginal-mmd-rbf
+  metric_canonical: biased_singlebandwidth_rbf_mmd_squared
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -5971,8 +5931,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -5990,8 +5950,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6004,8 +5964,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6021,8 +5981,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6035,7 +5995,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -6047,7 +6007,7 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench evaluation scripts score all columns
         of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -6069,8 +6029,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: gene-wise Wasserstein distance (all genes)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -6098,8 +6057,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6117,8 +6076,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6131,8 +6090,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6148,8 +6107,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6162,7 +6121,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -6191,7 +6150,7 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -6213,8 +6172,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: gene-wise Wasserstein distance (top 20 DEGs)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -6239,8 +6197,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6258,8 +6216,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6272,8 +6230,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6289,8 +6247,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6303,7 +6261,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 50
@@ -6332,7 +6290,7 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -6354,8 +6312,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: gene-wise Wasserstein distance (top 50 DEGs)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -6380,8 +6337,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6399,8 +6356,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6413,8 +6370,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6430,8 +6387,8 @@ protocols:
       evidence:
       - dataset_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6444,7 +6401,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 100
@@ -6473,7 +6430,7 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -6495,8 +6452,7 @@ protocols:
     confidence: code_backed
   metric_family: marginal_distribution
   metric_reported: gene-wise Wasserstein distance (top 100 DEGs)
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -6520,8 +6476,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6551,8 +6507,8 @@ protocols:
       - atomic_metric_panel
       - direction_task12_implementation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6565,8 +6521,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6594,8 +6550,8 @@ protocols:
       - atomic_metric_panel
       - direction_task12_implementation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6608,7 +6564,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -6620,11 +6576,10 @@ protocols:
         have no gene target and keep 5,000 HVGs), and pinned scPerturbBench delta-direction evaluation scripts score
         all columns of that matrix directly without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Delta Direction Accuracy (all genes)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -6677,8 +6632,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6708,8 +6663,8 @@ protocols:
       - atomic_metric_panel
       - direction_implementation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6722,8 +6677,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6751,8 +6706,8 @@ protocols:
       - atomic_metric_panel
       - direction_implementation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6765,7 +6720,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: code_backed
@@ -6776,11 +6731,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Delta Direction Accuracy (all genes)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -6836,8 +6790,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6867,8 +6821,8 @@ protocols:
       - atomic_metric_panel
       - direction_task12_implementation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6881,8 +6835,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -6910,8 +6864,8 @@ protocols:
       - atomic_metric_panel
       - direction_task12_implementation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -6924,7 +6878,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -6952,11 +6906,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Delta Direction Accuracy (top 20 DEGs)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -7010,8 +6963,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7041,8 +6994,8 @@ protocols:
       - atomic_metric_panel
       - direction_implementation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7055,8 +7008,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7084,8 +7037,8 @@ protocols:
       - atomic_metric_panel
       - direction_implementation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7098,7 +7051,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy Wilcoxon score
     k: 20
@@ -7125,11 +7078,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Delta Direction Accuracy (top 20 DEGs)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -7186,8 +7138,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7207,8 +7159,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7221,8 +7173,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7240,8 +7192,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7254,7 +7206,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -7289,11 +7241,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 10
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -7360,8 +7311,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7381,8 +7332,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7395,8 +7346,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7414,8 +7365,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7428,7 +7379,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -7461,11 +7412,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 10
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -7535,8 +7485,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7556,8 +7506,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7570,8 +7520,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7589,8 +7539,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7603,7 +7553,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -7638,11 +7588,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 20
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -7709,8 +7658,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7730,8 +7679,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7744,8 +7693,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7763,8 +7712,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7777,7 +7726,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -7810,11 +7759,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 20
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -7884,8 +7832,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7905,8 +7853,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7919,8 +7867,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -7938,8 +7886,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -7952,7 +7900,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -7987,11 +7935,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -8058,8 +8005,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8079,8 +8026,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8093,8 +8040,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8112,8 +8059,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8126,7 +8073,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -8159,11 +8106,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -8233,8 +8179,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8254,8 +8200,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8268,8 +8214,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8287,8 +8233,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8301,7 +8247,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -8336,11 +8282,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -8407,8 +8352,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8428,8 +8373,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8442,8 +8387,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8461,8 +8406,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8475,7 +8420,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -8508,11 +8453,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -8582,8 +8526,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8603,8 +8547,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8617,8 +8561,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8636,8 +8580,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8650,7 +8594,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -8685,11 +8629,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 200
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -8756,8 +8699,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8777,8 +8720,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8791,8 +8734,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8810,8 +8753,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8824,7 +8767,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -8857,11 +8800,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 200
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -8931,8 +8873,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8952,8 +8894,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8966,8 +8908,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -8985,8 +8927,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -8999,7 +8941,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -9034,11 +8976,10 @@ protocols:
         from Scanpy rank_genes_groups tables directly at evaluation time without target-gene exclusion or forced
         target inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 500
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -9105,8 +9046,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9126,8 +9067,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -9140,8 +9081,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9159,8 +9100,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -9173,7 +9114,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separately called observed and predicted Wilcoxon DEGs with BH-adjusted p<0.05, ranked by absolute
       log fold change
@@ -9206,11 +9147,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap accuracy at 500
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -9280,8 +9220,8 @@ protocols:
   - multi_dataset_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9301,8 +9241,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -9315,8 +9255,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9334,8 +9274,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -9348,7 +9288,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: code_backed
@@ -9361,11 +9301,10 @@ protocols:
         Xu) in genetic screens, and overlap_DE.py / Effect_size_correlation.py compute NsigDEG across all columns
         of that matrix without excluding target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation of effect size
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -9427,8 +9366,8 @@ protocols:
   - multi_dataset_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9448,8 +9387,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -9462,8 +9401,8 @@ protocols:
       target genes for genetic screens, 5,000 HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -9481,8 +9420,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -9495,7 +9434,7 @@ protocols:
       vectors. The feature universe is normally 5,000 HVGs plus perturbed target genes for genetic screens, 5,000
       HVGs for non-genetic datasets, and 20,000 HVGs for Xu.'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: code_backed
@@ -9507,11 +9446,10 @@ protocols:
       details: Task 3 evaluates chemical, biological, and differentiation perturbations across unseen cell types
         with no perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman correlation of effect size
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -9607,7 +9545,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - meta_aggregation
     - meta_aggregation_code
@@ -9619,7 +9556,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean
-    weight_source: uniform
     evidence:
     - meta_aggregation
     - meta_aggregation_code
@@ -9631,7 +9567,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - meta_aggregation
     - meta_aggregation_code
@@ -9642,7 +9577,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: composite
-    weight_source: uniform
     evidence:
     - meta_aggregation
     - meta_aggregation_code

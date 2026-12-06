@@ -367,8 +367,8 @@ protocols:
   - norman_holdout_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -391,8 +391,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -401,8 +401,8 @@ protocols:
       loads pre-processed GEARS Norman h5ad without re-normalizing); evaluation uses top 1,000 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -410,8 +410,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tasks_and_metrics
@@ -420,7 +420,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238, torch.clamp(traj[-1],
       min=0)), which are aggregated by perturbation mean into pseudobulks.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: 1,000 most highly expressed genes in the processed Norman benchmark
     k: 1000
     target_gene_policy:
@@ -435,11 +435,10 @@ protocols:
         implements standalone centroid L2 or Systema-style Pearson Delta-hat / Delta-hat-20, and Appendix A.4.4 does not establish
         target-gene handling for these metrics.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2
-  metric_canonical: l2
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -461,8 +460,8 @@ protocols:
   - combosciplex_heldout_drug_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -483,8 +482,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -492,8 +491,8 @@ protocols:
       HVGs at evaluation whereas Appendix A.4.2 states top 5,000 HEGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -501,8 +500,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tasks_and_metrics
@@ -511,7 +510,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238, torch.clamp(traj[-1],
       min=0)), which are aggregated by perturbation mean into pseudobulks.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: Appendix A.4.2 states top 5,000 most highly expressed genes after QC/normalization, whereas Main 4.1 states evaluation
       restricts predictions to top 1,000 HVGs; no standalone L2 script is in the repo.
     k: 5000
@@ -521,11 +520,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2
-  metric_canonical: l2
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -549,8 +547,8 @@ protocols:
   - norman_holdout_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -576,8 +574,8 @@ protocols:
       - scdfm_run_eval_code
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -588,8 +586,8 @@ protocols:
       loads pre-processed GEARS Norman h5ad without re-normalizing); evaluation uses top 1,000 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -600,8 +598,8 @@ protocols:
       - scdfm_run_eval_code
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - scdfm_run_log_output_code
@@ -611,7 +609,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238, torch.clamp(traj[-1],
       min=0)), which are aggregated by perturbation mean into pseudobulks.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Top 1,000 highly variable genes selected on self.adata_test via sc.pp.highly_variable_genes(..., n_top_genes=1000)
       (src/data_process/data.py#L205-L212, matching Main 4.1; Appendix A.4.1 states top 1,000 most highly expressed genes).
     k: 1000
@@ -626,11 +624,10 @@ protocols:
         passes that matrix to cell-eval==0.5.42 MetricsEvaluator (mse on pseudobulks across all panel columns, overriding
         Appendix A.4.4's written cell-level/correlation-matrix formulas).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -678,8 +675,8 @@ protocols:
   - combosciplex_heldout_drug_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -704,8 +701,8 @@ protocols:
       - scdfm_run_eval_code
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -716,8 +713,8 @@ protocols:
       filtering, and test-time subsetting to top 1,000 HVGs (infer_top_gene=1000, L85-L86).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -728,8 +725,8 @@ protocols:
       - scdfm_run_eval_code
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - scdfm_run_log_output_code
@@ -739,7 +736,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238, torch.clamp(traj[-1],
       min=0)), which are aggregated by perturbation mean into pseudobulks.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 'Two-stage Scanpy HVG selection: n_top_genes=5,000 on full ComboSciPlex (data.py#L66,79) followed by infer_top_gene=1,000
       HVGs on adata_test (data.py#L85-L86; config/config_flow.py#L30-L31).'
     k: 1000
@@ -749,11 +746,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -807,8 +803,8 @@ protocols:
   - norman_holdout_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -834,8 +830,8 @@ protocols:
       - scdfm_run_eval_code
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -846,8 +842,8 @@ protocols:
       loads pre-processed GEARS Norman h5ad without re-normalizing); evaluation uses top 1,000 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -858,8 +854,8 @@ protocols:
       - scdfm_run_eval_code
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - scdfm_run_log_output_code
@@ -869,7 +865,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238, torch.clamp(traj[-1],
       min=0)), which are aggregated by perturbation mean into pseudobulks.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Top 1,000 highly variable genes selected on self.adata_test via sc.pp.highly_variable_genes(..., n_top_genes=1000)
       (src/data_process/data.py#L205-L212, matching Main 4.1; Appendix A.4.1 states top 1,000 most highly expressed genes).
     k: 1000
@@ -884,11 +880,10 @@ protocols:
         passes that matrix to cell-eval==0.5.42 MetricsEvaluator (mae on pseudobulks across all panel columns, overriding
         Appendix A.4.4's written cell-level/correlation-matrix formulas).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -936,8 +931,8 @@ protocols:
   - combosciplex_heldout_drug_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -962,8 +957,8 @@ protocols:
       - scdfm_run_eval_code
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -974,8 +969,8 @@ protocols:
       filtering, and test-time subsetting to top 1,000 HVGs (infer_top_gene=1000, L85-L86).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -986,8 +981,8 @@ protocols:
       - scdfm_run_eval_code
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - scdfm_run_log_output_code
@@ -997,7 +992,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238, torch.clamp(traj[-1],
       min=0)), which are aggregated by perturbation mean into pseudobulks.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 'Two-stage Scanpy HVG selection: n_top_genes=5,000 on full ComboSciPlex (data.py#L66,79) followed by infer_top_gene=1,000
       HVGs on adata_test (data.py#L85-L86; config/config_flow.py#L30-L31).'
     k: 1000
@@ -1007,11 +1002,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1065,8 +1059,8 @@ protocols:
   - norman_holdout_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1094,8 +1088,8 @@ protocols:
       evidence:
       - cell_eval_v0542_pds_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1105,8 +1099,8 @@ protocols:
       loads pre-processed GEARS Norman h5ad without re-normalizing); evaluation uses top 1,000 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1119,8 +1113,8 @@ protocols:
       evidence:
       - cell_eval_v0542_pds_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - scdfm_run_log_output_code
@@ -1129,7 +1123,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238, torch.clamp(traj[-1],
       min=0)), which are aggregated by perturbation mean into pseudobulks.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Top 1,000 highly variable genes selected on self.adata_test via sc.pp.highly_variable_genes(..., n_top_genes=1000)
       (src/data_process/data.py#L205-L212, matching Main 4.1; Appendix A.4.1 states top 1,000 most highly expressed genes).
     k: 1000
@@ -1144,11 +1138,10 @@ protocols:
         joins perturbation covariates with '+' ('GENE1+GENE2', 'GENE1+control') AND run.py#L184-L185 constructs AnnData without
         var/var_names (defaulting data.genes to '0'..'999'), so zero target genes are excluded at runtime.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Discrimination Score
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1208,9 +1201,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
     details: Executed cell-eval v0.5.42 discrimination_score uses 1 - rank / N (n, verified empirically by Table 3 Control
       DS=0.5714=4/7), diverging from Appendix A.4.4 Eq. 19 1 - (rank - 1)/(N - 1) (n_minus_1).
@@ -1223,8 +1216,8 @@ protocols:
   - combosciplex_heldout_drug_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1251,8 +1244,8 @@ protocols:
       evidence:
       - cell_eval_v0542_pds_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1262,8 +1255,8 @@ protocols:
       filtering, and test-time subsetting to top 1,000 HVGs (infer_top_gene=1000, L85-L86).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1276,8 +1269,8 @@ protocols:
       evidence:
       - cell_eval_v0542_pds_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - scdfm_run_log_output_code
@@ -1286,7 +1279,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238, torch.clamp(traj[-1],
       min=0)), which are aggregated by perturbation mean into pseudobulks.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 'Two-stage Scanpy HVG selection: n_top_genes=5,000 on full ComboSciPlex (data.py#L66,79) followed by infer_top_gene=1,000
       HVGs on adata_test (data.py#L85-L86; config/config_flow.py#L30-L31).'
     k: 1000
@@ -1296,11 +1289,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Discrimination Score
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1358,9 +1350,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
     details: Executed cell-eval v0.5.42 discrimination_score uses 1 - rank / N (n, verified empirically by Table 3 Control
       DS=0.5714=4/7), diverging from Appendix A.4.4 Eq. 19 1 - (rank - 1)/(N - 1) (n_minus_1).
@@ -1374,8 +1366,8 @@ protocols:
   - norman_holdout_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1396,8 +1388,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1406,15 +1398,15 @@ protocols:
       loads pre-processed GEARS Norman h5ad without re-normalizing); evaluation uses top 1,000 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - scdfm_run_log_output_code
@@ -1422,7 +1414,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238), and cell-eval
       v0.5.42 skips re-normalization (guess_is_lognorm) before pdex Wilcoxon DE.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: All observed Wilcoxon rank-sum BH-FDR < 0.05 genes (no top_k cap in cell-eval DESpearmanLFC) within the 1,000-HVG
       adata_test universe (infer_top_gene=1000).
@@ -1450,15 +1442,14 @@ protocols:
       details: Pinned AI4Science-WestlakeU/scDFM src/data_process/data.py#L205-L212 builds the 1,000-gene Norman test matrix
         without target force-inclusion or exclusion, and cell-eval v0.5.42 DESpearmanLFC evaluates all observed FDR < 0.05
         DEGs without removing perturbed target genes.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 1000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE-Spearman rho
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1540,8 +1531,8 @@ protocols:
   - combosciplex_heldout_drug_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1561,8 +1552,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1571,15 +1562,15 @@ protocols:
       filtering, and test-time subsetting to top 1,000 HVGs (infer_top_gene=1000, L85-L86).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - scdfm_run_log_output_code
@@ -1587,7 +1578,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238), and cell-eval
       v0.5.42 skips re-normalization (guess_is_lognorm) before pdex Wilcoxon DE.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: All observed Wilcoxon rank-sum BH-FDR < 0.05 genes (no top_k cap in cell-eval DESpearmanLFC) within the 1,000-HVG
       adata_test universe (infer_top_gene=1000).
@@ -1611,15 +1602,14 @@ protocols:
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 1000
     feature_universe_ranking: expression_variance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE-Spearman rho
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1706,8 +1696,8 @@ protocols:
   - norman_holdout_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1738,8 +1728,8 @@ protocols:
       evidence:
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1750,8 +1740,8 @@ protocols:
       loads pre-processed GEARS Norman h5ad without re-normalizing); evaluation uses top 1,000 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1767,8 +1757,8 @@ protocols:
       evidence:
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - scdfm_run_log_output_code
@@ -1778,7 +1768,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238, torch.clamp(traj[-1],
       min=0)), which are aggregated by perturbation mean into pseudobulks.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Top 1,000 highly variable genes selected on self.adata_test via sc.pp.highly_variable_genes(..., n_top_genes=1000)
       (src/data_process/data.py#L205-L212, matching Main 4.1; Appendix A.4.1 states top 1,000 most highly expressed genes).
     k: 1000
@@ -1793,11 +1783,10 @@ protocols:
         passes that matrix to cell-eval==0.5.42 MetricsEvaluator (pearson_delta on pseudobulks across all panel columns, overriding
         Appendix A.4.4's written cell-level/correlation-matrix formulas).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1860,8 +1849,8 @@ protocols:
   - combosciplex_heldout_drug_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1891,8 +1880,8 @@ protocols:
       evidence:
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1903,8 +1892,8 @@ protocols:
       filtering, and test-time subsetting to top 1,000 HVGs (infer_top_gene=1000, L85-L86).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1920,8 +1909,8 @@ protocols:
       evidence:
       - cell_eval_v0542_expression_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - scdfm_run_log_output_code
@@ -1931,7 +1920,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238, torch.clamp(traj[-1],
       min=0)), which are aggregated by perturbation mean into pseudobulks.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 'Two-stage Scanpy HVG selection: n_top_genes=5,000 on full ComboSciPlex (data.py#L66,79) followed by infer_top_gene=1,000
       HVGs on adata_test (data.py#L85-L86; config/config_flow.py#L30-L31).'
     k: 1000
@@ -1941,11 +1930,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2014,8 +2002,8 @@ protocols:
   - norman_holdout_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2037,8 +2025,8 @@ protocols:
       reference_population: training_perturbations
       details: training-set centroid of the same perturbation
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2047,16 +2035,16 @@ protocols:
       loads pre-processed GEARS Norman h5ad without re-normalizing); evaluation uses top 1,000 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: training_perturbations
       details: training-set centroid of the same perturbation
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tasks_and_metrics
@@ -2065,7 +2053,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238) prior to perturbation-centroid
       subtraction.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: 1,000 most highly expressed genes in the processed Norman benchmark
     k: 1000
     target_gene_policy:
@@ -2080,7 +2068,7 @@ protocols:
         implements standalone centroid L2 or Systema-style Pearson Delta-hat / Delta-hat-20, and Appendix A.4.4 does not establish
         target-gene handling for these metrics.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     confidence: uncertain
@@ -2094,7 +2082,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Pearson Delta-hat
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_cell
   reference_population: training_perturbations
   reference_construction:
@@ -2131,8 +2118,8 @@ protocols:
   - norman_holdout_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2154,8 +2141,8 @@ protocols:
       reference_population: training_perturbations
       details: training-set centroid of the same perturbation
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2164,16 +2151,16 @@ protocols:
       loads pre-processed GEARS Norman h5ad without re-normalizing); evaluation uses top 1,000 genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: training_perturbations
       details: training-set centroid of the same perturbation
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tasks_and_metrics
@@ -2182,7 +2169,7 @@ protocols:
     details: scDFM generates predictions directly in log-normalized expression space (src/script/run.py#L238) prior to perturbation-centroid
       subtraction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Top 20 genes with highest variance in true residuals (delta_true) across the perturbation population (Appendix
       A.4.4 Eq. 23); exact cell/split variance cohort and target-gene handling are undocumented and no code is released.
     k: 20
@@ -2198,7 +2185,7 @@ protocols:
         implements standalone centroid L2 or Systema-style Pearson Delta-hat / Delta-hat-20, and Appendix A.4.4 does not establish
         target-gene handling for these metrics.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     confidence: uncertain
@@ -2212,7 +2199,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Pearson Delta-hat-20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_cell
   reference_population: training_perturbations
   reference_construction:
@@ -2251,14 +2237,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_preprocessing
     confidence: explicit
@@ -2279,7 +2263,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -2298,14 +2281,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v0542_runner_code
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_preprocessing
     confidence: explicit
@@ -2325,7 +2306,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v0542_runner_code
     confidence: code_backed
@@ -2344,14 +2324,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v0542_runner_code
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_preprocessing
     confidence: explicit
@@ -2371,7 +2349,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v0542_runner_code
     confidence: code_backed
@@ -2390,7 +2367,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_preprocessing
     confidence: explicit
@@ -2411,14 +2387,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v0542_runner_code
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_preprocessing
     confidence: explicit
@@ -2438,7 +2412,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v0542_runner_code
     confidence: code_backed
@@ -2457,14 +2430,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v0542_runner_code
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_preprocessing
     confidence: explicit
@@ -2484,7 +2455,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_eval_v0542_runner_code
     confidence: code_backed
@@ -2503,7 +2473,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: uncertain
@@ -2512,14 +2481,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_preprocessing
     confidence: explicit
@@ -2540,7 +2507,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: uncertain
@@ -2549,14 +2515,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_preprocessing
     confidence: explicit

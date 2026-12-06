@@ -12,6 +12,8 @@ Representation choice determines which information is retained, which metrics ar
 
 A protocol may apply several of these operations in sequence, and observed and predicted responses may require different input transformations before reaching compatible outputs.
 
+PerturbAlign represents a response by its 200 most highly expressed genes in order. On sci-Plex3, the authors use Kendall’s τ-a and Pearson correlation to score the ordering and precision at 50 to measure recovery of the leading genes [@dengPerturbAlignAdaptiveMultiReference2026].
+
 ## Practical considerations
 
 The same metric can answer different questions in different representations. L2 distance between gene-expression pseudobulks compares average expression, whereas L2 distance between embedded centroids compares transformed coordinates. A mathematically identical metric name is therefore not a complete description of an evaluation protocol.

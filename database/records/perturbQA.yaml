@@ -216,13 +216,13 @@ protocols:
   - four_single_gene_screens_de_classification
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - label_construction
@@ -230,21 +230,21 @@ protocols:
       Wilcoxon testing, and BH correction are upstream label-construction provenance and are not reapplied here.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_and_metrics
     details: The baseline score is already a DE-space response using absolute predicted log-fold change for the
       DE task. No count normalization, log transform, or observed-data DE test is reapplied to this input.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: top 20 observed DE genes by adjusted p-value plus 100 sampled non-DE genes per perturbation
     k: 120
@@ -278,11 +278,10 @@ protocols:
         ~15 due to downstream filtering); because table-generation code is not released, exclusion stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Differential expression AUROC
   metric_canonical: macro_auroc
-  ranking_equivalence_family: macro-auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -336,13 +335,13 @@ protocols:
   - four_single_gene_screens_direction_classification
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - label_construction
@@ -350,21 +349,21 @@ protocols:
       log1p, Wilcoxon testing, and BH correction are upstream label-construction provenance and are not reapplied.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - prediction_and_metrics
     details: The baseline score is already a DE-space response using signed predicted log-fold change for the direction
       task. No count normalization, log transform, or observed-data DE test is reapplied to this input.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed top 20 DE genes per perturbation, ranked by adjusted p-value
     k: 20
@@ -399,11 +398,10 @@ protocols:
         ~15 due to downstream filtering); because table-generation code is not released, exclusion stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction of change AUROC
   metric_canonical: macro_auroc
-  ranking_equivalence_family: macro-auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -458,13 +456,13 @@ protocols:
   - k562_gene_set_de_classification
   observed_representation:
     input_state:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - k562_set_design
@@ -474,14 +472,14 @@ protocols:
       pair.
   predicted_representation:
     input_state:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - k562_set_baselines
@@ -489,7 +487,7 @@ protocols:
     details: Direct classifiers pool or classify gene-set representations, whereas GEARS and scGPT take the mean
       predicted log-fold change over each gene set's constituent genes and take its absolute value for DE ranking.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 20
     details: 20 Replogle 2022 K562 genome-wide co-regulation gene sets evaluated across concordant K562-GWPS and
       K562-essential pairs (k562_set-de.csv).
@@ -502,11 +500,10 @@ protocols:
       details: Evaluated features are the 20 Replogle 2022 K562 gene-expression clusters/programs rather than individual
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Differential expression AUROC (K562-Set)
   metric_canonical: macro_auroc
-  ranking_equivalence_family: macro-auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -555,13 +552,13 @@ protocols:
   - k562_gene_set_direction_classification
   observed_representation:
     input_state:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
       expression_scale: log_expression
     steps: []
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - k562_set_design
@@ -570,14 +567,14 @@ protocols:
       gene sets; upstream Wilcoxon testing and BH correction produce direction labels on y_de=1 pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - k562_set_baselines
@@ -585,7 +582,7 @@ protocols:
     details: Direct classifiers pool or classify gene-set representations, whereas GEARS and scGPT take the signed
       mean predicted log-fold change over each gene set's constituent genes.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 20
     details: 20 Replogle 2022 K562 genome-wide co-regulation gene sets evaluated on y_de=1 pairs (k562_set-dir.csv).
     target_gene_policy:
@@ -597,11 +594,10 @@ protocols:
       details: Evaluated features are the 20 Replogle 2022 K562 gene-expression clusters/programs rather than individual
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction of change AUROC (K562-Set)
   metric_canonical: macro_auroc
-  ranking_equivalence_family: macro-auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -656,7 +652,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - prediction_and_metrics
     - code_macro_auroc
@@ -676,7 +671,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - prediction_and_metrics
     - code_macro_auroc
@@ -696,7 +690,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - prediction_and_metrics
     - k562_set_design
@@ -718,7 +711,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - prediction_and_metrics
     - k562_set_design

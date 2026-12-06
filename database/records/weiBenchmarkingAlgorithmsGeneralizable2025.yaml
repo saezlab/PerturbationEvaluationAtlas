@@ -396,8 +396,8 @@ protocols:
   - perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -422,8 +422,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Methods describes Scanpy 10,000-count scaling and log transformation, but pooled protocols include
       inherited pre-processed Lotfollahi et al. datasets (Kang, Haber) and scPerturBench releases no preprocessing
@@ -433,8 +433,8 @@ protocols:
     - preprocess_normalize_total_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -459,15 +459,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares 9 to 15 heterogeneous perturbation models across pooled datasets without uniformly verified
       count-to-prediction preprocessing scripts.
     evidence:
     - data_preprocessing_paper
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -480,11 +480,10 @@ protocols:
         pertpy Distance without dropping or force-including the perturbed target gene; non-genetic contexts have
         no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -513,8 +512,8 @@ protocols:
   - perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -539,8 +538,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Methods describes Scanpy 10,000-count scaling and log transformation, but pooled protocols include
       inherited pre-processed Lotfollahi et al. datasets (Kang, Haber) and scPerturBench releases no preprocessing
@@ -550,8 +549,8 @@ protocols:
     - preprocess_normalize_total_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -576,15 +575,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares 9 to 15 heterogeneous perturbation models across pooled datasets without uniformly verified
       count-to-prediction preprocessing scripts.
     evidence:
     - data_preprocessing_paper
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy t-test score
     k: 100
@@ -615,11 +614,10 @@ protocols:
         Distance without dropping or force-including the perturbed target gene; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -666,8 +664,8 @@ protocols:
   - perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -699,8 +697,8 @@ protocols:
       - calPerformance_calculate_delta_code
       - perturbation_gen_calculate_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Methods describes Scanpy 10,000-count scaling and log transformation, but pooled protocols include
       inherited pre-processed Lotfollahi et al. datasets (Kang, Haber) and scPerturBench releases no preprocessing
@@ -712,8 +710,8 @@ protocols:
     - perturbation_gen_calculate_delta_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -744,8 +742,8 @@ protocols:
       - calPerformance_calculate_delta_code
       - perturbation_gen_calculate_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares 9 to 15 heterogeneous perturbation models across pooled datasets without uniformly verified
       count-to-prediction preprocessing scripts.
@@ -755,7 +753,7 @@ protocols:
     - calPerformance_calculate_delta_code
     - perturbation_gen_calculate_delta_code
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -769,11 +767,10 @@ protocols:
         pertpy Distance without dropping or force-including the perturbed target gene; non-genetic contexts have
         no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -829,8 +826,8 @@ protocols:
   - perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -862,8 +859,8 @@ protocols:
       - calPerformance_calculate_delta_code
       - perturbation_gen_calculate_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Methods describes Scanpy 10,000-count scaling and log transformation, but pooled protocols include
       inherited pre-processed Lotfollahi et al. datasets (Kang, Haber) and scPerturBench releases no preprocessing
@@ -875,8 +872,8 @@ protocols:
     - perturbation_gen_calculate_delta_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -907,8 +904,8 @@ protocols:
       - calPerformance_calculate_delta_code
       - perturbation_gen_calculate_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares 9 to 15 heterogeneous perturbation models across pooled datasets without uniformly verified
       count-to-prediction preprocessing scripts.
@@ -918,7 +915,7 @@ protocols:
     - calPerformance_calculate_delta_code
     - perturbation_gen_calculate_delta_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy t-test score
     k: 100
@@ -949,11 +946,10 @@ protocols:
         Distance without dropping or force-including the perturbed target gene; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1030,8 +1026,8 @@ protocols:
   - perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1052,8 +1048,8 @@ protocols:
       - data_preprocessing_paper
       - preprocess_normalize_total_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Methods describes Scanpy 10,000-count scaling and log transformation, but pooled protocols include
       inherited pre-processed Lotfollahi et al. datasets (Kang, Haber) and scPerturBench releases no preprocessing
@@ -1062,8 +1058,8 @@ protocols:
     - data_preprocessing_paper
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1084,15 +1080,15 @@ protocols:
       - data_preprocessing_paper
       - preprocess_normalize_total_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares 9 to 15 heterogeneous perturbation models across pooled datasets without uniformly verified
       count-to-prediction preprocessing scripts.
     evidence:
     - data_preprocessing_paper
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy t-test score
     k: 100
@@ -1123,7 +1119,7 @@ protocols:
         Distance without dropping or force-including the perturbed target gene; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -1136,8 +1132,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: Wasserstein distance
-  metric_canonical: sinkhorn_wasserstein
-  ranking_equivalence_family: sinkhorn-wasserstein
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1196,8 +1191,8 @@ protocols:
   - perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1218,8 +1213,8 @@ protocols:
       - data_preprocessing_paper
       - preprocess_normalize_total_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Methods describes Scanpy 10,000-count scaling and log transformation, but pooled protocols include
       inherited pre-processed Lotfollahi et al. datasets (Kang, Haber) and scPerturBench releases no preprocessing
@@ -1228,8 +1223,8 @@ protocols:
     - data_preprocessing_paper
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1250,15 +1245,15 @@ protocols:
       - data_preprocessing_paper
       - preprocess_normalize_total_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares 9 to 15 heterogeneous perturbation models across pooled datasets without uniformly verified
       count-to-prediction preprocessing scripts.
     evidence:
     - data_preprocessing_paper
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1271,7 +1266,7 @@ protocols:
         pertpy Distance without dropping or force-including the perturbed target gene; non-genetic contexts have
         no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -1285,7 +1280,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: KL-divergence
   metric_canonical: symmetric_gaussian_kl
-  ranking_equivalence_family: symmetric-gaussian-kl
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1332,8 +1326,8 @@ protocols:
   - perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1354,8 +1348,8 @@ protocols:
       - data_preprocessing_paper
       - preprocess_normalize_total_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Methods describes Scanpy 10,000-count scaling and log transformation, but pooled protocols include
       inherited pre-processed Lotfollahi et al. datasets (Kang, Haber) and scPerturBench releases no preprocessing
@@ -1364,8 +1358,8 @@ protocols:
     - data_preprocessing_paper
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1386,15 +1380,15 @@ protocols:
       - data_preprocessing_paper
       - preprocess_normalize_total_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares 9 to 15 heterogeneous perturbation models across pooled datasets without uniformly verified
       count-to-prediction preprocessing scripts.
     evidence:
     - data_preprocessing_paper
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy t-test score
     k: 100
@@ -1425,7 +1419,7 @@ protocols:
         Distance without dropping or force-including the perturbed target gene; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -1439,7 +1433,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: KL-divergence
   metric_canonical: symmetric_gaussian_kl
-  ranking_equivalence_family: symmetric-gaussian-kl
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1498,8 +1491,8 @@ protocols:
   - perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1522,8 +1515,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Methods describes Scanpy 10,000-count scaling and log transformation, but pooled protocols include
       inherited pre-processed Lotfollahi et al. datasets (Kang, Haber) and scPerturBench releases no preprocessing
@@ -1532,8 +1525,8 @@ protocols:
     - data_preprocessing_paper
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1556,15 +1549,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares 9 to 15 heterogeneous perturbation models across pooled datasets without uniformly verified
       count-to-prediction preprocessing scripts.
     evidence:
     - data_preprocessing_paper
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted responses ranked separately with Scanpy's default differential-expression procedure
       against controls
@@ -1596,11 +1589,10 @@ protocols:
         and omits the script that computes predicted top-100 DEGs and Common-DEGs overlap, so evaluation-time target-gene
         handling cannot be verified from pinned code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Common-DEGs
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1677,8 +1669,8 @@ protocols:
   - perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1699,8 +1691,8 @@ protocols:
       - data_preprocessing_paper
       - preprocess_normalize_total_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Methods describes Scanpy 10,000-count scaling and log transformation, but pooled protocols include
       inherited pre-processed Lotfollahi et al. datasets (Kang, Haber) and scPerturBench releases no preprocessing
@@ -1710,8 +1702,8 @@ protocols:
     - preprocess_normalize_total_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1732,8 +1724,8 @@ protocols:
       - data_preprocessing_paper
       - preprocess_normalize_total_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares 9 to 15 heterogeneous perturbation models across pooled datasets without uniformly verified
       count-to-prediction preprocessing scripts.
@@ -1741,7 +1733,7 @@ protocols:
     - data_preprocessing_paper
     - preprocess_normalize_total_code
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1755,7 +1747,7 @@ protocols:
         pertpy Distance without dropping or force-including the perturbed target gene; non-genetic contexts have
         no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -1769,7 +1761,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1810,8 +1801,8 @@ protocols:
   - perturbation_compound_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1832,8 +1823,8 @@ protocols:
       - data_preprocessing_paper
       - preprocess_normalize_total_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Methods describes Scanpy 10,000-count scaling and log transformation, but pooled protocols include
       inherited pre-processed Lotfollahi et al. datasets (Kang, Haber) and scPerturBench releases no preprocessing
@@ -1843,8 +1834,8 @@ protocols:
     - preprocess_normalize_total_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1865,8 +1856,8 @@ protocols:
       - data_preprocessing_paper
       - preprocess_normalize_total_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares 9 to 15 heterogeneous perturbation models across pooled datasets without uniformly verified
       count-to-prediction preprocessing scripts.
@@ -1874,7 +1865,7 @@ protocols:
     - data_preprocessing_paper
     - preprocess_normalize_total_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: absolute observed Scanpy t-test score
     k: 100
@@ -1905,7 +1896,7 @@ protocols:
         Distance without dropping or force-including the perturbed target gene; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -1919,7 +1910,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1977,7 +1967,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2001,7 +1991,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2025,7 +2015,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2049,7 +2039,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2073,7 +2063,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2097,7 +2087,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2121,7 +2111,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2145,7 +2135,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2169,7 +2159,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2193,7 +2183,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2222,7 +2212,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results
     - publisher_dataset_summary
@@ -2233,7 +2223,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - official_ranking_documentation
     - prediction_level_results
@@ -2245,7 +2235,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - official_ranking_documentation
     - ranking_methods
@@ -2270,7 +2260,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results_top5000
     - distance_driver_code
@@ -2281,7 +2271,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - prediction_level_results_top5000
     - distance_driver_code
@@ -2293,7 +2283,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean_rank
-    weight_source: uniform
+    tie_handling: unspecified
     evidence:
     - official_ranking_documentation
     - ranking_methods

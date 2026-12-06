@@ -75,8 +75,8 @@ protocols:
   - tahoe_unseen_context_pair
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -85,15 +85,15 @@ protocols:
       evidence: &id001
       - feature_universes
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -102,13 +102,13 @@ protocols:
       evidence: &id002
       - feature_universes
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id002
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: unspecified
@@ -121,11 +121,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -146,8 +145,8 @@ protocols:
   - tahoe_unseen_context_pair
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -155,15 +154,15 @@ protocols:
       pseudocount: 1
       evidence: *id001
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -172,13 +171,13 @@ protocols:
       evidence: &id003
       - feature_universes
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id003
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: unspecified
@@ -191,11 +190,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean Absolute Error
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -214,8 +212,8 @@ protocols:
   - tahoe_unseen_context_pair
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -223,15 +221,15 @@ protocols:
       pseudocount: 1
       evidence: *id001
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -240,13 +238,13 @@ protocols:
       evidence: &id004
       - feature_universes
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id004
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 19253
     target_gene_policy:
       policy: unspecified
@@ -259,11 +257,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation (All)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -282,8 +279,8 @@ protocols:
   - tahoe_unseen_context_pair
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -291,15 +288,15 @@ protocols:
       pseudocount: 1
       evidence: *id001
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -308,13 +305,13 @@ protocols:
       evidence: &id005
       - feature_universes
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id005
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 19253
     target_gene_policy:
       policy: unspecified
@@ -327,11 +324,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean Absolute Error (All)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -350,8 +346,8 @@ protocols:
   - tahoe_unseen_context_pair
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -361,15 +357,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -380,13 +376,13 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id006
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: top differentially expressed genes; exact statistic and K are not reported in the cited passage
     de_definition:
@@ -410,11 +406,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Overlap Accuracy
-  metric_canonical: de_set_overlap_accuracy
-  ranking_equivalence_family: de-set-overlap-accuracy
+  metric_canonical: set_overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -452,8 +447,8 @@ protocols:
   - tahoe_unseen_context_pair
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -463,15 +458,15 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -482,13 +477,13 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id007
     details: Log-normalized expression evaluated either on the top 2,000 HVGs or the full 19,253-gene output.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: top differentially expressed genes; exact statistic and K are not reported in the cited passage
     de_definition:
@@ -512,11 +507,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

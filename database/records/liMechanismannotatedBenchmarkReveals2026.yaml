@@ -443,8 +443,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -461,8 +461,8 @@ protocols:
       - expression_definitions
       - effect_de_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -478,8 +478,8 @@ protocols:
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -496,8 +496,8 @@ protocols:
       - expression_definitions
       - effect_de_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -512,18 +512,17 @@ protocols:
       + 1e-6))) and embedding scripts for PCA, scFoundation, Nicheformer, and Geneformer treat adata.X as raw or linear-normalized
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -557,13 +556,13 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -579,13 +578,13 @@ protocols:
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -600,14 +599,14 @@ protocols:
       + 1e-6))) and embedding scripts for PCA, scFoundation, Nicheformer, and Geneformer treat adata.X as raw or linear-normalized
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 1024
@@ -623,7 +622,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -647,8 +645,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -665,8 +663,8 @@ protocols:
       - expression_definitions
       - effect_de_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -682,8 +680,8 @@ protocols:
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -700,8 +698,8 @@ protocols:
       - expression_definitions
       - effect_de_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -716,18 +714,17 @@ protocols:
       + 1e-6))) and embedding scripts for PCA, scFoundation, Nicheformer, and Geneformer treat adata.X as raw or linear-normalized
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -761,8 +758,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -778,8 +775,8 @@ protocols:
       - expression_definitions
       - effect_de_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -795,8 +792,8 @@ protocols:
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -812,8 +809,8 @@ protocols:
       - expression_definitions
       - effect_de_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -828,18 +825,17 @@ protocols:
       + 1e-6))) and embedding scripts for PCA, scFoundation, Nicheformer, and Geneformer treat adata.X as raw or linear-normalized
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -893,8 +889,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -910,8 +906,8 @@ protocols:
       - expression_definitions
       - effect_de_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -927,8 +923,8 @@ protocols:
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -944,8 +940,8 @@ protocols:
       - expression_definitions
       - effect_de_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -960,18 +956,17 @@ protocols:
       + 1e-6))) and embedding scripts for PCA, scFoundation, Nicheformer, and Geneformer treat adata.X as raw or linear-normalized
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1022,8 +1017,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1039,8 +1034,8 @@ protocols:
       - expression_definitions
       - effect_de_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -1056,8 +1051,8 @@ protocols:
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1073,8 +1068,8 @@ protocols:
       - expression_definitions
       - effect_de_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -1089,18 +1084,17 @@ protocols:
       + 1e-6))) and embedding scripts for PCA, scFoundation, Nicheformer, and Geneformer treat adata.X as raw or linear-normalized
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: logFC Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1147,13 +1141,13 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -1169,13 +1163,13 @@ protocols:
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - expression_definitions
@@ -1190,14 +1184,14 @@ protocols:
       + 1e-6))) and embedding scripts for PCA, scFoundation, Nicheformer, and Geneformer treat adata.X as raw or linear-normalized
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 1024
@@ -1213,7 +1207,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Distribution MMD
   metric_canonical: unbiased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1237,8 +1230,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps:
     - operation: other
@@ -1247,8 +1240,8 @@ protocols:
       - mechanism_definitions
       - pcs_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - mechanism_definitions
@@ -1257,8 +1250,8 @@ protocols:
       compares predicted and observed Hedges' g signs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1277,8 +1270,8 @@ protocols:
       - mechanism_definitions
       - pcs_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mechanism_definitions
@@ -1296,7 +1289,7 @@ protocols:
       Nicheformer, and Geneformer treat adata.X as raw or linear-normalized counts, and scimilarity auto-detects raw vs log1p(TP10K)
       at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: literature-curated directionally annotated key-gene and dose units (UP, DOWN, or NS)
     target_gene_policy:
       policy: not_applicable
@@ -1304,11 +1297,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Pattern Consistency Score
   metric_canonical: pattern_consistency
-  ranking_equivalence_family: pattern-consistency
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1390,8 +1382,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1405,8 +1397,8 @@ protocols:
       - mfs_pseudobulk_aggregator_code
       - mfs_precompute_pooling_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mechanism_definitions
@@ -1425,8 +1417,8 @@ protocols:
       .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1440,8 +1432,8 @@ protocols:
       - mfs_pseudobulk_aggregator_code
       - mfs_precompute_pooling_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mechanism_definitions
@@ -1459,7 +1451,7 @@ protocols:
       treat adata.X as raw or linear-normalized counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full
       .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: curated UP/DOWN key-gene/dose units with non-zero-crossing 95% bootstrap CI matching the curated direction (pcs_value
       == 1.0) and absolute observed Hedges' g > 0.2
     target_gene_policy:
@@ -1468,11 +1460,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Effect Size Recovery
   metric_canonical: effect_size_recovery_ratio
-  ranking_equivalence_family: effect-size-recovery
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1559,8 +1550,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1574,8 +1565,8 @@ protocols:
       - mfs_pseudobulk_aggregator_code
       - mfs_precompute_pooling_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mechanism_definitions
@@ -1594,8 +1585,8 @@ protocols:
       .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1609,8 +1600,8 @@ protocols:
       - mfs_pseudobulk_aggregator_code
       - mfs_precompute_pooling_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mechanism_definitions
@@ -1628,7 +1619,7 @@ protocols:
       treat adata.X as raw or linear-normalized counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full
       .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: literature-curated mechanism gene set for each case (manuscript) or pooled by UP/DOWN direction across cases
       within each benchmark with m_min=5 units (pinned code)
     target_gene_policy:
@@ -1637,11 +1628,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Gene-set Coherence Score
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1718,8 +1708,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps:
     - operation: other
@@ -1728,8 +1718,8 @@ protocols:
       - mechanism_definitions
       - mss_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - mechanism_definitions
@@ -1737,8 +1727,8 @@ protocols:
     details: Observed input is curated target-set membership, not an observed quantitative effect vector.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -1752,8 +1742,8 @@ protocols:
       - mfs_pseudobulk_aggregator_code
       - mss_pooling_pseudobulk_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mechanism_definitions
@@ -1771,7 +1761,7 @@ protocols:
       for PCA, scFoundation, Nicheformer, and Geneformer treat adata.X as raw or linear-normalized counts, and scimilarity
       auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Literature-curated mechanism units contrasted with 1,000 size-matched random non-target unit sets; no baseline-expression
       matching; random seed 42.
     target_gene_policy:
@@ -1780,11 +1770,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Mechanism Specificity Score
   metric_canonical: robust_standardized_specificity
-  ranking_equivalence_family: mechanism-specificity
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1861,8 +1850,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1876,7 +1865,7 @@ protocols:
       evidence:
       - pathway_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: KEGG 2021 Human
       fit_scope: not_applicable
@@ -1885,8 +1874,8 @@ protocols:
       - pathway_definitions
       - pathway_code
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_definitions
@@ -1902,8 +1891,8 @@ protocols:
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1917,7 +1906,7 @@ protocols:
       evidence:
       - pathway_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: KEGG 2021 Human
       fit_scope: not_applicable
@@ -1926,8 +1915,8 @@ protocols:
       - pathway_definitions
       - pathway_code
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_definitions
@@ -1942,7 +1931,7 @@ protocols:
       + 1e-6))) and embedding scripts for PCA, scFoundation, Nicheformer, and Geneformer treat adata.X as raw or linear-normalized
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: KEGG 2021 Human pathways scored by absolute-logFC-weighted preranked GSEA with 1,000 size-matched random gene
       sets
     target_gene_policy:
@@ -1951,11 +1940,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Pathway Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2005,8 +1993,8 @@ protocols:
   - scdrugperturb_source_generalization
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -2020,7 +2008,7 @@ protocols:
       evidence:
       - pathway_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: KEGG 2021 Human
       fit_scope: not_applicable
@@ -2029,8 +2017,8 @@ protocols:
       - pathway_definitions
       - pathway_code
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_definitions
@@ -2046,8 +2034,8 @@ protocols:
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -2061,7 +2049,7 @@ protocols:
       evidence:
       - pathway_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: KEGG 2021 Human
       fit_scope: not_applicable
@@ -2070,8 +2058,8 @@ protocols:
       - pathway_definitions
       - pathway_code
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - pathway_definitions
@@ -2086,7 +2074,7 @@ protocols:
       + 1e-6))) and embedding scripts for PCA, scFoundation, Nicheformer, and Geneformer treat adata.X as raw or linear-normalized
       counts, and scimilarity auto-detects raw vs log1p(TP10K) at runtime (full .h5ad matrices are not released in the repository).'
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: observed KEGG pathways with absolute normalized enrichment score at least 1.0
     target_gene_policy:
       policy: not_applicable
@@ -2094,11 +2082,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Pathway Sign Accuracy
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

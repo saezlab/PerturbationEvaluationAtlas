@@ -360,8 +360,8 @@ protocols:
   - norman_pooled_unseen_perturbation_and_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -381,8 +381,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -390,8 +390,8 @@ protocols:
     details: library-size-10000 + log transform in GEARS PertData followed by per-condition pseudobulk mean
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -399,8 +399,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -411,7 +411,7 @@ protocols:
       log-normalized expression scale without re-normalization or re-logging, and are averaged per condition inside
       compute_perturbation_metrics; bulk baselines predict directly in pseudobulked log-expression space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -419,11 +419,10 @@ protocols:
       - metric_code
       details: The cited all-gene or observed top-DE comparison is used without a target-specific feature operation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -448,8 +447,8 @@ protocols:
   - norman_pooled_unseen_perturbation_and_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -469,8 +468,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -478,8 +477,8 @@ protocols:
     details: library-size-10000 + log transform in GEARS PertData followed by per-condition pseudobulk mean
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -487,8 +486,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -499,7 +498,7 @@ protocols:
       log-normalized expression scale without re-normalization or re-logging, and are averaged per condition inside
       compute_perturbation_metrics; bulk baselines predict directly in pseudobulked log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy default t-test ranking
     k: 20
@@ -524,11 +523,10 @@ protocols:
       - metric_code
       details: The cited all-gene or observed top-DE comparison is used without a target-specific feature operation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -558,8 +556,8 @@ protocols:
   - norman_unseen_combination__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -582,8 +580,8 @@ protocols:
       reference_population: control
       details: all control cells (unmatched ctrl_adata.X.mean(0))
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -592,8 +590,8 @@ protocols:
       subtraction of unmatched observed control mean
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -604,8 +602,8 @@ protocols:
       reference_population: control
       details: all control cells (unmatched ctrl_adata.X.mean(0))
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -616,7 +614,7 @@ protocols:
       log-normalized expression scale, averaged per condition and centered by observed control mean inside
       compute_perturbation_metrics; bulk baselines predict directly in pseudobulked log-expression space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -624,11 +622,10 @@ protocols:
       - metric_code
       details: The cited all-gene or observed top-DE comparison is used without a target-specific feature operation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -664,8 +661,8 @@ protocols:
   - norman_pooled_unseen_perturbation_and_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -688,8 +685,8 @@ protocols:
       reference_population: control
       details: all control cells (unmatched ctrl_adata.X.mean(0))
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -698,8 +695,8 @@ protocols:
       subtraction of unmatched observed control mean
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -710,8 +707,8 @@ protocols:
       reference_population: control
       details: all control cells (unmatched ctrl_adata.X.mean(0))
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -722,7 +719,7 @@ protocols:
       log-normalized expression scale, averaged per condition and centered by observed control mean inside
       compute_perturbation_metrics; bulk baselines predict directly in pseudobulked log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy default t-test ranking
     k: 20
@@ -747,11 +744,10 @@ protocols:
       - metric_code
       details: The cited all-gene or observed top-DE comparison is used without a target-specific feature operation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta DE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -788,8 +784,8 @@ protocols:
   - norman_pooled_unseen_perturbation_and_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -812,8 +808,8 @@ protocols:
       reference_population: control
       details: all control cells (unmatched ctrl_adata.X.mean(0))
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -822,8 +818,8 @@ protocols:
       subtraction of unmatched observed control mean
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -834,8 +830,8 @@ protocols:
       reference_population: control
       details: all control cells (unmatched ctrl_adata.X.mean(0))
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -846,7 +842,7 @@ protocols:
       log-normalized expression scale, averaged per condition and centered by observed control mean inside
       compute_perturbation_metrics; bulk baselines predict directly in pseudobulked log-expression space.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy default t-test ranking after removing perturbation-target
       genes
@@ -881,11 +877,10 @@ protocols:
         is_norman=True, scgpt/utils/util.py#L640-L642 fails to split '+' in two-gene Norman combinations, so only
         single-gene Norman targets are excluded in Tutorial_PerturbationNorman.ipynb and bulk_models.ipynb.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta without target genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -950,8 +945,8 @@ protocols:
   - norman_pooled_unseen_perturbation_and_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -974,8 +969,8 @@ protocols:
       reference_population: control
       details: all control cells (unmatched per-condition control mean from pert_data.adata)
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_preprocessing
@@ -984,16 +979,16 @@ protocols:
       subtraction of unmatched observed control mean
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: all control cells (unmatched per-condition control mean from pert_data.adata)
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - wilcoxon_code
@@ -1002,7 +997,7 @@ protocols:
       for bulk baselines (RF, EN, KNN, mean) with sc_model_dir_map={}; upstream foundation-model Wilcoxon execution
       is not present in the released notebook.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy Wilcoxon ranking
     k: 20
@@ -1027,11 +1022,10 @@ protocols:
       - wilcoxon_code
       details: The cited all-gene or observed top-DE comparison is used without a target-specific feature operation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta DE (Wilcoxon)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1068,7 +1062,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_code
     confidence: code_backed
@@ -1084,7 +1077,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_code
     confidence: code_backed
@@ -1101,7 +1093,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_code
     confidence: code_backed
@@ -1118,7 +1109,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_code
     confidence: code_backed
@@ -1134,7 +1124,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_code
     - norman_bug_notebook_code
@@ -1154,7 +1143,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - wilcoxon_code
     confidence: code_backed

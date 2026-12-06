@@ -639,8 +639,8 @@ protocols:
   - replogle_k562_essential_active_learning_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -661,8 +661,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -672,8 +672,8 @@ protocols:
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -694,8 +694,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -704,7 +704,7 @@ protocols:
     details: cell and gene filtering, library-size normalization, $\log 1$ p transformation, and 5,000 highly variable genes;
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: perturbation-specific top-50 genes selected by Scanpy sc.tl.rank_genes_groups(..., reference='non-targeting',
       n_genes=50, use_raw=False, rankby_abs=True) using Scanpy default t-test ranked by absolute t-statistic.
@@ -731,11 +731,10 @@ protocols:
       - code_morph_rmse_and_direction
       details: morph/evaluate.py#L198-L212 evaluates top-50 DEGs without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -780,8 +779,8 @@ protocols:
   - replogle_k562_gwps_outlier_split
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -802,8 +801,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -813,8 +812,8 @@ protocols:
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -837,8 +836,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -847,7 +846,7 @@ protocols:
     details: cell and gene filtering, library-size normalization, $\log 1$ p transformation, and 5,000 highly variable genes;
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -856,11 +855,10 @@ protocols:
       - code_morph_rmse_and_direction
       details: morph/evaluate.py#L224-L228 evaluates all HVG genes without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -889,8 +887,8 @@ protocols:
   - replogle_rpe1_essential_outlier_split
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -914,8 +912,8 @@ protocols:
       reference_population: control
       details: untreated control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -924,8 +922,8 @@ protocols:
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -949,8 +947,8 @@ protocols:
       reference_population: control
       details: untreated control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -958,7 +956,7 @@ protocols:
     details: cell and gene filtering, library-size normalization, $\log 1$ p transformation, and 5,000 highly variable genes;
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: perturbation-specific top-50 genes selected by Scanpy sc.tl.rank_genes_groups(..., reference='non-targeting',
       n_genes=50, use_raw=False, rankby_abs=True) using Scanpy default t-test ranked by absolute t-statistic.
@@ -987,11 +985,10 @@ protocols:
         correlation on the first 50 rank_genes_groups entries (rankby_abs=True) without excluding or force-including perturbed
         target genes; the later commit 445fcf95 uses the same top-50 DEG slice with a train_ptb_mean anchor.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation, delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1033,8 +1030,8 @@ protocols:
   - replogle_k562_gwps_outlier_split
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1058,8 +1055,8 @@ protocols:
       reference_population: control
       details: untreated control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1068,8 +1065,8 @@ protocols:
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1093,8 +1090,8 @@ protocols:
       reference_population: control
       details: untreated control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1102,7 +1099,7 @@ protocols:
     details: cell and gene filtering, library-size normalization, $\log 1$ p transformation, and 5,000 highly variable genes;
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -1113,11 +1110,10 @@ protocols:
         correlation across all 5,000 HVG columns of adata.X without excluding or force-including perturbed target genes; the
         later commit 445fcf95 uses the same full HVG matrix with a train_ptb_mean anchor.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation, delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1157,8 +1153,8 @@ protocols:
   - replogle_rpe1_essential_outlier_split
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1177,8 +1173,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1188,8 +1184,8 @@ protocols:
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1208,8 +1204,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1218,7 +1214,7 @@ protocols:
     details: cell and gene filtering, library-size normalization, $\log 1$ p transformation, and 5,000 highly variable genes;
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: perturbation-specific top-50 genes selected by Scanpy sc.tl.rank_genes_groups(..., reference='non-targeting',
       n_genes=50, use_raw=False, rankby_abs=True) using Scanpy default t-test ranked by absolute t-statistic.
@@ -1245,11 +1241,10 @@ protocols:
       - code_morph_rmse_and_direction
       details: morph/evaluate.py#L198-L212 evaluates top-50 DEGs without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Fraction, delta
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1307,8 +1302,8 @@ protocols:
   - replogle_k562_gwps_outlier_split
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1327,8 +1322,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1338,8 +1333,8 @@ protocols:
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1360,8 +1355,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1370,7 +1365,7 @@ protocols:
     details: cell and gene filtering, library-size normalization, $\log 1$ p transformation, and 5,000 highly variable genes;
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -1379,11 +1374,10 @@ protocols:
       - code_morph_rmse_and_direction
       details: morph/evaluate.py#L224-L228 evaluates all HVG genes without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Fraction, delta
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1440,8 +1434,8 @@ protocols:
   - replogle_k562_essential_active_learning_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1458,8 +1452,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1468,8 +1462,8 @@ protocols:
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1486,8 +1480,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1495,7 +1489,7 @@ protocols:
     details: cell and gene filtering, library-size normalization, $\log 1$ p transformation, and 5,000 highly variable genes;
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: perturbation-specific top-50 genes selected by Scanpy sc.tl.rank_genes_groups(..., reference='non-targeting',
       n_genes=50, use_raw=False, rankby_abs=True) using Scanpy default t-test ranked by absolute t-statistic.
@@ -1525,7 +1519,7 @@ protocols:
         = y_true_deg using the exact same unmasked top-50 rank_genes_groups gene slice as RMSE and direction accuracy, without
         excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     details: Subsamples observed and predicted cells without replacement to min(n_pred, n_true), then computes biased 10-kernel
@@ -1539,7 +1533,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: unbiased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1596,8 +1589,8 @@ protocols:
   - replogle_k562_gwps_outlier_split
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1614,8 +1607,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1624,8 +1617,8 @@ protocols:
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1642,8 +1635,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1651,7 +1644,7 @@ protocols:
     details: cell and gene filtering, library-size normalization, $\log 1$ p transformation, and 5,000 highly variable genes;
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -1663,7 +1656,7 @@ protocols:
       details: In morph/evaluate.py (lines 224-268), mmd_loss_whole_fn scores y_pred_mmd_whole = y_pred and y_true_mmd_whole
         = y_true over all 5,000 HVGs without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     details: Subsamples observed and predicted cells without replacement to min(n_pred, n_true), then computes biased 10-kernel
@@ -1676,7 +1669,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: unbiased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1717,8 +1709,8 @@ protocols:
   - replogle_k562_essential_active_learning_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1735,8 +1727,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1745,8 +1737,8 @@ protocols:
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1763,8 +1755,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1772,7 +1764,7 @@ protocols:
     details: cell and gene filtering, library-size normalization, $\log 1$ p transformation, and 5,000 highly variable genes;
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -1783,7 +1775,7 @@ protocols:
       details: get_mmd_to_ctrl_all evaluates all 5,000 HVGs in all_dataloader.pkl without excluding or force-including perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     confidence: code_backed
@@ -1795,7 +1787,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Precision at 25
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_conditions
   cross_perturbation_group: hit_retrieval
   cross_perturbation_method: perturbation_hit_retrieval
@@ -1859,8 +1850,8 @@ protocols:
   - replogle_k562_essential_active_learning_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1877,8 +1868,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1887,8 +1878,8 @@ protocols:
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1905,8 +1896,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1914,7 +1905,7 @@ protocols:
     details: cell and gene filtering, library-size normalization, $\log 1$ p transformation, and 5,000 highly variable genes;
       target_sum=1e4 appears in demo/data_tutorial.ipynb but evaluated cluster .h5ad files are external.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -1925,7 +1916,7 @@ protocols:
       details: get_mmd_to_ctrl_all evaluates all 5,000 HVGs in all_dataloader.pkl without excluding or force-including perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     confidence: code_backed
@@ -1937,7 +1928,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Precision at 35
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_conditions
   cross_perturbation_group: hit_retrieval
   cross_perturbation_method: perturbation_hit_retrieval
@@ -2006,7 +1996,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: inferred
@@ -2015,7 +2004,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_design
     confidence: explicit
@@ -2034,7 +2022,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: inferred
@@ -2043,7 +2030,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_design
     confidence: explicit
@@ -2062,7 +2048,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: inferred
@@ -2071,7 +2056,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_design
     confidence: explicit
@@ -2090,7 +2074,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: inferred
@@ -2099,7 +2082,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_design
     confidence: explicit
@@ -2118,7 +2100,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: inferred
@@ -2127,7 +2108,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_design
     confidence: explicit
@@ -2146,7 +2126,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: inferred
@@ -2155,7 +2134,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_design
     confidence: explicit
@@ -2174,7 +2152,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - released_mmd_batch_aggregation
     - released_mmd_perturbation_aggregation
@@ -2184,14 +2161,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_mmd_perturbation_aggregation
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_design
     confidence: explicit
@@ -2211,7 +2186,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - released_mmd_batch_aggregation
     - released_mmd_perturbation_aggregation
@@ -2221,14 +2195,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - released_mmd_perturbation_aggregation
     confidence: code_backed
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - fold_design
     confidence: explicit
@@ -2248,14 +2220,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_transfer_ctrl_finetune
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_transfer_barplots
     - code_morph_transfer_seed_aggregation
@@ -2279,7 +2249,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_transfer_ctrl_finetune
     confidence: code_backed
@@ -2288,14 +2257,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_transfer_ctrl_finetune
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_transfer_barplots
     - code_morph_transfer_seed_aggregation
@@ -2319,14 +2286,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_sg_barplots
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - outlier_split_design
     - code_morph_sg_barplots
@@ -2345,14 +2310,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_sg_barplots
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - outlier_split_design
     - code_morph_sg_barplots
@@ -2371,14 +2334,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_sg_barplots
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - outlier_split_design
     - code_morph_sg_barplots
@@ -2397,14 +2358,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_sg_barplots
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - outlier_split_design
     - code_morph_sg_barplots
@@ -2423,14 +2382,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_sg_barplots
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - outlier_split_design
     - code_morph_sg_barplots
@@ -2449,14 +2406,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_sg_barplots
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - outlier_split_design
     - code_morph_sg_barplots
@@ -2475,7 +2430,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - released_mmd_batch_aggregation
     - released_mmd_perturbation_aggregation
@@ -2484,14 +2438,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_sg_barplots
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - outlier_split_design
     - code_morph_sg_barplots
@@ -2510,7 +2462,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - released_mmd_batch_aggregation
     - released_mmd_perturbation_aggregation
@@ -2519,14 +2470,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_sg_barplots
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - outlier_split_design
     - code_morph_sg_barplots
@@ -2545,7 +2494,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - gi_stratified_design
     - code_morph_gi_barplots
@@ -2565,7 +2513,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - released_mmd_batch_aggregation
     - released_mmd_perturbation_aggregation
@@ -2574,7 +2521,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - gi_stratified_design
     - code_morph_gi_barplots
@@ -2594,7 +2540,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_al_eval
     - code_morph_al_performance
@@ -2602,7 +2547,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - active_learning_design
     - code_morph_al_performance
@@ -2621,7 +2565,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_al_eval
     confidence: code_backed
@@ -2629,7 +2572,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - code_morph_al_eval
     - code_morph_al_performance
@@ -2637,7 +2579,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - active_learning_design
     - code_morph_al_performance
@@ -2656,7 +2597,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - active_learning_design
     - code_morph_al_precision
@@ -2675,7 +2615,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - active_learning_design
     - code_morph_al_precision

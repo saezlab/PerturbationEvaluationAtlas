@@ -89,14 +89,14 @@ protocols:
   - myllia_target_context_gene_transfer
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_and_representation
@@ -105,21 +105,21 @@ protocols:
       non-targeting sgRNA controls.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_and_representation
     details: Participants submit precomputed 5,127-gene log2 delta-expression vectors directly from heterogeneous
       modeling pipelines (log1p base used in training/truth normalization is not explicitly specified).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: not_applicable
@@ -130,16 +130,15 @@ protocols:
       details: The current perturbation target receives exactly zero feature weight before the weighted MAE, making
         it functionally excluded while all 5,127 coordinates remain represented.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: control
     data: observed
     transform: For each perturbation c=min(abs(limma moderated t)+0.1,10), target-gene c=0, divide by max(c), square,
       and normalize weights to sum to 5,127.
   metric_family: differential_expression
   metric_reported: Weighted Mean Absolute Error (WMAE)
-  metric_canonical: weighted_mae
-  ranking_equivalence_family: absolute-error
+  metric_canonical: mae
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -183,14 +182,14 @@ protocols:
   - myllia_target_context_gene_transfer
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_and_representation
@@ -199,21 +198,21 @@ protocols:
       non-targeting sgRNA controls.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_and_representation
     details: Participants submit precomputed 5,127-gene log2 delta-expression vectors directly from heterogeneous
       modeling pipelines (log1p base used in training/truth normalization is not explicitly specified).
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: explicit
@@ -223,7 +222,7 @@ protocols:
       details: The pooled weighted cosine uses its response-magnitude gate over all perturbation-by-gene coordinates
         and has no target-specific feature operation.
   feature_weighting:
-    weighting: continuous
+    scheme: weighted
     weight_source: other
     reference_population: control
     data: observed+predicted
@@ -232,8 +231,7 @@ protocols:
       0.3 instead; this source conflict is retained explicitly.
   metric_family: differential_expression
   metric_reported: Weighted Cosine Similarity (Wcos)
-  metric_canonical: pooled_weighted_cosine_similarity
-  ranking_equivalence_family: pooled-weighted-cosine
+  metric_canonical: cosine_similarity
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -297,7 +295,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: sum
-    weight_source: uniform
     evidence:
     - wmae_definition
     confidence: explicit
@@ -316,7 +313,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: composite
-    weight_source: uniform
     evidence:
     - composite_definition
     confidence: explicit

@@ -74,13 +74,13 @@ protocols:
   - held_compounds
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metrics
@@ -88,20 +88,20 @@ protocols:
     details: Observed and predicted expression in the forward drug-response comparison.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metrics
     - doses
     details: Observed and predicted expression in the forward drug-response comparison.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Expression features used for Table 2; final gene panel unspecified.
     target_gene_policy:
       policy: not_applicable
@@ -111,11 +111,10 @@ protocols:
       - doses
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: R²
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -145,13 +144,13 @@ protocols:
   - held_compounds
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metrics
@@ -159,20 +158,20 @@ protocols:
     details: Observed and predicted expression in the forward drug-response comparison.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metrics
     - doses
     details: Observed and predicted expression in the forward drug-response comparison.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Expression features used for Table 2; final gene panel unspecified.
     target_gene_policy:
       policy: not_applicable
@@ -182,11 +181,10 @@ protocols:
       - doses
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -212,13 +210,13 @@ protocols:
   - held_compounds
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metrics
@@ -226,20 +224,20 @@ protocols:
     details: Observed and predicted expression in the forward drug-response comparison.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metrics
     - doses
     details: Observed and predicted expression in the forward drug-response comparison.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Expression features used for Table 2; final gene panel unspecified.
     target_gene_policy:
       policy: not_applicable
@@ -249,11 +247,10 @@ protocols:
       - doses
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: unresolved
   reference_population: none
   code_review:

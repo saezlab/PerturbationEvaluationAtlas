@@ -255,8 +255,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -287,8 +287,8 @@ protocols:
       - response_and_regimes
       - preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -299,14 +299,14 @@ protocols:
       in the source but not represented as transformation steps.'
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -315,7 +315,7 @@ protocols:
       submission does not specify one common model-output-to-response conversion; missing scGPT genes are imputed
       with zero delta.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: explicit
@@ -327,15 +327,14 @@ protocols:
         on that exact union panel (e.g., 8,210 genes on wessels23), and Appendix B.6/C.1 and Table 5 (Target Scaling)
         confirm that all panel genes including perturbed target genes are scored without target exclusion.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: perturbation-versus-rest
     data: 'observed (split-half unresolved: Appendix A.1 vs C.1)'
     transform: abs-minmax-square-sum-normalize
   metric_family: centroid
   metric_reported: weighted MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -380,8 +379,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -412,8 +411,8 @@ protocols:
       - response_and_regimes
       - preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -424,14 +423,14 @@ protocols:
       in the source but not represented as transformation steps.'
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -440,7 +439,7 @@ protocols:
       submission does not specify one common model-output-to-response conversion; missing scGPT genes are imputed
       with zero delta.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: explicit
@@ -452,15 +451,14 @@ protocols:
         on that exact union panel (e.g., 8,210 genes on wessels23), and Appendix B.6/C.1 and Table 5 (Target Scaling)
         confirm that all panel genes including perturbed target genes are scored without target exclusion.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: perturbation-versus-rest
     data: 'observed (split-half unresolved: Appendix A.1 vs C.1)'
     transform: abs-minmax-square-sum-normalize
   metric_family: centroid
   metric_reported: weighted Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -505,8 +503,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -537,8 +535,8 @@ protocols:
       - response_and_regimes
       - preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -549,14 +547,14 @@ protocols:
       in the source but not represented as transformation steps.'
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -565,7 +563,7 @@ protocols:
       submission does not specify one common model-output-to-response conversion; missing scGPT genes are imputed
       with zero delta.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: explicit
@@ -577,15 +575,14 @@ protocols:
         on that exact union panel (e.g., 8,210 genes on wessels23), and Appendix B.6/C.1 and Table 5 (Target Scaling)
         confirm that all panel genes including perturbed target genes are scored without target exclusion.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: perturbation-versus-rest
     data: 'observed (split-half unresolved: Appendix A.1 vs C.1)'
     transform: abs-minmax-square-sum-normalize
   metric_family: centroid
   metric_reported: weighted concordance correlation coefficient
   metric_canonical: concordance_correlation_coefficient
-  ranking_equivalence_family: concordance-correlation
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -630,8 +627,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -662,8 +659,8 @@ protocols:
       - response_and_regimes
       - preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -674,14 +671,14 @@ protocols:
       in the source but not represented as transformation steps.'
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -690,7 +687,7 @@ protocols:
       submission does not specify one common model-output-to-response conversion; missing scGPT genes are imputed
       with zero delta.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Observed significant DEGs with their observed direction (split-half unresolved between Appendix A.1 first half and Appendix C.1 second half).
     de_definition:
       method: t_test_overestim_var
@@ -719,11 +716,10 @@ protocols:
         DEGs strictly by scanpy t-test_overestim_var Benjamini-Hochberg adjusted p < 0.05 without excluding or force-including
         the perturbed target gene at the DEG-mask selection step.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: fraction of correctly predicted response directions
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -769,8 +765,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -787,84 +783,75 @@ protocols:
       evidence:
       - response_and_regimes
       - preprocessing
-    - operation: mean_expression_across_cells
-      group_by:
-      - context
-      - perturbation
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
       evidence:
-      - response_and_regimes
       - preprocessing
-    - operation: subtract_reference
-      reference_population: control
-      details: matched unperturbed-control first-half pseudobulk within context
-      evidence:
-      - response_and_regimes
-      - preprocessing
+      - direction_and_program_metrics
+      - de_weighting
     output:
-      population: PBULK
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
     - preprocessing
-    details: 'Observed truth is the first split-half response: normalize each cell to 10,000 counts, log1p, average
-      by context and perturbation, then subtract the matched first-half control pseudobulk. The evaluation panel
-      is the union of 8,192 HVGs and all measured target genes; upstream QC, downsampling, and split seed are stated
-      in the source but not represented as transformation steps.'
+    - direction_and_program_metrics
+    - de_weighting
+    details: 'Observed up-regulated DEG set S_k is called from normalized (10,000 counts per cell), log1p-transformed
+      single-cell data using Scanpy t-test_overestim_var with Benjamini-Hochberg adjusted p < 0.05 and positive sign
+      over the union of 8,192 HVGs and all measured target genes (split-half provenance unresolved between Appendix
+      A.1 first half and Appendix C.1 second half, and sign rule unresolved between Appendix B.6.6 y > 0 and Appendix
+      C.1 t > 0).'
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
-    steps: []
+    steps:
+    - operation: other
+      details: Rank all panel genes descending by the model's control-centered pseudobulk response vector to evaluate
+        the unweighted GSEA running-sum enrichment score of the observed up-regulated DEG set (missing scGPT genes
+        imputed with zero delta).
+      evidence:
+      - response_and_regimes
+      - direction_and_program_metrics
+      - prediction_coverage
     output:
-      population: PBULK
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
+    - direction_and_program_metrics
     - prediction_coverage
-    details: Evaluation consumes each model's already constructed control-centered response vector directly. The
-      submission does not specify one common model-output-to-response conversion; missing scGPT genes are imputed
-      with zero delta.
+    details: Evaluation consumes each model's already constructed control-centered response vector directly (missing
+      scGPT genes imputed with zero delta) and ranks all panel genes descending without running a statistical DE test
+      on predictions.
   comparison_features:
-    feature_set: DEG
-    details: Observed BH-adjusted-P<0.05 positive DEGs (split-half unresolved between Appendix A.1 first half and Appendix C.1 second half, and sign rule unresolved between Appendix B.6.6 y>0 and Appendix C.1 t>0); predicted control-centered responses rank all genes in descending order.
-    de_definition:
-      method: t_test_overestim_var
-      reference_population: other
-      multiple_testing: benjamini_hochberg
-      evidence_basis: mixed
-      evaluated_object: ranked_genes
-      thresholds:
-      - quantity: adjusted_p_value
-        operator: lt
-        value: 0.05
-      threshold_combination: all
-      applies_to: observed
-      ranking_details: Rank predicted control-centered responses descending against the observed significant positive
-        DEG set.
-      details: Uses scanpy-compatible t-test_overestim_var against the rest with BH-adjusted P < 0.05. Appendix A.1
-        (line 336) states the first half supplies DEG masks and directions whereas Appendix C.1 (line 654) states DEGs
-        are computed from the second-half single-cell split; additionally Appendix B.6.6 writes y_{k,g} > 0 while
-        Appendix C.1 uses positive t-score. Predicted responses are not independently DE-tested.
+    feature_set: all
+    details: Union of the top 8,192 highly variable genes and all measured target genes (e.g., 8,210 genes on wessels23);
+      all G panel genes enter the predicted running-sum ranking while S_k is the observed BH-adjusted p < 0.05 up-regulated
+      DEG subset.
     target_gene_policy:
-      policy: ordinary
+      policy: force_include_target
       confidence: explicit
       evidence:
+      - preprocessing
+      - prediction_coverage
       - direction_and_program_metrics
       - de_weighting
-      details: Within the outer 8,192-HVG-plus-targets panel (Appendix A.1), Appendix B.6.6 and C.1 define the signed
-        DEG set S_k strictly by BH-adjusted p < 0.05 and t-score sign without excluding or force-including target
-        genes in S_k, while the GSEA running-sum ranking walks all G genes in the 8,192-HVG-plus-targets panel (confirmed
-        by Target Scaling in Table 5).
+      details: Appendix A.1 defines the outer G-gene panel as the union of the top 8,192 highly variable genes and
+        all measured target genes (exempting target genes from the fewer-than-3-cells filter), Appendix A.4 scores
+        every method on that exact union panel, and Appendix B.6.6/C.1 walk all G panel genes in the running sum (confirmed
+        by Target Scaling in Table 5) while calling S_k strictly by BH-adjusted p < 0.05 and sign without target-specific
+        exclusion or force-inclusion in S_k.
   feature_weighting:
-    weighting: uniform
-  metric_family: centroid
+    scheme: unweighted
+  metric_family: differential_expression
   metric_reported: GSEA up-regulated program recovery
-  metric_canonical: gsea_enrichment_score
-  ranking_equivalence_family: gsea-enrichment
+  metric_canonical: unweighted_enrichment_score
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -879,6 +866,24 @@ protocols:
     - preprocessing
     - split_half_controls
     details: Cell-type-matched unperturbed control cells, capped at 8,192 cells per cell type and randomly split into disjoint halves; the first half supplies the observed ground-truth control pseudobulk while models emit or operate on control-centered deltas.
+  de_definition:
+    method: t_test_overestim_var
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: mixed
+    evaluated_object: signed_classes
+    target_class: up
+    thresholds:
+    - quantity: adjusted_p_value
+      operator: lt
+      value: 0.05
+    threshold_combination: all
+    applies_to: observed
+    details: Uses Scanpy-compatible t-test_overestim_var with BH-adjusted P < 0.05 and positive sign to define the
+      observed up-regulated DEG set S_k (Appendix A.1 line 336 assigns DEG masks and directions to the first split-half
+      and Appendix B.6.6 writes y_{k,g} > 0 on control-centered deltas, whereas Appendix C.1 line 654 states one-vs-rest
+      t-test_overestim_var on the second split-half with positive t-score). Predicted control-centered responses are
+      not DE-tested and instead rank all G panel genes descending.
   code_review:
     outcome: no_verifiable_code
     details: The OpenReview submission and Appendix E asset inventory identify no author-owned evaluation repository,
@@ -894,12 +899,12 @@ protocols:
   - reliability_filter
   - implementation_availability
   confidence: uncertain
-  details: The observed positive-direction DEG set is evaluated by an unweighted GSEA running sum over all genes
-    ranked by predicted control-centered response in descending order. Appendix A.1 (line 336) vs Appendix C.1 (line
-    654) conflict on whether DEGs come from the first or second split-half, Appendix B.6.6 (y_{k,g} > 0) vs C.1 (positive
-    t-score) differ on sign definition, and sets with fewer than five genes return NaN without stating the subsequent
-    NaN reduction behavior. Headline Table 1 takes the median over the fixed reliability-filtered conditions pooled
-    across datasets within scenario.
+  details: The observed positive-direction DEG set is evaluated by an unweighted GSEA running-sum enrichment score
+    (one-sided KS deviation) over all G panel genes ranked by predicted control-centered response in descending order.
+    Appendix A.1 (line 336) vs Appendix C.1 (line 654) conflict on whether DEGs come from the first or second split-half,
+    Appendix B.6.6 (y_{k,g} > 0) vs C.1 (positive t-score) differ on sign definition, and sets with fewer than five
+    genes return NaN without stating the subsequent NaN reduction behavior. Headline Table 1 takes the median over
+    the fixed reliability-filtered conditions pooled across datasets within scenario.
 - id: gsea_down
   contexts:
   - unseen_single_gene
@@ -909,8 +914,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -927,84 +932,75 @@ protocols:
       evidence:
       - response_and_regimes
       - preprocessing
-    - operation: mean_expression_across_cells
-      group_by:
-      - context
-      - perturbation
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
       evidence:
-      - response_and_regimes
       - preprocessing
-    - operation: subtract_reference
-      reference_population: control
-      details: matched unperturbed-control first-half pseudobulk within context
-      evidence:
-      - response_and_regimes
-      - preprocessing
+      - direction_and_program_metrics
+      - de_weighting
     output:
-      population: PBULK
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
     - preprocessing
-    details: 'Observed truth is the first split-half response: normalize each cell to 10,000 counts, log1p, average
-      by context and perturbation, then subtract the matched first-half control pseudobulk. The evaluation panel
-      is the union of 8,192 HVGs and all measured target genes; upstream QC, downsampling, and split seed are stated
-      in the source but not represented as transformation steps.'
+    - direction_and_program_metrics
+    - de_weighting
+    details: 'Observed down-regulated DEG set S_k is called from normalized (10,000 counts per cell), log1p-transformed
+      single-cell data using Scanpy t-test_overestim_var with Benjamini-Hochberg adjusted p < 0.05 and negative sign
+      over the union of 8,192 HVGs and all measured target genes (split-half provenance unresolved between Appendix
+      A.1 first half and Appendix C.1 second half, and sign rule unresolved between Appendix B.6.6 y < 0 and Appendix
+      C.1 t < 0).'
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
-    steps: []
+    steps:
+    - operation: other
+      details: Rank all panel genes ascending by the model's control-centered pseudobulk response vector to evaluate
+        the unweighted GSEA running-sum enrichment score of the observed down-regulated DEG set (missing scGPT genes
+        imputed with zero delta).
+      evidence:
+      - response_and_regimes
+      - direction_and_program_metrics
+      - prediction_coverage
     output:
-      population: PBULK
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
+    - direction_and_program_metrics
     - prediction_coverage
-    details: Evaluation consumes each model's already constructed control-centered response vector directly. The
-      submission does not specify one common model-output-to-response conversion; missing scGPT genes are imputed
-      with zero delta.
+    details: Evaluation consumes each model's already constructed control-centered response vector directly (missing
+      scGPT genes imputed with zero delta) and ranks all panel genes ascending without running a statistical DE test
+      on predictions.
   comparison_features:
-    feature_set: DEG
-    details: Observed BH-adjusted-P<0.05 negative DEGs (split-half unresolved between Appendix A.1 first half and Appendix C.1 second half, and sign rule unresolved between Appendix B.6.6 y<0 and Appendix C.1 t<0); predicted control-centered responses rank all genes in ascending order.
-    de_definition:
-      method: t_test_overestim_var
-      reference_population: other
-      multiple_testing: benjamini_hochberg
-      evidence_basis: mixed
-      evaluated_object: ranked_genes
-      thresholds:
-      - quantity: adjusted_p_value
-        operator: lt
-        value: 0.05
-      threshold_combination: all
-      applies_to: observed
-      ranking_details: Rank predicted control-centered responses ascending against the observed significant negative
-        DEG set.
-      details: Uses scanpy-compatible t-test_overestim_var against the rest with BH-adjusted P < 0.05. Appendix A.1
-        (line 336) states the first half supplies DEG masks and directions whereas Appendix C.1 (line 654) states DEGs
-        are computed from the second-half single-cell split; additionally Appendix B.6.6 writes y_{k,g} < 0 while
-        Appendix C.1 uses negative t-score. Predicted responses are not independently DE-tested.
+    feature_set: all
+    details: Union of the top 8,192 highly variable genes and all measured target genes (e.g., 8,210 genes on wessels23);
+      all G panel genes enter the predicted running-sum ranking while S_k is the observed BH-adjusted p < 0.05 down-regulated
+      DEG subset.
     target_gene_policy:
-      policy: ordinary
+      policy: force_include_target
       confidence: explicit
       evidence:
+      - preprocessing
+      - prediction_coverage
       - direction_and_program_metrics
       - de_weighting
-      details: Within the outer 8,192-HVG-plus-targets panel (Appendix A.1), Appendix B.6.6 and C.1 define the signed
-        DEG set S_k strictly by BH-adjusted p < 0.05 and t-score sign without excluding or force-including target
-        genes in S_k, while the GSEA running-sum ranking walks all G genes in the 8,192-HVG-plus-targets panel (confirmed
-        by Target Scaling in Table 5).
+      details: Appendix A.1 defines the outer G-gene panel as the union of the top 8,192 highly variable genes and
+        all measured target genes (exempting target genes from the fewer-than-3-cells filter), Appendix A.4 scores
+        every method on that exact union panel, and Appendix B.6.6/C.1 walk all G panel genes in the running sum (confirmed
+        by Target Scaling in Table 5) while calling S_k strictly by BH-adjusted p < 0.05 and sign without target-specific
+        exclusion or force-inclusion in S_k.
   feature_weighting:
-    weighting: uniform
-  metric_family: centroid
+    scheme: unweighted
+  metric_family: differential_expression
   metric_reported: GSEA down-regulated program recovery
-  metric_canonical: gsea_enrichment_score
-  ranking_equivalence_family: gsea-enrichment
+  metric_canonical: unweighted_enrichment_score
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1019,6 +1015,24 @@ protocols:
     - preprocessing
     - split_half_controls
     details: Cell-type-matched unperturbed control cells, capped at 8,192 cells per cell type and randomly split into disjoint halves; the first half supplies the observed ground-truth control pseudobulk while models emit or operate on control-centered deltas.
+  de_definition:
+    method: t_test_overestim_var
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: mixed
+    evaluated_object: signed_classes
+    target_class: down
+    thresholds:
+    - quantity: adjusted_p_value
+      operator: lt
+      value: 0.05
+    threshold_combination: all
+    applies_to: observed
+    details: Uses Scanpy-compatible t-test_overestim_var with BH-adjusted P < 0.05 and negative sign to define the
+      observed down-regulated DEG set S_k (Appendix A.1 line 336 assigns DEG masks and directions to the first split-half
+      and Appendix B.6.6 writes y_{k,g} < 0 on control-centered deltas, whereas Appendix C.1 line 654 states one-vs-rest
+      t-test_overestim_var on the second split-half with negative t-score). Predicted control-centered responses are
+      not DE-tested and instead rank all G panel genes ascending.
   code_review:
     outcome: no_verifiable_code
     details: The OpenReview submission and Appendix E asset inventory identify no author-owned evaluation repository,
@@ -1034,12 +1048,12 @@ protocols:
   - reliability_filter
   - implementation_availability
   confidence: uncertain
-  details: The observed negative-direction DEG set is evaluated by an unweighted GSEA running sum over all genes
-    ranked by predicted control-centered response in ascending order. Appendix A.1 (line 336) vs Appendix C.1 (line
-    654) conflict on whether DEGs come from the first or second split-half, Appendix B.6.6 (y_{k,g} < 0) vs C.1 (negative
-    t-score) differ on sign definition, and sets with fewer than five genes return NaN without stating the subsequent
-    NaN reduction behavior. Headline Table 1 takes the median over the fixed reliability-filtered conditions pooled
-    across datasets within scenario.
+  details: The observed negative-direction DEG set is evaluated by an unweighted GSEA running-sum enrichment score
+    (one-sided KS deviation) over all G panel genes ranked by predicted control-centered response in ascending order.
+    Appendix A.1 (line 336) vs Appendix C.1 (line 654) conflict on whether DEGs come from the first or second split-half,
+    Appendix B.6.6 (y_{k,g} < 0) vs C.1 (negative t-score) differ on sign definition, and sets with fewer than five
+    genes return NaN without stating the subsequent NaN reduction behavior. Headline Table 1 takes the median over
+    the fixed reliability-filtered conditions pooled across datasets within scenario.
 - id: cosine_rank
   contexts:
   - unseen_single_gene
@@ -1049,8 +1063,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1081,8 +1095,8 @@ protocols:
       - response_and_regimes
       - preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -1093,14 +1107,14 @@ protocols:
       in the source but not represented as transformation steps.'
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -1109,7 +1123,7 @@ protocols:
       submission does not specify one common model-output-to-response conversion; missing scGPT genes are imputed
       with zero delta.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: explicit
@@ -1121,12 +1135,19 @@ protocols:
         on that exact union panel (e.g., 8,210 genes on wessels23), and Appendix B.6/C.1 and Table 5 (Target Scaling)
         confirm that all panel genes including perturbed target genes are scored without target exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: cosine rank
-  metric_canonical: cosine_retrieval_rank
-  ranking_equivalence_family: retrieval-rank-cosine
-  comparison_axis: unresolved
+  metric_canonical: perturbation_discrimination_score
+  comparison_axis: across_conditions
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: unspecified_query_rank
+  perturbation_discrimination:
+    distance_metric: cosine_distance
+    candidate_pool: unspecified
+    tie_handling: unspecified
+    rank_denominator: unspecified
+    details: Submission reports cosine retrieval rank without specifying observed-vs-predicted query direction, candidate pool, tie handling, or rank normalization.
   reference_population: control
   reference_construction:
     matching_policy: matched
@@ -1168,8 +1189,8 @@ protocols:
   - unseen_gene_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1200,8 +1221,8 @@ protocols:
       - response_and_regimes
       - preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -1212,14 +1233,14 @@ protocols:
       in the source but not represented as transformation steps.'
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response_and_regimes
@@ -1228,7 +1249,7 @@ protocols:
       submission does not specify one common model-output-to-response conversion; missing scGPT genes are imputed
       with zero delta.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: force_include_target
       confidence: explicit
@@ -1240,15 +1261,14 @@ protocols:
         on that exact union panel (e.g., 8,210 genes on wessels23), and Appendix B.6/C.1 and Table 5 (Target Scaling)
         confirm that all panel genes including perturbed target genes are scored without target exclusion.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: perturbation-versus-rest
     data: 'observed (split-half unresolved: Appendix A.1 vs C.1)'
     transform: abs-minmax-square-sum-normalize
   metric_family: centroid
   metric_reported: Baseline Saturation (DEG-weighted Pearson)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1300,7 +1320,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - headline_reporting
     - reliability_filter
@@ -1321,7 +1340,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - headline_reporting
     - reliability_filter
@@ -1342,7 +1360,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - headline_reporting
     - reliability_filter
@@ -1366,7 +1383,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - headline_reporting
     - reliability_filter
@@ -1389,7 +1405,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - headline_reporting
     - reliability_filter
@@ -1412,7 +1427,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - headline_reporting
     - reliability_filter
@@ -1434,7 +1448,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - headline_reporting
     - reliability_filter
@@ -1470,7 +1483,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - saturation_aggregation
     confidence: explicit
@@ -1496,7 +1508,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - saturation_gating_fig4_reporting
     - reliability_filter
@@ -1516,7 +1527,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - saturation_gating_fig4_reporting
     - reliability_filter
@@ -1536,7 +1546,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - saturation_gating_fig4_reporting
     - reliability_filter
@@ -1558,7 +1567,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - saturation_gating_fig4_reporting
     - reliability_filter
@@ -1579,7 +1587,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - saturation_gating_fig4_reporting
     - reliability_filter

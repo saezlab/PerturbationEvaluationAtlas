@@ -182,8 +182,10 @@ evidence:
     k_yy = self.kernel(y, y)
 
     return k_xx.mean() + k_yy.mean() - 2 * k_xy.mean()'
-  interpretation: The available helper includes kernel diagonals, unlike the unbiased Appendix I.1 expression. A
-    call producing Tables 3/22 was not identified.
+  interpretation: The available helper (src/scldm/evaluations.py, imported in src/scldm/models.py) includes kernel
+    diagonals, unlike the unbiased Appendix I.1 expression (and unused src/scldm/mmd.py). A call producing Tables
+    3/22 was not identified, so we assign mmd-rbf as best guess while retaining uncertain confidence and discrepancy
+    metadata.
 - id: public_mae
   source_type: code
   repo_url: https://github.com/ArcInstitute/cell-eval
@@ -210,8 +212,9 @@ evidence:
     norm_rank = rank / data.perts.size
 
     norm_ranks[str(p)] = 1 - norm_rank'
-  interpretation: The dated reference ranks signed effect profiles. Earlier releases used absolute effects; the
-    revision used for Figure 16 is unknown.
+  interpretation: The dated reference ranks signed effect profiles under L1 distance (discrimination_score_l1 in
+    VCC_METRICS). Earlier releases (e.g. 0.5.42) used absolute effects and the Figure 16 revision is unpinned, so
+    transposed-retrieval-rank-MAE is assigned as best guess with uncertain confidence.
 - id: public_lfc_rank
   source_type: code
   repo_url: https://github.com/ArcInstitute/cell-eval
@@ -238,8 +241,9 @@ evidence:
     for n in [None, 50, 100, 200, 500]:
 
     func=de_overlap_metric,'
-  interpretation: The public registry exposes several overlap variants. The figure does not give a column name or
-    K.
+  interpretation: While the public registry exposes several overlap variants, cell-eval's default vcc/minimal profiles
+    (VCC_METRICS / MINIMAL_METRICS) run overlap_at_N (k=None, FDR < 0.05 ranked by |log2FC|). Because Figure 16 omits
+    the exact column key and package revision, deg-set-overlap is assigned as best guess with uncertain confidence.
 - id: scldm_predict_step_generation
   source_type: code
   repo_url: https://github.com/czi-ai/scldm
@@ -322,20 +326,20 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -343,27 +347,27 @@ protocols:
     - wasserstein_definition
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - pca_panel
     - wasserstein_definition
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -378,7 +382,7 @@ protocols:
     k: 2000
     details: 2,000 highly variable genes before projection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -403,7 +407,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: W2
   metric_canonical: wasserstein_2
-  ranking_equivalence_family: wasserstein-2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -426,20 +429,20 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -447,27 +450,27 @@ protocols:
     - mmd_definition
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - pca_panel
     - mmd_definition
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -482,7 +485,7 @@ protocols:
     k: 2000
     details: 2,000 highly variable genes before projection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -507,7 +510,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD² RBF
   metric_canonical: mmd_rbf_squared
-  ranking_equivalence_family: scldm-mmd-estimator-unspecified
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -540,20 +542,20 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -561,27 +563,27 @@ protocols:
     - frechet_definition
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - pca_panel
     - frechet_definition
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -596,7 +598,7 @@ protocols:
     k: 2000
     details: 2,000 highly variable genes before projection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -620,7 +622,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: FD
   metric_canonical: frechet_distance
-  ranking_equivalence_family: frechet-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -641,20 +642,20 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -662,27 +663,27 @@ protocols:
     - classifier_accuracy
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - pca_panel
     - classifier_accuracy
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -697,7 +698,7 @@ protocols:
     k: 2000
     details: 2,000 highly variable genes before projection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -721,7 +722,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: 1-NN
   metric_canonical: two_sample_1nn_accuracy
-  ranking_equivalence_family: two-sample-1nn-accuracy
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -741,20 +741,20 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -762,27 +762,27 @@ protocols:
     - manifold_coverage
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - pca_panel
     - manifold_coverage
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -797,7 +797,7 @@ protocols:
     k: 2000
     details: 2,000 highly variable genes before projection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -821,7 +821,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Precision
   metric_canonical: knn_manifold_precision
-  ranking_equivalence_family: knn-manifold-precision
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -841,20 +840,20 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -862,27 +861,27 @@ protocols:
     - manifold_coverage
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
       details: 30 PCs fitted to observed cells; both observed and predicted populations are projected with the same
         loadings.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - pca_panel
     - manifold_coverage
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -897,7 +896,7 @@ protocols:
     k: 2000
     details: 2,000 highly variable genes before projection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -921,7 +920,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Recall
   metric_canonical: knn_manifold_recall
-  ranking_equivalence_family: knn-manifold-recall
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -941,13 +939,13 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -955,20 +953,20 @@ protocols:
     - wasserstein_definition
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - deg_panel
     - wasserstein_definition
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -979,7 +977,7 @@ protocols:
         stating whether perturbed target genes are retained, excluded, or force-included.
       unresolved_reason: czi-ai/scldm at commit 3be2f3a7f2ad11f262b8f58cc8eecea90b46e8e6 omits the Table 22 Wilcoxon
         DEG selection and evaluation driver script, and Appendix K.7 does not specify target-gene handling.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     feature_ranking_basis: significance
@@ -994,7 +992,7 @@ protocols:
       details: Test threshold and adjustment are not stated in Appendix K.7.
     details: Per-condition Wilcoxon DEG panel; include conditions with >10 selected genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -1019,7 +1017,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: W2
   metric_canonical: wasserstein_2
-  ranking_equivalence_family: wasserstein-2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1042,13 +1039,13 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -1056,20 +1053,20 @@ protocols:
     - mmd_definition
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - deg_panel
     - mmd_definition
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1080,7 +1077,7 @@ protocols:
         stating whether perturbed target genes are retained, excluded, or force-included.
       unresolved_reason: czi-ai/scldm at commit 3be2f3a7f2ad11f262b8f58cc8eecea90b46e8e6 omits the Table 22 Wilcoxon
         DEG selection and evaluation driver script, and Appendix K.7 does not specify target-gene handling.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     feature_ranking_basis: significance
@@ -1095,7 +1092,7 @@ protocols:
       details: Test threshold and adjustment are not stated in Appendix K.7.
     details: Per-condition Wilcoxon DEG panel; include conditions with >10 selected genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -1120,7 +1117,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD² RBF
   metric_canonical: mmd_rbf_squared
-  ranking_equivalence_family: scldm-mmd-estimator-unspecified
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1153,13 +1149,13 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -1167,20 +1163,20 @@ protocols:
     - frechet_definition
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - deg_panel
     - frechet_definition
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1191,7 +1187,7 @@ protocols:
         stating whether perturbed target genes are retained, excluded, or force-included.
       unresolved_reason: czi-ai/scldm at commit 3be2f3a7f2ad11f262b8f58cc8eecea90b46e8e6 omits the Table 22 Wilcoxon
         DEG selection and evaluation driver script, and Appendix K.7 does not specify target-gene handling.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     feature_ranking_basis: significance
@@ -1206,7 +1202,7 @@ protocols:
       details: Test threshold and adjustment are not stated in Appendix K.7.
     details: Per-condition Wilcoxon DEG panel; include conditions with >10 selected genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -1230,7 +1226,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: FD
   metric_canonical: frechet_distance
-  ranking_equivalence_family: frechet-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1251,13 +1246,13 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -1265,20 +1260,20 @@ protocols:
     - classifier_accuracy
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - deg_panel
     - classifier_accuracy
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1289,7 +1284,7 @@ protocols:
         stating whether perturbed target genes are retained, excluded, or force-included.
       unresolved_reason: czi-ai/scldm at commit 3be2f3a7f2ad11f262b8f58cc8eecea90b46e8e6 omits the Table 22 Wilcoxon
         DEG selection and evaluation driver script, and Appendix K.7 does not specify target-gene handling.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     feature_ranking_basis: significance
@@ -1304,7 +1299,7 @@ protocols:
       details: Test threshold and adjustment are not stated in Appendix K.7.
     details: Per-condition Wilcoxon DEG panel; include conditions with >10 selected genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -1328,7 +1323,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: 1-NN
   metric_canonical: two_sample_1nn_accuracy
-  ranking_equivalence_family: two-sample-1nn-accuracy
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1348,13 +1342,13 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -1362,20 +1356,20 @@ protocols:
     - manifold_coverage
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - deg_panel
     - manifold_coverage
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1386,7 +1380,7 @@ protocols:
         stating whether perturbed target genes are retained, excluded, or force-included.
       unresolved_reason: czi-ai/scldm at commit 3be2f3a7f2ad11f262b8f58cc8eecea90b46e8e6 omits the Table 22 Wilcoxon
         DEG selection and evaluation driver script, and Appendix K.7 does not specify target-gene handling.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     feature_ranking_basis: significance
@@ -1401,7 +1395,7 @@ protocols:
       details: Test threshold and adjustment are not stated in Appendix K.7.
     details: Per-condition Wilcoxon DEG panel; include conditions with >10 selected genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -1425,7 +1419,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Precision
   metric_canonical: knn_manifold_precision
-  ranking_equivalence_family: knn-manifold-precision
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1445,13 +1438,13 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
@@ -1459,20 +1452,20 @@ protocols:
     - manifold_coverage
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Distribution of single-cell profiles in the reported comparison space.
     evidence:
     - deg_panel
     - manifold_coverage
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1483,7 +1476,7 @@ protocols:
         stating whether perturbed target genes are retained, excluded, or force-included.
       unresolved_reason: czi-ai/scldm at commit 3be2f3a7f2ad11f262b8f58cc8eecea90b46e8e6 omits the Table 22 Wilcoxon
         DEG selection and evaluation driver script, and Appendix K.7 does not specify target-gene handling.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     feature_ranking_basis: significance
@@ -1498,7 +1491,7 @@ protocols:
       details: Test threshold and adjustment are not stated in Appendix K.7.
     details: Per-condition Wilcoxon DEG panel; include conditions with >10 selected genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: While released inference code generates one conditional cell per test cell (n_pred == n_obs in the
@@ -1522,7 +1515,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Recall
   metric_canonical: knn_manifold_recall
-  ranking_equivalence_family: knn-manifold-recall
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1542,14 +1534,14 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: DE against controls; exact cell-eval settings are unresolved.
     evidence:
@@ -1557,21 +1549,21 @@ protocols:
     - condition_holdouts
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: DE against controls; exact cell-eval settings are unresolved.
     evidence:
     - cell_eval_scores
     - condition_holdouts
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1586,11 +1578,10 @@ protocols:
     k: 2000
     details: 2,000 retained HVGs.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG Overlap
   metric_canonical: set_overlap
-  ranking_equivalence_family: scldm-deg-overlap-unspecified
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1612,15 +1603,16 @@ protocols:
     outcome: code_evidence_linked
     evidence:
     - overlap_variants
-    details: Dated upstream reference from 19 May 2026, before arXiv v2. The authors do not pin the figure-producing
-      revision. The public registry exposes several overlap variants. The figure does not give a column name or
-      K.
+    details: Dated upstream reference from 19 May 2026, before arXiv v2. Default cell-eval profiles (vcc/minimal)
+      compute overlap_at_N (k=None, FDR < 0.05), so deg-set-overlap is assigned as best guess, though the authors
+      do not pin the figure-producing revision, column name, or K.
   evidence:
   - cell_eval_scores
   - condition_holdouts
   - overlap_variants
   confidence: uncertain
-  details: Overlap of DE sets. Figure 16 does not identify the overlap key, cutoff, list size or denominator.
+  details: Best-guess DEG set overlap (matching cell-eval's default overlap_at_N significant-DEG overlap), with uncertain
+    confidence because Figure 16 does not pin the cell-eval revision, cutoff, or denominator.
   de_definition:
     method: unknown
     reference_population: control
@@ -1637,14 +1629,14 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: DE against controls; exact cell-eval settings are unresolved.
     evidence:
@@ -1652,21 +1644,21 @@ protocols:
     - condition_holdouts
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: DE against controls; exact cell-eval settings are unresolved.
     evidence:
     - cell_eval_scores
     - condition_holdouts
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1681,11 +1673,10 @@ protocols:
     k: 2000
     details: 2,000 retained HVGs.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman on L2FC DEG
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1733,8 +1724,8 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1742,8 +1733,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Condition means; the cell-eval revision and direction handling used in Figure 16 are unspecified.
     evidence:
@@ -1751,8 +1742,8 @@ protocols:
     - condition_holdouts
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1760,15 +1751,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Condition means; the cell-eval revision and direction handling used in Figure 16 are unspecified.
     evidence:
     - cell_eval_scores
     - condition_holdouts
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1783,11 +1774,10 @@ protocols:
     k: 2000
     details: 2,000 retained HVGs.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1809,8 +1799,8 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1820,8 +1810,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Condition means; the cell-eval revision and direction handling used in Figure 16 are unspecified.
     evidence:
@@ -1829,8 +1819,8 @@ protocols:
     - condition_holdouts
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1840,15 +1830,15 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Condition means; the cell-eval revision and direction handling used in Figure 16 are unspecified.
     evidence:
     - cell_eval_scores
     - condition_holdouts
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1863,11 +1853,10 @@ protocols:
     k: 2000
     details: 2,000 retained HVGs.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Discrimination L1 score
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: scldm-l1-retrieval-unspecified
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1903,9 +1892,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
 - id: r2_mean_conditional_generation
   contexts:
@@ -1913,8 +1902,8 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1922,8 +1911,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Per-gene mean across cells; Appendix I.7 describes count notation X while FlowMatching validation (models.py#L899-L900)
       computes log1p(CP10k) and the offline Table 19 driver is omitted.
@@ -1932,8 +1921,8 @@ protocols:
     - table_19_r2
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1941,8 +1930,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Per-gene mean across generated cells; offline Table 19 preprocessing across NB counts, Gaussian log-outputs,
       and baselines is not released.
@@ -1950,7 +1939,7 @@ protocols:
     - r2_definition
     - table_19_r2
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: unspecified
@@ -1965,11 +1954,10 @@ protocols:
         driver, so final-panel target-gene handling cannot be verified.
     details: 2,000 retained HVGs (1,962 vocabulary HVGs for scGPT genetic in Replogle per Appendix G).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R^2 Mean
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -1997,15 +1985,15 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_gene_variance
       estimator: ml
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     details: Per-gene variance across cells (1/C in Appendix I.7); offline Table 19 scaling/preprocessing is not released.
     evidence:
@@ -2013,15 +2001,15 @@ protocols:
     - table_19_r2
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_gene_variance
       estimator: ml
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     details: Per-gene variance across generated cells (1/C in Appendix I.7); offline Table 19 scaling/preprocessing is
       not released.
@@ -2029,7 +2017,7 @@ protocols:
     - r2_definition
     - table_19_r2
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: unspecified
@@ -2044,11 +2032,10 @@ protocols:
         driver, so final-panel target-gene handling cannot be verified.
     details: 2,000 retained HVGs (1,962 vocabulary HVGs for scGPT genetic in Replogle per Appendix G).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R^2 Var
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -2077,15 +2064,16 @@ protocols:
   - hepg2_edit_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
-    - operation: other
-      details: Counts zero-expression cells per gene across cells (z_true,g = sum_c 1[X_{c,g} = 0]).
+    - operation: compute_gene_other_stat
+      statistic: zero_count
+      details: Counts zero-expression cells per gene across cells (z_g = sum_c 1[X_{c,g} = 0]).
     output:
-      population: PBULK
-      space: GEX
+      population: gene_other_stat
+      space: gene_expression
     pipeline_completeness: partial
     details: Per-gene zero-count vector across cells; offline Table 19 threshold/count-space handling across models is
       not released.
@@ -2094,15 +2082,16 @@ protocols:
     - table_19_r2
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
-    - operation: other
-      details: Counts zero-expression cells per gene across generated cells (z_gen,g = sum_c 1[X_hat_{c,g} = 0]).
+    - operation: compute_gene_other_stat
+      statistic: zero_count
+      details: Counts zero-expression cells per gene across cells (z_g = sum_c 1[X_{c,g} = 0]).
     output:
-      population: PBULK
-      space: GEX
+      population: gene_other_stat
+      space: gene_expression
     pipeline_completeness: partial
     details: Per-gene zero-count vector across generated cells; how continuous-output baselines (Gaussian scLDM, STATE,
       CellFlow, CPA, scGPT) produce zeros in Table 19 is unspecified without the offline script.
@@ -2110,7 +2099,7 @@ protocols:
     - r2_definition
     - table_19_r2
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: unspecified
@@ -2125,11 +2114,10 @@ protocols:
         driver, so final-panel target-gene handling cannot be verified.
     details: 2,000 retained HVGs (1,962 vocabulary HVGs for scGPT genetic in Replogle per Appendix G).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R^2 Zeros
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -2172,7 +2160,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - pca_panel
     - cell_eval_scores

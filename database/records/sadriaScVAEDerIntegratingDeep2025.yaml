@@ -63,7 +63,10 @@ evidence:
   line_end: 59
   locator: Results and Figure 4b
   excerpt: correlation between the predicted and real average gene expression levels
-  interpretation: Compares measured and generated average expression in stimulated PBMC cell types.
+  interpretation: Compares measured and generated average expression in stimulated PBMC cell types; we assign Pearson
+    correlation as best guess from the literal correlation wording across Figs. 3c, 4b, 5d, and S3b, with uncertain
+    confidence because the scoring script is omitted and squared Pearson (R², as in scGen/scPreGAN) cannot be ruled
+    out.
 - id: intestinal_response
   source_type: paper
   source_url: https://doi.org/10.1186/s13059-025-03519-4
@@ -107,8 +110,8 @@ protocols:
   - intestinal_salmonella
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -116,8 +119,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean expression across cells by cell type and stimulation condition following preprocessing.
     evidence:
@@ -125,8 +128,8 @@ protocols:
     - preprocessing
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -134,15 +137,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Mean expression across cells by cell type and stimulation condition following preprocessing.
     evidence:
     - pbmc_response
     - preprocessing
   comparison_features:
-    feature_set: Other
+    feature_set: other
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -151,11 +154,10 @@ protocols:
     details: Figure 4b and Figure S3b compare expression across genes. The methods specify 2,000 input HVGs. The
       figures do not identify the scored genes or their count.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Correlation Value
-  metric_canonical: reported_correlation_unspecified
-  ranking_equivalence_family: scvaeder-correlation-unspecified
+  metric_canonical: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -170,6 +172,8 @@ protocols:
   - salmonella_figure
   - author_holdout_statement
   confidence: uncertain
-  details: 'The reported correlation compares condition means across genes. Its mathematical definition is unresolved:
-    the figures do not identify Pearson, squared Pearson or predictive R².'
+  details: 'Best-guess Pearson correlation between predicted and observed cell-type mean expression across genes,
+    inferred from the literal "correlation" / "Correlation Value" wording in Figs. 3c, 4b, 5d, and S3b; uncertain
+    because the scoring function is omitted from MehrshadSD/scVAEDer and squared Pearson (R², used in adapted scGen/scPreGAN
+    baselines) cannot be ruled out.'
 reporting_pipelines: []

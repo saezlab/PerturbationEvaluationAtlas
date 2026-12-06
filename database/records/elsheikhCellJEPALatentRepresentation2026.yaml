@@ -246,8 +246,8 @@ protocols:
   - norman2019_unseen_single
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -255,8 +255,8 @@ protocols:
       - perturbation
       - context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - absolute_score
@@ -267,8 +267,8 @@ protocols:
       without exposing raw-count normalization parameters).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -276,8 +276,8 @@ protocols:
       - perturbation
       - context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - absolute_score
@@ -285,7 +285,7 @@ protocols:
     details: Condition mean of single-cell log-transformed expression predictions (scgpt/utils/util.py#L495-L509
       evaluates predicted cells in log-expression scale; Cell-JEPA wrapper code is not separately released).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All coordinates in the processed test expression matrix.
     target_gene_policy:
       policy: ordinary
@@ -296,11 +296,10 @@ protocols:
       details: GEARS and scGPT compute_perturbation_metrics pass the full condition vector to the all-gene scorer.
         No direct-target mask is applied.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson, all genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -328,8 +327,8 @@ protocols:
   - norman2019_unseen_single
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -337,8 +336,8 @@ protocols:
       - perturbation
       - context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_absolute_score
@@ -349,8 +348,8 @@ protocols:
       without exposing raw-count normalization parameters).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -358,8 +357,8 @@ protocols:
       - perturbation
       - context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - de_absolute_score
@@ -367,7 +366,7 @@ protocols:
     details: Condition mean of single-cell log-transformed expression predictions (scgpt/utils/util.py#L495-L509
       evaluates predicted cells in log-expression scale; Cell-JEPA wrapper code is not separately released).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 20
     feature_ranking_basis: significance
     details: Upstream GEARS ranks measured perturbation versus matched controls by absolute Scanpy t-test statistic
@@ -399,11 +398,10 @@ protocols:
       details: The measured perturbation target competes with other eligible coordinates in the rank and selection
         code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson, GEARS DE genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -439,8 +437,8 @@ protocols:
   - norman2019_unseen_single
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -448,8 +446,8 @@ protocols:
       - perturbation
       - context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - non_dropout_score
@@ -460,8 +458,8 @@ protocols:
       without exposing raw-count normalization parameters).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -469,8 +467,8 @@ protocols:
       - perturbation
       - context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - non_dropout_score
@@ -478,7 +476,7 @@ protocols:
     details: Condition mean of single-cell log-transformed expression predictions (GEARS non_dropout_analysis
       evaluates predicted cells in the same log-expression scale; Cell-JEPA wrapper code is not separately released).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 20
     feature_ranking_basis: significance
     details: Upstream GEARS ranks measured perturbation versus matched controls by absolute Scanpy t-test statistic
@@ -509,11 +507,10 @@ protocols:
       details: The measured perturbation target competes with other eligible coordinates in the rank and selection
         code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson, top 20 non-dropout DE genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -545,8 +542,8 @@ protocols:
   - norman2019_unseen_single
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -556,8 +553,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - delta_score
@@ -568,8 +565,8 @@ protocols:
       loads pre-processed Dataverse perturb_processed.h5ad without exposing raw-count normalization parameters).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -579,8 +576,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - delta_score
@@ -588,7 +585,7 @@ protocols:
     details: Condition mean of single-cell log-transformed expression predictions minus the shared global observed
       control centroid (Cell-JEPA wrapper code is not separately released).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All coordinates in the processed test expression matrix.
     target_gene_policy:
       policy: ordinary
@@ -599,11 +596,10 @@ protocols:
       details: GEARS deeper_analysis and scGPT compute_perturbation_metrics pass the full condition vector to
         the all-gene scorer. No direct-target mask is applied.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson, all genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -643,8 +639,8 @@ protocols:
   - norman2019_unseen_single
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -654,8 +650,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - delta_score
@@ -666,8 +662,8 @@ protocols:
       loads pre-processed Dataverse perturb_processed.h5ad without exposing raw-count normalization parameters).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -677,8 +673,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - delta_score
@@ -686,7 +682,7 @@ protocols:
     details: Condition mean of single-cell log-transformed expression predictions minus the shared global observed
       control centroid (Cell-JEPA wrapper code is not separately released).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 20
     feature_ranking_basis: significance
     details: Upstream GEARS ranks measured perturbation versus matched controls by absolute Scanpy t-test statistic
@@ -718,11 +714,10 @@ protocols:
       details: The measured perturbation target competes with other eligible coordinates in the rank and selection
         code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson, GEARS DE genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -770,8 +765,8 @@ protocols:
   - norman2019_unseen_single
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -781,8 +776,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - non_dropout_score
@@ -793,8 +788,8 @@ protocols:
       loads pre-processed Dataverse perturb_processed.h5ad without exposing raw-count normalization parameters).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -804,8 +799,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - non_dropout_score
@@ -814,7 +809,7 @@ protocols:
       control centroid (GEARS non_dropout_analysis evaluates predicted cells in the same log-expression scale;
       Cell-JEPA wrapper code is not separately released).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 20
     feature_ranking_basis: significance
     details: Upstream GEARS ranks measured perturbation versus matched controls by absolute Scanpy t-test statistic
@@ -846,11 +841,10 @@ protocols:
       details: The measured perturbation target competes with other eligible coordinates in the rank and selection
         code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta Pearson, top 20 non-dropout DE genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -897,7 +891,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregate
     - scgpt_compute_perturbation_metrics
@@ -918,7 +911,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregate
     - scgpt_compute_perturbation_metrics
@@ -939,7 +931,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregate
     - scgpt_pipeline
@@ -959,7 +950,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregate
     - scgpt_pipeline
@@ -981,7 +971,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregate
     - scgpt_pipeline
@@ -1003,7 +992,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregate
     - scgpt_pipeline

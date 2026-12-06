@@ -588,8 +588,8 @@ protocols:
   - context_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -607,22 +607,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -631,7 +631,7 @@ protocols:
     - breadth
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -642,11 +642,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Masked squared error underlying Skill
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -676,8 +675,8 @@ protocols:
   - telo_anchors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -695,22 +694,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -719,7 +718,7 @@ protocols:
     - breadth
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -730,11 +729,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Masked squared error underlying Skill
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -763,8 +761,8 @@ protocols:
   - feng_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -787,8 +785,8 @@ protocols:
       evidence:
       - external
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -796,14 +794,14 @@ protocols:
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -812,7 +810,7 @@ protocols:
     - anchors
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -823,11 +821,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Masked squared error underlying Skill
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -860,8 +857,8 @@ protocols:
   - double_split
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -879,22 +876,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -902,7 +899,7 @@ protocols:
     - budget
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -913,11 +910,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Masked squared error underlying Skill
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -945,8 +941,8 @@ protocols:
   - target_split_half
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -964,22 +960,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -988,7 +984,7 @@ protocols:
     - halves
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -999,11 +995,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Masked squared error underlying Skill
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1031,8 +1026,8 @@ protocols:
   - k562_outpanel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1050,22 +1045,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1073,7 +1068,7 @@ protocols:
     - outpanel
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -1084,11 +1079,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Masked squared error underlying Skill
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1115,8 +1109,8 @@ protocols:
   - context_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1139,8 +1133,8 @@ protocols:
       evidence:
       - center
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1148,8 +1142,8 @@ protocols:
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -1159,8 +1153,8 @@ protocols:
       evidence:
       - center
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1168,7 +1162,7 @@ protocols:
     - table
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: unspecified
@@ -1180,11 +1174,10 @@ protocols:
       unresolved_reason: The Methods specify the SSE mask and the main Core-6 discrimination mask separately. The
         manuscript does not assign this endpoint a corresponding gene mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Centered PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1212,8 +1205,8 @@ protocols:
   - context_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1236,8 +1229,8 @@ protocols:
       evidence:
       - center
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1245,8 +1238,8 @@ protocols:
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -1256,8 +1249,8 @@ protocols:
       evidence:
       - center
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1267,7 +1260,7 @@ protocols:
     - panel
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_all_panel_targets
@@ -1278,11 +1271,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Centered PDS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1310,9 +1302,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: unspecified
     details: Within the query context rank the matched observation among candidate observations. The manuscript gives
       the [0,1] range but no explicit rank denominator.
@@ -1321,8 +1313,8 @@ protocols:
   - context_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1340,22 +1332,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1364,7 +1356,7 @@ protocols:
     - table
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_all_panel_targets
@@ -1375,11 +1367,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Raw PDS (main Core-6 model comparison)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1405,9 +1396,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: unspecified
     details: Within the query context rank the matched observation among candidate observations. The manuscript gives
       the [0,1] range but no explicit rank denominator.
@@ -1420,8 +1411,8 @@ protocols:
   - telo_donors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1439,22 +1430,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1464,7 +1455,7 @@ protocols:
     - center
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: unspecified
@@ -1478,11 +1469,10 @@ protocols:
       unresolved_reason: The Methods specify the SSE mask and the main Core-6 discrimination mask separately. The
         manuscript does not assign this endpoint a corresponding gene mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Raw PDS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1509,9 +1499,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: unspecified
     details: Within the query context rank the matched observation among candidate observations. The manuscript gives
       the [0,1] range but no explicit rank denominator.
@@ -1521,8 +1511,8 @@ protocols:
   - feng_anchors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1545,8 +1535,8 @@ protocols:
       evidence:
       - external
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1554,14 +1544,14 @@ protocols:
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1570,7 +1560,7 @@ protocols:
     - center
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: unspecified
@@ -1583,11 +1573,10 @@ protocols:
       unresolved_reason: The Methods specify the SSE mask and the main Core-6 discrimination mask separately. The
         manuscript does not assign this endpoint a corresponding gene mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Raw PDS (Feng)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1615,9 +1604,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: unspecified
     details: Within the query context rank the matched observation among candidate observations. The manuscript gives
       the [0,1] range but no explicit rank denominator.
@@ -1631,8 +1620,8 @@ protocols:
   - telo_anchors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1656,8 +1645,8 @@ protocols:
       evidence:
       - center
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response
@@ -1665,8 +1654,8 @@ protocols:
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -1677,8 +1666,8 @@ protocols:
       evidence:
       - center
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response
@@ -1688,7 +1677,7 @@ protocols:
     - center
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: unspecified
@@ -1702,11 +1691,10 @@ protocols:
       unresolved_reason: The Methods specify the SSE mask and the main Core-6 discrimination mask separately. The
         manuscript does not assign this endpoint a corresponding gene mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Centered PDS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1734,9 +1722,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: unspecified
     details: Within the query context rank the matched observation among candidate observations. The manuscript gives
       the [0,1] range but no explicit rank denominator.
@@ -1746,8 +1734,8 @@ protocols:
   - feng_anchors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1776,8 +1764,8 @@ protocols:
       evidence:
       - center
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response
@@ -1786,8 +1774,8 @@ protocols:
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -1798,8 +1786,8 @@ protocols:
       evidence:
       - center
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - response
@@ -1808,7 +1796,7 @@ protocols:
     - center
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: unspecified
@@ -1821,11 +1809,10 @@ protocols:
       unresolved_reason: The Methods specify the SSE mask and the main Core-6 discrimination mask separately. The
         manuscript does not assign this endpoint a corresponding gene mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Centered PDS (Feng)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1854,9 +1841,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: unspecified
     details: Within the query context rank the matched observation among candidate observations. The manuscript gives
       the [0,1] range but no explicit rank denominator.
@@ -1866,8 +1853,8 @@ protocols:
   - feng_anchors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1895,8 +1882,8 @@ protocols:
       evidence:
       - center
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1905,8 +1892,8 @@ protocols:
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
@@ -1916,8 +1903,8 @@ protocols:
       evidence:
       - center
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -1925,7 +1912,7 @@ protocols:
     - center
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -1936,11 +1923,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation-centroid Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1970,8 +1956,8 @@ protocols:
   - target_split_half
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1989,22 +1975,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -2013,7 +1999,7 @@ protocols:
     - skill
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -2024,15 +2010,14 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: control
     data: observed
     transform: Square of the Welch t statistic estimated on half A. Apply weights to squared residuals on half B.
   metric_family: centroid
   metric_reported: Split-half weighted squared error underlying Skill (t squared)
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2060,8 +2045,8 @@ protocols:
   - xatlas_split_half
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2079,22 +2064,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -2103,7 +2088,7 @@ protocols:
     - skill
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -2114,15 +2099,14 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: control
     data: observed
     transform: Square of the Welch t statistic estimated on half A. Apply weights to squared residuals on half B.
   metric_family: centroid
   metric_reported: Split-half weighted squared error underlying Skill (t squared)
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2150,8 +2134,8 @@ protocols:
   - telo_anchors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2169,22 +2153,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -2192,7 +2176,7 @@ protocols:
     - halves
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -2203,15 +2187,14 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: control
     data: observed
     transform: Square of the Welch t statistic estimated on half A. Apply weights to squared residuals on half B.
   metric_family: centroid
   metric_reported: Split-half weighted MSE (t squared)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2238,8 +2221,8 @@ protocols:
   - target_split_half
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2257,22 +2240,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -2281,7 +2264,7 @@ protocols:
     - skill
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -2292,16 +2275,15 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: control
     data: observed
     transform: Absolute value of the Welch t statistic estimated on half A. Apply weights to squared residuals on
       half B.
   metric_family: centroid
   metric_reported: Split-half weighted squared error underlying Skill (abs t)
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2329,8 +2311,8 @@ protocols:
   - xatlas_split_half
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2348,22 +2330,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -2372,7 +2354,7 @@ protocols:
     - skill
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -2383,16 +2365,15 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: control
     data: observed
     transform: Absolute value of the Welch t statistic estimated on half A. Apply weights to squared residuals on
       half B.
   metric_family: centroid
   metric_reported: Split-half weighted squared error underlying Skill (abs t)
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2420,8 +2401,8 @@ protocols:
   - telo_anchors
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2439,22 +2420,22 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
     details: Mean treated minus mean non-targeting log1p(CP10K) expression on the aligned gene axis.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response
@@ -2462,7 +2443,7 @@ protocols:
     - halves
     details: The scoring input is the model’s predicted control-relative response vector.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All aligned response genes subject to the documented scoring mask.
     target_gene_policy:
       policy: exclude_own_target
@@ -2473,8 +2454,8 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: control
     data: observed
     transform: Absolute value of the Welch t statistic estimated on half A. Apply weights to squared residuals on
@@ -2482,7 +2463,6 @@ protocols:
   metric_family: centroid
   metric_reported: Split-half weighted MSE (abs t)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2514,7 +2494,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: sum
-    weight_source: uniform
     details: For each family pool the model and reference masked SSEs separately over targets in both held-out contexts.
     evidence:
     - skill
@@ -2540,7 +2519,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     details: Average the three family scores equally. Table 1 also reports their standard deviation.
     evidence:
     - skill
@@ -2630,7 +2608,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Give each study family equal weight in the macro result.
     evidence:
     - skill
@@ -2665,7 +2642,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Give each study family equal weight in the macro result.
     evidence:
     - skill
@@ -2873,7 +2849,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     details: Average the two X-Atlas query-level ratios.
     evidence:
     - ceiling
@@ -2892,7 +2867,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     details: For each metric separately, report mean and SD across the three held-out study families.
     evidence:
     - table

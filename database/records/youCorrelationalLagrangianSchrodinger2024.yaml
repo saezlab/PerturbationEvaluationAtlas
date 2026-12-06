@@ -53,13 +53,13 @@ protocols:
   - sciplex3_intermediate_dose_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_wasserstein
@@ -67,20 +67,20 @@ protocols:
       uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_wasserstein
     details: The source establishes the evaluated object and metric; unreported preprocessing choices remain explicit
       uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -90,7 +90,7 @@ protocols:
       details: Evaluated context uses non-genetic chemical compound perturbations on sci-Plex 3 with no gene perturbation
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: No public evaluation code is available and Section 4.2 does not specify generated cell counts or cell-count
@@ -105,7 +105,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: Wasserstein distance
   metric_canonical: wasserstein
-  ranking_equivalence_family: wasserstein
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:

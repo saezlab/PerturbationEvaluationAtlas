@@ -114,8 +114,8 @@ protocols:
   - heldout_pbmc_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -126,16 +126,16 @@ protocols:
       - score
       - bootstrap_scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - bootstrap_scorer
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -146,14 +146,14 @@ protocols:
       - score
       - bootstrap_scorer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - bootstrap_scorer
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Across genes, correlate predicted and observed mean stimulated expression on the observed top 100 DE
       genes and square the correlation.
     target_gene_policy:
@@ -177,11 +177,10 @@ protocols:
         before drawing cell subsamples. No significance cutoff is applied.
     feature_ranking_basis: significance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Squared Pearson (R²)
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -207,8 +206,8 @@ protocols:
   - heldout_pbmc_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
@@ -216,16 +215,16 @@ protocols:
       evidence:
       - de_intersection
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - de_intersection
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
@@ -233,14 +232,14 @@ protocols:
       evidence:
       - de_intersection
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - de_intersection
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Rank observed and predicted stimulated expression separately against the same control group. The scorer
       takes the first 100 signed Scanpy t-test ranks on each side, without a significance threshold.
     target_gene_policy:
@@ -264,11 +263,10 @@ protocols:
         scorer takes the first 100 signed Scanpy t-test ranks on each side, without a significance threshold.
     feature_ranking_basis: significance
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Number of common DEGs
-  metric_canonical: intersection_count
-  ranking_equivalence_family: topk-overlap
+  metric_canonical: topk_overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -320,7 +318,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - figure

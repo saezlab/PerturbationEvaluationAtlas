@@ -323,8 +323,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -352,8 +352,8 @@ protocols:
       details: Averages all held-out perturbed test cells across all evaluated conditions into one 2,000-HVG grand-mean
         vector (all_truths.mean(0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -366,8 +366,8 @@ protocols:
       restores the log1p scale for AnnData export.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -379,8 +379,8 @@ protocols:
       details: Averages all predicted single-cell profiles across all held-out test conditions into one 2,000-HVG
         grand-mean vector (all_samples.mean(0)).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -392,7 +392,7 @@ protocols:
       scale-invariant for R2) before *= normalize_counts (10) at sampling_generation.py#L192-L194 restores the log1p
       scale for AnnData export.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs used for perturbation prediction
     k: 2000
     target_gene_policy:
@@ -403,11 +403,10 @@ protocols:
       details: Pinned DeepGraphLearning/PerturbDiff sampling_generation.py#L148-L178 evaluates r2_score across all 2,000
         selected HVGs without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: other
   reference_population: none
   code_review:
@@ -434,8 +433,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -467,8 +466,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -483,8 +482,8 @@ protocols:
       centered by the shared observed control pseudobulk in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -502,8 +501,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -517,7 +516,7 @@ protocols:
       export) aggregated to perturbation pseudobulks and centered by the shared observed control pseudobulk in Cell-Eval
       v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs used for perturbation prediction
     k: 2000
     target_gene_policy:
@@ -529,11 +528,10 @@ protocols:
       details: cell-eval v0.6.6 _generic_evaluation (_anndata.py#L201-L223) passes the full pseudobulk delta vector
         without excluding or force-including target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDCorr
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -584,8 +582,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -617,8 +615,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -633,8 +631,8 @@ protocols:
       centered by the shared observed control pseudobulk in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -652,8 +650,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -667,7 +665,7 @@ protocols:
       export) aggregated to perturbation pseudobulks and centered by the shared observed control pseudobulk in Cell-Eval
       v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs used for perturbation prediction
     k: 2000
     target_gene_policy:
@@ -679,11 +677,10 @@ protocols:
       details: cell-eval v0.6.6 _generic_evaluation (_anndata.py#L201-L223) passes the full pseudobulk delta vector
         without excluding or force-including target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -735,8 +732,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -768,8 +765,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -784,8 +781,8 @@ protocols:
       centered by the shared observed control pseudobulk in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -803,8 +800,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -818,7 +815,7 @@ protocols:
       export) aggregated to perturbation pseudobulks and centered by the shared observed control pseudobulk in Cell-Eval
       v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs used for perturbation prediction
     k: 2000
     target_gene_policy:
@@ -830,11 +827,10 @@ protocols:
       details: cell-eval v0.6.6 _generic_evaluation (_anndata.py#L201-L223) passes the full pseudobulk delta vector
         without excluding or force-including target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -886,8 +882,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -919,8 +915,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -934,8 +930,8 @@ protocols:
       centered by the shared observed control pseudobulk in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -953,8 +949,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -967,7 +963,7 @@ protocols:
       export) aggregated to perturbation pseudobulks and centered by the shared observed control pseudobulk in Cell-Eval
       v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs used for perturbation prediction
     k: 2000
     target_gene_policy:
@@ -980,11 +976,10 @@ protocols:
       details: cell-eval v0.6.6 discrimination_score (_anndata.py#L133,L169-L171) defaults to exclude_target_gene=True,
         dropping data.genes == p before computing pairwise distances.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS_L1
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1022,9 +1017,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: For each predicted response, rank its matching measured response among all measured perturbation responses
     by L1 distance, normalize the rank, then average over perturbations.
@@ -1035,8 +1030,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1068,8 +1063,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1083,8 +1078,8 @@ protocols:
       centered by the shared observed control pseudobulk in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1102,8 +1097,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1116,7 +1111,7 @@ protocols:
       export) aggregated to perturbation pseudobulks and centered by the shared observed control pseudobulk in Cell-Eval
       v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs used for perturbation prediction
     k: 2000
     target_gene_policy:
@@ -1129,11 +1124,10 @@ protocols:
       details: cell-eval v0.6.6 discrimination_score (_anndata.py#L133,L169-L171) defaults to exclude_target_gene=True,
         dropping data.genes == p before computing pairwise distances.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS_L2
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1171,9 +1165,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: Predicted-query transposed retrieval rank using Euclidean distance; fixed-dimensional Euclidean and MSE
     candidate ordering are ranking-equivalent.
@@ -1184,8 +1178,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1217,8 +1211,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1232,8 +1226,8 @@ protocols:
       centered by the shared observed control pseudobulk in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1251,8 +1245,8 @@ protocols:
       - perturbdiff_r2_code
       - cell_eval_pseudobulk_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1265,7 +1259,7 @@ protocols:
       export) aggregated to perturbation pseudobulks and centered by the shared observed control pseudobulk in Cell-Eval
       v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs used for perturbation prediction
     k: 2000
     target_gene_policy:
@@ -1278,11 +1272,10 @@ protocols:
       details: cell-eval v0.6.6 discrimination_score (_anndata.py#L133,L169-L171) defaults to exclude_target_gene=True,
         dropping data.genes == p before computing pairwise distances.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS_cos
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1320,9 +1313,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: Predicted-query transposed retrieval rank using cosine distance.
 - id: de_overlap_truth_size
@@ -1332,8 +1325,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1356,8 +1349,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1371,8 +1364,8 @@ protocols:
       via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1381,8 +1374,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1394,7 +1387,7 @@ protocols:
     details: Predicted single-cell log-expression over 2,000 HVGs (/10 training rescaling undone before AnnData
       export), tested against shared observed controls via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: BH-adjusted p-value <0.05 eligibility on both sides, followed by descending absolute-LFC ranking within
       2,000 HVGs; dynamic k is the observed significant-gene count
@@ -1426,11 +1419,10 @@ protocols:
         filter observed and predicted DE tables on the 2,000-HVG panel by FDR < 0.05 and rank by abs_log2_fold_change
         without dropping or force-including the perturbed target gene; cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEOver
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1498,8 +1490,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1522,8 +1514,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1537,8 +1529,8 @@ protocols:
       via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1547,8 +1539,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1560,7 +1552,7 @@ protocols:
     details: Predicted single-cell log-expression over 2,000 HVGs (/10 training rescaling undone before AnnData
       export), tested against shared observed controls via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: BH-adjusted p-value <0.05 eligibility on both sides, followed by descending absolute-LFC ranking within
       2,000 HVGs; dynamic k is the predicted significant-gene count
@@ -1592,11 +1584,10 @@ protocols:
         filter observed and predicted DE tables on the 2,000-HVG panel by FDR < 0.05 and rank by abs_log2_fold_change
         without dropping or force-including the perturbed target gene; cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEPrec
   metric_canonical: precision
-  ranking_equivalence_family: deg-set-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1664,8 +1655,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1688,8 +1679,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1703,8 +1694,8 @@ protocols:
       via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1713,8 +1704,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1726,7 +1717,7 @@ protocols:
     details: Predicted single-cell log-expression over 2,000 HVGs (/10 training rescaling undone before AnnData
       export), tested against shared observed controls via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Intersection of observed and predicted BH-adjusted p-value <0.05 DEGs within 2,000 HVGs
     de_definition:
@@ -1754,11 +1745,10 @@ protocols:
         DE genes (FDR < 0.05) with predicted DE rows on the 2,000-HVG panel without excluding the perturbed target
         gene; cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DirAgr
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1833,8 +1823,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1857,8 +1847,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1872,8 +1862,8 @@ protocols:
       via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1882,8 +1872,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -1895,7 +1885,7 @@ protocols:
     details: Predicted single-cell log-expression over 2,000 HVGs (/10 training rescaling undone before AnnData
       export), tested against shared observed controls via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed BH-adjusted p-value <0.05 DEGs within 2,000 HVGs; predicted LFC is evaluated on those same
       genes without predicted-significance filtering
@@ -1923,11 +1913,10 @@ protocols:
         genes (FDR < 0.05) with predicted DE rows on the 2,000-HVG panel without excluding the perturbed target
         gene; cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: LFCSpear
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1992,8 +1981,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2016,8 +2005,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -2031,8 +2020,8 @@ protocols:
       via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -2041,8 +2030,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -2054,7 +2043,7 @@ protocols:
     details: Predicted single-cell log-expression over 2,000 HVGs (/10 training rescaling undone before AnnData
       export), tested against shared observed controls via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: All 2,000 HVGs; observed BH-adjusted p-value <0.05 supplies labels and predicted -log10 adjusted p-value
       supplies continuous scores
     target_gene_policy:
@@ -2068,11 +2057,10 @@ protocols:
         score significant recovery across all 2,000 HVG DE table rows without excluding the perturbed target gene;
         cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2139,8 +2127,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2163,8 +2151,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -2178,8 +2166,8 @@ protocols:
       via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -2188,8 +2176,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -2201,7 +2189,7 @@ protocols:
     details: Predicted single-cell log-expression over 2,000 HVGs (/10 training rescaling undone before AnnData
       export), tested against shared observed controls via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: All 2,000 HVGs; observed BH-adjusted p-value <0.05 supplies labels and predicted -log10 adjusted p-value
       supplies continuous scores
     target_gene_policy:
@@ -2215,11 +2203,10 @@ protocols:
         score significant recovery across all 2,000 HVG DE table rows without excluding the perturbed target gene;
         cytokine contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2286,8 +2273,8 @@ protocols:
   - replogle_heldout_hepg2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2310,8 +2297,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -2325,8 +2312,8 @@ protocols:
       via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -2335,8 +2322,8 @@ protocols:
       - de_metrics
       - cell_eval_de_pipeline_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_setup
@@ -2348,7 +2335,7 @@ protocols:
     details: Predicted single-cell log-expression over 2,000 HVGs (/10 training rescaling undone before AnnData
       export), tested against shared observed controls via Wilcoxon rank-sum and BH FDR in Cell-Eval v0.6.6.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: FDR<0.05 DEGs within the 2,000-HVG universe
     de_definition:
@@ -2376,11 +2363,10 @@ protocols:
         (FDR < 0.05) per perturbation across the 2,000-HVG panel without excluding the perturbed target gene; cytokine
         contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ES
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -2449,7 +2435,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - cell_eval_aggregation_code
@@ -2468,7 +2453,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - cell_eval_aggregation_code
@@ -2487,7 +2471,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - cell_eval_aggregation_code
@@ -2506,7 +2489,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - cell_eval_aggregation_code
@@ -2525,7 +2507,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - cell_eval_aggregation_code
@@ -2544,7 +2525,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - cell_eval_aggregation_code
@@ -2563,7 +2543,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - de_metrics
@@ -2584,7 +2563,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - de_metrics
@@ -2605,7 +2583,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - de_metrics
@@ -2626,7 +2603,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - de_metrics
@@ -2647,7 +2623,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - de_metrics
@@ -2668,7 +2643,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_construction
     - de_metrics

@@ -213,8 +213,8 @@ protocols:
   - jurkat_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -238,8 +238,8 @@ protocols:
       evidence:
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_paper
@@ -251,8 +251,8 @@ protocols:
       and averaged per perturbation across the 6,642 shared HVGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -262,8 +262,8 @@ protocols:
       evidence:
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -273,7 +273,7 @@ protocols:
       single-cell profiles averaged via pred_cells.mean(axis=0), mean-only baselines pass pseudobulk profiles directly,
       and STATE zero-pads missing genes from its 2,000-HVG vocabulary.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Frozen common four-line HVG space.
     target_gene_policy:
       policy: ordinary
@@ -288,11 +288,10 @@ protocols:
         retained HVGs without target masking.
     k: 6642
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -316,8 +315,8 @@ protocols:
   - jurkat_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -346,8 +345,8 @@ protocols:
       evidence:
       - target_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_paper
@@ -361,8 +360,8 @@ protocols:
       HVGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -377,8 +376,8 @@ protocols:
       evidence:
       - target_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -390,7 +389,7 @@ protocols:
       mean-only baselines pass pseudobulk profiles directly, and STATE zero-pads missing genes from its 2,000-HVG
       vocabulary.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Frozen common four-line HVG space.
     target_gene_policy:
       policy: ordinary
@@ -405,11 +404,10 @@ protocols:
         retained HVGs without target masking.
     k: 6642
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation-specific Pearson (Pf^pert)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   reference_construction:
@@ -448,8 +446,8 @@ protocols:
   - jurkat_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -478,8 +476,8 @@ protocols:
       evidence:
       - target_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_paper
@@ -492,8 +490,8 @@ protocols:
       top-20 DE genes.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -508,8 +506,8 @@ protocols:
       evidence:
       - target_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - implementation
@@ -519,7 +517,7 @@ protocols:
       mean; generative models emit single-cell profiles averaged via pred_cells.mean(axis=0), mean-only baselines
       pass pseudobulk profiles directly, and STATE zero-pads missing genes from its 2,000-HVG vocabulary.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 20
     details: Top 20 genes per perturbation with the largest absolute source-line (K562+RPE1) pseudobulk perturbation-minus-control
@@ -548,11 +546,10 @@ protocols:
       details: code/cccfm/eval_metrics.py (lines 317-328) ranks all 6,642 HVGs by |src_pert_mean - source_ctrl|
         and takes the top 20 indices without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pf_20^pert
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   reference_construction:
@@ -590,8 +587,8 @@ protocols:
   - jurkat_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -615,8 +612,8 @@ protocols:
       evidence:
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_paper
@@ -627,8 +624,8 @@ protocols:
       across the 6,642 shared HVGs to form the 577 target centroids.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -638,8 +635,8 @@ protocols:
       evidence:
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - implementation
@@ -648,7 +645,7 @@ protocols:
       models or direct pseudobulk profiles for mean-only baselines; STATE zero-pads missing genes from its 2,000-HVG
       vocabulary).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 6642
     details: Frozen common four-line 6,642-HVG space.
     target_gene_policy:
@@ -661,18 +658,17 @@ protocols:
       details: Computes Euclidean distances across all 6,642 HVGs in self._centroids_matrix without target-gene exclusion
         or masking.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: C-Acc
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
   reference_population: none
   code_review:
@@ -696,8 +692,8 @@ protocols:
   - jurkat_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -715,8 +711,8 @@ protocols:
       - preprocessing_paper
       - jurkat_preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_paper
@@ -725,13 +721,13 @@ protocols:
       6,642 shared HVGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - distributional_eval_paper
@@ -741,7 +737,7 @@ protocols:
       directly, STATE zero-pads missing genes from 2,000 HVGs, and mean-only baselines replicate point-mass centroids
       to n_samp cells).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 6642
     details: Frozen common four-line 6,642-HVG space.
     target_gene_policy:
@@ -752,7 +748,7 @@ protocols:
       - distributional_metrics_code
       details: mmd_rbf_multiscale evaluates all 6,642 HVGs without target-gene masking or exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: explicit
@@ -768,7 +764,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -806,8 +801,8 @@ protocols:
   - jurkat_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -825,8 +820,8 @@ protocols:
       - preprocessing_paper
       - jurkat_preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing_paper
@@ -835,13 +830,13 @@ protocols:
       6,642 shared HVGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - distributional_eval_paper
@@ -851,7 +846,7 @@ protocols:
       directly, STATE zero-pads missing genes from 2,000 HVGs, and mean-only baselines replicate point-mass centroids
       to n_samp cells).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 6642
     details: Frozen common four-line 6,642-HVG space.
     target_gene_policy:
@@ -862,7 +857,7 @@ protocols:
       - distributional_metrics_code
       details: energy_distance evaluates all 6,642 HVGs without target-gene masking or exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: explicit
@@ -878,7 +873,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Energy
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -915,8 +909,8 @@ protocols:
   - jurkat_zero_shot
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -934,7 +928,7 @@ protocols:
       - preprocessing_paper
       - jurkat_preprocessing_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: pooled_observed_and_predicted
       details: min(50, D, n + m - 1) principal components fitted jointly on concatenated predicted and observed
@@ -943,8 +937,8 @@ protocols:
       - distributional_eval_paper
       - distributional_metrics_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - preprocessing_paper
@@ -955,12 +949,12 @@ protocols:
       per-perturbation PCA subspace of dimension min(50, D, n+m-1).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: pooled_observed_and_predicted
       details: min(50, D, n + m - 1) principal components fitted jointly on concatenated predicted and observed
@@ -969,8 +963,8 @@ protocols:
       - distributional_eval_paper
       - distributional_metrics_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - distributional_eval_paper
@@ -980,7 +974,7 @@ protocols:
       directly, STATE zero-pads missing genes from 2,000 HVGs, and mean-only baselines replicate point-mass centroids),
       which are projected onto the pooled per-perturbation PCA subspace.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 6642
     details: Frozen common four-line 6,642-HVG space prior to per-perturbation pooled PCA projection.
     target_gene_policy:
@@ -991,7 +985,7 @@ protocols:
       - distributional_metrics_code
       details: sinkhorn_w2 projects all 6,642 HVGs into PCA without target-gene masking or exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: explicit
@@ -1006,8 +1000,7 @@ protocols:
       / 15_eval_stack_zeroshot.py pass un-capped pred_cells directly (see code_review.discrepancy)."
   metric_family: joint_distribution
   metric_reported: W_2 (Sinkhorn)
-  metric_canonical: entropy_regularized_wasserstein
-  ranking_equivalence_family: entropy-regularized-wasserstein
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1050,7 +1043,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - score
@@ -1070,7 +1062,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - score
@@ -1090,7 +1081,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - distributional_eval_paper
@@ -1110,7 +1100,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - distributional_eval_paper
@@ -1130,7 +1119,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - distributional_eval_paper
@@ -1150,7 +1138,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - distributional_eval_paper
@@ -1170,7 +1157,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - distributional_eval_paper

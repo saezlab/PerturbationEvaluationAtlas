@@ -264,8 +264,8 @@ protocols:
   - wessels_support_2_of_2_rna
   observed_representation: &id001
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -295,8 +295,8 @@ protocols:
       - preprocessing
       - code_preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -305,7 +305,7 @@ protocols:
       subtracted.
   predicted_representation: *id001
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -315,11 +315,10 @@ protocols:
       details: Released scoring code evaluates every supplied panel gene without excluding or force-including genetic
         targets.
   feature_weighting: &id003
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -358,8 +357,8 @@ protocols:
   - combosciplex_seen0
   observed_representation: &id002
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -386,8 +385,8 @@ protocols:
       - preprocessing
       - code_preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -396,7 +395,7 @@ protocols:
       pseudobulk is subtracted.
   predicted_representation: *id002
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -409,7 +408,6 @@ protocols:
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -434,7 +432,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id001
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -447,7 +445,6 @@ protocols:
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -469,7 +466,7 @@ protocols:
   observed_representation: *id002
   predicted_representation: *id002
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -482,7 +479,6 @@ protocols:
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -504,7 +500,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id001
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 20
     details: Independently select the 20 largest absolute observed changes and the 20 largest absolute predicted
       changes.
@@ -517,8 +513,7 @@ protocols:
   feature_weighting: *id003
   metric_family: centroid
   metric_reported: top-response-gene overlap
-  metric_canonical: jaccard_index
-  ranking_equivalence_family: jaccard
+  metric_canonical: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -540,7 +535,7 @@ protocols:
   observed_representation: *id002
   predicted_representation: *id002
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 20
     details: Independently select the 20 largest absolute observed changes and the 20 largest absolute predicted
       changes.
@@ -553,8 +548,7 @@ protocols:
   feature_weighting: *id003
   metric_family: centroid
   metric_reported: top-response-gene overlap
-  metric_canonical: jaccard_index
-  ranking_equivalence_family: jaccard
+  metric_canonical: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -576,7 +570,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id001
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 20
     details: Select the 20 genes with the largest absolute measured response and compare predicted versus observed
       signs.
@@ -590,7 +584,6 @@ protocols:
   metric_family: centroid
   metric_reported: direction accuracy
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -612,7 +605,7 @@ protocols:
   observed_representation: *id002
   predicted_representation: *id002
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 20
     details: Select the 20 genes with the largest absolute measured response and compare predicted versus observed
       signs.
@@ -626,7 +619,6 @@ protocols:
   metric_family: centroid
   metric_reported: direction accuracy
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -648,7 +640,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id001
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -658,15 +650,14 @@ protocols:
       details: Released scoring code evaluates every supplied panel gene without excluding or force-including genetic
         targets.
   feature_weighting: &id009
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: perturbation-versus-rest
     data: observed cells from the evaluated dataset
     transform: absolute t-score; min-max normalize; square; sum-normalize
   metric_family: centroid
   metric_reported: WMSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -695,7 +686,7 @@ protocols:
   observed_representation: *id002
   predicted_representation: *id002
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -708,7 +699,6 @@ protocols:
   metric_family: centroid
   metric_reported: WMSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -732,7 +722,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id001
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -745,7 +735,6 @@ protocols:
   metric_family: centroid
   metric_reported: weighted R2 of the response
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -768,7 +757,7 @@ protocols:
   observed_representation: *id002
   predicted_representation: *id002
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -781,7 +770,6 @@ protocols:
   metric_family: centroid
   metric_reported: weighted R2 of the response
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -804,7 +792,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id001
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -817,7 +805,6 @@ protocols:
   metric_family: centroid
   metric_reported: normalized inverse rank (NIR)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -837,7 +824,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_plus_training
     tie_handling: unspecified
     rank_denominator: n_minus_1
@@ -848,7 +835,7 @@ protocols:
   observed_representation: *id002
   predicted_representation: *id002
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -861,7 +848,6 @@ protocols:
   metric_family: centroid
   metric_reported: normalized inverse rank (NIR)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -881,7 +867,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_plus_training
     tie_handling: unspecified
     rank_denominator: n_minus_1
@@ -910,7 +896,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_aggregation

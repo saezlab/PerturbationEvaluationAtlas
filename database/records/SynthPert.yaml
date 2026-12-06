@@ -168,8 +168,8 @@ protocols:
   - perturbqa_unseen_perturbations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -189,8 +189,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -200,13 +200,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -216,7 +216,7 @@ protocols:
       expressed) mapped to {0.0, 0.5, 1.0} for AUROC or scored directly via classification_report without intermediate
       expression or DE steps, while compared PerturbQA baseline rows copied in Tables 1-2 used continuous scores.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA top-20 significant DE positives plus sampled non-DE negatives per perturbation
     k: 120
@@ -250,11 +250,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Differential expression AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -303,7 +302,7 @@ protocols:
     reference_population: control
     multiple_testing: benjamini_hochberg
     evidence_basis: adjusted_p_value
-    evaluated_object: signed_classes
+    evaluated_object: binary_calls
     thresholds: []
     applies_to: both
     top_k: 120
@@ -319,8 +318,8 @@ protocols:
   - perturbqa_unseen_perturbations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -340,8 +339,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -351,13 +350,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -367,7 +366,7 @@ protocols:
       expressed) mapped to {0.0, 0.5, 1.0} for AUROC or scored directly via classification_report without intermediate
       expression or DE steps, while compared PerturbQA baseline rows copied in Tables 1-2 used continuous scores.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA observed significant-DE perturbation-gene pairs only
     k: 20
@@ -400,11 +399,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction of change AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -471,8 +469,8 @@ protocols:
   - perturbqa_rpe1_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -492,8 +490,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -503,13 +501,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -519,7 +517,7 @@ protocols:
       expressed) scored via accuracy_score and sklearn classification_report in src/test/test_hf_model_AUROC.py#L472-L546
       and get_cls_report.py#L42-L105 (Tables 3-4) without intermediate expression or DE steps.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA up/down observed-DE tuples plus sampled not-DE tuples
     k: 120
@@ -553,11 +551,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: overall three-class accuracy
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -610,8 +607,8 @@ protocols:
   - perturbqa_rpe1_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -631,8 +628,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -642,13 +639,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -658,7 +655,7 @@ protocols:
       expressed) scored via accuracy_score and sklearn classification_report in src/test/test_hf_model_AUROC.py#L472-L546
       and get_cls_report.py#L42-L105 (Tables 3-4) without intermediate expression or DE steps.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA up/down observed-DE tuples plus sampled not-DE tuples
     k: 120
@@ -692,11 +689,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: not differentially expressed precision
   metric_canonical: precision
-  ranking_equivalence_family: three-class-not-de-precision
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -734,6 +730,7 @@ protocols:
     multiple_testing: benjamini_hochberg
     evidence_basis: mixed
     evaluated_object: signed_classes
+    target_class: unchanged
     thresholds: []
     applies_to: both
     top_k: 120
@@ -749,8 +746,8 @@ protocols:
   - perturbqa_rpe1_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -770,8 +767,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -781,13 +778,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -797,7 +794,7 @@ protocols:
       expressed) scored via accuracy_score and sklearn classification_report in src/test/test_hf_model_AUROC.py#L472-L546
       and get_cls_report.py#L42-L105 (Tables 3-4) without intermediate expression or DE steps.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA up/down observed-DE tuples plus sampled not-DE tuples
     k: 120
@@ -831,11 +828,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: not differentially expressed recall
   metric_canonical: recall
-  ranking_equivalence_family: three-class-not-de-recall
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -873,6 +869,7 @@ protocols:
     multiple_testing: benjamini_hochberg
     evidence_basis: mixed
     evaluated_object: signed_classes
+    target_class: unchanged
     thresholds: []
     applies_to: both
     top_k: 120
@@ -888,8 +885,8 @@ protocols:
   - perturbqa_rpe1_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -909,8 +906,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -920,13 +917,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -936,7 +933,7 @@ protocols:
       expressed) scored via accuracy_score and sklearn classification_report in src/test/test_hf_model_AUROC.py#L472-L546
       and get_cls_report.py#L42-L105 (Tables 3-4) without intermediate expression or DE steps.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA up/down observed-DE tuples plus sampled not-DE tuples
     k: 120
@@ -970,11 +967,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: not differentially expressed F1
   metric_canonical: f1
-  ranking_equivalence_family: three-class-not-de-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1012,6 +1008,7 @@ protocols:
     multiple_testing: benjamini_hochberg
     evidence_basis: mixed
     evaluated_object: signed_classes
+    target_class: unchanged
     thresholds: []
     applies_to: both
     top_k: 120
@@ -1027,8 +1024,8 @@ protocols:
   - perturbqa_rpe1_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1048,8 +1045,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1059,13 +1056,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -1075,7 +1072,7 @@ protocols:
       expressed) scored via accuracy_score and sklearn classification_report in src/test/test_hf_model_AUROC.py#L472-L546
       and get_cls_report.py#L42-L105 (Tables 3-4) without intermediate expression or DE steps.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA up/down observed-DE tuples plus sampled not-DE tuples
     k: 120
@@ -1109,11 +1106,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: up-regulated precision
   metric_canonical: precision
-  ranking_equivalence_family: three-class-up-precision
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1151,6 +1147,7 @@ protocols:
     multiple_testing: benjamini_hochberg
     evidence_basis: mixed
     evaluated_object: signed_classes
+    target_class: up
     thresholds: []
     applies_to: both
     top_k: 120
@@ -1166,8 +1163,8 @@ protocols:
   - perturbqa_rpe1_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1187,8 +1184,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1198,13 +1195,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -1214,7 +1211,7 @@ protocols:
       expressed) scored via accuracy_score and sklearn classification_report in src/test/test_hf_model_AUROC.py#L472-L546
       and get_cls_report.py#L42-L105 (Tables 3-4) without intermediate expression or DE steps.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA up/down observed-DE tuples plus sampled not-DE tuples
     k: 120
@@ -1248,11 +1245,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: up-regulated recall
   metric_canonical: recall
-  ranking_equivalence_family: three-class-up-recall
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1290,6 +1286,7 @@ protocols:
     multiple_testing: benjamini_hochberg
     evidence_basis: mixed
     evaluated_object: signed_classes
+    target_class: up
     thresholds: []
     applies_to: both
     top_k: 120
@@ -1305,8 +1302,8 @@ protocols:
   - perturbqa_rpe1_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1326,8 +1323,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1337,13 +1334,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -1353,7 +1350,7 @@ protocols:
       expressed) scored via accuracy_score and sklearn classification_report in src/test/test_hf_model_AUROC.py#L472-L546
       and get_cls_report.py#L42-L105 (Tables 3-4) without intermediate expression or DE steps.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA up/down observed-DE tuples plus sampled not-DE tuples
     k: 120
@@ -1387,11 +1384,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: up-regulated F1
   metric_canonical: f1
-  ranking_equivalence_family: three-class-up-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1429,6 +1425,7 @@ protocols:
     multiple_testing: benjamini_hochberg
     evidence_basis: mixed
     evaluated_object: signed_classes
+    target_class: up
     thresholds: []
     applies_to: both
     top_k: 120
@@ -1444,8 +1441,8 @@ protocols:
   - perturbqa_rpe1_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1465,8 +1462,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1476,13 +1473,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -1492,7 +1489,7 @@ protocols:
       expressed) scored via accuracy_score and sklearn classification_report in src/test/test_hf_model_AUROC.py#L472-L546
       and get_cls_report.py#L42-L105 (Tables 3-4) without intermediate expression or DE steps.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA up/down observed-DE tuples plus sampled not-DE tuples
     k: 120
@@ -1526,11 +1523,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: down-regulated precision
   metric_canonical: precision
-  ranking_equivalence_family: three-class-down-precision
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1568,6 +1564,7 @@ protocols:
     multiple_testing: benjamini_hochberg
     evidence_basis: mixed
     evaluated_object: signed_classes
+    target_class: down
     thresholds: []
     applies_to: both
     top_k: 120
@@ -1583,8 +1580,8 @@ protocols:
   - perturbqa_rpe1_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1604,8 +1601,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1615,13 +1612,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -1631,7 +1628,7 @@ protocols:
       expressed) scored via accuracy_score and sklearn classification_report in src/test/test_hf_model_AUROC.py#L472-L546
       and get_cls_report.py#L42-L105 (Tables 3-4) without intermediate expression or DE steps.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA up/down observed-DE tuples plus sampled not-DE tuples
     k: 120
@@ -1665,11 +1662,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: down-regulated recall
   metric_canonical: recall
-  ranking_equivalence_family: three-class-down-recall
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1707,6 +1703,7 @@ protocols:
     multiple_testing: benjamini_hochberg
     evidence_basis: mixed
     evaluated_object: signed_classes
+    target_class: down
     thresholds: []
     applies_to: both
     top_k: 120
@@ -1722,8 +1719,8 @@ protocols:
   - perturbqa_rpe1_unseen_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1743,8 +1740,8 @@ protocols:
       evidence:
       - perturbqa_label_construction
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1754,13 +1751,13 @@ protocols:
       terminology.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -1770,7 +1767,7 @@ protocols:
       expressed) scored via accuracy_score and sklearn classification_report in src/test/test_hf_model_AUROC.py#L472-L546
       and get_cls_report.py#L42-L105 (Tables 3-4) without intermediate expression or DE steps.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: inherited PerturbQA up/down observed-DE tuples plus sampled not-DE tuples
     k: 120
@@ -1804,11 +1801,10 @@ protocols:
         from evaluation; because PerturbQA does not release label-generation code, exclusion_stage and backfill
         relative to top-20 DEG selection remain unknown.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: down-regulated F1
   metric_canonical: f1
-  ranking_equivalence_family: three-class-down-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1846,6 +1842,7 @@ protocols:
     multiple_testing: benjamini_hochberg
     evidence_basis: mixed
     evaluated_object: signed_classes
+    target_class: down
     thresholds: []
     applies_to: both
     top_k: 120
@@ -1865,7 +1862,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - synthpert_auroc_eval_code
     confidence: code_backed
@@ -1884,7 +1880,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - synthpert_auroc_eval_code
     confidence: code_backed

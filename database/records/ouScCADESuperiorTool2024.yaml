@@ -173,8 +173,8 @@ protocols:
   - sciplex_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -196,8 +196,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - sciplex_prep_code
@@ -206,8 +206,8 @@ protocols:
       sc.pp.log1p, selects 2,000 HVGs, and evaluate_r2 averages single cells per OOD covariate-perturbation pair.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -217,8 +217,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - sciplex_prep_code
@@ -226,8 +226,8 @@ protocols:
     details: scCADE predicts counterfactual single cells in log-normalized expression space and evaluate_r2 averages
       them via yp.mean(0).
   comparison_features:
-    feature_set: All
-    feature_universe_set: HVG
+    feature_set: all
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     details: All 2,000 HVGs retained in sciplex_prepped.h5ad (SciplexPrep.ipynb#L338, main.py#L101).
@@ -240,11 +240,10 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2, all genes (Sciplex)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -269,8 +268,8 @@ protocols:
   - sciplex_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -292,8 +291,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - sciplex_prep_code
@@ -302,8 +301,8 @@ protocols:
       2,000 HVGs, and evaluate_r2 averages single cells on the top-50 DE slice.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -313,8 +312,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - sciplex_prep_code
@@ -322,9 +321,9 @@ protocols:
     details: scCADE predicts counterfactual single cells in log-normalized expression space and evaluate_r2 averages
       them via yp.mean(0)[de_idx].
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     k: 50
@@ -352,11 +351,10 @@ protocols:
       details: sci-Plex3 evaluates small-molecule chemical perturbations, which have no endogenous genetic target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2, 50 DE genes (Sciplex)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -381,8 +379,8 @@ protocols:
   - marson_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -404,8 +402,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - marson_prep_code
@@ -416,8 +414,8 @@ protocols:
       OOD condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -427,8 +425,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - marson_prep_code
@@ -436,7 +434,7 @@ protocols:
     details: scCADE predicts counterfactual single cells in log-normalized expression space and evaluate_r2 averages
       them via yp.mean(0).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Unions 2,000 cell_ranger HVGs with all perturbed target genes into marson_prepped.h5ad (2,013 genes
       total per main.py#L105).
     target_gene_policy:
@@ -449,11 +447,10 @@ protocols:
         genes ([a or b for a, b in zip(gene_targeted, adata.var.highly_variable)]), and evaluate_r2 scores all 2,013
         columns.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2, all genes (Marson)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -479,8 +476,8 @@ protocols:
   - marson_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -502,8 +499,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - marson_prep_code
@@ -513,8 +510,8 @@ protocols:
       HVGs with target genes, and evaluate_r2 averages single cells on the top-50 DE slice.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -524,8 +521,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - marson_prep_code
@@ -533,7 +530,7 @@ protocols:
     details: scCADE predicts counterfactual single cells in log-normalized expression space and evaluate_r2 averages
       them via yp.mean(0)[de_idx].
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 50
     de_definition:
@@ -560,11 +557,10 @@ protocols:
       details: utils/data_utils.py#L281-L306 ranks top 50 DEGs via Scanpy t-test and evaluate_r2 scores r2_score(yt_m[de_idx],
         yp_m[de_idx]) without excluding or force-including perturbed target genes inside the top-50 set.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2, 50 DE genes (Marson)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -589,8 +585,8 @@ protocols:
   - l008_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -600,8 +596,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - panel_split_metrics
@@ -612,8 +608,8 @@ protocols:
       OOD condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -623,8 +619,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - panel_split_metrics
@@ -632,7 +628,7 @@ protocols:
     - r2_code
     details: Predicted single cells share the partial L008 input scale; evaluate_r2 averages them via yp.mean(0).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: main.py#L109 sets input_dim=2048 for L008; exact gene selection / target union script (L008Prep.ipynb)
       is missing from jingfengou/scCADE.
     target_gene_policy:
@@ -646,11 +642,10 @@ protocols:
       unresolved_reason: jingfengou/scCADE omits datasets/L008Prep.ipynb, so L008 target-gene inclusion/exclusion
         during H5AD construction cannot be directly verified from code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2, all genes (L008)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -673,8 +668,8 @@ protocols:
   - l008_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -684,8 +679,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - panel_split_metrics
@@ -695,8 +690,8 @@ protocols:
       L008 normalization partial; evaluate_r2 averages single cells on the top-50 DE slice.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -706,8 +701,8 @@ protocols:
       evidence:
       - r2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - panel_split_metrics
@@ -715,7 +710,7 @@ protocols:
     - r2_code
     details: Predicted single cells share the partial L008 input scale; evaluate_r2 averages them via yp.mean(0)[de_idx].
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 50
     de_definition:
@@ -746,11 +741,10 @@ protocols:
       unresolved_reason: jingfengou/scCADE omits datasets/L008Prep.ipynb, preventing direct code verification of
         how L008's de_genes dictionary and target genes were constructed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2, 50 DE genes (L008)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -780,7 +774,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - r2_code
     confidence: code_backed
@@ -788,7 +781,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - panel_split_metrics
     - table2_datasets
@@ -808,7 +800,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - r2_code
     confidence: code_backed
@@ -816,7 +807,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - panel_split_metrics
     - table2_datasets
@@ -836,7 +826,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - r2_code
     confidence: code_backed
@@ -844,7 +833,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - panel_split_metrics
     - table2_datasets
@@ -864,7 +852,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - r2_code
     confidence: code_backed
@@ -872,7 +859,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - panel_split_metrics
     - table2_datasets
@@ -892,7 +878,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - r2_code
     confidence: code_backed
@@ -900,7 +885,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - panel_split_metrics
     - table2_datasets
@@ -920,7 +904,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - r2_code
     confidence: code_backed
@@ -928,7 +911,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - panel_split_metrics
     - table2_datasets

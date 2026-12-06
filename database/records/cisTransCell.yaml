@@ -97,8 +97,8 @@ protocols:
   - replogle_k562_unseen_gene
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -111,16 +111,16 @@ protocols:
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: The paper adopts PRESCRIBE's benchmark setup; PRESCRIBE uses Scanpy log-normalization and retains 2,000
       HVGs plus perturbed genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -133,14 +133,14 @@ protocols:
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id002
     details: The paper adopts PRESCRIBE's benchmark setup; PRESCRIBE uses Scanpy log-normalization and retains 2,000
       HVGs plus perturbed genes.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000+
     target_gene_policy:
       policy: force_include_target
@@ -152,11 +152,10 @@ protocols:
         G constructs the dataset feature panel as the top 2,000 highly variable genes unioned with all perturbed
         genes and all-gene log-fold-change evaluation scores that full union panel without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: r_pred,truth
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -190,8 +189,8 @@ protocols:
   - replogle_k562_unseen_gene
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -201,16 +200,16 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: The paper adopts PRESCRIBE's benchmark setup; PRESCRIBE uses Scanpy log-normalization and retains 2,000
       HVGs plus perturbed genes.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -222,14 +221,14 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id003
     details: The paper adopts PRESCRIBE's benchmark setup; PRESCRIBE uses Scanpy log-normalization and retains 2,000
       HVGs plus perturbed genes.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000+
     target_gene_policy:
       policy: force_include_target
@@ -241,11 +240,10 @@ protocols:
         G constructs the dataset feature panel as the top 2,000 highly variable genes unioned with all perturbed
         genes and all-gene log-fold-change evaluation scores that full union panel without target removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ACC_pred,truth
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -287,8 +285,8 @@ protocols:
   - replogle_k562_unseen_gene
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -299,16 +297,16 @@ protocols:
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: The paper adopts PRESCRIBE's benchmark setup; PRESCRIBE uses Scanpy log-normalization and retains 2,000
       HVGs plus perturbed genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -321,14 +319,14 @@ protocols:
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id004
     details: The paper adopts PRESCRIBE's benchmark setup; PRESCRIBE uses Scanpy log-normalization and retains 2,000
       HVGs plus perturbed genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon adjusted p-value
     k: 20
@@ -357,11 +355,10 @@ protocols:
         states Wilcoxon adjusted-p DEG selection for the top 20 DEGs without explicitly specifying whether perturbed
         target genes are retained ordinarily or excluded during top-20 DEG selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: r_pred,truth^DEG
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -393,8 +390,8 @@ protocols:
   - replogle_k562_unseen_gene
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -404,16 +401,16 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: The paper adopts PRESCRIBE's benchmark setup; PRESCRIBE uses Scanpy log-normalization and retains 2,000
       HVGs plus perturbed genes.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: log_transform
@@ -425,14 +422,14 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id005
     details: The paper adopts PRESCRIBE's benchmark setup; PRESCRIBE uses Scanpy log-normalization and retains 2,000
       HVGs plus perturbed genes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon adjusted p-value
     k: 20
@@ -461,11 +458,10 @@ protocols:
         states Wilcoxon adjusted-p DEG selection for the top 20 DEGs without explicitly specifying whether perturbed
         target genes are retained ordinarily or excluded during top-20 DEG selection.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ACC_pred,truth^DEG
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

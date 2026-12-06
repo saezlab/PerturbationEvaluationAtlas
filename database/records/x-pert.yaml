@@ -383,8 +383,8 @@ protocols:
   - k562_cross_cell_type_scaling
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -411,8 +411,8 @@ protocols:
       evidence:
       - released_condition_means
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -424,8 +424,8 @@ protocols:
       condition, and centered on the shared observed control centroid.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -440,8 +440,8 @@ protocols:
       evidence:
       - released_delta_pearson
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -450,7 +450,7 @@ protocols:
     details: Predictions are generated directly in log1p median-normalized scale (eval_perturb_new), averaged
       by perturbation, and centered on the same observed control centroid; no second log transform is applied.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000+
     target_gene_policy:
       policy: force_include_target
@@ -464,11 +464,10 @@ protocols:
         explicitly unioning all perturbed genes (HVG 5,000+), and pinned xpert/utils/utils.py evaluates control-relative
         Pearson correlation across the entire modeled gene vector without target-gene removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_All
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -517,8 +516,8 @@ protocols:
   - k562_cross_cell_type_scaling
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -545,8 +544,8 @@ protocols:
       evidence:
       - released_delta_pearson
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -558,8 +557,8 @@ protocols:
       control centroid once; DEG eligibility is encoded separately under comparison_features.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -574,8 +573,8 @@ protocols:
       evidence:
       - released_delta_pearson
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -585,7 +584,7 @@ protocols:
       perturbation, and centered on the same observed control centroid; no second logarithm or second DE computation
       is applied.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon adjusted p-value <0.05 (paper Methods; see code_review.discrepancy for released
       code threshold/slice differences)
@@ -616,11 +615,10 @@ protocols:
         Pearson correlation on the observed DE genes without excluding or force-including the perturbed target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_DEG
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -689,8 +687,8 @@ protocols:
   - k562_rpl_efficacy_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -717,8 +715,8 @@ protocols:
       evidence:
       - evaluation_design
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -730,8 +728,8 @@ protocols:
       observed control centroid once; top-20 DEG eligibility is encoded separately under comparison_features.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -746,8 +744,8 @@ protocols:
       evidence:
       - evaluation_design
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -757,7 +755,7 @@ protocols:
       perturbation, and centered on the same control centroid; the top-20 R2 scoring function itself is not released
       in the pinned repository.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: strongest observed expression changes among Wilcoxon adjusted p-value <0.05 DEGs (paper L51 and
       L457; get_metric sorts by pvals_adj ascending)
@@ -792,11 +790,10 @@ protocols:
         with at least 20 Wilcoxon DEGs at adjusted p < 0.05), and the manuscript does not specify target-gene
         handling for this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on top 20 DEGs
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -833,8 +830,8 @@ protocols:
   - k562_cross_cell_type_scaling
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -850,7 +847,7 @@ protocols:
       evidence:
       - xpert_preprocessing_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB Hallmark
       dimensions: 50
@@ -865,8 +862,8 @@ protocols:
       evidence:
       - metric_panel
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -878,12 +875,12 @@ protocols:
       each perturbation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB Hallmark
       dimensions: 50
@@ -898,8 +895,8 @@ protocols:
       evidence:
       - pathway_scoring
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -909,7 +906,7 @@ protocols:
     details: Predicted single-cell log expression is scored per Hallmark set and then averaged by perturbation;
       Hallmark scoring code is not released in the pinned repository.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -918,11 +915,10 @@ protocols:
       details: Evaluates Pearson correlation across test perturbations separately for each of 50 Hallmark gene-set
         activity scores (BIO space) rather than per-gene expression vectors.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_GS
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: none
   code_review:
@@ -944,8 +940,8 @@ protocols:
   - sciplex3_unseen_chemical
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -973,8 +969,8 @@ protocols:
       - xpert_control_pairing_code
       - xpert_get_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -987,8 +983,8 @@ protocols:
       cell-line-matched observed controls.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1004,8 +1000,8 @@ protocols:
       - xpert_control_pairing_code
       - xpert_get_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1014,7 +1010,7 @@ protocols:
     details: Predictions are generated directly in log1p median-normalized scale (eval_perturb_new), averaged
       by perturbation, and centered on the same cell-line-matched observed control centroid.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -1022,11 +1018,10 @@ protocols:
       evidence: []
       details: Chemical compound perturbations in sci-Plex 3 have no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_All
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1070,8 +1065,8 @@ protocols:
   - sciplex3_unseen_chemical
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1099,8 +1094,8 @@ protocols:
       - xpert_control_pairing_code
       - xpert_get_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1113,8 +1108,8 @@ protocols:
       controls.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1130,8 +1125,8 @@ protocols:
       - xpert_control_pairing_code
       - xpert_get_metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1140,7 +1135,7 @@ protocols:
     details: Predictions are generated directly in log1p median-normalized scale (eval_perturb_new), averaged
       by perturbation, and centered on the same cell-line-matched observed control centroid.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon adjusted p-value <0.05 (paper Methods; see code_review.discrepancy for released
       code threshold/slice differences)
@@ -1165,11 +1160,10 @@ protocols:
       evidence: []
       details: Chemical compound perturbations in sci-Plex 3 have no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_DEG
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1229,8 +1223,8 @@ protocols:
   - sciplex3_unseen_chemical
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1257,8 +1251,8 @@ protocols:
       evidence:
       - xpert_control_pairing_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1270,8 +1264,8 @@ protocols:
       controls.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1286,8 +1280,8 @@ protocols:
       evidence:
       - xpert_control_pairing_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1297,7 +1291,7 @@ protocols:
       and centered on the same cell-line-matched observed control centroid; the top-20 R2 scoring function is
       not released in the pinned repository.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: strongest observed expression changes among Wilcoxon adjusted p-value <0.05 DEGs
     k: 20
@@ -1323,11 +1317,10 @@ protocols:
       evidence: []
       details: Chemical compound perturbations in sci-Plex 3 have no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 score
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1360,8 +1353,8 @@ protocols:
   - sciplex3_unseen_chemical
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1377,7 +1370,7 @@ protocols:
       evidence:
       - xpert_preprocessing_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB Hallmark
       dimensions: 50
@@ -1392,8 +1385,8 @@ protocols:
       evidence:
       - sciplex3_results
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1405,12 +1398,12 @@ protocols:
       condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB Hallmark
       dimensions: 50
@@ -1425,8 +1418,8 @@ protocols:
       evidence:
       - pathway_scoring
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1436,7 +1429,7 @@ protocols:
     details: Predicted single-cell log expression is scored per Hallmark set and averaged by perturbation within
       each sci-Plex 3 cell line; Hallmark scoring code is not released in the pinned repository.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -1445,11 +1438,10 @@ protocols:
       details: Evaluates Pearson correlation across test chemical perturbations within each sci-Plex 3 cell line
         (A549, K562, MCF7) separately for each of 50 Hallmark gene-set activity scores (BIO space).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC_GS
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: none
   code_review:

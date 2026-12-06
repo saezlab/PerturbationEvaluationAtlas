@@ -98,8 +98,8 @@ protocols:
   - tahoe_unseen_structure
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -108,8 +108,8 @@ protocols:
     - operation: other
       details: Average replicate deltas within compound-context-dose-time.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -117,8 +117,8 @@ protocols:
     details: Observed or predicted aggregate profile on the native full view.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -127,15 +127,15 @@ protocols:
     - operation: other
       details: Average replicate deltas within compound-context-dose-time.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - report
     details: Observed or predicted aggregate profile on the native full view.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: 20,573 measured Tahoe genes within the harmonized benchmark vocabulary.
     target_gene_policy:
       policy: not_applicable
@@ -143,11 +143,10 @@ protocols:
       evidence: []
       details: Chemical intervention with no single genetically targeted transcript.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Plate-matched overall-response Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -179,8 +178,8 @@ protocols:
   - tahoe_unseen_structure
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -193,8 +192,8 @@ protocols:
       reference_population: other
       details: Mean of observed replicate-averaged drug responses in this group.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - contrast
@@ -202,8 +201,8 @@ protocols:
     details: Use the measured response after restoring exported observations and controls to FP32.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
@@ -218,15 +217,15 @@ protocols:
       reference_population: other
       details: Mean of predicted replicate-averaged drug responses in this group.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - contrast
     - contrast_methods
     details: Predictions are centered using their own across-drug mean within the matched group.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: 20,573 measured Tahoe genes within the harmonized benchmark vocabulary.
     target_gene_policy:
       policy: not_applicable
@@ -234,11 +233,10 @@ protocols:
       evidence: []
       details: Chemical intervention with no single genetically targeted transcript.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Within-plate drug-contrast Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   reference_construction:
@@ -277,7 +275,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - report
@@ -286,7 +283,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - report
@@ -306,7 +302,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - contrast_methods
     confidence: explicit
@@ -315,7 +310,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - contrast_table
     confidence: explicit

@@ -82,8 +82,8 @@ protocols:
   - sciplex_highest_dose_holdout
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: normalize_counts
@@ -93,16 +93,16 @@ protocols:
       evidence: &id001
       - dataset_and_preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cells are normalized to the median count of control cells, filtered, log-transformed, and restricted
       to a protocol-specific panel of 50 marker genes selected from training conditions only.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: normalize_counts
@@ -112,14 +112,14 @@ protocols:
       evidence: &id002
       - dataset_and_preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id002
     details: Cells are normalized to the median count of control cells, filtered, log-transformed, and restricted
       to a protocol-specific panel of 50 marker genes selected from training conditions only.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: protocol-specific marker genes selected using training conditions; exact statistic not reported
     k: 50
     target_gene_policy:
@@ -128,11 +128,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean distance (MD)
   metric_canonical: l2_distance
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -153,8 +152,8 @@ protocols:
   - sciplex_highest_dose_holdout
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: normalize_counts
@@ -163,16 +162,16 @@ protocols:
         strategy: median_input_total
       evidence: *id001
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cells are normalized to the median count of control cells, filtered, log-transformed, and restricted
       to a protocol-specific panel of 50 marker genes selected from training conditions only.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: normalize_counts
@@ -182,14 +181,14 @@ protocols:
       evidence: &id003
       - dataset_and_preprocessing
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id003
     details: Cells are normalized to the median count of control cells, filtered, log-transformed, and restricted
       to a protocol-specific panel of 50 marker genes selected from training conditions only.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: protocol-specific marker genes selected using training conditions; exact statistic not reported
     k: 50
     target_gene_policy:
@@ -198,11 +197,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -222,8 +220,8 @@ protocols:
   - sciplex_highest_dose_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: normalize_counts
@@ -232,16 +230,16 @@ protocols:
         strategy: median_input_total
       evidence: *id001
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Cells are normalized to the median count of control cells, filtered, log-transformed, and restricted
       to a protocol-specific panel of 50 marker genes selected from training conditions only.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: normalize_counts
@@ -251,14 +249,14 @@ protocols:
       evidence: &id004
       - dataset_and_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id004
     details: Cells are normalized to the median count of control cells, filtered, log-transformed, and restricted
       to a protocol-specific panel of 50 marker genes selected from training conditions only.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: protocol-specific marker genes selected using training conditions; exact statistic not reported
     k: 50
     target_gene_policy:
@@ -267,7 +265,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     confidence: explicit
@@ -278,7 +276,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: W2
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -320,7 +317,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - normalized_score_pipeline
     confidence: explicit
@@ -352,7 +348,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - normalized_score_pipeline
     confidence: explicit
@@ -385,7 +380,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - normalized_score_pipeline
     confidence: explicit
@@ -404,7 +398,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean
-    weight_source: uniform
     evidence:
     - normalized_score_pipeline
     confidence: explicit

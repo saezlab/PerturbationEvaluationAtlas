@@ -79,8 +79,8 @@ protocols:
   - schmidt_crispra_hard_perturbation_context_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -90,8 +90,8 @@ protocols:
       evidence:
       - vci_gene_evaluate_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - feature_and_split_design
@@ -100,8 +100,8 @@ protocols:
       with empirical OOD condition means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -111,8 +111,8 @@ protocols:
       evidence:
       - vci_gene_evaluate_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - feature_and_split_design
@@ -120,7 +120,7 @@ protocols:
     details: Both experiments retain the 2,000 most variable genes; response scores compare condition-mean predictions
       with empirical OOD condition means.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: ordinary
@@ -131,11 +131,10 @@ protocols:
       details: Pinned gene_evaluate.py slices all genes or precomputed dataset.de_genes without removing perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (all genes)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -154,8 +153,8 @@ protocols:
   - schmidt_crispra_hard_perturbation_context_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -165,8 +164,8 @@ protocols:
       evidence:
       - vci_gene_evaluate_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - feature_and_split_design
@@ -175,8 +174,8 @@ protocols:
       with empirical OOD condition means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -186,8 +185,8 @@ protocols:
       evidence:
       - vci_gene_evaluate_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - feature_and_split_design
@@ -195,7 +194,7 @@ protocols:
     details: Both experiments retain the 2,000 most variable genes; response scores compare condition-mean predictions
       with empirical OOD condition means.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Precomputed per-(covariate, perturbation) top-50 DEGs loaded from dataset.de_genes and matched against
       dataset.var_names.
@@ -222,11 +221,10 @@ protocols:
       details: Pinned gene_evaluate.py slices all genes or precomputed dataset.de_genes without removing perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 (DE genes)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -249,7 +247,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     - vci_gene_evaluate_code
@@ -258,7 +255,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     confidence: explicit
@@ -276,7 +272,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     - vci_gene_evaluate_code
@@ -285,7 +280,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     confidence: explicit

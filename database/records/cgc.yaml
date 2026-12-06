@@ -436,16 +436,16 @@ protocols:
   - cd4
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
       details: Restore the donor- and stimulation-matched NTC baseline to the corresponding response before scoring
         absolute state.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -459,16 +459,16 @@ protocols:
       pooled across targets, stimulation states and genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
       details: Restore the donor- and stimulation-matched NTC baseline to the corresponding response before scoring
         absolute state.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -481,7 +481,7 @@ protocols:
     details: Within each held donor, add the matched NTC state to the response and calculate one Pearson correlation
       pooled across targets, stimulation states and genes.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Pearson between predicted and observed post-perturbation states conditional on the held donor.
     target_gene_policy:
       policy: unspecified
@@ -493,11 +493,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Post-perturbation Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: none
   code_review:
@@ -522,8 +521,8 @@ protocols:
   - cd4
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -531,8 +530,8 @@ protocols:
     - operation: other
       details: Double-center across perturbations and stimulation states per gene.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - lodo
@@ -542,16 +541,16 @@ protocols:
     details: Double-center each intervention × stimulation tensor within gene to isolate held-donor response geometry.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: other
       details: Double-center across perturbations and stimulation states per gene.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - lodo
@@ -560,7 +559,7 @@ protocols:
     - universe
     details: Predicted intervention responses from held donor baseline.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Double-center each intervention × stimulation tensor within gene to isolate held-donor response geometry.
     target_gene_policy:
       policy: unspecified
@@ -573,11 +572,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Operator cosine
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -611,8 +609,8 @@ protocols:
   - cd4
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -620,8 +618,8 @@ protocols:
     - operation: other
       details: Double-center across perturbations and stimulation states per gene.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - lodo
@@ -634,16 +632,16 @@ protocols:
       shared-response squared errors across coordinates and held donors before forming each seed’s error ratio.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: other
       details: Double-center across perturbations and stimulation states per gene.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - lodo
@@ -655,7 +653,7 @@ protocols:
     details: Double-center intervention × stimulation tensors across both axes within gene. Pool model and three-training-donor
       shared-response squared errors across coordinates and held donors before forming each seed’s error ratio.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: One minus pooled error relative to an equally weighted shared-response prediction from the three training
       donors; double-center each intervention × stimulation tensor.
     target_gene_policy:
@@ -670,11 +668,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Donor-specific response R²
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -713,15 +710,15 @@ protocols:
   - tahoe
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - parse
@@ -737,15 +734,15 @@ protocols:
       pooled headline score. The scripts also compute separate within-context scores.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - parse
@@ -760,7 +757,7 @@ protocols:
     details: Calculate Pearson correlation across held contexts, interventions and compact response features for the
       pooled headline score. The scripts also compute separate within-context scores.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Compare compact predicted and observed response means across features.
     target_gene_policy:
       policy: not_applicable
@@ -772,11 +769,10 @@ protocols:
       - datasets
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Compact Δ-Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -820,15 +816,15 @@ protocols:
   - tahoe
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - parse
@@ -843,15 +839,15 @@ protocols:
       pooled headline score. The scripts also compute separate within-context scores.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - parse
@@ -865,7 +861,7 @@ protocols:
     details: Calculate mean squared error across held contexts, interventions and compact response features for the
       pooled headline score. The scripts also compute separate within-context scores.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Mean squared error across compact response-vector coordinates.
     target_gene_policy:
       policy: not_applicable
@@ -877,11 +873,10 @@ protocols:
       - datasets
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Compact Δ-MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -922,8 +917,8 @@ protocols:
   - parse
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -931,8 +926,8 @@ protocols:
     - operation: other
       details: Compute the Euclidean distance across compact features for each same-cytokine context pair.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - parse
@@ -945,8 +940,8 @@ protocols:
       Compute one Spearman correlation over all 900 paired distances.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -954,8 +949,8 @@ protocols:
     - operation: other
       details: Compute the Euclidean distance across compact features for each same-cytokine context pair.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - parse
@@ -967,7 +962,7 @@ protocols:
     details: Calculate within-cytokine Euclidean distances across compact features for each unordered pair of contexts.
       Compute one Spearman correlation over all 900 paired distances.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Spearman of observed and predicted inter-context distances across 10 context pairs and 90 cytokines.
     target_gene_policy:
       policy: not_applicable
@@ -977,11 +972,10 @@ protocols:
       - pairs
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Context-distance Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -1017,15 +1011,15 @@ protocols:
   - parse
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - energy
@@ -1039,15 +1033,15 @@ protocols:
       across five held contexts.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - energy
@@ -1060,7 +1054,7 @@ protocols:
     details: One minus residual-to-truth signal energy. Independently reproduced Tahoe response geometry is evaluated
       across five held contexts.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: One minus residual-to-truth signal energy. Independently reproduced Tahoe response geometry is evaluated
       across five held contexts.
     target_gene_policy:
@@ -1074,11 +1068,10 @@ protocols:
       - tahoe
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Held-context operator recovery g
-  metric_canonical: zero_interaction_energy_skill
-  ranking_equivalence_family: zero-interaction-energy-skill
+  metric_canonical: mse
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -1095,8 +1088,9 @@ protocols:
   - tahoe
   - state_energy
   confidence: code_backed
-  details: Deterministic zero-interaction skill over flattened held-context arrays. The compact frozen artifacts supply
-    neither independent biological replicates nor a cross-plate denominator.
+  details: Pooled MSE across flattened held-context response arrays, converted to deterministic zero-interaction skill
+    g = 1 - MSE(model) / MSE(no-change) in the reporting pipeline. The compact frozen artifacts supply neither independent
+    biological replicates nor a cross-plate denominator.
   reference_construction:
     matching_policy: unspecified
     pairing: unspecified
@@ -1118,8 +1112,8 @@ protocols:
   - whole_line
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1129,8 +1123,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - energy
@@ -1142,8 +1136,8 @@ protocols:
       hidden episodes at each budget.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1153,8 +1147,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - energy
@@ -1165,7 +1159,7 @@ protocols:
     details: Compute truth and residual cross-products over independently normalized plates; pool energies over 4,650
       hidden episodes at each budget.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Compute truth and residual cross-products over independently normalized plates; pool energies over 4,650
       hidden episodes at each budget.
     target_gene_policy:
@@ -1179,11 +1173,10 @@ protocols:
       - cross_plate
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Replicate-stable operator recovery g
   metric_canonical: replicate_stable_operator_recovery
-  ranking_equivalence_family: replicate-stable-operator-recovery
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -1221,8 +1214,8 @@ protocols:
   - cd4
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1230,8 +1223,8 @@ protocols:
     - operation: other
       details: Double-center across perturbations and stimulation states per gene.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - lodo
@@ -1241,16 +1234,16 @@ protocols:
     details: Double-center each intervention × stimulation tensor within gene to isolate held-donor response geometry.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: other
       details: Double-center across perturbations and stimulation states per gene.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - lodo
@@ -1259,7 +1252,7 @@ protocols:
     - universe
     details: Predicted intervention responses from held donor baseline.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Double-center each intervention × stimulation tensor within gene to isolate held-donor response geometry.
     target_gene_policy:
       policy: unspecified
@@ -1272,11 +1265,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Truth-aligned amplitude α
-  metric_canonical: response_scale_factor
-  ranking_equivalence_family: response-scale-factor
+  metric_canonical: uncentered_projection_slope
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -1290,7 +1282,8 @@ protocols:
   - controls
   - cd4_alignment
   confidence: code_backed
-  details: Pooled truth–prediction inner product divided by pooled truth squared norm.
+  details: 'Uncentered projection slope: pooled truth–prediction inner product divided by pooled truth squared norm (dot.sum()
+    / truth2.sum()).'
   reference_construction:
     matching_policy: matched
     matching_factors:
@@ -1310,8 +1303,8 @@ protocols:
   - cd4
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -1319,8 +1312,8 @@ protocols:
     - operation: other
       details: Double-center across perturbations and stimulation states per gene.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - lodo
@@ -1330,16 +1323,16 @@ protocols:
     details: Double-center each intervention × stimulation tensor within gene to isolate held-donor response geometry.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps:
     - operation: other
       details: Double-center across perturbations and stimulation states per gene.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - lodo
@@ -1348,7 +1341,7 @@ protocols:
     - universe
     details: Predicted intervention responses from held donor baseline.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Double-center each intervention × stimulation tensor within gene to isolate held-donor response geometry.
     target_gene_policy:
       policy: unspecified
@@ -1361,11 +1354,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Predicted/observed operator energy κ
   metric_canonical: effect_size_recovery_ratio
-  ranking_equivalence_family: effect-size-recovery
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -1400,8 +1392,8 @@ protocols:
   - whole_line
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1411,15 +1403,15 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: pretrained
       resource: PROGENy
       details: Apply the same L2-normalized signed pathway projection independently on each replicate before computing
         the energy ratio.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - energy
@@ -1432,8 +1424,8 @@ protocols:
       hidden episodes at each budget.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1443,15 +1435,15 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       fit_scope: pretrained
       resource: PROGENy
       details: Apply the same L2-normalized signed pathway projection independently on each replicate before computing
         the energy ratio.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - energy
@@ -1463,7 +1455,7 @@ protocols:
     details: Compute truth and residual cross-products over independently normalized plates; pool energies over 4,650
       hidden episodes at each budget.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 'Five fixed PROGENy coordinates: MAPK, PI3K, JAK–STAT, p53 and NFκB.'
     target_gene_policy:
       policy: not_applicable
@@ -1478,11 +1470,10 @@ protocols:
       - projection
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Replicate-stable operator recovery g
   metric_canonical: replicate_stable_operator_recovery
-  ranking_equivalence_family: replicate-stable-operator-recovery
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -1537,9 +1528,35 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     details: Average seed-specific skill after pooling model and shared-baseline squared errors over all four held donors.
     evidence:
     - lodo
     - cd4_r2_pool
     confidence: explicit
+- id: state_g__reported
+  label: Held-context operator recovery g relative to zero response
+  inputs:
+  - state_g
+  status: encoded
+  confidence: code_backed
+  evidence:
+  - energy
+  - tahoe_state
+  - state_energy
+  steps:
+  - operation: baseline_normalization
+    reference_scope:
+    - dataset
+    negative_reference: no_change
+    positive_reference: theoretical_optimum
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    details: Flatten held-context response tensors and compute zero-baseline skill g = 1 - MSE(model) / MSE(no-change)
+      (1.0 - error / energy if energy else np.nan in analysis.py#L16-L32).
+    evidence:
+    - energy
+    - tahoe_state
+    - state_energy
+    confidence: code_backed

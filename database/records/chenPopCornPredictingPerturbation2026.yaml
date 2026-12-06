@@ -239,8 +239,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -252,8 +252,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -261,22 +261,22 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
       details: Average the 20 bootstrapped direct composition predictions for the same held-out target.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - direct
     - direct_mean
     details: Start with one direct model prediction per sampled control bag.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -285,11 +285,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: PCC (Pop-Corn)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -320,8 +319,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -333,8 +332,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -342,22 +341,22 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
       details: Average the 20 bootstrapped direct composition predictions for the same held-out target.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - direct
     - direct_mean
     details: Start with one direct model prediction per sampled control bag.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -366,11 +365,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: RMSE (Pop-Corn)
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -401,8 +399,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -414,8 +412,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -423,22 +421,22 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
       details: Average the 20 bootstrapped direct composition predictions for the same held-out target.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - direct
     - direct_mean
     details: Start with one direct model prediction per sampled control bag.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -447,11 +445,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: JSD (Pop-Corn)
   metric_canonical: jensen_shannon_divergence
-  ranking_equivalence_family: jensen-shannon-divergence
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -483,8 +480,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -496,8 +493,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -505,12 +502,12 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: training_split
       details: Align predicted gene order and project predicted cells onto a PCA reference fitted on non-held-out
@@ -521,8 +518,8 @@ protocols:
       details: Assign each predicted cell its state by weighted nearest neighbors in the reference and normalize
         its condition-level state counts.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - screen
@@ -531,7 +528,7 @@ protocols:
     details: Expression-predicting baselines use the same fold-specific label transfer on log-normalized expression
       before composition evaluation; baseline transfer scripts are not released.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -540,11 +537,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: PCC (RNA baselines)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -568,8 +564,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -581,8 +577,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -590,12 +586,12 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: training_split
       details: Align predicted gene order and project predicted cells onto a PCA reference fitted on non-held-out
@@ -606,8 +602,8 @@ protocols:
       details: Assign each predicted cell its state by weighted nearest neighbors in the reference and normalize
         its condition-level state counts.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - screen
@@ -616,7 +612,7 @@ protocols:
     details: Expression-predicting baselines use the same fold-specific label transfer on log-normalized expression
       before composition evaluation; baseline transfer scripts are not released.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -625,11 +621,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: RMSE (RNA baselines)
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -653,8 +648,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -666,8 +661,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -675,12 +670,12 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: training_split
       details: Align predicted gene order and project predicted cells onto a PCA reference fitted on non-held-out
@@ -691,8 +686,8 @@ protocols:
       details: Assign each predicted cell its state by weighted nearest neighbors in the reference and normalize
         its condition-level state counts.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - screen
@@ -701,7 +696,7 @@ protocols:
     details: Expression-predicting baselines use the same fold-specific label transfer on log-normalized expression
       before composition evaluation; baseline transfer scripts are not released.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -710,11 +705,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: JSD (RNA baselines)
   metric_canonical: jensen_shannon_divergence
-  ranking_equivalence_family: jensen-shannon-divergence
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -740,8 +734,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -753,8 +747,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -762,22 +756,22 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
       details: Average the 20 bootstrapped direct composition predictions for the same held-out target.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - direct
     - direct_mean
     details: Start with one direct model prediction per sampled control bag.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -786,11 +780,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: R2 (Pop-Corn)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -822,8 +815,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -835,8 +828,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -844,12 +837,12 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: training_split
       details: Align predicted gene order and project predicted cells onto a PCA reference fitted on non-held-out
@@ -860,8 +853,8 @@ protocols:
       details: Assign each predicted cell its state by weighted nearest neighbors in the reference and normalize
         its condition-level state counts.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - screen
@@ -870,7 +863,7 @@ protocols:
     details: Expression-predicting baselines use fold-specific wKNN label transfer on log-normalized expression before
       composition evaluation; baseline transfer scripts are not released.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -879,11 +872,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: R2 (RNA baselines, wKNN)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -905,8 +897,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -918,8 +910,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -927,8 +919,8 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -937,8 +929,8 @@ protocols:
       details: Assign cell states to predicted log-normalized expression profiles directly via CellTypist logistic
         regression trained on labeled training perturbations (without PCA projection), then normalize state counts.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - screen
@@ -947,7 +939,7 @@ protocols:
     details: Supplementary CellTypist sensitivity pipeline (Methods line 217, Supplementary Fig. S4a); baseline
       CellTypist evaluation scripts are not released.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -956,11 +948,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: PCC (RNA baselines, CellTypist)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -982,8 +973,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -995,8 +986,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -1004,8 +995,8 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1014,8 +1005,8 @@ protocols:
       details: Assign cell states to predicted log-normalized expression profiles directly via CellTypist logistic
         regression trained on labeled training perturbations (without PCA projection), then normalize state counts.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - screen
@@ -1024,7 +1015,7 @@ protocols:
     details: Supplementary CellTypist sensitivity pipeline (Methods line 217, Supplementary Fig. S4a); baseline
       CellTypist evaluation scripts are not released.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -1033,11 +1024,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: RMSE (RNA baselines, CellTypist)
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1060,8 +1050,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1073,8 +1063,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -1082,8 +1072,8 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1092,8 +1082,8 @@ protocols:
       details: Assign cell states to predicted log-normalized expression profiles directly via CellTypist logistic
         regression trained on labeled training perturbations (without PCA projection), then normalize state counts.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - screen
@@ -1102,7 +1092,7 @@ protocols:
     details: Supplementary CellTypist sensitivity pipeline (Methods line 217, Supplementary Fig. S4a); baseline
       CellTypist evaluation scripts are not released.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -1111,11 +1101,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: JSD (RNA baselines, CellTypist)
   metric_canonical: jensen_shannon_divergence
-  ranking_equivalence_family: jensen-shannon-divergence
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1138,8 +1127,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1151,8 +1140,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -1160,8 +1149,8 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1170,8 +1159,8 @@ protocols:
       details: Assign cell states to predicted log-normalized expression profiles directly via CellTypist logistic
         regression trained on labeled training perturbations (without PCA projection), then normalize state counts.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - screen
@@ -1180,7 +1169,7 @@ protocols:
     details: Supplementary CellTypist sensitivity pipeline (Methods line 217, Supplementary Fig. S4a); baseline
       CellTypist evaluation scripts are not released.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -1189,11 +1178,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: R2 (RNA baselines, CellTypist)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1216,8 +1204,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1229,8 +1217,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -1238,22 +1226,22 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
       details: Average the 20 bootstrapped direct composition predictions for the same held-out target.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - direct
     - direct_mean
     details: Start with one direct model prediction per sampled control bag.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -1262,11 +1250,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: MSE (Pop-Corn)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1296,8 +1283,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1309,8 +1296,8 @@ protocols:
       - screen
       - truth
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -1318,22 +1305,22 @@ protocols:
     details: One empirical 31-state proportion vector per target.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
       details: Average the 20 bootstrapped direct composition predictions for the same held-out target.
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - direct
     - direct_mean
     details: Start with one direct model prediction per sampled control bag.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state proportions in the Schmidt T-cell screen.
     target_gene_policy:
@@ -1342,11 +1329,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: SCC (Pop-Corn)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1389,8 +1375,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1408,8 +1394,8 @@ protocols:
       - truth
       - code_delta_metrics
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -1418,8 +1404,8 @@ protocols:
     details: Empirical 31-state control-relative composition shift per target.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
@@ -1432,8 +1418,8 @@ protocols:
       - direct_mean
       - code_delta_metrics
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - direct
@@ -1441,7 +1427,7 @@ protocols:
     - code_delta_metrics
     details: Control-relative predicted composition shift.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state composition shifts in the Schmidt T-cell screen.
     target_gene_policy:
@@ -1450,11 +1436,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Delta PCC (Pop-Corn)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1495,8 +1480,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1514,8 +1499,8 @@ protocols:
       - truth
       - code_delta_metrics
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -1524,8 +1509,8 @@ protocols:
     details: Empirical 31-state control-relative composition shift per target.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
@@ -1538,8 +1523,8 @@ protocols:
       - direct_mean
       - code_delta_metrics
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - direct
@@ -1547,7 +1532,7 @@ protocols:
     - code_delta_metrics
     details: Control-relative predicted composition shift.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state composition shifts in the Schmidt T-cell screen.
     target_gene_policy:
@@ -1556,11 +1541,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Delta MSE (Pop-Corn)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1602,8 +1586,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1621,8 +1605,8 @@ protocols:
       - truth
       - code_delta_metrics
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -1631,8 +1615,8 @@ protocols:
     details: Empirical 31-state control-relative composition shift per target.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
@@ -1645,8 +1629,8 @@ protocols:
       - direct_mean
       - code_delta_metrics
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - direct
@@ -1654,7 +1638,7 @@ protocols:
     - code_delta_metrics
     details: Control-relative predicted composition shift.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state composition shifts in the Schmidt T-cell screen.
     target_gene_policy:
@@ -1663,11 +1647,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Delta SCC (Pop-Corn)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1721,8 +1704,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1740,8 +1723,8 @@ protocols:
       - truth
       - code_delta_metrics
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - screen
@@ -1750,8 +1733,8 @@ protocols:
     details: Empirical 31-state control-relative composition shift per target.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
@@ -1764,8 +1747,8 @@ protocols:
       - direct_mean
       - code_delta_metrics
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - direct
@@ -1773,7 +1756,7 @@ protocols:
     - code_delta_metrics
     details: Control-relative predicted composition shift.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell-state composition shifts in the Schmidt T-cell screen.
     target_gene_policy:
@@ -1782,11 +1765,10 @@ protocols:
       evidence: []
       details: Coordinates are cell states. The perturbed gene indexes a held-out condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Delta R2 (Pop-Corn)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1829,8 +1811,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1846,8 +1828,8 @@ protocols:
       evidence:
       - virtual_screening
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - screen
@@ -1856,8 +1838,8 @@ protocols:
       script is unreleased.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
@@ -1868,8 +1850,8 @@ protocols:
       evidence:
       - virtual_screening
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - direct
@@ -1877,7 +1859,7 @@ protocols:
     details: Log2 fold-change pseudocount/zero-handling is not specified in Methods line 234 and the virtual screening
       script is unreleased.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 15
     details: Top 15 of 31 reference cell states per held-out perturbation ranked by absolute log2 fold-change in
       relative abundance from control (Methods line 234, Supplementary Fig. S7).
@@ -1887,11 +1869,10 @@ protocols:
       evidence: []
       details: Coordinates are the 31 reference cell states; top-15 states are selected per perturbation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Perturbation-to-state top-15 overlap
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1921,8 +1902,8 @@ protocols:
   - schmidt_unseen_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_cell_state_composition
@@ -1938,8 +1919,8 @@ protocols:
       evidence:
       - virtual_screening
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - screen
@@ -1948,8 +1929,8 @@ protocols:
       script is unreleased.
   predicted_representation:
     input_state:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
       expression_scale: not_applicable
     steps:
     - operation: other
@@ -1960,8 +1941,8 @@ protocols:
       evidence:
       - virtual_screening
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: partial
     evidence:
     - direct
@@ -1969,7 +1950,7 @@ protocols:
     details: Log2 fold-change pseudocount/zero-handling is not specified in Methods line 234 and the virtual screening
       script is unreleased.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 31
     details: All 31 reference cell states, evaluated separately for abundance increases and decreases across held-out
       perturbations per fold (Methods line 234, Supplementary Fig. S8).
@@ -1979,11 +1960,10 @@ protocols:
       evidence: []
       details: Ranking is across held-out perturbations per cell state and direction.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: State-to-perturbation top-5 recall
   metric_canonical: recall_at_k
-  ranking_equivalence_family: recall-at-k
   comparison_axis: across_conditions_per_feature
   cross_perturbation_group: hit_retrieval
   cross_perturbation_method: perturbation_hit_retrieval
@@ -2029,7 +2009,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - macro
@@ -2038,7 +2017,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - fig1
@@ -2060,7 +2038,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2068,7 +2045,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - fig1
@@ -2087,7 +2063,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2095,7 +2070,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - fig1
@@ -2114,7 +2088,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2122,7 +2095,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - fig1
@@ -2143,7 +2115,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2151,7 +2122,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - fig1
@@ -2170,7 +2140,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2178,7 +2147,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - fig1
@@ -2197,7 +2165,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - macro
@@ -2206,7 +2173,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - supp_r2
@@ -2226,7 +2192,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2234,7 +2199,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - supp_r2
@@ -2253,7 +2217,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2261,7 +2224,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - virtual_screening_results
@@ -2280,7 +2242,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2288,7 +2249,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - virtual_screening_results
@@ -2307,7 +2267,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2315,7 +2274,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - virtual_screening_results
@@ -2334,7 +2292,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2342,7 +2299,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - supp_r2
@@ -2363,7 +2319,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - macro
@@ -2372,7 +2327,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2390,7 +2344,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - macro
@@ -2399,7 +2352,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2417,7 +2369,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - macro
@@ -2426,7 +2377,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2444,7 +2394,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - macro
@@ -2453,7 +2402,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2471,7 +2419,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - macro
@@ -2480,7 +2427,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     confidence: explicit
@@ -2498,7 +2444,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - macro
@@ -2507,7 +2452,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - supp_r2

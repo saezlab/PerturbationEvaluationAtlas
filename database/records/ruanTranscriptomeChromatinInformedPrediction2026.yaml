@@ -70,8 +70,8 @@ protocols:
   - k562_leave_one_target_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -82,8 +82,8 @@ protocols:
       reference_population: control
       details: Fixed pool of 1,024 global DMSO control cells in K562.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -93,8 +93,8 @@ protocols:
       control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -105,8 +105,8 @@ protocols:
       reference_population: control
       details: Fixed pool of 1,024 global DMSO control cells in K562.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -115,7 +115,7 @@ protocols:
     details: Mean measured or predicted post-perturbation RNA in the fixed evaluation panel, centered on the common
       control.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Full canonical 2,018-gene RNA panel in K562. ATAC coordinates are model inputs.
     target_gene_policy:
       policy: unspecified
@@ -131,11 +131,10 @@ protocols:
         2,000 HVGs with the 18 perturbed target genes or by another rule, and no public preprocessing or evaluation
         code is available to distinguish force_include_target from ordinary panel inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -170,7 +169,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - score

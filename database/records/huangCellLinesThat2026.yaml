@@ -517,8 +517,8 @@ protocols:
   - state_split_fewshot_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -536,8 +536,8 @@ protocols:
     - operation: subtract_reference
       reference_population: other
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - training
@@ -551,14 +551,14 @@ protocols:
       using the line’s mean over the other treated wells of the plate, excluding the evaluated well.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: other
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - training
@@ -570,7 +570,7 @@ protocols:
     - recenter
     details: Predicted response vector already on the treated-well difference scale.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Expressed genes of the target line.
     target_gene_policy:
       policy: not_applicable
@@ -585,11 +585,10 @@ protocols:
       - recenter
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of response vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   code_review:
@@ -635,8 +634,8 @@ protocols:
   - state_split_fewshot_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -654,8 +653,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - training
@@ -669,14 +668,14 @@ protocols:
       using the line’s mean over plate-matched control wells.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - training
@@ -688,7 +687,7 @@ protocols:
     - recenter
     details: Predicted response vector already on the control-well difference scale.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Expressed genes of the target line.
     target_gene_policy:
       policy: not_applicable
@@ -703,11 +702,10 @@ protocols:
       - recenter
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of response vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -753,8 +751,8 @@ protocols:
   - mean_no_fit_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -772,8 +770,8 @@ protocols:
     - operation: subtract_reference
       reference_population: other
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mean
@@ -783,14 +781,14 @@ protocols:
       using the line’s mean over the other treated wells of the plate, excluding the evaluated well.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: other
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mean
@@ -798,7 +796,7 @@ protocols:
     - ref
     details: Predicted response vector already on the treated-well difference scale.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Expressed genes of the target line.
     target_gene_policy:
       policy: not_applicable
@@ -809,11 +807,10 @@ protocols:
       - ref
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of response vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   code_review:
@@ -850,8 +847,8 @@ protocols:
   - mean_no_fit_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -869,8 +866,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mean
@@ -880,14 +877,14 @@ protocols:
       using the line’s mean over plate-matched control wells.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mean
@@ -895,7 +892,7 @@ protocols:
     - ref
     details: Predicted response vector already on the control-well difference scale.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Expressed genes of the target line.
     target_gene_policy:
       policy: not_applicable
@@ -906,11 +903,10 @@ protocols:
       - ref
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of response vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -947,8 +943,8 @@ protocols:
   - biopert_held_compound_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -967,8 +963,8 @@ protocols:
     - operation: subtract_reference
       reference_population: other
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - input
@@ -979,14 +975,14 @@ protocols:
       using the line’s mean over the other treated wells of the plate, excluding the evaluated well.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: other
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - input
@@ -995,7 +991,7 @@ protocols:
     - biopert
     details: Predicted response vector already on the treated-well difference scale.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: BioPert uses line and well sums over 19,020 protein-coding genes before scoring on the selected expression
       panel.
     target_gene_policy:
@@ -1008,11 +1004,10 @@ protocols:
       - biopert
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of response vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   code_review:
@@ -1050,8 +1045,8 @@ protocols:
   - biopert_held_compound_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -1070,8 +1065,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - input
@@ -1082,14 +1077,14 @@ protocols:
       using the line’s mean over plate-matched control wells.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - input
@@ -1098,7 +1093,7 @@ protocols:
     - biopert
     details: Predicted response vector already on the control-well difference scale.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: BioPert uses line and well sums over 19,020 protein-coding genes before scoring on the selected expression
       panel.
     target_gene_policy:
@@ -1111,11 +1106,10 @@ protocols:
       - biopert
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of response vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1153,8 +1147,8 @@ protocols:
   - ridge_held_compound_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1164,8 +1158,8 @@ protocols:
     - operation: subtract_reference
       reference_population: other
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - input
@@ -1176,14 +1170,14 @@ protocols:
       using the line’s mean over the other treated wells of the plate, excluding the evaluated well.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: other
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - input
@@ -1192,7 +1186,7 @@ protocols:
     - ridge
     details: Predicted response vector already on the treated-well difference scale.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Expressed genes of the target line.
     target_gene_policy:
       policy: not_applicable
@@ -1204,11 +1198,10 @@ protocols:
       - ridge
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of response vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   code_review:
@@ -1246,8 +1239,8 @@ protocols:
   - ridge_held_compound_replicate
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1257,8 +1250,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - input
@@ -1269,14 +1262,14 @@ protocols:
       using the line’s mean over plate-matched control wells.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - input
@@ -1285,7 +1278,7 @@ protocols:
     - ridge
     details: Predicted response vector already on the control-well difference scale.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Expressed genes of the target line.
     target_gene_policy:
       policy: not_applicable
@@ -1297,11 +1290,10 @@ protocols:
       - ridge
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of response vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1341,14 +1333,14 @@ protocols:
   - rhaister_zeroshot_replicate
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - rhaister
@@ -1358,14 +1350,14 @@ protocols:
     details: Use Rhaister’s released plate-specific measured differential-expression vector.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - rhaister
@@ -1374,7 +1366,7 @@ protocols:
     - rhcode
     details: Predicted response vector already on the control-well difference scale.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: The released plate-specific cell-eval files contain 2,000 genes.
     target_gene_policy:
       policy: not_applicable
@@ -1386,11 +1378,10 @@ protocols:
       - rhcode
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of response vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1428,8 +1419,8 @@ protocols:
   - op3_no_fit_replicate
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1443,8 +1434,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - op3
@@ -1454,16 +1445,16 @@ protocols:
       of other types from the same or another well.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
     - operation: other
       details: Average the reference-subtracted profiles of the other immune types in the source well.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - op3
@@ -1472,7 +1463,7 @@ protocols:
     - op3_sources
     details: Predicted response vector already on the control-well difference scale.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Genes with mean normalized log expression ≥ 0.2 across DMSO wells of the target type.
     target_gene_policy:
       policy: not_applicable
@@ -1482,11 +1473,10 @@ protocols:
       - s9
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of response vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1548,7 +1538,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - s7
     - median
@@ -1567,7 +1556,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - s7
     confidence: explicit
@@ -1585,7 +1573,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - s7
     confidence: explicit
@@ -1602,7 +1589,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - s7
     confidence: explicit
@@ -1622,7 +1608,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - op3_sample
     confidence: code_backed
@@ -1630,7 +1615,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - s9
     - op3_report
@@ -1649,7 +1633,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - s3
     confidence: explicit
@@ -1657,7 +1640,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: replicate
     function: median
-    weight_source: uniform
     evidence:
     - s3
     confidence: explicit

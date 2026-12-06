@@ -8,19 +8,20 @@ function protocol(id: string, title: string, evidenceIds: string): Protocol {
     protocol_id: id, work_id: 'work-1', paper: 'paper-1', role: 'benchmark_paper',
     record_type: 'paper', coverage: '', reporting_tiers: 'main', contexts: 'context-1',
     datasets: 'dataset-1', observed_representation: '', predicted_representation: '',
-    population: 'PBULK', centering: 'control-centered', reference_population: 'control',
-    reference_details: '', feature_set: 'All', feature_ranking_basis: '', feature_details: '',
+    population: 'pseudobulk', centering: 'control-centered', reference_population: 'control',
+    reference_details: '', feature_set: 'all', feature_ranking_basis: '', feature_details: '',
     feature_k: '', feature_k_bin: '', feature_universe_set: '', feature_universe_k: '',
-    feature_universe_ranking: '', feature_de_definition: '', space: 'GEX', weighting: 'uniform',
+    feature_universe_ranking: '', feature_de_definition: '', space: 'gene_expression', weighting: 'unweighted',
     target_gene_policy: 'ordinary', target_policy_details: 'Target treated ordinarily.',
     target_policy_evidence_ids: evidenceIds, target_policy_confidence: 'explicit',
     target_policy_unresolved_reason: '',
     weight_source: '', weight_reference: '', weight_data: '', weight_transform: '',
     metric_family: 'centroid', metric_reported: title, metric_canonical: title.toLowerCase(),
-    ranking_equivalence_family: title.toLowerCase(), wide_display_family: title.toLowerCase(),
+    wide_display_family: title.toLowerCase(),
     matrix_column: 'Shared wide protocol', confidence: 'explicit', evidence_ids: evidenceIds,
     evaluation_sampling: '', comparison_axis: 'across_features_per_condition',
     cross_perturbation_group: '', cross_perturbation_method: '',
+    discrimination_top_k: '',
     de_definition: '', code_review_outcome: 'no_verifiable_code', code_review_evidence_ids: '',
     code_review_details: '', details: `${title} description`,
   }
@@ -155,8 +156,8 @@ describe('CellDetails evidence hierarchy', () => {
 
   it('renders controlled protocol values as readable labels', () => {
     const protocolA = protocol('protocol-a', 'rho_fwd (gene space)', '')
-    protocolA.metric_canonical = 'normalized_frobenius_error'
-    protocolA.feature_set = 'HVG'
+    protocolA.metric_canonical = 'relative_l2_error'
+    protocolA.feature_set = 'hvg'
     protocolA.feature_k = '3,000 base HVGs + forced targets (3,018–3,142 total)'
     protocolA.feature_ranking_basis = ''
     protocolA.comparison_axis = 'across_conditions_and_features'
@@ -170,10 +171,11 @@ describe('CellDetails evidence hierarchy', () => {
       evidenceById={new Map()}
     />)
 
-    expect(html).toContain('Normalized Frobenius error')
+    expect(html).toContain('Relative L2 error')
     expect(html).toContain('Reported metric')
     expect(html).toContain('rho_fwd (gene space)')
     expect(html).toContain('Pseudobulk (PBULK)')
+    expect(html).toContain('Unweighted (no feature weights)')
     expect(html).toContain('<dt>Centering</dt><dd>Yes</dd>')
     expect(html).toContain('<dt>Reference population</dt><dd>Control population</dd>')
     expect(html).toContain('Highly variable genes (HVGs)')
@@ -182,18 +184,18 @@ describe('CellDetails evidence hierarchy', () => {
     expect(html).toContain('Cross-condition · Across conditions and features')
     expect(html).not.toContain('<dt>Feature ranking</dt>')
     expect(html).not.toContain('Not applicable')
-    expect(html).not.toContain('normalized_frobenius_error')
+    expect(html).not.toContain('relative_l2_error')
     expect(html).not.toContain('across_conditions_and_features')
     expect(html).not.toContain('code_evidence_linked')
   })
 
   it('consolidates feature set, ranking, universe, selection details, and DE definition into one row', () => {
     const deg = protocol('protocol-deg', 'Pearson (top-20 DEGs)', '')
-    deg.feature_set = 'DEG'
+    deg.feature_set = 'deg'
     deg.feature_k = '20'
     deg.feature_ranking_basis = 'significance'
     deg.feature_details = 'observed perturbation-versus-control Scanpy default t-test ranking'
-    deg.feature_universe_set = 'HVG'
+    deg.feature_universe_set = 'hvg'
     deg.feature_universe_k = '2000'
     deg.feature_universe_ranking = 'control_variance'
     deg.feature_de_definition = JSON.stringify({
@@ -203,9 +205,9 @@ describe('CellDetails evidence hierarchy', () => {
     })
 
     const unknownRankingUniverse = protocol('protocol-reliflow', 'ReliFlow DEG metric', '')
-    unknownRankingUniverse.feature_set = 'DEG'
+    unknownRankingUniverse.feature_set = 'deg'
     unknownRankingUniverse.feature_ranking_basis = 'effect'
-    unknownRankingUniverse.feature_universe_set = 'HVG'
+    unknownRankingUniverse.feature_universe_set = 'hvg'
     unknownRankingUniverse.feature_universe_k = '5000'
     unknownRankingUniverse.feature_universe_ranking = 'unknown'
 
@@ -237,16 +239,16 @@ describe('CellDetails evidence hierarchy', () => {
   it('renders representation steps without raw identifiers or JSON fragments', () => {
     const protocolA = protocol('protocol-a', 'Sinkhorn divergence', '')
     const representation = JSON.stringify({
-      input_state: { population: 'SC', space: 'GEX', expression_scale: 'counts' },
+      input_state: { population: 'single_cell', space: 'gene_expression', expression_scale: 'counts' },
       steps: [
         {
           operation: 'normalize_counts', method: 'total_count',
           target: { strategy: 'fixed', value: 10000 }, evidence: ['preprocessing'],
         },
         { operation: 'log_transform', base: 'e', pseudocount: 1, evidence: ['preprocessing'] },
-        { operation: 'embed', target_space: 'PCA', method: 'reference-fitted PCA, 50 components' },
+        { operation: 'embed', target_space: 'pca', method: 'pca', fit_scope: 'controls_only' },
       ],
-      output: { population: 'SC', space: 'PCA' },
+      output: { population: 'single_cell', space: 'pca' },
       details: 'library-size-10000 + log1p + 8192 HVGs',
     })
     protocolA.observed_representation = representation
@@ -270,7 +272,7 @@ describe('CellDetails evidence hierarchy', () => {
 
   it('shows Centering as No when uncentered while preserving the reference population and details', () => {
     const protocolA = protocol('protocol-a', 'Wilcoxon overlap', '')
-    protocolA.population = 'DE'
+    protocolA.population = 'differential_expression'
     protocolA.centering = 'uncentered'
     protocolA.reference_population = 'control'
     protocolA.reference_details = 'Non-targeting control cells'
@@ -348,13 +350,15 @@ describe('CellDetails evidence hierarchy', () => {
 
   it('renders per-protocol contexts, reporting pipelines, humanized DE/representation tokens, and code headers', () => {
     const proto = protocol('protocol-a', 'Weighted MAE', 'ev-proto')
+    proto.weighting = 'weighted'
+    proto.weight_source = 'de_statistic'
     proto.weight_data = 'observed'
     proto.weight_transform = 'limma moderated t capped and normalized'
     proto.cross_perturbation_group = 'perturbation_discrimination'
     proto.cross_perturbation_method = 'predicted_query_rank'
-    proto.discrimination_distance_metric = 'l1'
+    proto.discrimination_distance_metric = 'l1_distance'
     proto.discrimination_candidate_pool = 'held_out_only'
-    proto.discrimination_tie_handling = 'index_order'
+    proto.discrimination_tie_handling = 'ordinal'
     proto.discrimination_rank_denominator = 'n'
     proto.observed_representation = JSON.stringify({
       steps: [
@@ -363,7 +367,7 @@ describe('CellDetails evidence hierarchy', () => {
         { operation: 'normalize_counts', method: 'total_count', target: { strategy: 'other', value: null } },
         { operation: 'compute_differential_expression', definition: 'protocol_de_definition' },
       ],
-      output: { population: 'DE', space: 'GEX' },
+      output: { population: 'differential_expression', space: 'gene_expression' },
       pipeline_completeness: 'partial',
     })
     proto.predicted_representation = proto.observed_representation
@@ -422,10 +426,11 @@ describe('CellDetails evidence hierarchy', () => {
     expect(html).toContain('<dt>Operator</dt><dd>&lt;</dd>')
     expect(html).toContain('(partial)')
     expect(html).toContain('metrics.py · code cell 4')
-    expect(html).toContain('Perturbation discrimination')
+    expect(html).toContain('Feature-weighted · Differential-expression statistic')
+    expect(html).toContain('Perturbation discrimination / identity retrieval · Predicted-query rank')
     expect(html).toContain('Distance: L1 (Manhattan)')
     expect(html).toContain('Pool: Held-out only')
-    expect(html).toContain('Ties: Index order')
+    expect(html).toContain('Ties: Ordinal')
     expect(html).toContain('Denominator: N')
   })
 
@@ -524,23 +529,23 @@ describe('CellDetails evidence hierarchy', () => {
   it('surfaces representation input_state and observed-vs-predicted reference asymmetry', () => {
     const protocolA = protocol('protocol-a', 'Pearson delta', '')
     protocolA.observed_representation = JSON.stringify({
-      input_state: { population: 'SC', space: 'GEX', expression_scale: 'counts' },
+      input_state: { population: 'single_cell', space: 'gene_expression', expression_scale: 'counts' },
       steps: [
         { operation: 'mean_expression_across_cells' },
         { operation: 'subtract_reference', reference_population: 'control' },
       ],
-      output: { population: 'PBULK', space: 'GEX' },
+      output: { population: 'pseudobulk', space: 'gene_expression' },
       pipeline_completeness: 'complete',
     })
     protocolA.predicted_representation = JSON.stringify({
       input_state: {
-        population: 'PBULK',
-        space: 'GEX',
+        population: 'pseudobulk',
+        space: 'gene_expression',
         expression_scale: 'log_expression',
         reference_population: 'control',
       },
       steps: [],
-      output: { population: 'PBULK', space: 'GEX' },
+      output: { population: 'pseudobulk', space: 'gene_expression' },
       pipeline_completeness: 'partial',
       details: 'Model directly outputs control-relative log-expression deltas.',
     })
@@ -578,5 +583,132 @@ describe('CellDetails evidence hierarchy', () => {
     expect(html).toContain('Dataset 3')
     expect(html).not.toContain('Dataset 4')
     expect(html).toContain('Show all 5 (+2 more)')
+  })
+
+  it('surfaces DE target_class as Target polarity and discrimination_top_k as Top-K cutoff', () => {
+    const upProto = protocol('protocol-up', 'Up F1', '')
+    upProto.population = 'differential_expression'
+    upProto.metric_family = 'differential_expression'
+    upProto.metric_canonical = 'f1'
+    upProto.wide_display_family = 'f1'
+    upProto.de_definition = JSON.stringify({
+      evaluated_object: 'signed_classes',
+      target_class: 'up',
+      method: 'wilcoxon_mann_whitney',
+      multiple_testing: 'benjamini_hochberg',
+      evidence_basis: 'adjusted_p_value',
+      applies_to: 'both',
+      thresholds: [],
+    })
+
+    const downProto = protocol('protocol-down', 'Down Recall', '')
+    downProto.population = 'differential_expression'
+    downProto.metric_family = 'differential_expression'
+    downProto.metric_canonical = 'recall'
+    downProto.wide_display_family = 'recall'
+    downProto.de_definition = JSON.stringify({
+      evaluated_object: 'signed_classes',
+      target_class: 'down',
+      method: 't_test',
+      multiple_testing: 'benjamini_hochberg',
+      evidence_basis: 'adjusted_p_value',
+      applies_to: 'both',
+      thresholds: [],
+    })
+
+    const unchangedProto = protocol('protocol-unchanged', 'Not-DE Precision', '')
+    unchangedProto.population = 'differential_expression'
+    unchangedProto.metric_family = 'differential_expression'
+    unchangedProto.metric_canonical = 'precision'
+    unchangedProto.wide_display_family = 'precision'
+    unchangedProto.de_definition = JSON.stringify({
+      evaluated_object: 'signed_classes',
+      target_class: 'unchanged',
+      method: 'effect_size_only',
+      multiple_testing: 'not_applicable',
+      evidence_basis: 'effect_size',
+      applies_to: 'both',
+      thresholds: [],
+    })
+
+    const topkProto = protocol('protocol-topk', 'Top-5 retrieval accuracy', '')
+    topkProto.metric_canonical = 'topk_retrieval_accuracy'
+    topkProto.wide_display_family = 'transposed-retrieval-top5-mse'
+    topkProto.cross_perturbation_group = 'perturbation_discrimination'
+    topkProto.cross_perturbation_method = 'predicted_query_rank'
+    topkProto.discrimination_distance_metric = 'l2_distance'
+    topkProto.discrimination_top_k = '5'
+    topkProto.discrimination_candidate_pool = 'held_out_only'
+    topkProto.discrimination_tie_handling = 'ordinal'
+    topkProto.discrimination_rank_denominator = 'not_applicable'
+
+    const html = renderToStaticMarkup(<CellDetails
+      cell={{
+        ...cell,
+        protocolIds: ['protocol-up', 'protocol-down', 'protocol-unchanged', 'protocol-topk'],
+        contextIds: ['context-a'],
+      }}
+      protocolsById={new Map(
+        [upProto, downProto, unchangedProto, topkProto].map((item) => [item.protocol_id, item]),
+      )}
+      contextsById={new Map([['context-a', context('context-a', 'protocol-up')]])}
+      evidenceById={new Map()}
+    />)
+
+    expect(html).toContain('<dt>Target polarity</dt><dd>Up-regulated</dd>')
+    expect(html).toContain('<dt>Target polarity</dt><dd>Down-regulated</dd>')
+    expect(html).toContain('<dt>Target polarity</dt><dd>Unchanged</dd>')
+    expect(html).not.toContain('<dt>Target Class</dt>')
+    expect(html).toContain('<dt>Top-K cutoff</dt><dd>Top-5</dd>')
+  })
+
+  it('surfaces Gene statistic when compute_gene_other_stat is present and formats gene_var cleanly', () => {
+    const statProto = protocol('protocol-skew', 'Skewness MSE', '')
+    statProto.population = 'gene_other_stat'
+    statProto.metric_canonical = 'mse'
+    statProto.wide_display_family = 'mse'
+    const rep = JSON.stringify({
+      input_state: { population: 'single_cell', space: 'gene_expression', expression_scale: 'log_expression' },
+      steps: [{ operation: 'compute_gene_other_stat', statistic: 'excess_kurtosis' }],
+      output: { population: 'gene_other_stat', space: 'gene_expression' },
+      pipeline_completeness: 'complete',
+    })
+    statProto.observed_representation = rep
+    statProto.predicted_representation = rep
+
+    const varProto = protocol('protocol-var', 'Gene SD Pearson', '')
+    varProto.population = 'gene_var'
+
+    const pipeline: ReportingPipeline = {
+      reporting_pipeline_id: 'paper-1__weighted_agg',
+      paper: 'paper-1',
+      label: 'Cell-weighted perturbation average',
+      input_protocol_ids: 'protocol-skew',
+      status: 'encoded',
+      steps: JSON.stringify([
+        { operation: 'aggregation', unit: 'perturbation', function: 'weighted_mean', weight_source: 'cell_count' },
+      ]),
+      step_summary: 'aggregate:perturbation:weighted_mean[cell_count]',
+      confidence: 'code_backed',
+      evidence_ids: '',
+      details: '',
+    }
+
+    const html = renderToStaticMarkup(<CellDetails
+      cell={{ ...cell, protocolIds: ['protocol-skew', 'protocol-var'], contextIds: ['context-a'] }}
+      protocolsById={new Map([[statProto.protocol_id, statProto], [varProto.protocol_id, varProto]])}
+      contextsById={new Map([['context-a', context('context-a', 'protocol-skew')]])}
+      evidenceById={new Map()}
+      reportingPipelinesByProtocolId={new Map([['protocol-skew', [pipeline]]])}
+    />)
+
+    expect(html).toContain('<dt>Representation</dt><dd>Other gene statistic (STAT)</dd>')
+    expect(html).toContain('<dt>Gene statistic</dt><dd>Sample excess kurtosis</dd>')
+    expect(html).toContain('Compute other per-gene statistic')
+    expect(html).toContain('Sample excess kurtosis')
+    expect(html).toContain('<dt>Representation</dt><dd>Gene variance / SD (VAR)</dd>')
+    expect(html).toContain('Observed cell count')
+    expect(html).not.toContain('excess_kurtosis')
+    expect(html).not.toContain('gene_other_stat')
   })
 })

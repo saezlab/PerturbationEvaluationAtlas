@@ -125,8 +125,8 @@ protocols:
   - norman_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -136,16 +136,16 @@ protocols:
       evidence:
       - score
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - all
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -155,14 +155,14 @@ protocols:
       evidence:
       - score
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - all
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: The shared input panel is fixed before condition splitting by adding every available panel target to
       2,048 variable genes (2,061 final genes for Adamson, 2,050 for Papalexi, 2,096 for Norman).
     target_gene_policy:
@@ -174,11 +174,10 @@ protocols:
       details: All available target genes are added at panel construction and the full union is scored, so the query
         target is included when assayed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -200,8 +199,8 @@ protocols:
   - norman_double
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -211,15 +210,15 @@ protocols:
       evidence:
       - score
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -229,13 +228,13 @@ protocols:
       evidence:
       - score
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: The shared input panel is fixed before condition splitting by adding every available panel target to
       2,048 variable genes (2,061 final genes for Adamson, 2,050 for Papalexi, 2,096 for Norman). The 100 highest
       observed-treatment-versus-control Wilcoxon-ranked genes within that universe enter the MSE.
@@ -259,11 +258,10 @@ protocols:
       ranking_basis: test_statistic
       applies_to: observed
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -288,7 +286,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - replicates
@@ -298,7 +295,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - replicates
     confidence: explicit
@@ -317,7 +313,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - replicates
@@ -327,7 +322,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - replicates
     confidence: explicit

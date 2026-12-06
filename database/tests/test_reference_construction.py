@@ -22,14 +22,14 @@ PROTOCOLS_JSON = ROOT / "public" / "data" / "protocols.json"
 def _base_protocol(**overrides: object) -> dict[str, object]:
     rep = {
         "input_state": {
-            "population": "PBULK",
-            "space": "GEX",
+            "population": "pseudobulk",
+            "space": "gene_expression",
             "expression_scale": "log_expression",
         },
         "steps": [
             {"operation": "subtract_reference", "reference_population": "control"},
         ],
-        "output": {"population": "PBULK", "space": "GEX"},
+        "output": {"population": "pseudobulk", "space": "gene_expression"},
         "pipeline_completeness": "complete",
         "evidence": ["ev_paper"],
     }
@@ -39,7 +39,7 @@ def _base_protocol(**overrides: object) -> dict[str, object]:
         "observed_representation": rep,
         "predicted_representation": rep,
         "comparison_features": {
-            "feature_set": "All",
+            "feature_set": "all",
             "target_gene_policy": {
                 "policy": "ordinary",
                 "confidence": "explicit",
@@ -47,11 +47,10 @@ def _base_protocol(**overrides: object) -> dict[str, object]:
                 "details": "All genes scored ordinarily.",
             },
         },
-        "feature_weighting": {"weighting": "uniform"},
+        "feature_weighting": {"scheme": "unweighted"},
         "metric_family": "centroid",
         "metric_reported": "Pearson delta",
         "metric_canonical": "pearson",
-        "ranking_equivalence_family": "pearson",
         "comparison_axis": "across_features_per_condition",
         "reference_population": "control",
         "reference_construction": {
@@ -73,7 +72,7 @@ def _base_protocol(**overrides: object) -> dict[str, object]:
 class ReferenceConstructionValidationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.metrics, cls.equivalences = db_build.v3_load_registries()
+        cls.metrics = db_build.v3_load_registries()
         cls.evidence_by_id = {
             "ev_paper": {"id": "ev_paper", "source_type": "paper"},
             "ev_code": {
@@ -91,7 +90,6 @@ class ReferenceConstructionValidationTests(unittest.TestCase):
             context_ids={"ctx1"},
             evidence_ids=set(self.evidence_by_id),
             metrics=self.metrics,
-            equivalences=self.equivalences,
             evidence_by_id=self.evidence_by_id,
         )
 
@@ -108,12 +106,12 @@ class ReferenceConstructionValidationTests(unittest.TestCase):
     def test_none_forbids_reference_construction_and_legacy_details(self) -> None:
         uncentered_rep = {
             "input_state": {
-                "population": "PBULK",
-                "space": "GEX",
+                "population": "pseudobulk",
+                "space": "gene_expression",
                 "expression_scale": "log_expression",
             },
             "steps": [],
-            "output": {"population": "PBULK", "space": "GEX"},
+            "output": {"population": "pseudobulk", "space": "gene_expression"},
             "pipeline_completeness": "complete",
             "evidence": ["ev_paper"],
         }
@@ -249,6 +247,25 @@ class ReferenceConstructionValidationTests(unittest.TestCase):
             predicted_representation=add_rep,
         )
         self._validate(proto3)
+        self.assertIn("additive_single_perturbations", db_build.NEGATIVE_REFERENCES)
+        db_build.validate_post_metric_steps(
+            [
+                {
+                    "operation": "baseline_normalization",
+                    "reference_scope": ["perturbation"],
+                    "negative_reference": "additive_single_perturbations",
+                    "formula": "ratio_to_baseline",
+                    "orientation": "lower_is_better",
+                    "clipping": "none",
+                    "invalid_case_handling": "not_applicable",
+                    "evidence": ["ev_paper"],
+                    "confidence": "explicit",
+                }
+            ],
+            path=Path("example.yaml"),
+            protocol_id="additive_norm",
+            evidence_ids=set(self.evidence_by_id),
+        )
 
 
 class ReferenceConstructionCorpusTests(unittest.TestCase):

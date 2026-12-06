@@ -127,30 +127,30 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: The Replogle experiment uses a strong-effect processed subset of the K562 genome-wide screen with 1,187
       retained genes; Norman preprocessing is inherited from the published dataset pipeline.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: The Replogle experiment uses a strong-effect processed subset of the K562 genome-wide screen with 1,187
       retained genes; Norman preprocessing is inherited from the published dataset pipeline.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -162,7 +162,7 @@ protocols:
         model_ate.X.flatten())[0]) are evaluated directly across all retained genes in the HVG (Norman) or HDBSCAN
         cluster-filtered (Replogle) panel without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -174,7 +174,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Relative IWELBO
   metric_canonical: importance_weighted_elbo
-  ranking_equivalence_family: log-likelihood
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review:
@@ -195,30 +194,30 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: The Replogle experiment uses a strong-effect processed subset of the K562 genome-wide screen with 1,187
       retained genes; Norman preprocessing is inherited from the published dataset pipeline.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: The Replogle experiment uses a strong-effect processed subset of the K562 genome-wide screen with 1,187
       retained genes; Norman preprocessing is inherited from the published dataset pipeline.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -230,11 +229,10 @@ protocols:
         model_ate.X.flatten())[0]) are evaluated directly across all retained genes in the HVG (Norman) or HDBSCAN
         cluster-filtered (Replogle) panel without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ATE-Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -301,7 +299,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - relative_iwelbo_implementation_code
     confidence: code_backed
@@ -321,7 +318,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - relative_iwelbo_implementation_code
     confidence: code_backed

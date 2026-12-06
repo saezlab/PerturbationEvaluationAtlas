@@ -104,34 +104,34 @@ protocols:
   - pathway
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mse
     details: Log fold changes for each target gene perturbation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mse
     details: Log fold changes for each target gene perturbation.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: 20 largest absolute measured changes.
     target_gene_policy:
       policy: unspecified
@@ -155,11 +155,10 @@ protocols:
       top_k_rule: fixed
       details: Rank genes by the magnitude of the measured RNA log fold change and retain the 20 largest for each perturbation.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE Top-20
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -186,34 +185,34 @@ protocols:
   - pathway
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pr
     details: Binary truth based on absolute log fold change above 0.5.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pr
     details: Absolute predicted effects rank candidate genes.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All available RNA effect coordinates.
     target_gene_policy:
       policy: unspecified
@@ -224,11 +223,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Pooled DEG AUPRC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -266,14 +264,14 @@ protocols:
   - pathway
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - neighbors
@@ -281,21 +279,21 @@ protocols:
     details: Log fold changes for each target gene perturbation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - neighbors
     - reduction
     details: Log fold changes for each target gene perturbation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All available RNA effect coordinates.
     target_gene_policy:
       policy: unspecified
@@ -307,11 +305,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: 50-neighbor Jaccard
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -351,7 +348,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mse
     - reduction

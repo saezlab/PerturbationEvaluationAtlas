@@ -214,5 +214,34 @@
     "venue": "bioRxiv",
     "doi": "10.64898/2026.11.19.767987",
     "url": "https://doi.org/10.64898/2026.11.19.767987"
+  },
+  {
+    "citekey": "dongCausallyStructuredDifferential2026",
+    "short": "Dong et al., 2026",
+    "title": "Causally Structured Differential Network Modeling for Single-Cell Perturbation Prediction",
+    "authors": "Jiayi Dong, Xinyue Gu, and Fei Wang",
+    "year": 2026,
+    "venue": "NeurIPS",
+    "url": "https://openreview.net/forum?id=v30gAQvUAX"
+  },
+  {
+    "citekey": "dengPerturbAlignAdaptiveMultiReference2026",
+    "short": "Deng et al., 2026",
+    "title": "PerturbAlign: Adaptive Multi-Reference Learning for Cell Perturbation Response Prediction with LLMs",
+    "authors": "Jie Deng, Dan Liu, and Libo Zhang",
+    "year": 2026,
+    "venue": "arXiv",
+    "doi": "10.48550/arXiv.2612.01864",
+    "url": "https://doi.org/10.48550/arXiv.2612.01864"
+  },
+  {
+    "citekey": "sharmaRightLookWrong2026",
+    "short": "Sharma and Zelezniak, 2026",
+    "title": "Right Look, Wrong Destination: What Velocity-Field Models of Perturbation Cannot See Yet",
+    "authors": "Abhishek Sharma and Aleksej Zelezniak",
+    "year": 2026,
+    "venue": "arXiv",
+    "doi": "10.48550/arXiv.2611.39907",
+    "url": "https://doi.org/10.48550/arXiv.2611.39907"
   }
 ]

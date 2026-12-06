@@ -524,8 +524,8 @@ protocols:
   - norman_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -553,8 +553,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -565,8 +565,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -576,8 +576,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -588,7 +588,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy Wilcoxon adjusted-p-value ranking
     k: 20
@@ -615,11 +615,10 @@ protocols:
         top-200, or all ranked DEGs directly from rank_genes_groups_cov_all without excluding or force-including
         the perturbed target gene at DEG selection time.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_PCC top 20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -664,8 +663,8 @@ protocols:
   - norman_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -693,8 +692,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -705,8 +704,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -716,8 +715,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -728,7 +727,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy Wilcoxon adjusted-p-value ranking
     k: 50
@@ -755,11 +754,10 @@ protocols:
         top-200, or all ranked DEGs directly from rank_genes_groups_cov_all without excluding or force-including
         the perturbed target gene at DEG selection time.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_PCC top 50
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -804,8 +802,8 @@ protocols:
   - norman_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -833,8 +831,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -845,8 +843,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -856,8 +854,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -868,7 +866,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy Wilcoxon adjusted-p-value ranking
     k: 100
@@ -895,11 +893,10 @@ protocols:
         top-200, or all ranked DEGs directly from rank_genes_groups_cov_all without excluding or force-including
         the perturbed target gene at DEG selection time.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_PCC top 100
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -944,8 +941,8 @@ protocols:
   - norman_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -973,8 +970,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -985,8 +982,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -996,8 +993,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1008,7 +1005,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy Wilcoxon adjusted-p-value ranking
     k: 200
@@ -1035,11 +1032,10 @@ protocols:
         top-200, or all ranked DEGs directly from rank_genes_groups_cov_all without excluding or force-including
         the perturbed target gene at DEG selection time.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_PCC top 200
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1092,8 +1088,8 @@ protocols:
   - replogle_k562_to_rpe1_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1121,8 +1117,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1133,8 +1129,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1144,8 +1140,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1156,7 +1152,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: all observed perturbation-versus-control Scanpy Wilcoxon genes with adjusted p-value below
       0.05
@@ -1187,11 +1183,10 @@ protocols:
         top-200, or all ranked DEGs directly from rank_genes_groups_cov_all without excluding or force-including
         the perturbed target gene at DEG selection time.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_PCC all significant DEGs
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1252,8 +1247,8 @@ protocols:
   - norman_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1281,8 +1276,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1293,8 +1288,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1304,8 +1299,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1316,7 +1311,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy Wilcoxon adjusted-p-value ranking
     k: 20
@@ -1343,11 +1338,10 @@ protocols:
         top-200, or all ranked DEGs directly from rank_genes_groups_cov_all without excluding or force-including
         the perturbed target gene at DEG selection time.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_ACC top 20
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1390,8 +1384,8 @@ protocols:
   - norman_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1419,8 +1413,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1431,8 +1425,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1442,8 +1436,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1454,7 +1448,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy Wilcoxon adjusted-p-value ranking
     k: 50
@@ -1481,11 +1475,10 @@ protocols:
         top-200, or all ranked DEGs directly from rank_genes_groups_cov_all without excluding or force-including
         the perturbed target gene at DEG selection time.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_ACC top 50
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1528,8 +1521,8 @@ protocols:
   - norman_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1557,8 +1550,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1569,8 +1562,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1580,8 +1573,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1592,7 +1585,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy Wilcoxon adjusted-p-value ranking
     k: 100
@@ -1619,11 +1612,10 @@ protocols:
         top-200, or all ranked DEGs directly from rank_genes_groups_cov_all without excluding or force-including
         the perturbed target gene at DEG selection time.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_ACC top 100
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1666,8 +1658,8 @@ protocols:
   - norman_unseen_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1695,8 +1687,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1707,8 +1699,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1718,8 +1710,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1730,7 +1722,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbation-versus-control Scanpy Wilcoxon adjusted-p-value ranking
     k: 200
@@ -1757,11 +1749,10 @@ protocols:
         top-200, or all ranked DEGs directly from rank_genes_groups_cov_all without excluding or force-including
         the perturbed target gene at DEG selection time.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_ACC top 200
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1812,8 +1803,8 @@ protocols:
   - replogle_k562_to_rpe1_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1841,8 +1832,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -1853,8 +1844,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -1864,8 +1855,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -1876,7 +1867,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: all observed perturbation-versus-control Scanpy Wilcoxon genes with adjusted p-value below
       0.05
@@ -1906,11 +1897,10 @@ protocols:
         top-200, or all ranked DEGs directly from rank_genes_groups_cov_all without excluding or force-including
         the perturbed target gene at DEG selection time.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: DEG_ACC all significant DEGs
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1977,8 +1967,8 @@ protocols:
   - replogle_k562_to_rpe1_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2006,8 +1996,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -2018,8 +2008,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -2029,8 +2019,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2041,7 +2031,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: matched-control expression, descending, after pinned Byte_Pert_Data v1/utils.py's adjusted-p>=0.1
       selection or significant-gene fallback
     target_gene_policy:
@@ -2053,11 +2043,10 @@ protocols:
         non-significant genes (pvals_adj >= 0.1, ranked by control expression with fallback) without excluding
         or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: SHG_MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2123,8 +2112,8 @@ protocols:
   - replogle_k562_to_rpe1_unseen_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2152,8 +2141,8 @@ protocols:
       evidence:
       - pinned_byte_pert_data_evaluator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_preprocessing
@@ -2164,8 +2153,8 @@ protocols:
       and control-centered.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -2175,8 +2164,8 @@ protocols:
       - pinned_byte_pert_data_evaluator
       - cellpb_linear_get_metric_traceback_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_preprocessing
@@ -2187,7 +2176,7 @@ protocols:
       scFoundation, DirectTransfer). Public CellPB omits unseen-perturbation notebooks for scGPT, scFoundation,
       Linear-GPT, and KnownAverage, leaving per-method prediction scales partial.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: matched-control expression, ascending, after pinned Byte_Pert_Data v1/utils.py's adjusted-p>=0.1
       selection or significant-gene fallback
     target_gene_policy:
@@ -2199,11 +2188,10 @@ protocols:
         non-significant genes (pvals_adj >= 0.1, ranked by control expression with fallback) without excluding
         or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: SLG_MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2265,7 +2253,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2284,7 +2271,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2303,7 +2289,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2322,7 +2307,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2341,7 +2325,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2360,7 +2343,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2379,7 +2361,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2398,7 +2379,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2417,7 +2397,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2436,7 +2415,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2455,7 +2433,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred
@@ -2474,7 +2451,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reported_mean_reduction
     confidence: inferred

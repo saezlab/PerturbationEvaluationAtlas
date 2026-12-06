@@ -54,36 +54,36 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
       method: no additional transformation established
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - novel_cell_type_panel
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
       method: no additional transformation established
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - novel_cell_type_panel
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: not_applicable
@@ -92,7 +92,7 @@ protocols:
       details: Evaluated context uses non-genetic biological interventions (IFN-beta, H. polygyrus infection, and
         LPS stimulation) with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Official repository contains only Task 1 conditional generation without Task 3 perturbation inference
@@ -107,7 +107,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Maximum Mean Discrepancy
   metric_canonical: mmd
-  ranking_equivalence_family: mmd
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -123,8 +122,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -132,16 +131,16 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -149,14 +148,14 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 100
     de_definition:
@@ -178,11 +177,10 @@ protocols:
       details: Evaluated context uses non-genetic biological interventions (IFN-beta, H. polygyrus infection, and
         LPS stimulation) with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Squared Pearson Correlation Coefficient, top 100 DEGs
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -198,8 +196,8 @@ protocols:
   - reported_response_panel
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -207,16 +205,16 @@ protocols:
       - context
       - perturbation
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -224,14 +222,14 @@ protocols:
       - context
       - perturbation
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_preprocessing
     details: Unreported preprocessing or implementation choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation feature universe is retained.
     target_gene_policy:
       policy: not_applicable
@@ -240,11 +238,10 @@ protocols:
       details: Evaluated context uses non-genetic biological interventions (IFN-beta, H. polygyrus infection, and
         LPS stimulation) with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Variance Gene Expression R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:

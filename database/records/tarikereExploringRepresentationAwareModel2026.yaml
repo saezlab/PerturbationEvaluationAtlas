@@ -120,13 +120,13 @@ protocols:
   - adamson_ood_21
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -136,13 +136,13 @@ protocols:
       order.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -151,7 +151,7 @@ protocols:
       QC, library-size normalization, and log transformation without specifying target sum, log base, or aggregation
       order.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 5060
     details: The processed matrix has 5,060 measured genes; the equation sums over g and does not provide a distinct
       scoring mask.
@@ -163,11 +163,10 @@ protocols:
       details: The sources do not specify a separate rule for scoring the directly perturbed gene.
       unresolved_reason: Panel eligibility alone does not establish target-specific handling.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Coefficient of determination (R²)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -186,13 +185,13 @@ protocols:
   - adamson_gears_ood_17
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -201,13 +200,13 @@ protocols:
       log base, and cell-to-pseudobulk aggregation order are not specified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -215,7 +214,7 @@ protocols:
     details: GEARS predicted post-perturbation expression across the 5,060-gene Adamson panel; exact output aggregation
       details are not specified.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 5060
     details: Processed Adamson matrix of 5,060 measured genes; no separate feature-masking rule is stated.
     target_gene_policy:
@@ -226,11 +225,10 @@ protocols:
       details: Sources do not state whether perturbed target genes are retained or excluded in MAE scoring.
       unresolved_reason: No code or explicit prose states whether target genes enter MAE ordinarily or are excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -248,13 +246,13 @@ protocols:
   - adamson_gears_ood_17
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -263,13 +261,13 @@ protocols:
       log base, and cell-to-pseudobulk aggregation order are not specified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -277,7 +275,7 @@ protocols:
     details: GEARS predicted post-perturbation expression across the 5,060-gene Adamson panel; exact output aggregation
       details are not specified.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 5060
     details: Processed Adamson matrix of 5,060 measured genes; no separate feature-masking rule is stated.
     target_gene_policy:
@@ -288,11 +286,10 @@ protocols:
       details: Sources do not state whether perturbed target genes are retained or excluded in RMSE scoring.
       unresolved_reason: No code or explicit prose states whether target genes enter RMSE ordinarily or are excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -310,13 +307,13 @@ protocols:
   - adamson_gears_ood_17
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -325,13 +322,13 @@ protocols:
       log base, and cell-to-pseudobulk aggregation order are not specified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -339,7 +336,7 @@ protocols:
     details: GEARS predicted post-perturbation expression across the 5,060-gene Adamson panel; exact output aggregation
       details are not specified.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 5060
     details: Processed Adamson matrix of 5,060 measured genes; no separate feature-masking rule is stated.
     target_gene_policy:
@@ -350,11 +347,10 @@ protocols:
       details: Sources do not state whether perturbed target genes are retained or excluded in R² scoring.
       unresolved_reason: No code or explicit prose states whether target genes enter R² ordinarily or are excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -372,13 +368,13 @@ protocols:
   - adamson_gears_ood_17
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -387,13 +383,13 @@ protocols:
       log base, and cell-to-pseudobulk aggregation order are not specified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -401,7 +397,7 @@ protocols:
     details: GEARS predicted post-perturbation expression across the 5,060-gene Adamson panel; exact output aggregation
       details are not specified.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     k: 5060
     details: Processed Adamson matrix of 5,060 measured genes; no separate feature-masking rule is stated.
     target_gene_policy:
@@ -412,11 +408,10 @@ protocols:
       details: Sources do not state whether perturbed target genes are retained or excluded in PCC scoring.
       unresolved_reason: No code or explicit prose states whether target genes enter PCC ordinarily or are excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -434,8 +429,8 @@ protocols:
   - adamson_gears_ood_17
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -446,8 +441,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -456,8 +451,8 @@ protocols:
       normalization and control-matching steps are not specified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -468,8 +463,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -477,7 +472,7 @@ protocols:
     details: GEARS predicted Top-20 responsive genes using the perturbation effect relative to control expression;
       control pairing is not specified.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 20
     details: Top-20 responsive genes ranked by perturbation effect relative to control expression.
@@ -502,11 +497,10 @@ protocols:
       details: Sources do not state whether perturbed target genes are retained or excluded in Precision@20.
       unresolved_reason: No code or explicit prose establishes target-gene handling in Precision@20.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@20
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -546,8 +540,8 @@ protocols:
   - adamson_gears_ood_17
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -558,8 +552,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -568,8 +562,8 @@ protocols:
       normalization and control-matching steps are not specified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -580,8 +574,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -589,7 +583,7 @@ protocols:
     details: GEARS predicted Top-50 responsive genes using the perturbation effect relative to control expression;
       control pairing is not specified.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 50
     details: Top-50 responsive genes ranked by perturbation effect relative to control expression.
@@ -614,11 +608,10 @@ protocols:
       details: Sources do not state whether perturbed target genes are retained or excluded in Precision@50.
       unresolved_reason: No code or explicit prose establishes target-gene handling in Precision@50.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@50
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -658,8 +651,8 @@ protocols:
   - adamson_gears_ood_17
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -670,8 +663,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -680,8 +673,8 @@ protocols:
       normalization and control-matching steps are not specified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -692,8 +685,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -701,7 +694,7 @@ protocols:
     details: GEARS predicted Top-100 responsive genes using the perturbation effect relative to control expression;
       control pairing is not specified.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     k: 100
     details: Top-100 responsive genes ranked by perturbation effect relative to control expression.
@@ -726,11 +719,10 @@ protocols:
       details: Sources do not state whether perturbed target genes are retained or excluded in Precision@100.
       unresolved_reason: No code or explicit prose establishes target-gene handling in Precision@100.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Precision@100
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -774,7 +766,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - table

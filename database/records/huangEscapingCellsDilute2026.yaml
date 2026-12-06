@@ -237,8 +237,8 @@ protocols:
   - hesc_transfer_all_guide_assigned_ground_truth
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -276,8 +276,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -287,8 +287,8 @@ protocols:
       against same-replicate phase-weighted non-targeting controls across all guide-assigned hESC cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -327,8 +327,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -338,7 +338,7 @@ protocols:
       plus 0.5 divided by total group library size, log2-transformed, and subtracted against same-replicate phase-weighted
       non-targeting controls.'
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: shared response genes reaching at least 0.5 CP10K in controls of both the target (hESC) and source cell-type screens; target gene zeroed
     target_gene_policy:
       policy: exclude_own_target
@@ -352,11 +352,10 @@ protocols:
       details: The current perturbation target's response coordinate is set to zero before the cross-signal, normalized-error,
         or de-attenuated-cosine calculation, making it functionally excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: denoised scale factor
-  metric_canonical: response_scale_factor
-  ranking_equivalence_family: response-scale-factor
+  metric_canonical: deattenuated_norm_ratio
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -389,15 +388,15 @@ protocols:
   - response_vector_code
   - vector_export_code
   confidence: code_backed
-  details: sqrt(S/Q) compares reproducible observed and predicted response magnitudes; 1 indicates matched magnitude,
-    values below 1 request a smaller prediction.
+  details: De-attenuated replicate norm ratio sqrt(S/Q) comparing reproducible observed and predicted split-replicate
+    response magnitudes; 1 indicates matched magnitude, values below 1 request a smaller prediction.
 - id: knocked_down_cells_response_scale_factor
   contexts:
   - hesc_transfer_knocked_down_cell_ground_truth
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -436,8 +435,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -448,8 +447,8 @@ protocols:
       hESC cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -488,8 +487,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -499,7 +498,7 @@ protocols:
       plus 0.5 divided by total group library size, log2-transformed, and subtracted against same-replicate phase-weighted
       non-targeting controls.'
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: shared response genes reaching at least 0.5 CP10K in controls of both the target (hESC) and source cell-type screens; target gene zeroed
     target_gene_policy:
       policy: exclude_own_target
@@ -513,11 +512,10 @@ protocols:
       details: The current perturbation target's response coordinate is set to zero before the cross-signal, normalized-error,
         or de-attenuated-cosine calculation, making it functionally excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: denoised scale factor
-  metric_canonical: response_scale_factor
-  ranking_equivalence_family: response-scale-factor
+  metric_canonical: deattenuated_norm_ratio
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -550,15 +548,15 @@ protocols:
   - response_vector_code
   - vector_export_code
   confidence: code_backed
-  details: The prediction is identical to the all-cell protocol; only the observed hESC ground-truth cell population
-    changes.
+  details: De-attenuated replicate norm ratio sqrt(S/Q) with identical source prediction to the all-cell protocol; only
+    the observed hESC ground-truth cell population changes.
 - id: all_cells_no_change_normalized_mse
   contexts:
   - hesc_transfer_all_guide_assigned_ground_truth
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -596,8 +594,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -607,8 +605,8 @@ protocols:
       against same-replicate phase-weighted non-targeting controls across all guide-assigned hESC cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -647,8 +645,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -658,7 +656,7 @@ protocols:
       plus 0.5 divided by total group library size, log2-transformed, and subtracted against same-replicate phase-weighted
       non-targeting controls.'
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: shared response genes reaching at least 0.5 CP10K in controls of both the target (hESC) and source cell-type screens; target gene zeroed
     target_gene_policy:
       policy: exclude_own_target
@@ -672,11 +670,10 @@ protocols:
       details: The current perturbation target's response coordinate is set to zero before the cross-signal, normalized-error,
         or de-attenuated-cosine calculation, making it functionally excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: denoised relative error
-  metric_canonical: no_change_normalized_mse
-  ranking_equivalence_family: squared-error
+  metric_canonical: deattenuated_mse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -709,13 +706,15 @@ protocols:
   - response_vector_code
   - vector_export_code
   confidence: code_backed
+  details: Per-perturbation de-attenuated squared error Q - 2X + S from split-replicate cross-signals on all guide-assigned
+    hESC cells, normalized per perturbation by the observed no-change cross-signal S in the reporting pipeline.
 - id: knocked_down_cells_no_change_normalized_mse
   contexts:
   - hesc_transfer_knocked_down_cell_ground_truth
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -754,8 +753,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -766,8 +765,8 @@ protocols:
       hESC cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -806,8 +805,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -817,7 +816,7 @@ protocols:
       plus 0.5 divided by total group library size, log2-transformed, and subtracted against same-replicate phase-weighted
       non-targeting controls.'
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: shared response genes reaching at least 0.5 CP10K in controls of both the target (hESC) and source cell-type screens; target gene zeroed
     target_gene_policy:
       policy: exclude_own_target
@@ -831,11 +830,10 @@ protocols:
       details: The current perturbation target's response coordinate is set to zero before the cross-signal, normalized-error,
         or de-attenuated-cosine calculation, making it functionally excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: denoised relative error
-  metric_canonical: no_change_normalized_mse
-  ranking_equivalence_family: squared-error
+  metric_canonical: deattenuated_mse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -868,13 +866,15 @@ protocols:
   - response_vector_code
   - vector_export_code
   confidence: code_backed
+  details: Per-perturbation de-attenuated squared error Q - 2X + S from split-replicate cross-signals on knocked-down
+    hESC cells, normalized per perturbation by the observed no-change cross-signal S in the reporting pipeline.
 - id: all_cells_deattenuated_cosine
   contexts:
   - hesc_transfer_all_guide_assigned_ground_truth
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -912,8 +912,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -923,8 +923,8 @@ protocols:
       against same-replicate phase-weighted non-targeting controls across all guide-assigned hESC cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -963,8 +963,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -974,7 +974,7 @@ protocols:
       plus 0.5 divided by total group library size, log2-transformed, and subtracted against same-replicate phase-weighted
       non-targeting controls.'
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: shared response genes reaching at least 0.5 CP10K in controls of both the target (hESC) and source cell-type screens; target gene zeroed
     target_gene_policy:
       policy: exclude_own_target
@@ -988,11 +988,10 @@ protocols:
       details: The current perturbation target's response coordinate is set to zero before the cross-signal, normalized-error,
         or de-attenuated-cosine calculation, making it functionally excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: de-attenuated cosine
   metric_canonical: deattenuated_cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1031,8 +1030,8 @@ protocols:
   - hesc_transfer_knocked_down_cell_ground_truth
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -1071,8 +1070,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -1083,8 +1082,8 @@ protocols:
       hESC cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -1123,8 +1122,8 @@ protocols:
       - response_vector_code
       - vector_export_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -1134,7 +1133,7 @@ protocols:
       plus 0.5 divided by total group library size, log2-transformed, and subtracted against same-replicate phase-weighted
       non-targeting controls.'
   comparison_features:
-    feature_set: HEG
+    feature_set: heg
     details: shared response genes reaching at least 0.5 CP10K in controls of both the target (hESC) and source cell-type screens; target gene zeroed
     target_gene_policy:
       policy: exclude_own_target
@@ -1148,11 +1147,10 @@ protocols:
       details: The current perturbation target's response coordinate is set to zero before the cross-signal, normalized-error,
         or de-attenuated-cosine calculation, making it functionally excluded.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: de-attenuated cosine
   metric_canonical: deattenuated_cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

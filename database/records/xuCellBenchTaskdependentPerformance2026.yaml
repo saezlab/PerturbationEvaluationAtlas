@@ -244,8 +244,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -255,8 +255,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -265,8 +265,8 @@ protocols:
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -276,8 +276,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -285,7 +285,7 @@ protocols:
     - primary_scores
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
     target_gene_policy:
       policy: unspecified
@@ -297,11 +297,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PEARSON Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -340,8 +339,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -351,8 +350,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -361,8 +360,8 @@ protocols:
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -372,8 +371,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -381,7 +380,7 @@ protocols:
     - primary_scores
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
     target_gene_policy:
       policy: unspecified
@@ -393,11 +392,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: SPEARMAN Δ
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -436,8 +434,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -447,8 +445,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -457,8 +455,8 @@ protocols:
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -468,8 +466,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -477,7 +475,7 @@ protocols:
     - errors
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
     target_gene_policy:
       policy: unspecified
@@ -489,11 +487,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE Δ
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -529,8 +526,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -540,8 +537,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -550,8 +547,8 @@ protocols:
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -561,8 +558,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -570,7 +567,7 @@ protocols:
     - errors
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Mean predicted and measured profiles relative to the same within-cell-type control.
     target_gene_policy:
       policy: unspecified
@@ -582,11 +579,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE Δ
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -622,15 +618,15 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       details: Two-sided Mann–Whitney tests against controls followed by Benjamini–Hochberg adjustment.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -640,15 +636,15 @@ protocols:
     details: Overlap of predicted and observed significant genes, normalized by observed set size.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       details: Two-sided Mann–Whitney tests against controls followed by Benjamini–Hochberg adjustment.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -657,7 +653,7 @@ protocols:
     - de_overlap
     details: Overlap of predicted and observed significant genes, normalized by observed set size.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Overlap of predicted and observed significant genes, normalized by observed set size.
     target_gene_policy:
       policy: unspecified
@@ -669,11 +665,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DES
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -713,8 +708,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -724,8 +719,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -734,8 +729,8 @@ protocols:
     details: Seed 41 evaluation on the top 20 differentially expressed genes within each test condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -745,8 +740,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -754,7 +749,7 @@ protocols:
     - errors
     details: Seed 41 evaluation on the top 20 differentially expressed genes within each test condition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Seed 41 evaluation on the top 20 differentially expressed genes within each test condition.
     target_gene_policy:
       policy: unspecified
@@ -779,11 +774,10 @@ protocols:
       top_k_rule: fixed
       details: Seed 41 evaluation on the top 20 differentially expressed genes within each test condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE Δ, DE-20
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -815,8 +809,8 @@ protocols:
   - replogle2022_rpe1_essential
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -826,8 +820,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -836,8 +830,8 @@ protocols:
     details: Seed 41 evaluation on the top 100 differentially expressed genes within each test condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -847,8 +841,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -856,7 +850,7 @@ protocols:
     - errors
     details: Seed 41 evaluation on the top 100 differentially expressed genes within each test condition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Seed 41 evaluation on the top 100 differentially expressed genes within each test condition.
     target_gene_policy:
       policy: unspecified
@@ -881,11 +875,10 @@ protocols:
       top_k_rule: fixed
       details: Seed 41 evaluation on the top 100 differentially expressed genes within each test condition.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE Δ, DE-100
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -924,7 +917,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - skill_impl
@@ -949,7 +941,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - skill_impl
@@ -969,7 +960,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - skill_impl
@@ -994,7 +984,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - skill_impl
@@ -1013,7 +1002,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - norman
@@ -1047,7 +1035,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - norman
@@ -1086,7 +1073,7 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean_rank
-    weight_source: uniform
+    tie_handling: average_rank
     evidence:
     - rank_paper
     - rank_impl
@@ -1097,7 +1084,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - rank_paper
     - rank_impl
@@ -1107,7 +1093,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: dataset
     function: mean
-    weight_source: uniform
     evidence:
     - rank_paper
     - rank_impl

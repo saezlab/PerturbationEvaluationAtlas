@@ -214,8 +214,8 @@ protocols:
   - hpoly_day10_celltype_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -223,8 +223,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_holdout
@@ -236,8 +236,8 @@ protocols:
       profiles per target cell type and condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -245,8 +245,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - r2_panel
@@ -256,7 +256,7 @@ protocols:
       feature space as the pre-normalized .h5ad input; evaluation.py#L24-L28 averages predicted cell profiles per target
       cell type.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All genes present in the pre-normalized .h5ad input (Kang 6,998, Hpoly 5,059, Zheng 7,000) are evaluated.
     target_gene_policy:
       policy: not_applicable
@@ -265,11 +265,10 @@ protocols:
       details: Evaluated contexts use biological interventions (IFN-beta stimulation and H. polygyrus infection)
         with no genetic target gene; evaluation.py#L61-L84 evaluates all genes or top_gene_list in eval_adata directly.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean R2, all genes
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -300,8 +299,8 @@ protocols:
   - hpoly_day10_celltype_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -309,8 +308,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_holdout
@@ -322,8 +321,8 @@ protocols:
       profiles per target cell type and condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -331,8 +330,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - r2_panel
@@ -342,7 +341,7 @@ protocols:
       feature space as the pre-normalized .h5ad input; evaluation.py#L24-L28 averages predicted cell profiles per target
       cell type.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -367,11 +366,10 @@ protocols:
       details: Evaluated contexts use biological interventions (IFN-beta stimulation and H. polygyrus infection)
         with no genetic target gene; evaluation.py#L61-L84 evaluates all genes or top_gene_list in eval_adata directly.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean R2, top 100 DEGs
   metric_canonical: squared_pearson
-  ranking_equivalence_family: squared-pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -403,8 +401,8 @@ protocols:
   - pbmc_ifnb_celltype_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -412,8 +410,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_holdout
@@ -424,8 +422,8 @@ protocols:
       are unreported. calculate_mae (evaluation.py#L198-L201) averages observed cell profiles per target cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -433,8 +431,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mae_all_code
@@ -444,7 +442,7 @@ protocols:
       feature space as the pre-normalized .h5ad input; calculate_mae (evaluation.py#L199-L202) averages predicted cell
       profiles per target cell type.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All genes present in the pre-normalized PBMC IFN-beta .h5ad files (Kang 6,998, Zheng 7,000) are evaluated (Figure 2H,J).
     target_gene_policy:
       policy: not_applicable
@@ -452,11 +450,10 @@ protocols:
       evidence: []
       details: Evaluated PBMC IFN-beta context uses biological stimulation with no genetic target gene; calculate_mae evaluates all genes in eval_adata untouched.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean absolute error
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -478,8 +475,8 @@ protocols:
   - pbmc_ifnb_celltype_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -487,8 +484,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_holdout
@@ -499,8 +496,8 @@ protocols:
       are unreported. calculate_mae (evaluation.py#L205-L207) averages observed cell profiles per target cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -508,8 +505,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - mae_all_code
@@ -519,7 +516,7 @@ protocols:
       feature space as the pre-normalized .h5ad input; calculate_mae (evaluation.py#L206-L207) averages predicted cell
       profiles per target cell type.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -543,11 +540,10 @@ protocols:
       evidence: []
       details: Evaluated PBMC IFN-beta context uses biological stimulation with no genetic target gene; calculate_mae slices degs_ctrl[:100] untouched.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean absolute error (top 100 DEGs)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -574,8 +570,8 @@ protocols:
   - hpoly_day10_celltype_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -583,8 +579,8 @@ protocols:
       evidence:
       - top100_deg_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - datasets_and_holdout
@@ -595,8 +591,8 @@ protocols:
       DEGs per target cell type via Scanpy Wilcoxon rank-sum test against target cell-type controls.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -604,8 +600,8 @@ protocols:
       evidence:
       - top100_deg_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - top100_deg_code
@@ -614,7 +610,7 @@ protocols:
     details: SCVAEAT decoder (model.py#L53-L60) outputs ReLU-constrained predicted log-expression vectors; evaluation.py#L113-L120
       ranks predicted DEGs per target cell type via Scanpy Wilcoxon rank-sum test against the same target cell-type controls.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 100
     de_definition:
@@ -638,11 +634,10 @@ protocols:
       details: Evaluated contexts use biological interventions (IFN-beta stimulation and H. polygyrus infection) with
         no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: count of common DEGs (top 100)
-  metric_canonical: intersection_count
-  ranking_equivalence_family: topk-overlap
+  metric_canonical: topk_overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -695,7 +690,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - ten_repeats_paper
     confidence: explicit

@@ -56,8 +56,8 @@ protocols:
   - scarchon_leave_one_context_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -65,8 +65,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -74,8 +74,8 @@ protocols:
       uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -83,15 +83,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
     details: The source establishes the evaluated object and metric; unreported preprocessing choices remain explicit
       uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -101,11 +101,10 @@ protocols:
       details: Evaluated leave-one-context-out contexts contain only non-genetic chemical and biological perturbations
         with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -123,8 +122,8 @@ protocols:
   - scarchon_leave_one_context_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -132,8 +131,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -141,8 +140,8 @@ protocols:
       uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -150,15 +149,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
     details: The source establishes the evaluated object and metric; unreported preprocessing choices remain explicit
       uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -168,11 +167,10 @@ protocols:
       details: Evaluated leave-one-context-out contexts contain only non-genetic chemical and biological perturbations
         with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean squared error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -190,13 +188,13 @@ protocols:
   - scarchon_leave_one_context_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -204,20 +202,20 @@ protocols:
       uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
     details: The source establishes the evaluated object and metric; unreported preprocessing choices remain explicit
       uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -227,7 +225,7 @@ protocols:
       details: Evaluated leave-one-context-out contexts contain only non-genetic chemical and biological perturbations
         with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: No DELPHAI evaluation code is released, and the paper pools scPerturBench and scArchon contexts without
@@ -243,7 +241,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -261,13 +258,13 @@ protocols:
   - scarchon_leave_one_context_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -275,20 +272,20 @@ protocols:
       uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
     details: The source establishes the evaluated object and metric; unreported preprocessing choices remain explicit
       uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -298,7 +295,7 @@ protocols:
       details: Evaluated leave-one-context-out contexts contain only non-genetic chemical and biological perturbations
         with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: No DELPHAI evaluation code is released, and the paper pools scPerturBench and scArchon contexts without
@@ -314,7 +311,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: Wasserstein distance
   metric_canonical: wasserstein
-  ranking_equivalence_family: wasserstein
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -332,13 +328,13 @@ protocols:
   - scarchon_leave_one_context_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -346,20 +342,20 @@ protocols:
       uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
     details: The source establishes the evaluated object and metric; unreported preprocessing choices remain explicit
       uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -369,7 +365,7 @@ protocols:
       details: Evaluated leave-one-context-out contexts contain only non-genetic chemical and biological perturbations
         with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: No DELPHAI evaluation code is released, and the paper pools scPerturBench and scArchon contexts without
@@ -384,8 +380,7 @@ protocols:
       71-77) without stating how n_obs and n_pred are handled in metric computation.
   metric_family: marginal_distribution
   metric_reported: KL divergence
-  metric_canonical: kl_divergence
-  ranking_equivalence_family: kl-divergence
+  metric_canonical: symmetrized_kl_divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -403,15 +398,15 @@ protocols:
   - scarchon_leave_one_context_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
@@ -419,22 +414,22 @@ protocols:
       uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
     details: The source establishes the evaluated object and metric; unreported preprocessing choices remain explicit
       uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -444,11 +439,10 @@ protocols:
       details: Evaluated leave-one-context-out contexts contain only non-genetic chemical and biological perturbations
         with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Common DEGs
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -487,38 +481,34 @@ protocols:
   - scarchon_leave_one_context_out
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
-    steps:
-    - operation: compute_differential_expression
-      definition: protocol_de_definition
+    steps: []
     output:
-      population: DE
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
-    details: The source establishes the evaluated object and metric; unreported preprocessing choices remain explicit
-      uncertainty.
+    details: The source establishes the evaluated single-cell gene-wise two-sample t-statistic distance; unreported
+      preprocessing choices remain explicit uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
-    steps:
-    - operation: compute_differential_expression
-      definition: protocol_de_definition
+    steps: []
     output:
-      population: DE
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel_overview
-    details: The source establishes the evaluated object and metric; unreported preprocessing choices remain explicit
-      uncertainty.
+    details: The source establishes the evaluated single-cell gene-wise two-sample t-statistic distance; unreported
+      preprocessing choices remain explicit uncertainty.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: The source-reported evaluation universe is retained; paper-specific DEG restrictions are represented
       by the DE object when applicable.
     target_gene_policy:
@@ -528,23 +518,24 @@ protocols:
       details: Evaluated leave-one-context-out contexts contain only non-genetic chemical and biological perturbations
         with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
-  metric_family: differential_expression
-  metric_reported: t-test score
-  metric_canonical: t_test_distance
-  ranking_equivalence_family: t-test-distance
-  comparison_axis: across_features_per_condition
-  reference_population: control
-  reference_construction:
-    matching_policy: unspecified
-    pairing: unspecified
-    confidence: uncertain
+    scheme: unweighted
+  cell_sample_size:
+    policy: unspecified
+    details: No DELPHAI evaluation code is released, and the paper pools scPerturBench and scArchon contexts without
+      specifying the executed cell sample-size rule.
     evidence:
     - metric_panel_overview
-    details: Uses control as the reference population; exact stratification factors and observed-versus-predicted
-      pairing are not specified in the migrated protocol summary.
-    unresolved_reason: Migrated protocol record does not yet explicitly establish concrete control/reference matching
-      factors and observed-versus-predicted reference pairing; requires targeted paper/code audit to resolve.
+    confidence: uncertain
+    unresolved_reason: No public DELPHAI code is available, and each SC protocol pools scPerturBench and scArchon
+      contexts whose upstream frameworks differ (scPerturBench calPerformance.py exposes an optional doSubSample
+      flag with default n_samples=2000, whereas scArchon uses 10x pertpy.tl.Distance.bootstrap without equalizing
+      base sets), while DELPHAI's viability gating retains variable surviving cell counts max(10, p * n_ctrl) (lines
+      71-77) without stating how n_obs and n_pred are handled in metric computation.
+  metric_family: marginal_distribution
+  metric_reported: t-test score
+  metric_canonical: t_test_distance
+  comparison_axis: across_cells_and_features_per_condition
+  reference_population: none
   code_review:
     outcome: no_verifiable_code
     details: The primary manuscript's code-availability information was inspected; no evaluator pinned to a 40-character
@@ -552,17 +543,7 @@ protocols:
   evidence:
   - metric_panel_overview
   confidence: explicit
-  details: Direct comparison of a predicted perturbation outcome with experimental truth; ablations, runtime, biological
-    interpretation, inverse design, and unrelated generative tasks are excluded.
-  de_definition:
-    method: unknown
-    reference_population: control
-    multiple_testing: unknown
-    evidence_basis: unknown
-    evaluated_object: top_k_set
-    thresholds: []
-    threshold_combination: other
-    applies_to: both
-    details: The source evaluates a differential-expression set or classification object; omitted calling details
-      remain unknown.
+  details: Direct gene-wise two-sample Welch t-statistic distance comparing predicted and observed single-cell populations
+    without control subtraction (scArchon / Pertpy t_test score); ablations, runtime, biological interpretation,
+    inverse design, and unrelated generative tasks are excluded.
 reporting_pipelines: []

@@ -678,8 +678,8 @@ protocols:
   - norman19_combo_prediction
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -708,8 +708,8 @@ protocols:
       - pb_cov_matching_code
       - pb_logfc_bug_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbench_design
@@ -721,8 +721,8 @@ protocols:
       np.log2(avg_ctrl + 0.1) on the log1p means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -744,8 +744,8 @@ protocols:
       - pb_cov_matching_code
       - pb_logfc_bug_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pf_flow_matching_no_counts_code
@@ -758,7 +758,7 @@ protocols:
       in log1p-normalized space without evaluation-time count normalization; use_synthetic_controls=False concatenates
       shared observed controls before _logfc_helper(..., exp=False, pseudocount=0.1).
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs, per-condition top-25 DE genes, and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -772,11 +772,10 @@ protocols:
         genetic contexts the applicable perturbation gene or genes are unioned; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: cosine LogFC
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -836,8 +835,8 @@ protocols:
   - norman19_combo_prediction
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -858,8 +857,8 @@ protocols:
       evidence:
       - pb_average_agg_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbench_design
@@ -869,8 +868,8 @@ protocols:
       and log1p-transformed before per-perturbation arithmetic mean aggregation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -882,8 +881,8 @@ protocols:
       - pb_eval_no_counts_and_controls_code
       - pb_average_agg_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pf_flow_matching_no_counts_code
@@ -894,7 +893,7 @@ protocols:
     details: FlowMatching (count_based_input_expression=False) and all evaluated PerturBench models output directly
       in log1p-normalized space without evaluation-time count normalization before per-perturbation mean aggregation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs, per-condition top-25 DE genes, and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -908,11 +907,10 @@ protocols:
         genetic contexts the applicable perturbation gene or genes are unioned; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE mean
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -941,8 +939,8 @@ protocols:
   - norman19_combo_prediction
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -957,8 +955,8 @@ protocols:
       evidence:
       - pb_preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbench_design
@@ -968,13 +966,13 @@ protocols:
       and log1p-transformed before single-cell energy-distance comparison.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pf_flow_matching_no_counts_code
@@ -985,7 +983,7 @@ protocols:
     details: FlowMatching (count_based_input_expression=False) and all evaluated PerturBench models output directly
       in log1p-normalized space without evaluation-time count normalization before aggr_method='none' extraction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs, per-condition top-25 DE genes, and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -999,7 +997,7 @@ protocols:
         genetic contexts the applicable perturbation gene or genes are unioned; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 1000
@@ -1018,7 +1016,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD GEX
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1047,8 +1044,8 @@ protocols:
   - norman19_combo_prediction
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1063,7 +1060,7 @@ protocols:
       evidence:
       - pb_preprocessing_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: observed_data
@@ -1073,8 +1070,8 @@ protocols:
       - pca_discrepancy
       - pca_call_without_override
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - perturbench_design
@@ -1084,12 +1081,12 @@ protocols:
       and log1p-transformed before aggregation or embedding.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: observed_data
@@ -1099,8 +1096,8 @@ protocols:
       - pca_discrepancy
       - pca_call_without_override
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - pf_flow_matching_no_counts_code
@@ -1113,7 +1110,7 @@ protocols:
       in log1p-normalized space without evaluation-time count normalization before reference-test-cell 100-PC PCA
       projection.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs, per-condition top-25 DE genes, and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -1127,7 +1124,7 @@ protocols:
         genetic contexts the applicable perturbation gene or genes are unioned; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 1000
@@ -1146,7 +1143,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD PCA
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1190,8 +1186,8 @@ protocols:
   - norman19_combo_prediction
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1211,8 +1207,8 @@ protocols:
       - pb_cov_matching_code
       - pb_deg_aggregation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbench_design
@@ -1223,8 +1219,8 @@ protocols:
       and log1p-transformed before covariate-matched DE computation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1235,8 +1231,8 @@ protocols:
       - pb_cov_matching_code
       - pb_deg_aggregation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pf_flow_matching_no_counts_code
@@ -1249,7 +1245,7 @@ protocols:
       in log1p-normalized space without evaluation-time count normalization; use_synthetic_controls=False concatenates
       shared observed controls before Scanpy DE ranking.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: independently ranked observed and predicted differential-expression scores
     k: 50
@@ -1275,11 +1271,10 @@ protocols:
       details: The final comparison set is constructed by the cited PerturBench or Cell-Eval evaluator without target
         removal or forced target selection for this protocol.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG recall
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1339,8 +1334,8 @@ protocols:
   - norman19_combo_prediction
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1369,8 +1364,8 @@ protocols:
       - pb_cov_matching_code
       - pb_logfc_bug_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbench_design
@@ -1382,8 +1377,8 @@ protocols:
       np.log2(avg_ctrl + 0.1) on the log1p means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1405,8 +1400,8 @@ protocols:
       - pb_cov_matching_code
       - pb_logfc_bug_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pf_flow_matching_no_counts_code
@@ -1419,7 +1414,7 @@ protocols:
       in log1p-normalized space without evaluation-time count normalization; use_synthetic_controls=False concatenates
       shared observed controls before _logfc_helper(..., exp=False, pseudocount=0.1).
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs, per-condition top-25 DE genes, and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -1433,11 +1428,10 @@ protocols:
         genetic contexts the applicable perturbation gene or genes are unioned; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: cosine LogFC rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1501,9 +1495,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: observed_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
     candidate_pool: held_out_only
-    tie_handling: random_shuffle
+    tie_handling: random
     rank_denominator: n_minus_1
 - id: pb_rank_rmse_mean
   contexts:
@@ -1512,8 +1506,8 @@ protocols:
   - norman19_combo_prediction
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1534,8 +1528,8 @@ protocols:
       evidence:
       - pb_average_agg_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbench_design
@@ -1545,8 +1539,8 @@ protocols:
       and log1p-transformed before per-perturbation arithmetic mean aggregation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1558,8 +1552,8 @@ protocols:
       - pb_eval_no_counts_and_controls_code
       - pb_average_agg_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pf_flow_matching_no_counts_code
@@ -1570,7 +1564,7 @@ protocols:
     details: FlowMatching (count_based_input_expression=False) and all evaluated PerturBench models output directly
       in log1p-normalized space without evaluation-time count normalization before per-perturbation mean aggregation.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs, per-condition top-25 DE genes, and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -1584,11 +1578,10 @@ protocols:
         genetic contexts the applicable perturbation gene or genes are unioned; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE mean rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: retrieval-rank-rmse
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1622,7 +1615,7 @@ protocols:
   perturbation_discrimination:
     distance_metric: rmse
     candidate_pool: held_out_only
-    tie_handling: random_shuffle
+    tie_handling: random
     rank_denominator: n_minus_1
 - id: pb_rank_energy_gex
   contexts:
@@ -1631,8 +1624,8 @@ protocols:
   - norman19_combo_prediction
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1647,8 +1640,8 @@ protocols:
       evidence:
       - pb_preprocessing_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbench_design
@@ -1658,13 +1651,13 @@ protocols:
       and log1p-transformed before single-cell energy-distance comparison.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pf_flow_matching_no_counts_code
@@ -1675,7 +1668,7 @@ protocols:
     details: FlowMatching (count_based_input_expression=False) and all evaluated PerturBench models output directly
       in log1p-normalized space without evaluation-time count normalization before aggr_method='none' extraction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs, per-condition top-25 DE genes, and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -1689,7 +1682,7 @@ protocols:
         genetic contexts the applicable perturbation gene or genes are unioned; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 1000
@@ -1708,7 +1701,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD GEX rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: retrieval-rank-energy
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1739,9 +1731,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: observed_query_rank
   perturbation_discrimination:
-    distance_metric: energy
+    distance_metric: energy_distance
     candidate_pool: held_out_only
-    tie_handling: random_shuffle
+    tie_handling: random
     rank_denominator: n_minus_1
   details: Observed-query retrieval rank using energy distance between single-cell populations.
 - id: pb_rank_energy_pca
@@ -1751,8 +1743,8 @@ protocols:
   - norman19_combo_prediction
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1767,7 +1759,7 @@ protocols:
       evidence:
       - pb_preprocessing_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: observed_data
@@ -1777,8 +1769,8 @@ protocols:
       - pca_discrepancy
       - pca_call_without_override
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - perturbench_design
@@ -1788,12 +1780,12 @@ protocols:
       and log1p-transformed before aggregation or embedding.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 100
       fit_scope: observed_data
@@ -1803,8 +1795,8 @@ protocols:
       - pca_discrepancy
       - pca_call_without_override
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - pf_flow_matching_no_counts_code
@@ -1817,7 +1809,7 @@ protocols:
       in log1p-normalized space without evaluation-time count normalization before reference-test-cell 100-PC PCA
       projection.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 4000 HVGs, per-condition top-25 DE genes, and perturbed genes
     target_gene_policy:
       policy: force_include_target
@@ -1831,7 +1823,7 @@ protocols:
         genetic contexts the applicable perturbation gene or genes are unioned; non-genetic contexts have no gene
         target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 1000
@@ -1850,7 +1842,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD PCA rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: retrieval-rank-energy
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1895,9 +1886,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: observed_query_rank
   perturbation_discrimination:
-    distance_metric: energy
+    distance_metric: energy_distance
     candidate_pool: held_out_only
-    tie_handling: random_shuffle
+    tie_handling: random
     rank_denominator: n_minus_1
   details: Observed-query retrieval rank in 100-PC space following the released pinned evaluator; the manuscript's
     conflicting 30-PC statement is retained as a paper/code discrepancy.
@@ -1908,8 +1899,8 @@ protocols:
   - norman19_combo_prediction
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1929,8 +1920,8 @@ protocols:
       - pb_cov_matching_code
       - pb_deg_aggregation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - perturbench_design
@@ -1941,8 +1932,8 @@ protocols:
       and log1p-transformed before covariate-matched DE computation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -1953,8 +1944,8 @@ protocols:
       - pb_cov_matching_code
       - pb_deg_aggregation_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pf_flow_matching_no_counts_code
@@ -1967,7 +1958,7 @@ protocols:
       in log1p-normalized space without evaluation-time count normalization; use_synthetic_controls=False concatenates
       shared observed controls before Scanpy DE ranking.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: independently ranked observed and predicted differential-expression scores
     k: 50
@@ -1993,11 +1984,10 @@ protocols:
       details: The final comparison set is constructed by the cited PerturBench or Cell-Eval evaluator without target
         removal or forced target selection for this protocol.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG recall rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: retrieval-rank-topk-recall
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -2045,9 +2035,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: observed_query_rank
   perturbation_discrimination:
-    distance_metric: topk_recall
+    distance_metric: topk_overlap
     candidate_pool: held_out_only
-    tie_handling: random_shuffle
+    tie_handling: random
     rank_denominator: n_minus_1
   de_definition:
     method: t_test_overestim_var
@@ -2069,15 +2059,15 @@ protocols:
   - vcc_h1_heldout_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2087,15 +2077,15 @@ protocols:
       without documenting upstream count normalization target in PRiMeFlow.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2106,7 +2096,7 @@ protocols:
     details: ARC Virtual Cell Challenge leaderboard compares heterogeneous submissions evaluated via cell-eval without
       uniformly documented upstream count normalization.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted FDR-significant genes, with oversized predicted sets capped by absolute LFC
       to the observed set size
@@ -2135,11 +2125,10 @@ protocols:
       details: The final comparison set is constructed by the cited PerturBench or Cell-Eval evaluator without target
         removal or forced target selection for this protocol.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DES
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2201,8 +2190,8 @@ protocols:
   - vcc_h1_heldout_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2213,8 +2202,8 @@ protocols:
       reference_population: control
       details: non-targeting controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2224,8 +2213,8 @@ protocols:
       without documenting upstream count normalization target in PRiMeFlow.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2236,8 +2225,8 @@ protocols:
       reference_population: control
       details: non-targeting controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2248,7 +2237,7 @@ protocols:
     details: ARC Virtual Cell Challenge leaderboard compares heterogeneous submissions evaluated via cell-eval without
       uniformly documented upstream count normalization.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: not_applicable
@@ -2260,11 +2249,10 @@ protocols:
       details: The current perturbation target gene is removed from the expression-space comparison before distance,
         set, or rank scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -2301,17 +2289,17 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
 - id: vcc_mae
   contexts:
   - vcc_h1_heldout_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2319,8 +2307,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2330,8 +2318,8 @@ protocols:
       without documenting upstream count normalization target in PRiMeFlow.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2339,8 +2327,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2351,7 +2339,7 @@ protocols:
     details: ARC Virtual Cell Challenge leaderboard compares heterogeneous submissions evaluated via cell-eval without
       uniformly documented upstream count normalization.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -2361,11 +2349,10 @@ protocols:
       details: The final comparison set is constructed by the cited PerturBench or Cell-Eval evaluator without target
         removal or forced target selection for this protocol.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2388,8 +2375,8 @@ protocols:
   - vcc_h1_heldout_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2400,8 +2387,8 @@ protocols:
       reference_population: control
       details: non-targeting controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2411,8 +2398,8 @@ protocols:
       without documenting upstream count normalization target in PRiMeFlow.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2423,8 +2410,8 @@ protocols:
       reference_population: control
       details: non-targeting controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2435,7 +2422,7 @@ protocols:
     details: ARC Virtual Cell Challenge leaderboard compares heterogeneous submissions evaluated via cell-eval without
       uniformly documented upstream count normalization.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -2445,11 +2432,10 @@ protocols:
       details: The final comparison set is constructed by the cited PerturBench or Cell-Eval evaluator without target
         removal or forced target selection for this protocol.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta Correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2490,15 +2476,15 @@ protocols:
   - vcc_h1_heldout_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2508,15 +2494,15 @@ protocols:
       without documenting upstream count normalization target in PRiMeFlow.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2527,7 +2513,7 @@ protocols:
     details: ARC Virtual Cell Challenge leaderboard compares heterogeneous submissions evaluated via cell-eval without
       uniformly documented upstream count normalization.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed FDR-significant genes
     de_definition:
@@ -2555,11 +2541,10 @@ protocols:
       details: The final comparison set is constructed by the cited PerturBench or Cell-Eval evaluator without target
         removal or forced target selection for this protocol.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman Correlation of Log-Fold Change
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2621,15 +2606,15 @@ protocols:
   - vcc_h1_heldout_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2639,15 +2624,15 @@ protocols:
       without documenting upstream count normalization target in PRiMeFlow.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2658,7 +2643,7 @@ protocols:
     details: ARC Virtual Cell Challenge leaderboard compares heterogeneous submissions evaluated via cell-eval without
       uniformly documented upstream count normalization.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -2668,11 +2653,10 @@ protocols:
       details: The final comparison set is constructed by the cited PerturBench or Cell-Eval evaluator without target
         removal or forced target selection for this protocol.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2734,15 +2718,15 @@ protocols:
   - vcc_h1_heldout_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2752,15 +2736,15 @@ protocols:
       without documenting upstream count normalization target in PRiMeFlow.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - vcc_design
@@ -2771,7 +2755,7 @@ protocols:
     details: ARC Virtual Cell Challenge leaderboard compares heterogeneous submissions evaluated via cell-eval without
       uniformly documented upstream count normalization.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted FDR-significant gene counts
     de_definition:
@@ -2799,11 +2783,10 @@ protocols:
       details: The final comparison set is constructed by the cited PerturBench or Cell-Eval evaluator without target
         removal or forced target selection for this protocol.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman Correlation of Effect Size
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -2872,7 +2855,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pb_protocol_aggregation_code
     confidence: code_backed
@@ -2889,7 +2871,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pb_protocol_aggregation_code
     confidence: code_backed
@@ -2906,7 +2887,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pb_protocol_aggregation_code
     confidence: code_backed
@@ -2923,7 +2903,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pb_protocol_aggregation_code
     confidence: code_backed
@@ -2940,7 +2919,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pb_protocol_aggregation_code
     confidence: code_backed
@@ -2957,7 +2935,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pb_protocol_aggregation_code
     confidence: code_backed
@@ -2974,7 +2951,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pb_protocol_aggregation_code
     confidence: code_backed
@@ -2991,7 +2967,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pb_protocol_aggregation_code
     confidence: code_backed
@@ -3008,7 +2983,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pb_protocol_aggregation_code
     confidence: code_backed
@@ -3025,7 +2999,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - pb_protocol_aggregation_code
     confidence: code_backed
@@ -3042,7 +3015,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - vcc_notebook
     - cell_eval_v070_aggregation_code
@@ -3063,7 +3035,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - vcc_notebook
     - cell_eval_v070_aggregation_code
@@ -3084,7 +3055,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - vcc_notebook
     - cell_eval_v070_aggregation_code
@@ -3105,7 +3075,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - vcc_notebook
     - cell_eval_v070_aggregation_code
@@ -3126,7 +3095,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - vcc_notebook
     - cell_eval_v070_aggregation_code
@@ -3147,7 +3115,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - vcc_notebook
     - cell_eval_v070_aggregation_code

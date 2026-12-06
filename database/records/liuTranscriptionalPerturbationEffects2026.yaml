@@ -498,8 +498,8 @@ protocols:
   - nourreddine2026_ipsc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -509,8 +509,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -523,14 +523,14 @@ protocols:
       training-mean baseline.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -541,7 +541,7 @@ protocols:
     - m
     details: Estimated effect vector; cross-dataset methods use control-relative effects in permitted source screens.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Outcome coordinates shared by allowed source and target screens.
     target_gene_policy:
       policy: exclude_own_target
@@ -552,15 +552,14 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     data: observed
     reference_population: control
     transform: Absolute DE score, within-perturbation min–max scaling, square and normalize over eligible genes.
   metric_family: centroid
   metric_reported: wMSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -609,8 +608,8 @@ protocols:
   - nourreddine2026_ipsc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -620,8 +619,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -633,14 +632,14 @@ protocols:
       score.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -650,7 +649,7 @@ protocols:
     - rank
     details: Estimated effect vector; cross-dataset methods use control-relative effects in permitted source screens.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Outcome coordinates shared by allowed source and target screens.
     target_gene_policy:
       policy: exclude_own_target
@@ -661,11 +660,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS − 0.5
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -698,9 +696,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n_minus_1
     details: For each predicted query, compare distances to all observed responses in the held-out candidate set.
 - id: residual_cos
@@ -719,8 +717,8 @@ protocols:
   - nourreddine2026_ipsc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -732,8 +730,8 @@ protocols:
     - operation: other
       details: Subtract the leading singular component separately in the observed and predicted held-out effect matrices.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -746,16 +744,16 @@ protocols:
       for predictions and truth.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
     - operation: other
       details: Subtract the leading singular component separately in the observed and predicted held-out effect matrices.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -766,7 +764,7 @@ protocols:
     - cos
     details: Estimated effect vector; cross-dataset methods use control-relative effects in permitted source screens.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Outcome coordinates shared by allowed source and target screens.
     target_gene_policy:
       policy: exclude_own_target
@@ -777,11 +775,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Residual cosine
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -830,8 +827,8 @@ protocols:
   - nourreddine2026_ipsc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -843,8 +840,8 @@ protocols:
     - operation: other
       details: Subtract the leading singular component separately in the observed and predicted held-out effect matrices.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -857,16 +854,16 @@ protocols:
       for predictions and truth.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
     - operation: other
       details: Subtract the leading singular component separately in the observed and predicted held-out effect matrices.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -877,7 +874,7 @@ protocols:
     - cos
     details: Estimated effect vector; cross-dataset methods use control-relative effects in permitted source screens.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Smallest observed stratified Wilcoxon P values.
     target_gene_policy:
       policy: exclude_own_target
@@ -901,11 +898,10 @@ protocols:
       top_k_rule: fixed
       details: Smallest observed stratified Wilcoxon P values.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Residual cosine (top 20)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -955,8 +951,8 @@ protocols:
   - nourreddine2026_ipsc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -968,8 +964,8 @@ protocols:
     - operation: other
       details: Subtract the leading singular component separately in the observed and predicted held-out effect matrices.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -982,16 +978,16 @@ protocols:
       for predictions and truth.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
     - operation: other
       details: Subtract the leading singular component separately in the observed and predicted held-out effect matrices.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -1002,7 +998,7 @@ protocols:
     - cos
     details: Estimated effect vector; cross-dataset methods use control-relative effects in permitted source screens.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Smallest observed stratified Wilcoxon P values.
     target_gene_policy:
       policy: exclude_own_target
@@ -1026,11 +1022,10 @@ protocols:
       top_k_rule: fixed
       details: Smallest observed stratified Wilcoxon P values.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Residual cosine (top 100)
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1079,16 +1074,16 @@ protocols:
   - nourreddine2026_ipsc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       reference_population: control
       details: Stratified Wilcoxon test on observed cells, followed by BH within perturbation.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -1101,8 +1096,8 @@ protocols:
     details: Stratified Wilcoxon test on observed cells, followed by BH within perturbation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
@@ -1113,8 +1108,8 @@ protocols:
       - des_score
       - des_rescore
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -1130,7 +1125,7 @@ protocols:
       and select as many genes as observed discoveries. The intended DE-frequency denominator excludes each ranked gene’s
       own training perturbation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Outcome coordinates shared by allowed source and target screens.
     target_gene_policy:
       policy: exclude_own_target
@@ -1142,11 +1137,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Total DES above random
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1231,8 +1225,8 @@ protocols:
   - nourreddine2026_ipsc
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
@@ -1240,8 +1234,8 @@ protocols:
       details: Combine observed stratified Wilcoxon and rank-one-residual z-test p-values using their maximum, then
         apply BH within perturbation.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -1256,8 +1250,8 @@ protocols:
       BH within perturbation.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps:
@@ -1269,8 +1263,8 @@ protocols:
       - des_score
       - des_rescore
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - folds
@@ -1287,7 +1281,7 @@ protocols:
       from each predicted test matrix. The intended DE-frequency denominator excludes each ranked gene’s own training
       perturbation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Outcome coordinates shared by allowed source and target screens.
     target_gene_policy:
       policy: exclude_own_target
@@ -1299,11 +1293,10 @@ protocols:
       exclusion_stage: not_applicable
       backfill: not_applicable
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Residual DES above random
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1390,7 +1383,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     details: Mean over test perturbations within each fold.
     evidence:
     - metrics
@@ -1398,7 +1390,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     details: Mean across five disjoint folds; error bars show their standard deviation.
     evidence:
     - metrics
@@ -1415,7 +1406,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     details: Mean over test perturbations within each fold.
     evidence:
     - metrics
@@ -1436,7 +1426,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     details: Mean across five disjoint folds; error bars show their standard deviation.
     evidence:
     - metrics
@@ -1453,7 +1442,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     details: Mean over test perturbations within each fold.
     evidence:
     - metrics
@@ -1473,7 +1461,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     details: Mean across five disjoint folds; error bars show their standard deviation.
     evidence:
     - metrics
@@ -1493,7 +1480,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     details: Average available held-out appearances within each unique perturbation.
     evidence:
     - des_display
@@ -1517,7 +1503,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     details: Average paired differences across eligible unique perturbations within each screen.
     evidence:
     - des_display

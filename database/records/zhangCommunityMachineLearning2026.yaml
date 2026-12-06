@@ -170,8 +170,8 @@ protocols:
   - tcell_screen1_heldout_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -187,7 +187,7 @@ protocols:
       evidence:
       - preprocessing_and_annotation
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -202,8 +202,8 @@ protocols:
       - preprocessing_and_annotation
       - screen1_state_proportion_code
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_annotation
@@ -214,14 +214,14 @@ protocols:
       five-state proportions.
   predicted_representation:
     input_state:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
       expression_scale: unknown
     steps:
     - operation: compute_cell_state_composition
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - challenge1_l1
@@ -229,7 +229,7 @@ protocols:
     details: Challenge participants and benchmark predictors submit predicted five-state T-cell proportion vectors
       directly from heterogeneous ML/feature pipelines; upstream model representations remain partial.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 5
     target_gene_policy:
       policy: not_applicable
@@ -239,11 +239,10 @@ protocols:
         'terminal exhausted', 'other'] in COMP/BIO space rather than gene-expression coordinates, so target-gene
         inclusion/exclusion does not apply.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: average absolute error (L1 error)
   metric_canonical: l1_distance
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -266,8 +265,8 @@ protocols:
   - tcell_screen2_intervention_ranking
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -283,7 +282,7 @@ protocols:
       evidence:
       - preprocessing_and_annotation
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -298,7 +297,7 @@ protocols:
       - preprocessing_and_annotation
       - screen1_state_proportion_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       dimensions: 1
       fit_scope: not_applicable
@@ -307,8 +306,8 @@ protocols:
       - objective_definitions
       - screen1_state_proportion_code
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_annotation
@@ -319,14 +318,14 @@ protocols:
       five-state proportions mapped to the scalar ICB intervention objective.
   predicted_representation:
     input_state:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
       expression_scale: unknown
     steps:
     - operation: compute_cell_state_composition
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - challenge1_l1
@@ -334,7 +333,7 @@ protocols:
     details: Challenge participants and benchmark predictors submit predicted five-state T-cell proportion vectors
       directly from heterogeneous ML/feature pipelines; upstream model representations remain partial.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: progenitor proportion with a cycling-proportion threshold of 0.05
     k: 2
     target_gene_policy:
@@ -345,11 +344,10 @@ protocols:
         vectors (progenitor, effector, cycling, terminal exhausted, other) in COMP/BIO space rather than gene-expression
         coordinates; gene-level target exclusion is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: ICB ranking AUC, filtered Screen 2
   metric_canonical: top_prefix_overlap_auc
-  ranking_equivalence_family: top-prefix-overlap-AUC
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -389,8 +387,8 @@ protocols:
   - tcell_screen2_intervention_ranking
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -406,7 +404,7 @@ protocols:
       evidence:
       - preprocessing_and_annotation
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -421,7 +419,7 @@ protocols:
       - preprocessing_and_annotation
       - screen1_state_proportion_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       dimensions: 1
       fit_scope: not_applicable
@@ -430,8 +428,8 @@ protocols:
       - objective_definitions
       - screen1_state_proportion_code
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_annotation
@@ -442,14 +440,14 @@ protocols:
       five-state proportions mapped to the scalar ICB intervention objective.
   predicted_representation:
     input_state:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
       expression_scale: unknown
     steps:
     - operation: compute_cell_state_composition
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - challenge1_l1
@@ -457,7 +455,7 @@ protocols:
     details: Challenge participants and benchmark predictors submit predicted five-state T-cell proportion vectors
       directly from heterogeneous ML/feature pipelines; upstream model representations remain partial.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: progenitor proportion with a cycling-proportion threshold of 0.05
     k: 2
     target_gene_policy:
@@ -468,11 +466,10 @@ protocols:
         vectors (progenitor, effector, cycling, terminal exhausted, other) in COMP/BIO space rather than gene-expression
         coordinates; gene-level target exclusion is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: ICB ranking AUC, unfiltered Screen 2
   metric_canonical: top_prefix_overlap_auc
-  ranking_equivalence_family: top-prefix-overlap-AUC
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -511,8 +508,8 @@ protocols:
   - tcell_screen2_intervention_ranking
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -528,7 +525,7 @@ protocols:
       evidence:
       - preprocessing_and_annotation
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -543,7 +540,7 @@ protocols:
       - preprocessing_and_annotation
       - screen1_state_proportion_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       dimensions: 1
       fit_scope: not_applicable
@@ -552,8 +549,8 @@ protocols:
       - objective_definitions
       - screen1_state_proportion_code
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_annotation
@@ -564,14 +561,14 @@ protocols:
       five-state proportions mapped to the scalar CAR-T intervention objective.
   predicted_representation:
     input_state:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
       expression_scale: unknown
     steps:
     - operation: compute_cell_state_composition
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - challenge1_l1
@@ -579,7 +576,7 @@ protocols:
     details: Challenge participants and benchmark predictors submit predicted five-state T-cell proportion vectors
       directly from heterogeneous ML/feature pipelines; upstream model representations remain partial.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: progenitor, effector, terminally exhausted, and cycling proportions relative to validation-screen controls,
       with a cycling threshold of 0.05
     k: 4
@@ -591,11 +588,10 @@ protocols:
         vectors (progenitor, effector, cycling, terminal exhausted, other) in COMP/BIO space rather than gene-expression
         coordinates; gene-level target exclusion is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: CAR-T ranking AUC, filtered Screen 2
   metric_canonical: top_prefix_overlap_auc
-  ranking_equivalence_family: top-prefix-overlap-AUC
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -634,8 +630,8 @@ protocols:
   - tcell_screen2_intervention_ranking
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -651,7 +647,7 @@ protocols:
       evidence:
       - preprocessing_and_annotation
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -666,7 +662,7 @@ protocols:
       - preprocessing_and_annotation
       - screen1_state_proportion_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       dimensions: 1
       fit_scope: not_applicable
@@ -675,8 +671,8 @@ protocols:
       - objective_definitions
       - screen1_state_proportion_code
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_annotation
@@ -687,14 +683,14 @@ protocols:
       five-state proportions mapped to the scalar CAR-T intervention objective.
   predicted_representation:
     input_state:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
       expression_scale: unknown
     steps:
     - operation: compute_cell_state_composition
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - challenge1_l1
@@ -702,7 +698,7 @@ protocols:
     details: Challenge participants and benchmark predictors submit predicted five-state T-cell proportion vectors
       directly from heterogeneous ML/feature pipelines; upstream model representations remain partial.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: progenitor, effector, terminally exhausted, and cycling proportions relative to validation-screen controls,
       with a cycling threshold of 0.05
     k: 4
@@ -714,11 +710,10 @@ protocols:
         vectors (progenitor, effector, cycling, terminal exhausted, other) in COMP/BIO space rather than gene-expression
         coordinates; gene-level target exclusion is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: CAR-T ranking AUC, unfiltered Screen 2
   metric_canonical: top_prefix_overlap_auc
-  ranking_equivalence_family: top-prefix-overlap-AUC
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -757,8 +752,8 @@ protocols:
   - tcell_screen2_intervention_ranking
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -774,7 +769,7 @@ protocols:
       evidence:
       - preprocessing_and_annotation
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: observed_data
@@ -789,7 +784,7 @@ protocols:
       - preprocessing_and_annotation
       - screen1_state_proportion_code
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       dimensions: 1
       fit_scope: not_applicable
@@ -799,8 +794,8 @@ protocols:
       - objective_definitions
       - screen1_state_proportion_code
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - preprocessing_and_annotation
@@ -811,14 +806,14 @@ protocols:
       five-state proportions mapped to the scalar Challenge 3 LCB-adjusted L1-proximity objective f_{challenge 3}.
   predicted_representation:
     input_state:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
       expression_scale: unknown
     steps:
     - operation: compute_cell_state_composition
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - challenge1_l1
@@ -826,7 +821,7 @@ protocols:
     details: Challenge participants and benchmark predictors submit predicted five-state T-cell proportion vectors
       directly from heterogeneous ML/feature pipelines; upstream model representations remain partial.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 5
     target_gene_policy:
       policy: not_applicable
@@ -836,11 +831,10 @@ protocols:
         vectors (progenitor, effector, cycling, terminal exhausted, other) in COMP/BIO space rather than gene-expression
         coordinates; gene-level target exclusion is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: winning Challenge 3 objective ranking AUC, unfiltered Screen 2
   metric_canonical: top_prefix_overlap_auc
-  ranking_equivalence_family: top-prefix-overlap-AUC
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -892,7 +886,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - challenge1_l1
     confidence: explicit
@@ -914,7 +907,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: composite
-    weight_source: uniform
     evidence:
     - final_score
     confidence: explicit

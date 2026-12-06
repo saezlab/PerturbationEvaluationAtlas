@@ -128,13 +128,13 @@ protocols:
   - hepg2
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - infer
@@ -143,13 +143,13 @@ protocols:
       expression transformation and reference convention are unspecified.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - infer
@@ -157,7 +157,7 @@ protocols:
     details: The prediction is a weighted combination of measured profiles for selected training genes (equation
       1). The source omits the input-profile preprocessing.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -169,11 +169,10 @@ protocols:
       are unresolved; LangPert is a comparator and its implementation alone cannot establish the MechPert scorer.
     k: 20
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: C20 Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: other
   reference_construction:

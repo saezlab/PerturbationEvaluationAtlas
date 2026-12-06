@@ -26,14 +26,13 @@ const samplePaper: Paper = {
 const sampleProtocols: WideProtocol[] = [
   {
     id: 'p1',
-    displayTitle: 'Pearson (DEG)',
-    population: 'PBULK',
-    space: 'GEX',
-    referencePopulation: 'controls',
-    featureSet: 'DEG',
+    population: 'pseudobulk',
+    space: 'gene_expression',
+    referencePopulation: 'Control',
+    featureSet: 'deg',
     size: '1-50',
     targetPolicy: 'exclude_own_target',
-    weighting: 'uniform',
+    weighting: 'weighted',
     deObject: 'N/A',
     metric: 'pearson',
     metricFamily: 'Expression centroid',
@@ -42,14 +41,13 @@ const sampleProtocols: WideProtocol[] = [
   },
   {
     id: 'p2',
-    displayTitle: 'MAE (All)',
-    population: 'PBULK',
-    space: 'GEX',
-    referencePopulation: 'controls',
-    featureSet: 'All',
+    population: 'pseudobulk',
+    space: 'gene_expression',
+    referencePopulation: 'Control',
+    featureSet: 'all',
     size: 'N/A',
     targetPolicy: 'unspecified',
-    weighting: 'uniform',
+    weighting: 'unweighted',
     deObject: 'N/A',
     metric: 'mae',
     metricFamily: 'Expression centroid',
@@ -58,16 +56,15 @@ const sampleProtocols: WideProtocol[] = [
   },
   {
     id: 'p3',
-    displayTitle: 'L1 (BIO)',
-    population: 'PBULK',
-    space: 'BIO',
-    referencePopulation: 'controls',
-    featureSet: 'Curated',
+    population: 'gene_other_stat',
+    space: 'biological_program',
+    referencePopulation: 'Control',
+    featureSet: 'curated',
     size: 'N/A',
     targetPolicy: 'not_applicable',
-    weighting: 'uniform',
+    weighting: 'unweighted',
     deObject: 'N/A',
-    metric: 'l1',
+    metric: 'mse',
     metricFamily: 'Expression centroid',
     crossPerturbation: 'Per condition',
     prevalence: 1,
@@ -75,14 +72,16 @@ const sampleProtocols: WideProtocol[] = [
 ]
 
 describe('Matrix header band styling', () => {
-  it('classifies N/A, not_applicable, NR, and unspecified values distinctly', () => {
+  it('classifies N/A, not_applicable, all, unweighted, and unspecified values distinctly', () => {
     expect(bandValueTone('N/A')).toBe('recessed')
     expect(bandValueTone('not_applicable')).toBe('recessed')
-    expect(bandValueTone('NR')).toBe('recessed')
+    expect(bandValueTone('all')).toBe('recessed')
+    expect(bandValueTone('unweighted')).toBe('recessed')
     expect(bandValueTone('unspecified')).toBe('unspecified')
     expect(bandValueTone('Pending evidence review')).toBe('unspecified')
     expect(bandValueTone('ordinary')).toBe('normal')
-    expect(bandValueTone('DEG')).toBe('normal')
+    expect(bandValueTone('deg')).toBe('normal')
+    expect(bandValueTone('weighted')).toBe('normal')
   })
 
   it('renders soft transparent color bands while recessing N/A and muting Unspecified', () => {
@@ -99,6 +98,7 @@ describe('Matrix header band styling', () => {
     expect(html).toContain('--band-accent:')
     expect(html).toContain('band-cell--recessed')
     expect(html).toContain('band-cell--unspecified')
+    expect(html).toContain('aria-label="Representation: Other gene statistic (STAT)"')
   })
 
   it('exposes accessible titles and aria-labels on single-column Metric header cells', () => {
@@ -115,7 +115,7 @@ describe('Matrix header band styling', () => {
     expect(html).toContain('aria-label="Metric: Pearson"')
     expect(html).toContain('title="Pearson"')
     expect(html).toContain('aria-label="Metric: MAE"')
-    expect(html).toContain('aria-label="Metric: L1"')
+    expect(html).toContain('aria-label="Metric: MSE"')
   })
 
   it('renders paper labels in a dedicated left pane outside the scrollable matrix table', () => {

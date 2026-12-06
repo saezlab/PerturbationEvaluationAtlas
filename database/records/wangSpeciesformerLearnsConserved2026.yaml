@@ -98,13 +98,13 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: &id001
     - evaluation_definition
@@ -112,31 +112,30 @@ protocols:
       profiles before Cell-Eval; exact per-dataset normalization is not stated in the available article
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
     details: dataset-specific expression inputs mapped back from the shared macrogene representation to gene-level
       profiles before Cell-Eval; exact per-dataset normalization is not stated in the available article
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -156,44 +155,43 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: dataset-specific expression inputs mapped back from the shared macrogene representation to gene-level
       profiles before Cell-Eval; exact per-dataset normalization is not stated in the available article
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
     details: dataset-specific expression inputs mapped back from the shared macrogene representation to gene-level
       profiles before Cell-Eval; exact per-dataset normalization is not stated in the available article
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -213,50 +211,49 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched observed and predicted controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: dataset-specific expression inputs mapped back from the shared macrogene representation to gene-level
       profiles before Cell-Eval; exact per-dataset normalization is not stated in the available article
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched observed and predicted controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
     details: dataset-specific expression inputs mapped back from the shared macrogene representation to gene-level
       profiles before Cell-Eval; exact per-dataset normalization is not stated in the available article
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC(Delta)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -286,15 +283,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -304,15 +301,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -321,7 +318,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed genes passing Benjamini-Hochberg-adjusted P < 0.05.
     de_definition:
@@ -344,11 +341,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: LFCSPCC
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -392,15 +388,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -410,15 +406,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -427,7 +423,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted adjusted-P<0.05 DEG lists are ranked separately by absolute log-fold change
       and truncated to the top 50.
@@ -453,11 +449,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEOver top 50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -506,15 +501,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -524,15 +519,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -541,7 +536,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted adjusted-P<0.05 DEG lists are ranked separately by absolute log-fold change
       and truncated to the top 100.
@@ -567,11 +562,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEOver top 100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -620,15 +614,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -638,15 +632,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -655,7 +649,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted adjusted-P<0.05 DEG lists are ranked separately by absolute log-fold change
       and truncated to the top 200.
@@ -681,11 +675,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEOver top 200
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -734,15 +727,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -752,15 +745,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -769,7 +762,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted adjusted-P<0.05 DEG lists are ranked separately by absolute log-fold change
       and truncated to the top 500.
@@ -795,11 +788,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEOver top 500
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -848,15 +840,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -866,15 +858,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -883,7 +875,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted adjusted-P<0.05 DEG lists are ranked separately by absolute log-fold change;
       N is the observed significant-gene count for the perturbation.
@@ -906,11 +898,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEOver all DE genes
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -956,15 +947,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -974,15 +965,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -991,7 +982,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted adjusted-P<0.05 DEG lists are ranked separately by absolute log-fold change
       and truncated to the top 50.
@@ -1017,11 +1008,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEPrec top 50
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1070,15 +1060,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1088,15 +1078,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1105,7 +1095,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted adjusted-P<0.05 DEG lists are ranked separately by absolute log-fold change
       and truncated to the top 100.
@@ -1131,11 +1121,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEPrec top 100
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1184,15 +1173,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1202,15 +1191,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1219,7 +1208,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted adjusted-P<0.05 DEG lists are ranked separately by absolute log-fold change
       and truncated to the top 200.
@@ -1245,11 +1234,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEPrec top 200
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1298,15 +1286,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1316,15 +1304,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1333,7 +1321,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted adjusted-P<0.05 DEG lists are ranked separately by absolute log-fold change
       and truncated to the top 500.
@@ -1359,11 +1347,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEPrec top 500
   metric_canonical: topk_precision
-  ranking_equivalence_family: topk-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1412,15 +1399,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1430,15 +1417,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1447,7 +1434,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted adjusted-P<0.05 DEG lists are ranked separately by absolute log-fold change;
       the all-DE precision denominator is the predicted significant-set size.
@@ -1470,11 +1457,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEPrec all DE genes
   metric_canonical: precision
-  ranking_equivalence_family: deg-set-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1521,50 +1507,49 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched observed and predicted controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: dataset-specific expression inputs mapped back from the shared macrogene representation to gene-level
       profiles before Cell-Eval; exact per-dataset normalization is not stated in the available article
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched observed and predicted controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
     details: dataset-specific expression inputs mapped back from the shared macrogene representation to gene-level
       profiles before Cell-Eval; exact per-dataset normalization is not stated in the available article
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: normalized inverse PDS(L2)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1589,7 +1574,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -1604,15 +1589,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1622,15 +1607,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1639,7 +1624,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All tested genes contribute observed binary labels and predicted continuous significance scores.
     de_definition:
       method: wilcoxon_mann_whitney
@@ -1658,11 +1643,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1710,15 +1694,15 @@ protocols:
   - parse_pbmc_heldout_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1728,15 +1712,15 @@ protocols:
       filtering, or exact Cell-Eval runtime parameters.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_definition
@@ -1745,7 +1729,7 @@ protocols:
       to DE results. The SpeciesFormer source does not state the per-dataset expression scale, normalization, cell
       filtering, or exact Cell-Eval runtime parameters.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All tested genes contribute observed binary labels and predicted continuous significance scores.
     de_definition:
       method: wilcoxon_mann_whitney
@@ -1764,11 +1748,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1819,7 +1802,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -1837,7 +1819,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -1855,7 +1836,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -1873,7 +1853,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -1891,7 +1870,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -1909,7 +1887,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -1927,7 +1904,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -1945,7 +1921,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -1963,7 +1938,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -1981,7 +1955,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -1999,7 +1972,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -2017,7 +1989,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -2035,7 +2006,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -2053,7 +2023,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -2071,7 +2040,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -2089,7 +2057,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit
@@ -2107,7 +2074,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_caption
     confidence: explicit

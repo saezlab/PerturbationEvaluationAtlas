@@ -202,13 +202,13 @@ protocols:
   - interferon
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -221,13 +221,13 @@ protocols:
       each held-out cell; per-regime scores average the cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -239,7 +239,7 @@ protocols:
     details: Negative conditional log density is summed over retained non-target genes and divided by their count in
       each held-out cell; per-regime scores average the cells.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Retained target genes and additional high-variability genes up to a nominal 1,000, with globally zero features
       removed (approximately 960 retained).
     target_gene_policy:
@@ -253,11 +253,10 @@ protocols:
       exclusion_stage: after_feature_selection
       backfill: 'no'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: I-NLL
-  metric_canonical: interventional_negative_log_likelihood
-  ranking_equivalence_family: interventional-negative-log-likelihood
+  metric_canonical: joint_negative_log_likelihood
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review:
@@ -299,13 +298,13 @@ protocols:
   - interferon
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -319,13 +318,13 @@ protocols:
       cell as input.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -338,7 +337,7 @@ protocols:
       all retained genes per cell, then over cells within each held-out intervention. Conditional means use the observed
       cell as input.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Retained target genes and additional high-variability genes up to a nominal 1,000, with globally zero features
       removed (approximately 960 retained).
     target_gene_policy:
@@ -350,11 +349,10 @@ protocols:
       - analytic_scores
       details: I-MAE uses all retained gene coordinates without the likelihood mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: I-MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review:
@@ -406,7 +404,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - neural_scores
     - analytic_scores
@@ -415,7 +412,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - score
     confidence: explicit

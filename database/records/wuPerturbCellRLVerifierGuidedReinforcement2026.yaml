@@ -232,13 +232,13 @@ protocols:
   - combosciplex_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - distributions
@@ -248,13 +248,13 @@ protocols:
       scDFM without being independently specified or released in PerturbCellRL code.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - distributions
@@ -262,7 +262,7 @@ protocols:
     details: Direct comparison in the supplied log-normalized expression space. Use all measured cells and 128 generated
       cells per held-out condition.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: explicit
@@ -273,7 +273,7 @@ protocols:
     details: All 1,000 modeled expression features.
     k: 1000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 128
@@ -284,7 +284,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -306,13 +305,13 @@ protocols:
   - combosciplex_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - distributions
@@ -321,20 +320,20 @@ protocols:
       scDFM without being independently specified or released in PerturbCellRL code.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - distributions
     details: Direct comparison in the supplied log-normalized expression space. Use all measured cells and 128 generated
       cells per held-out condition.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: explicit
@@ -344,7 +343,7 @@ protocols:
     details: All 1,000 modeled expression features.
     k: 1000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 128
@@ -355,7 +354,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: unbiased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -376,13 +374,13 @@ protocols:
   - combosciplex_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - distributions
@@ -391,20 +389,20 @@ protocols:
       scDFM without being independently specified or released in PerturbCellRL code.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - distributions
     details: Direct comparison in the supplied log-normalized expression space. Use all measured cells and 128 generated
       cells per held-out condition.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: explicit
@@ -414,7 +412,7 @@ protocols:
     details: All 1,000 modeled expression features.
     k: 1000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 128
@@ -426,7 +424,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sliced Wasserstein-1
   metric_canonical: sliced_wasserstein_1
-  ranking_equivalence_family: sliced-wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -447,8 +444,8 @@ protocols:
   - combosciplex_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -457,8 +454,8 @@ protocols:
       evidence:
       - pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pseudobulk
@@ -466,8 +463,8 @@ protocols:
       independently specified or released in PerturbCellRL code.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -476,13 +473,13 @@ protocols:
       evidence:
       - pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pseudobulk
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: explicit
@@ -492,11 +489,10 @@ protocols:
     details: All 1,000 modeled expression features.
     k: 1000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -516,8 +512,8 @@ protocols:
   - combosciplex_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -531,8 +527,8 @@ protocols:
       evidence:
       - pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pseudobulk
@@ -540,8 +536,8 @@ protocols:
       independently specified or released in PerturbCellRL code.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -555,13 +551,13 @@ protocols:
       evidence:
       - pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pseudobulk
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: explicit
@@ -571,11 +567,10 @@ protocols:
     details: All 1,000 modeled expression features.
     k: 1000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -605,8 +600,8 @@ protocols:
   - combosciplex_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -621,8 +616,8 @@ protocols:
       evidence:
       - pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pseudobulk
@@ -630,8 +625,8 @@ protocols:
       independently specified or released in PerturbCellRL code.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -646,13 +641,13 @@ protocols:
       evidence:
       - pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pseudobulk
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: explicit
@@ -662,11 +657,10 @@ protocols:
     details: All 1,000 modeled expression features.
     k: 1000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ-hat
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -694,8 +688,8 @@ protocols:
   - combosciplex_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -709,7 +703,7 @@ protocols:
       evidence:
       - reactome
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: Reactome
       fit_scope: not_applicable
@@ -718,8 +712,8 @@ protocols:
       evidence:
       - reactome
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - reactome
@@ -727,8 +721,8 @@ protocols:
       independently specified or released in PerturbCellRL code.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -742,7 +736,7 @@ protocols:
       evidence:
       - reactome
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: gsea
       resource: Reactome
       fit_scope: not_applicable
@@ -751,13 +745,13 @@ protocols:
       evidence:
       - reactome
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - reactome
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: ordinary
       confidence: explicit
@@ -766,11 +760,10 @@ protocols:
       details: All modeled genes enter the signed ranking under the same rule.
     details: Compare NES across all Reactome pathways covering at least five of the 1,000 modeled genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Reactome GSEA-NES Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -800,8 +793,8 @@ protocols:
   - combosciplex_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -810,8 +803,8 @@ protocols:
       - pseudobulk
       - cell_eval_de
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pseudobulk
@@ -820,8 +813,8 @@ protocols:
       independently specified or released in PerturbCellRL code, and the exact Cell-Eval DE parameters are unpublished.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -830,8 +823,8 @@ protocols:
       - pseudobulk
       - cell_eval_de
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pseudobulk
@@ -839,7 +832,7 @@ protocols:
     details: PerturbCellRL delegates DE-Spearman to Cell-Eval without releasing its runner script or specifying exact
       predicted AnnData DE parameters.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -862,11 +855,10 @@ protocols:
       details: Each side supplies continuous fold changes from treatment-control comparisons. Only the observed
         side must pass the FDR filter. The exact DE test and adjustment are unspecified for this run.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE-Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -915,8 +907,8 @@ protocols:
   - combosciplex_pooled
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -937,8 +929,8 @@ protocols:
       - pseudobulk
       - cell_eval_ds
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pseudobulk
@@ -947,8 +939,8 @@ protocols:
       independently specified or released in PerturbCellRL code.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -969,14 +961,14 @@ protocols:
       - pseudobulk
       - cell_eval_ds
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pseudobulk
     - cell_eval_ds
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -988,11 +980,10 @@ protocols:
       unresolved_reason: The PerturbCellRL runner and exact Cell-Eval revision are unavailable.
     details: Modeled output genes, with any exact-name target mask dependent on runtime options.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Discrimination score (DS)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1024,9 +1015,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
     details: Table 1 Control DS equals (N+1)/(2N) for each setting's held-out count (0.5714=4/7 on CSP, 0.5135=19/37
       on Add., 0.5216 on H-S, 0.5333=8/15 on H-D), proving ranking is restricted to held-out test conditions within
@@ -1041,7 +1032,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     confidence: explicit
@@ -1049,7 +1039,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     - table
@@ -1073,7 +1062,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     confidence: explicit
@@ -1081,7 +1069,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     - table
@@ -1102,7 +1089,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     confidence: explicit
@@ -1110,7 +1096,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     - table
@@ -1131,7 +1116,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     confidence: explicit
@@ -1139,7 +1123,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     - table
@@ -1160,7 +1143,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     confidence: explicit
@@ -1168,7 +1150,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     - table
@@ -1189,7 +1170,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     confidence: explicit
@@ -1197,7 +1177,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     - table
@@ -1218,7 +1197,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     confidence: explicit
@@ -1226,7 +1204,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     - table
@@ -1247,7 +1224,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     confidence: explicit
@@ -1255,7 +1231,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     - table
@@ -1276,7 +1251,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     confidence: explicit
@@ -1284,7 +1258,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reductions
     - table

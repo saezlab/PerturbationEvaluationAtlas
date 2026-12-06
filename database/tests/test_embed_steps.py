@@ -22,28 +22,33 @@ ROOT = Path(__file__).resolve().parents[2]
 RECORDS_DIR = ROOT / "database" / "records"
 
 
-def make_representation(step: dict, *, output_space: str = "PCA") -> dict:
+def make_representation(step: dict, *, output_space: str = "pca") -> dict:
     return {
         "input_state": {
-            "population": "SC",
-            "space": "GEX",
+            "population": "single_cell",
+            "space": "gene_expression",
             "expression_scale": "log_expression",
         },
         "steps": [step],
-        "output": {"population": "SC", "space": output_space},
+        "output": {"population": "single_cell", "space": output_space},
         "pipeline_completeness": "complete",
     }
 
 
 class EmbedStepValidationTests(unittest.TestCase):
     def test_controlled_vocabularies_are_concise_and_aligned(self) -> None:
-        self.assertEqual(V3_EMBED_TARGET_SPACES, {"PCA", "NLE", "FM", "BIO", "OTHER"})
+        self.assertEqual(
+            V3_EMBED_TARGET_SPACES,
+            {"pca", "nonlinear_latent", "foundation_model", "biological_program", "other"},
+        )
         self.assertEqual(
             V3_EMBED_ENRICHMENT_METHODS,
             HIT_TRUTH_SCORE_METHODS - {"direct_measurement", "other"},
         )
         self.assertNotIn("direct_measurement", V3_EMBED_METHODS)
         self.assertNotIn("progeny", V3_EMBED_METHODS)
+        for unattested in ("mlm", "gsva", "viper", "zscore", "consensus", "mdt", "udt"):
+            self.assertNotIn(unattested, V3_EMBED_METHODS)
         self.assertIn("pca", V3_EMBED_METHODS)
         self.assertIn("waggr", V3_EMBED_METHODS)
         self.assertIn("gsea", V3_EMBED_METHODS)
@@ -66,45 +71,45 @@ class EmbedStepValidationTests(unittest.TestCase):
             (
                 {
                     "operation": "embed",
-                    "target_space": "PCA",
+                    "target_space": "pca",
                     "method": "pca",
                     "dimensions": 50,
                     "fit_scope": "training_split",
                     "evidence": ["pca_code"],
                 },
-                "PCA",
+                "pca",
             ),
             (
                 {
                     "operation": "embed",
-                    "target_space": "BIO",
+                    "target_space": "biological_program",
                     "method": "waggr",
                     "resource": "PROGENy",
                     "dimensions": 14,
                     "fit_scope": "not_applicable",
                     "details": "Normalized weighted mean over top 100 PROGENy pathway genes.",
                 },
-                "BIO",
+                "biological_program",
             ),
             (
                 {
                     "operation": "embed",
-                    "target_space": "PCA",
+                    "target_space": "pca",
                     "method": "pca",
                     "fit_scope": "observed_data",
                     "details": "Up to 50 PCs fitted on observed cells.",
                 },
-                "PCA",
+                "pca",
             ),
             (
                 {
                     "operation": "embed",
-                    "target_space": "OTHER",
+                    "target_space": "other",
                     "method": "other",
                     "fit_scope": "training_split",
                     "details": "RandomForestClassifier fitted on training expression and cluster labels.",
                 },
-                "OTHER",
+                "other",
             ),
         ]
         for step, output_space in cases:
@@ -119,14 +124,16 @@ class EmbedStepValidationTests(unittest.TestCase):
     def test_invalid_embed_fields_are_rejected(self) -> None:
         base = {
             "operation": "embed",
-            "target_space": "PCA",
+            "target_space": "pca",
             "method": "pca",
             "dimensions": 30,
             "fit_scope": "observed_data",
         }
         bad_steps = [
             {**base, "extra_key": "nope"},
-            {**base, "target_space": "GEX"},
+            {**base, "target_space": "gene_expression"},
+            {**base, "target_space": "not_applicable"},
+            {**base, "target_space": "PCA"},
             {**base, "target_space": None},
             {**base, "method": "PCA"},
             {**base, "method": "progeny"},
@@ -197,7 +204,7 @@ class EmbedStepValidationTests(unittest.TestCase):
                             self.fail("broad_obesity_ml_competition_2025 should not retain placeholder embed steps")
                         if ck == "zhangCommunityMachineLearning2026" and side == "predicted_representation":
                             self.fail("zhangCommunity predicted_representation should not retain placeholder embed steps")
-        self.assertEqual(embed_count, 292)
+        self.assertEqual(embed_count, 294)
         self.assertEqual(progeny_steps, 10)
 
 

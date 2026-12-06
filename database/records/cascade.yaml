@@ -220,8 +220,8 @@ protocols:
   - norman_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -256,8 +256,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -270,8 +270,8 @@ protocols:
       Pearson); perturbations with E-distance <= 2 are excluded.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -288,8 +288,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -299,7 +299,7 @@ protocols:
       in metrics_ctfact.py, whereas compared baselines (GEARS, CPA, scGPT, biolord, State) output directly on the
       log1p(CP10k) scale; predicted representations therefore span heterogeneous model output conversions.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed test perturbation differential-expression ranking from Scanpy rank_genes_groups; the precomputed
       test-data method is not exposed in the pinned evaluation code
@@ -328,11 +328,10 @@ protocols:
         (lines 22, 49-59) run ctfact_mse and ctfact_delta_pcc (src/cascade/metrics.py lines 512-630) with exclude_self=False
         across the top-20, top-80, top-320, or all-gene panels without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta correlation, top 20 DEGs
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -370,8 +369,8 @@ protocols:
   - norman_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -406,8 +405,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -420,8 +419,8 @@ protocols:
       Pearson); perturbations with E-distance <= 2 are excluded.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -438,8 +437,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -449,7 +448,7 @@ protocols:
       in metrics_ctfact.py, whereas compared baselines (GEARS, CPA, scGPT, biolord, State) output directly on the
       log1p(CP10k) scale; predicted representations therefore span heterogeneous model output conversions.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed test perturbation differential-expression ranking from Scanpy rank_genes_groups; the precomputed
       test-data method is not exposed in the pinned evaluation code
@@ -478,11 +477,10 @@ protocols:
         (lines 22, 49-59) run ctfact_mse and ctfact_delta_pcc (src/cascade/metrics.py lines 512-630) with exclude_self=False
         across the top-20, top-80, top-320, or all-gene panels without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta correlation, top 80 DEGs
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -519,8 +517,8 @@ protocols:
   - norman_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -555,8 +553,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -569,8 +567,8 @@ protocols:
       Pearson); perturbations with E-distance <= 2 are excluded.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -587,8 +585,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -598,7 +596,7 @@ protocols:
       in metrics_ctfact.py, whereas compared baselines (GEARS, CPA, scGPT, biolord, State) output directly on the
       log1p(CP10k) scale; predicted representations therefore span heterogeneous model output conversions.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed test perturbation differential-expression ranking from Scanpy rank_genes_groups; the precomputed
       test-data method is not exposed in the pinned evaluation code
@@ -627,11 +625,10 @@ protocols:
         (lines 22, 49-59) run ctfact_mse and ctfact_delta_pcc (src/cascade/metrics.py lines 512-630) with exclude_self=False
         across the top-20, top-80, top-320, or all-gene panels without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta correlation, top 320 DEGs
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -668,8 +665,8 @@ protocols:
   - norman_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -704,8 +701,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -718,8 +715,8 @@ protocols:
       Pearson); perturbations with E-distance <= 2 are excluded.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -736,8 +733,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -747,7 +744,7 @@ protocols:
       in metrics_ctfact.py, whereas compared baselines (GEARS, CPA, scGPT, biolord, State) output directly on the
       log1p(CP10k) scale; predicted representations therefore span heterogeneous model output conversions.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -758,11 +755,10 @@ protocols:
         (lines 22, 49-59) run ctfact_mse and ctfact_delta_pcc (src/cascade/metrics.py lines 512-630) with exclude_self=False
         across the top-20, top-80, top-320, or all-gene panels without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Delta correlation, all evaluated genes
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -796,8 +792,8 @@ protocols:
   - norman_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -832,8 +828,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -846,8 +842,8 @@ protocols:
       Pearson); perturbations with E-distance <= 2 are excluded.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -864,8 +860,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -875,7 +871,7 @@ protocols:
       in metrics_ctfact.py, whereas compared baselines (GEARS, CPA, scGPT, biolord, State) output directly on the
       log1p(CP10k) scale; predicted representations therefore span heterogeneous model output conversions.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed test perturbation differential-expression ranking from Scanpy rank_genes_groups; the precomputed
       test-data method is not exposed in the pinned evaluation code
@@ -904,11 +900,10 @@ protocols:
         (lines 22, 49-59) run ctfact_mse and ctfact_delta_pcc (src/cascade/metrics.py lines 512-630) with exclude_self=False
         across the top-20, top-80, top-320, or all-gene panels without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Normalized MSE, top 20 DEGs
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -946,8 +941,8 @@ protocols:
   - norman_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -982,8 +977,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -996,8 +991,8 @@ protocols:
       Pearson); perturbations with E-distance <= 2 are excluded.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1014,8 +1009,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1025,7 +1020,7 @@ protocols:
       in metrics_ctfact.py, whereas compared baselines (GEARS, CPA, scGPT, biolord, State) output directly on the
       log1p(CP10k) scale; predicted representations therefore span heterogeneous model output conversions.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed test perturbation differential-expression ranking from Scanpy rank_genes_groups; the precomputed
       test-data method is not exposed in the pinned evaluation code
@@ -1054,11 +1049,10 @@ protocols:
         (lines 22, 49-59) run ctfact_mse and ctfact_delta_pcc (src/cascade/metrics.py lines 512-630) with exclude_self=False
         across the top-20, top-80, top-320, or all-gene panels without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Normalized MSE, top 80 DEGs
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1095,8 +1089,8 @@ protocols:
   - norman_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1131,8 +1125,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -1145,8 +1139,8 @@ protocols:
       Pearson); perturbations with E-distance <= 2 are excluded.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1163,8 +1157,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1174,7 +1168,7 @@ protocols:
       in metrics_ctfact.py, whereas compared baselines (GEARS, CPA, scGPT, biolord, State) output directly on the
       log1p(CP10k) scale; predicted representations therefore span heterogeneous model output conversions.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed test perturbation differential-expression ranking from Scanpy rank_genes_groups; the precomputed
       test-data method is not exposed in the pinned evaluation code
@@ -1203,11 +1197,10 @@ protocols:
         (lines 22, 49-59) run ctfact_mse and ctfact_delta_pcc (src/cascade/metrics.py lines 512-630) with exclude_self=False
         across the top-20, top-80, top-320, or all-gene panels without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Normalized MSE, top 320 DEGs
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1244,8 +1237,8 @@ protocols:
   - norman_unseen_gene_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1280,8 +1273,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - benchmark_design
@@ -1294,8 +1287,8 @@ protocols:
       Pearson); perturbations with E-distance <= 2 are excluded.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1312,8 +1305,8 @@ protocols:
       - metric_definitions
       - metric_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_design
@@ -1323,7 +1316,7 @@ protocols:
       in metrics_ctfact.py, whereas compared baselines (GEARS, CPA, scGPT, biolord, State) output directly on the
       log1p(CP10k) scale; predicted representations therefore span heterogeneous model output conversions.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1334,11 +1327,10 @@ protocols:
         (lines 22, 49-59) run ctfact_mse and ctfact_delta_pcc (src/cascade/metrics.py lines 512-630) with exclude_self=False
         across the top-20, top-80, top-320, or all-gene panels without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Normalized MSE, all evaluated genes
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1376,7 +1368,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation_code
@@ -1386,7 +1377,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     confidence: explicit
@@ -1405,7 +1395,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation_code
@@ -1415,7 +1404,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     confidence: explicit
@@ -1434,7 +1422,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation_code
@@ -1444,7 +1431,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     confidence: explicit
@@ -1463,7 +1449,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation_code
@@ -1473,7 +1458,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     confidence: explicit
@@ -1492,7 +1476,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation_code
@@ -1517,7 +1500,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     confidence: explicit
@@ -1536,7 +1518,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation_code
@@ -1561,7 +1542,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     confidence: explicit
@@ -1580,7 +1560,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation_code
@@ -1605,7 +1584,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     confidence: explicit
@@ -1624,7 +1602,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - aggregation_code
@@ -1649,7 +1626,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - reported_panel
     confidence: explicit

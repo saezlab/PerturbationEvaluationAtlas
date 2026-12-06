@@ -212,8 +212,8 @@ protocols:
   - norman_unseen_perturbations_and_interactions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -230,8 +230,8 @@ protocols:
       - metric_panel_overview
       - code_ot_gene_pert_eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -241,8 +241,8 @@ protocols:
       GEARS preprocessing), averaged per perturbation and centered by ctrl_x.mean(0).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -259,8 +259,8 @@ protocols:
       - metric_panel_overview
       - code_ot_gene_pert_eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -269,7 +269,7 @@ protocols:
     details: Predicted single-cell log-normalized expression averaged per perturbation and centered by the shared
       observed control mean ctrl_x.mean(0).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All ~5,000 HVG genes present in the GEARS PertData AnnData object.
     target_gene_policy:
       policy: ordinary
@@ -279,11 +279,10 @@ protocols:
       details: main.py#L296 computes pearsonr(pred_p.mean(0) - ctrl_x.mean(0), truth_p.mean(0) - ctrl_x.mean(0))
         over all genes without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ΔPCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -318,8 +317,8 @@ protocols:
   - norman_unseen_perturbations_and_interactions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -336,8 +335,8 @@ protocols:
       - metric_panel_overview
       - code_ot_gene_pert_eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -347,8 +346,8 @@ protocols:
       averaged across cells and centered by ctrl_de.mean(0).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -365,8 +364,8 @@ protocols:
       - metric_panel_overview
       - code_ot_gene_pert_eval
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -375,7 +374,7 @@ protocols:
     details: Predicted single-cell log-normalized expression subsetted per condition to adata.uns['top_non_zero_de_20'],
       averaged across cells and centered by shared observed ctrl_de.mean(0).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Precomputed GEARS per-condition adata.uns['top_non_zero_de_20'] genes.
     k: 20
@@ -400,11 +399,10 @@ protocols:
       details: main.py#L307-L314 indexes adata.uns['top_non_zero_de_20'][condition_name_map[conds[i]]] without
         excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ΔPCC-DEG
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -439,13 +437,13 @@ protocols:
   - norman_unseen_perturbations_and_interactions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -456,13 +454,13 @@ protocols:
       sum inherited from external GEARS preprocessing).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -472,7 +470,7 @@ protocols:
     details: Predicted single-cell log-normalized expression across all HVGs generated from len(truth_p) sampled control
       cells.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All ~5,000 HVG genes present in the GEARS PertData AnnData object.
     target_gene_policy:
       policy: ordinary
@@ -481,7 +479,7 @@ protocols:
       - code_ot_gene_pert_eval
       details: main.py#L294 evaluates exact 2-Wasserstein over all HVG genes without target-gene filtering.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Samples len(self.pert_x[idx]) control cells per test perturbation in MyDataset.__getitem__ (batch_size=None,
@@ -495,8 +493,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: W2
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -524,13 +521,13 @@ protocols:
   - norman_unseen_perturbations_and_interactions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -540,13 +537,13 @@ protocols:
     details: GEARS PertData log-normalized single-cell expression subsetted per condition to adata.uns['top_non_zero_de_20'].
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -555,7 +552,7 @@ protocols:
     - code_ot_gene_pert_wass2
     details: Predicted single-cell log-normalized expression subsetted per condition to adata.uns['top_non_zero_de_20'].
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Precomputed GEARS per-condition adata.uns['top_non_zero_de_20'] genes.
     k: 20
@@ -580,7 +577,7 @@ protocols:
       details: main.py#L307-L312 evaluates wass2 on adata.uns['top_non_zero_de_20'] without excluding or force-including
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     details: Samples len(self.pert_x[idx]) control cells per test perturbation in MyDataset.__getitem__ (batch_size=None,
@@ -594,8 +591,7 @@ protocols:
     confidence: code_backed
   metric_family: joint_distribution
   metric_reported: W2-DEG
-  metric_canonical: exact_wasserstein_2
-  ranking_equivalence_family: wasserstein-2
+  metric_canonical: wasserstein_2
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -623,8 +619,8 @@ protocols:
   - norman_unseen_perturbations_and_interactions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -634,8 +630,8 @@ protocols:
       - paper_de_analysis
       - code_ot_gene_pert_de_analysis
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -645,8 +641,8 @@ protocols:
       ctrl cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -656,8 +652,8 @@ protocols:
       - paper_de_analysis
       - code_ot_gene_pert_de_analysis
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -666,7 +662,7 @@ protocols:
     details: Predicted single-cell log-normalized expression appended with shared observed ctrl_x cells and converted
       to per-condition t-test statistic scores.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All ~5,000 HVG genes present in the GEARS PertData AnnData object.
     target_gene_policy:
       policy: ordinary
@@ -676,11 +672,10 @@ protocols:
       details: de_analysis.ipynb#L113-L117 aligns scores_truth and scores_pred on adata.var.index without excluding
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman's corr.
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -723,8 +718,8 @@ protocols:
   - norman_unseen_perturbations_and_interactions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -734,8 +729,8 @@ protocols:
       - paper_de_analysis
       - code_ot_gene_pert_de_analysis
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -745,8 +740,8 @@ protocols:
       0.01 and logfoldchanges > 0).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -756,8 +751,8 @@ protocols:
       - paper_de_analysis
       - code_ot_gene_pert_de_analysis
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -766,7 +761,7 @@ protocols:
     details: Predicted single-cell log-normalized expression appended with shared ctrl_x cells and scored by Scanpy
       t-test statistics (scores_pred).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All ~5,000 HVG genes evaluated for upregulated DEG classification (conditions with >=1 observed upregulated
       DEG).
     target_gene_policy:
@@ -777,11 +772,10 @@ protocols:
       details: de_analysis.ipynb#L118-L119 computes roc_auc_score across adata.var.index without excluding perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUC up-reg.
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -830,8 +824,8 @@ protocols:
   - norman_unseen_perturbations_and_interactions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -841,8 +835,8 @@ protocols:
       - paper_de_analysis
       - code_ot_gene_pert_de_analysis
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -852,8 +846,8 @@ protocols:
       < 0.01 and logfoldchanges < 0).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -863,8 +857,8 @@ protocols:
       - paper_de_analysis
       - code_ot_gene_pert_de_analysis
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - paper_preprocessing_setup
@@ -873,7 +867,7 @@ protocols:
     details: Predicted single-cell log-normalized expression appended with shared ctrl_x cells and scored by negated
       Scanpy t-test statistics (-scores_pred).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All ~5,000 HVG genes evaluated for downregulated DEG classification (conditions with >=1 observed downregulated
       DEG).
     target_gene_policy:
@@ -884,11 +878,10 @@ protocols:
       details: de_analysis.ipynb#L122-L123 computes roc_auc_score across adata.var.index without excluding perturbed
         target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUC down-reg.
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -943,7 +936,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel_overview
     - code_ot_gene_pert_plot
@@ -952,7 +944,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - paper_sec32_splits
     - code_ot_gene_pert_plot
@@ -974,7 +965,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - paper_de_analysis
     - code_ot_gene_pert_de_analysis

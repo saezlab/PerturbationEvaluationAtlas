@@ -527,8 +527,8 @@ protocols:
   - pereggrn_published_methods_pooled_combination_panel
   observed_representation: &id001
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -546,8 +546,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing_and_gene_selection
@@ -559,8 +559,8 @@ protocols:
       and subtracts mean training controls. Upstream preprocessing remains partial because source datasets differ.
   predicted_representation: &id002
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -577,8 +577,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - loader_contract_code
@@ -587,7 +587,7 @@ protocols:
     details: Model-produced log-expression rows are averaged and centered on the same training-control profile;
       predictions are not count-normalized or logged.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Complete retained gene panel; targeted genes are kept and their post-perturbation values are revealed/overwritten
       before scoring.
     target_gene_policy:
@@ -605,11 +605,10 @@ protocols:
         expression_level_after_perturbation for the regression backend (main_experiments Fig. 2), whereas GEARS,
         DCDFG, and docker/singularity branches (1.6.1_*) bypass lines 794-800.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Proportion correct direction
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -666,7 +665,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Complete retained gene panel; targeted genes are kept and their post-perturbation values are revealed/overwritten
       before scoring.
     target_gene_policy:
@@ -684,11 +683,10 @@ protocols:
         expression_level_after_perturbation for the regression backend (main_experiments Fig. 2), whereas GEARS,
         DCDFG, and docker/singularity branches (1.6.1_*) bypass lines 794-800.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -723,7 +721,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Complete retained gene panel; targeted genes are kept and their post-perturbation values are revealed/overwritten
       before scoring.
     target_gene_policy:
@@ -741,11 +739,10 @@ protocols:
         expression_level_after_perturbation for the regression backend (main_experiments Fig. 2), whereas GEARS,
         DCDFG, and docker/singularity branches (1.6.1_*) bypass lines 794-800.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -780,7 +777,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Complete retained gene panel; targeted genes are kept and their post-perturbation values are revealed/overwritten
       before scoring.
     target_gene_policy:
@@ -798,11 +795,10 @@ protocols:
         expression_level_after_perturbation for the regression backend (main_experiments Fig. 2), whereas GEARS,
         DCDFG, and docker/singularity branches (1.6.1_*) bypass lines 794-800.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: MSE
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -837,7 +833,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed absolute-effect average rank <=100; ties alter cardinality and the target can enter.
     k: 100
@@ -867,11 +863,10 @@ protocols:
         genes purely by rank(-np.abs(delta)) <= 100 without a target-specific inclusion or exclusion override in
         the top-100 selector.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: MSE top 100
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -909,7 +904,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed absolute-effect average rank <=100; ties alter cardinality and the target can enter.
     k: 100
@@ -927,11 +922,10 @@ protocols:
         genes purely by rank(-np.abs(delta)) <= 100 without a target-specific inclusion or exclusion override in
         the top-100 selector.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Pearson top 100
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -969,7 +963,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Independent observed and predicted absolute-effect average-rank masks <=100; target can enter both.
     k: 100
@@ -999,11 +993,10 @@ protocols:
         genes purely by rank(-np.abs(delta)) <= 100 without a target-specific inclusion or exclusion override in
         the top-100 selector.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap top 100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1038,8 +1031,8 @@ protocols:
   - pereggrn_published_methods_cell_label_panel
   observed_representation:
     input_state: &id009
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - &id010
@@ -1050,7 +1043,7 @@ protocols:
       evidence:
       - evaluation_group_code
     - operation: embed
-      target_space: OTHER
+      target_space: other
       method: other
       fit_scope: training_split
       details: RandomForestClassifier(n_estimators=100, random_state=0) fitted on training expression and Louvain
@@ -1059,8 +1052,8 @@ protocols:
       - classifier_training_code
       - evaluation_group_code
     output: &id012
-      population: PBULK
-      space: OTHER
+      population: pseudobulk
+      space: other
     pipeline_completeness: complete
     evidence: &id013
     - evaluation_group_code
@@ -1071,7 +1064,7 @@ protocols:
     steps:
     - *id010
     - operation: embed
-      target_space: OTHER
+      target_space: other
       method: other
       fit_scope: training_split
       details: RandomForestClassifier(n_estimators=100, random_state=0) fitted on training expression and Louvain
@@ -1082,7 +1075,7 @@ protocols:
     evidence: *id013
     details: Classifies absolute predicted group-mean log expression directly.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Complete retained gene panel; targeted genes are kept and their post-perturbation values are revealed/overwritten
       before scoring.
     target_gene_policy:
@@ -1100,11 +1093,10 @@ protocols:
         expression_level_after_perturbation for the regression backend (main_experiments Fig. 2), whereas GEARS,
         DCDFG, and docker/singularity branches (1.6.1_*) bypass lines 794-800.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cell label accuracy
-  metric_canonical: cell_label_accuracy
-  ranking_equivalence_family: cell-label-accuracy
+  metric_canonical: accuracy
   comparison_axis: across_conditions
   reference_population: none
   code_review:

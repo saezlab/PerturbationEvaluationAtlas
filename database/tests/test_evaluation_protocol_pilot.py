@@ -1,5 +1,6 @@
 """Tests for the evaluation-protocol calibration schema."""
 
+from collections import defaultdict
 import csv
 from pathlib import Path
 import re
@@ -11,6 +12,13 @@ from unittest.mock import patch
 import yaml
 
 from database.build import (
+    AGGREGATION_WEIGHT_SOURCES,
+    UNWEIGHTED_AGGREGATION_FUNCTIONS,
+    V3_DISCRIMINATION_METRICS,
+    V3_GENE_OTHER_STATS,
+    V3_METRIC_SCOPE_KINDS,
+    V3_WEIGHTING_SCHEMES,
+    V3_WEIGHT_SOURCES,
     context_dataset_identity,
     context_dataset_selection,
     feature_k_bin,
@@ -32,9 +40,13 @@ from database.build import (
     validate_post_metric_steps,
     validate_protocol,
     validate_summary,
+    v3_derive_wide_display_family,
     v3_load_registries,
     v3_matrix_column,
     v3_validate_feature_universe,
+    v3_validate_feature_weighting,
+    v3_validate_protocol,
+    v3_validate_representation,
 )
 from database.audit_v3_semantics import (
     has_explicit_de_transition,
@@ -44,6 +56,7 @@ from database.audit_v3_migration import (
     APPROVED_PROTOCOL_REMOVALS,
     audit_protocol_identifiers,
 )
+from tools.build_ontology_reference import _wide_bands_for_protocol
 
 
 EVIDENCE_IDS = {"metric", "calibration", "summary"}
@@ -96,26 +109,25 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
     def test_target_gene_policy_changes_v3_semantic_identity(self) -> None:
         base = {
             "observed_representation": {
-                "output": {"population": "PBULK", "space": "GEX"},
+                "output": {"population": "pseudobulk", "space": "gene_expression"},
                 "steps": [],
             },
             "comparison_features": {
-                "feature_set": "All",
+                "feature_set": "all",
                 "target_gene_policy": {"policy": "ordinary"},
             },
-            "feature_weighting": {"weighting": "uniform"},
+            "feature_weighting": {"scheme": "unweighted"},
             "reference_population": "none",
-            "ranking_equivalence_family": "pearson",
+            "metric_canonical": "pearson",
         }
         metric = {
-            "allowed_ranking_equivalence_families": ["pearson"],
-            "wide_display_families": ["pearson"],
+            "wide_display_family": "pearson",
         }
         ordinary = v3_matrix_column(base, metric)
         excluded = v3_matrix_column({
             **base,
             "comparison_features": {
-                "feature_set": "All",
+                "feature_set": "all",
                 "target_gene_policy": {"policy": "exclude_own_target"},
             },
         }, metric)
@@ -181,42 +193,189 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             self.assertIn("3,142", protocol["comparison_features"]["details"])
             self.assertEqual(feature_k_bin(protocol), ">1000")
 
-        metrics, _ = v3_load_registries()
+        metrics = v3_load_registries()
+        self.assertNotIn("normalized_frobenius_error", metrics)
         self.assertEqual(
-            metrics["normalized_frobenius_error"]["wide_display_families"],
-            ["squared-error"],
+            metrics["relative_l2_error"]["wide_display_family"],
+            "mse",
         )
 
-    def test_each_ranking_equivalence_family_has_one_display_name(self) -> None:
-        metrics, _ = v3_load_registries()
-        displays: dict[str, set[str]] = {}
-        for metric in metrics.values():
-            equivalences = metric["allowed_ranking_equivalence_families"]
-            wide_families = metric["wide_display_families"]
-            resolved = (
-                wide_families * len(equivalences)
-                if len(wide_families) == 1
-                else wide_families
+    def test_metric_registry_v4_schema_and_strict_coarsening(self) -> None:
+        database_dir = Path(__file__).resolve().parents[1]
+        self.assertFalse((database_dir / "ranking_equivalence_registry.yaml").exists())
+        metrics = v3_load_registries()
+        self.assertEqual(len(metrics), 105)
+        for retired in (
+            "mean_rowwise_rmse",
+            "per_class_f1",
+            "per_class_precision",
+            "per_class_recall",
+            "normalized_frobenius_error",
+            "linear_regression_r2",
+            "earth_movers_distance",
+            "exact_wasserstein_2",
+            "skewness_relative_mae",
+            "excess_kurtosis_relative_mae",
+            "variance_relative_mae",
+            "direction_reach_at_90_percent_purity",
+        ):
+            self.assertNotIn(retired, metrics)
+
+        non_disc_families: set[str] = set()
+        disc_ids: set[str] = set()
+        for metric_id, item in metrics.items():
+            self.assertRegex(metric_id, r"^[a-z][a-z0-9_]*$")
+            self.assertIsInstance(item.get("label"), str, metric_id)
+            self.assertTrue(item["label"].strip(), metric_id)
+            definition = item.get("definition")
+            self.assertIsInstance(definition, str, metric_id)
+            self.assertTrue(definition.strip(), metric_id)
+            self.assertFalse(
+                definition.strip().startswith("Controlled canonical metric key"),
+                metric_id,
             )
-            for equivalence, display in zip(equivalences, resolved, strict=True):
-                displays.setdefault(equivalence, set()).add(display)
-        self.assertEqual(
-            {key: sorted(value) for key, value in displays.items() if len(value) > 1},
-            {},
-        )
+            self.assertIn(item.get("scope_kind"), V3_METRIC_SCOPE_KINDS, metric_id)
+            self.assertNotIn("allowed_ranking_equivalence_families", item, metric_id)
+            self.assertNotIn("wide_display_families", item, metric_id)
+            if metric_id in V3_DISCRIMINATION_METRICS:
+                disc_ids.add(metric_id)
+                self.assertEqual(
+                    item.get("wide_display_derivation"),
+                    "perturbation_discrimination",
+                    metric_id,
+                )
+                self.assertNotIn("wide_display_family", item, metric_id)
+            else:
+                self.assertNotIn("wide_display_derivation", item, metric_id)
+                wide = item.get("wide_display_family")
+                self.assertIsInstance(wide, str, metric_id)
+                self.assertTrue(wide.strip(), metric_id)
+                self.assertRegex(wide, r"^[a-z0-9]+(-[a-z0-9]+)*$", metric_id)
+                non_disc_families.add(wide)
+
+        self.assertEqual(disc_ids, V3_DISCRIMINATION_METRICS)
+        self.assertEqual(len(metrics) - len(disc_ids), 101)
+        self.assertGreater(101, len(non_disc_families))
+        self.assertGreater(len(metrics), len(non_disc_families))
+        self.assertEqual(metrics["f1"]["wide_display_family"], "f1")
+        self.assertEqual(metrics["precision"]["wide_display_family"], "precision")
+        self.assertEqual(metrics["recall"]["wide_display_family"], "recall")
+        self.assertEqual(metrics["rmse"]["wide_display_family"], "mse")
+        self.assertEqual(metrics["mae"]["wide_display_family"], "mae")
+
+    def test_v3_load_registries_rejects_schema_violations(self) -> None:
+        database_dir = Path(__file__).resolve().parents[1]
+        base_doc = yaml.safe_load((database_dir / "metric_registry.yaml").read_text())
+
+        def run_with_doc(doc: dict) -> None:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp_path = Path(tmpdir)
+                (tmp_path / "metric_registry.yaml").write_text(
+                    yaml.safe_dump(doc, sort_keys=False), encoding="utf-8"
+                )
+                with patch("database.build.ROOT", tmp_path):
+                    v3_load_registries()
+
+        with self.assertRaisesRegex(ValueError, "must declare version 4.0"):
+            run_with_doc({**base_doc, "version": "3.0"})
+
+        dup_metrics = [dict(m) for m in base_doc["metrics"]] + [dict(base_doc["metrics"][0])]
+        with self.assertRaisesRegex(ValueError, "duplicate metric id"):
+            run_with_doc({**base_doc, "metrics": dup_metrics})
+
+        for bad_id in ("MeanSquaredError", "mse-l2", "1nn_accuracy"):
+            mutated = [dict(m) for m in base_doc["metrics"]]
+            mutated.append({
+                "id": bad_id,
+                "label": "Bad ID",
+                "definition": "Valid mathematical definition.",
+                "default_orientation": "lower_is_better",
+                "scope_kind": "within_or_general",
+                "wide_display_family": "mse",
+            })
+            with self.assertRaisesRegex(ValueError, "lowercase_snake_case"):
+                run_with_doc({**base_doc, "metrics": mutated})
+
+        placeholder = [dict(m) for m in base_doc["metrics"]]
+        placeholder[0] = {
+            **placeholder[0],
+            "definition": "Controlled canonical metric key for accuracy.",
+        }
+        with self.assertRaisesRegex(ValueError, "placeholder definition"):
+            run_with_doc({**base_doc, "metrics": placeholder})
+
+        empty_def = [dict(m) for m in base_doc["metrics"]]
+        empty_def[0] = {**empty_def[0], "definition": "   "}
+        with self.assertRaisesRegex(ValueError, "requires non-empty definition"):
+            run_with_doc({**base_doc, "metrics": empty_def})
+
+        bad_scope = [dict(m) for m in base_doc["metrics"]]
+        bad_scope[0] = {**bad_scope[0], "scope_kind": "per_condition"}
+        with self.assertRaisesRegex(ValueError, "must set scope_kind"):
+            run_with_doc({**base_doc, "metrics": bad_scope})
+
+        for bad_wide in ("MSE", "MAE", "mmd_rbf", "retrieval-rank-MSE"):
+            bad_family = [dict(m) for m in base_doc["metrics"]]
+            bad_family[0] = {**bad_family[0], "wide_display_family": bad_wide}
+            with self.assertRaisesRegex(ValueError, "lowercase-kebab-case"):
+                run_with_doc({**base_doc, "metrics": bad_family})
+
+        retired_keys = [dict(m) for m in base_doc["metrics"]]
+        retired_keys[0] = {**retired_keys[0], "wide_display_families": ["accuracy"]}
+        with self.assertRaisesRegex(ValueError, "retired"):
+            run_with_doc({**base_doc, "metrics": retired_keys})
+
+        disc_fixed = [dict(m) for m in base_doc["metrics"]]
+        for idx, item in enumerate(disc_fixed):
+            if item["id"] == "perturbation_discrimination_score":
+                disc_fixed[idx] = {**item, "wide_display_family": "retrieval-rank-mse"}
+                break
+        with self.assertRaisesRegex(ValueError, "cannot set fixed wide_display_family"):
+            run_with_doc({**base_doc, "metrics": disc_fixed})
+
+        non_disc_derived = [dict(m) for m in base_doc["metrics"]]
+        non_disc_derived[0] = {
+            **non_disc_derived[0],
+            "wide_display_derivation": "perturbation_discrimination",
+        }
+        with self.assertRaisesRegex(ValueError, "cannot set wide_display_derivation"):
+            run_with_doc({**base_doc, "metrics": non_disc_derived})
+
+    def test_no_matrix_column_collides_across_de_object_buckets(self) -> None:
+        protocols_csv = Path(__file__).resolve().parents[2] / "data" / "protocols.csv"
+        with protocols_csv.open(newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        valid_buckets = {"DE score", "DE ranking", "DEG set", "DEG direction", "N/A"}
+        by_col: dict[str, set[str]] = defaultdict(set)
+        for row in rows:
+            bucket = _wide_bands_for_protocol(row)["deObject"]
+            self.assertIn(bucket, valid_buckets, row["protocol_id"])
+            by_col[row["matrix_column"]].add(bucket)
+        collisions = {
+            col: sorted(buckets)
+            for col, buckets in by_col.items()
+            if len(buckets) > 1
+        }
+        self.assertEqual(collisions, {})
 
     def test_nested_feature_universe_is_structured_and_validated(self) -> None:
         features = {
-            "feature_set": "DEG",
+            "feature_set": "deg",
             "feature_ranking_basis": "effect",
             "k": 20,
-            "feature_universe_set": "HVG",
+            "feature_universe_set": "hvg",
             "feature_universe_k": 200,
             "feature_universe_ranking": "control_variance",
         }
         v3_validate_feature_universe(
             features, path=Path("example.yaml"), owner="protocol example"
         )
+        with self.assertRaisesRegex(ValueError, "invalid feature_universe_set"):
+            v3_validate_feature_universe(
+                {**features, "feature_universe_set": "HVG"},
+                path=Path("example.yaml"),
+                owner="protocol example",
+            )
         incomplete = dict(features)
         incomplete.pop("feature_universe_ranking")
         with self.assertRaisesRegex(ValueError, "requires"):
@@ -245,7 +404,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             features = protocols[
                 f"top20_absolute_delta_jaccard_hvg{panel_size}"
             ]["comparison_features"]
-            self.assertEqual(features["feature_universe_set"], "HVG")
+            self.assertEqual(features["feature_universe_set"], "hvg")
             self.assertEqual(features["feature_universe_k"], panel_size)
             self.assertEqual(
                 features["feature_universe_ranking"], "control_variance"
@@ -261,7 +420,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
                 "niBenchmarkingBiologicalKnowledgegraph2027__"
                 f"top20_absolute_delta_jaccard_hvg{panel_size}"
             ]
-            self.assertEqual(row["feature_universe_set"], "HVG")
+            self.assertEqual(row["feature_universe_set"], "hvg")
             self.assertEqual(row["feature_universe_k"], str(panel_size))
             self.assertEqual(
                 row["feature_universe_ranking"], "control_variance"
@@ -358,10 +517,15 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
 
     def test_documented_effect_steps_are_explicit_de_transitions(self) -> None:
         base = {
-            "input_state": {"population": "PBULK"},
+            "input_state": {"population": "pseudobulk"},
             "steps": [],
         }
         self.assertFalse(has_explicit_de_transition(base))
+        self.assertTrue(
+            has_explicit_de_transition(
+                {"input_state": {"population": "differential_expression"}, "steps": []}
+            )
+        )
         for operation in ("subtract_reference", "other"):
             block = {
                 **base,
@@ -393,7 +557,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         pilot = (
             Path(__file__).resolve().parents[1]
         )
-        metrics, equivalences = v3_load_registries()
+        metrics = v3_load_registries()
         with (pilot / "code_evidence_verification.csv").open(
             newline=""
         ) as handle:
@@ -416,11 +580,10 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
                         evidence=evidence,
                         pipelines=pipelines,
                         metrics=metrics,
-                        equivalences=equivalences,
                         supported_code=supported_code,
                     )
                 )
-        self.assertEqual(len(reviewed), 2312)
+        self.assertEqual(len(reviewed), 2378)
         self.assertEqual(
             [row for row in reviewed if row["semantic_review_status"] != "pass"],
             [],
@@ -443,6 +606,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             "de_calling",
             "post_metric_steps",
             "post_metric_status",
+            "ranking_equivalence_family",
         }
         for path in data_dir.glob("*.yaml"):
             data = yaml.safe_load(path.read_text())
@@ -481,7 +645,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_metric_registry_controls_every_protocol_pair(self) -> None:
-        metrics, equivalences = v3_load_registries()
+        metrics = v3_load_registries()
         data_dir = (
             Path(__file__).resolve().parents[1]
             / "records"
@@ -489,29 +653,47 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         for path in data_dir.glob("*.yaml"):
             data = yaml.safe_load(path.read_text())
             for protocol in data["protocols"]:
-                metric = metrics[protocol["metric_canonical"]]
-                family = protocol["ranking_equivalence_family"]
-                self.assertIn(family, equivalences)
+                self.assertNotIn(
+                    "ranking_equivalence_family",
+                    protocol,
+                    (path, protocol["id"]),
+                )
                 self.assertIn(
-                    family,
-                    metric["allowed_ranking_equivalence_families"],
+                    protocol["metric_canonical"],
+                    metrics,
+                    (path, protocol["id"]),
+                )
+                metric = metrics[protocol["metric_canonical"]]
+                wide = v3_derive_wide_display_family(protocol, metric)
+                self.assertTrue(
+                    isinstance(wide, str) and wide.strip(),
                     (path, protocol["id"]),
                 )
 
     def test_wide_display_families_canonicalize_scientific_synonyms(self) -> None:
-        metrics, equivalences = v3_load_registries()
+        metrics = v3_load_registries()
 
-        def displays(metric_id: str) -> set[str]:
-            return set(metrics[metric_id]["wide_display_families"])
+        def display(metric_id: str) -> str:
+            return metrics[metric_id]["wide_display_family"]
 
         expected = {
+            "mae": {"l1_distance", "mae"},
+            "mse": {
+                "deattenuated_mse",
+                "l2_distance",
+                "mmd_linear",
+                "mse",
+                "relative_l2_error",
+                "rmse",
+                "squared_euclidean_distance",
+            },
             "auprc": {
-                "area_under_precision_recall_curve",
                 "auprc",
                 "average_precision",
+                "pr_auc_davis_goadrich",
                 "pr_auc_trapezoidal",
             },
-            "auroc": {"auroc", "roc_auc"},
+            "auroc": {"auroc"},
             "cosine": {
                 "cosine_distance",
                 "cosine_similarity",
@@ -519,208 +701,142 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             },
             "direction-concordance": {
                 "direction_accuracy",
-                "direction_agreement",
                 "direction_error",
                 "opposite_direction_fraction",
             },
-            "jaccard": {"jaccard", "jaccard_index"},
+            "f1": {"f1"},
+            "jaccard": {"jaccard"},
             "mmd-rbf": {
                 "biased_multibandwidth_rbf_mmd_squared",
                 "biased_singlebandwidth_rbf_mmd",
-                "mean_marginal_biased_singlebandwidth_rbf_mmd_squared",
-                "mmd_gaussian",
+                "biased_singlebandwidth_rbf_mmd_squared",
                 "mmd_rbf",
                 "mmd_rbf_squared",
                 "unbiased_multibandwidth_rbf_mmd_squared",
                 "unbiased_singlebandwidth_rbf_mmd_squared",
             },
-            "pearson": {"pearson_correlation", "pearson_distance"},
-            "relative-error-within-5-percent": {
+            "pearson": {"pearson", "pearson_distance"},
+            "precision": {"precision"},
+            "recall": {"recall"},
+            "fraction-within-relative-error": {
                 "fraction_within_relative_error",
-                "proportion_within_relative_error",
             },
             "sinkhorn-distance": {
-                "entropy_regularized_wasserstein",
-                "sinkhorn",
                 "sinkhorn_distance",
-                "sinkhorn_wasserstein",
             },
             "sinkhorn-divergence": {
                 "sinkhorn_divergence",
-                "sinkhorn_wasserstein_2",
             },
+            "squared-pearson": {"squared_pearson"},
             "topk-overlap": {
-                "intersection_count",
                 "topk_overlap",
             },
             "wasserstein": {
-                "mean_marginal_wasserstein",
                 "wasserstein",
-                "wasserstein_distance",
             },
             "wasserstein-1": {
-                "earth_movers_distance",
-                "mean_gene_wise_wasserstein_1",
-                "mean_marginal_wasserstein_1",
-                "sum_marginal_wasserstein_1",
+                "sum_wasserstein_1",
                 "wasserstein_1",
             },
             "wasserstein-2": {
-                "exact_wasserstein_2",
                 "wasserstein_2",
             },
         }
         for family, metric_ids in expected.items():
             with self.subTest(family=family):
                 self.assertEqual(
-                    {metric_id: displays(metric_id) for metric_id in metric_ids},
-                    {metric_id: {family} for metric_id in metric_ids},
+                    {metric_id: display(metric_id) for metric_id in metric_ids},
+                    {metric_id: family for metric_id in metric_ids},
                 )
 
-        self.assertEqual(
-            metrics["auprc"]["allowed_ranking_equivalence_families"],
-            ["auprc"],
-        )
-        self.assertEqual(
-            metrics["average_precision"]["allowed_ranking_equivalence_families"],
-            ["average-precision"],
-        )
-        self.assertEqual(
-            metrics["pr_auc_trapezoidal"]["allowed_ranking_equivalence_families"],
-            ["pr-auc-trapezoidal"],
-        )
         self.assertEqual(metrics["pr_auc_trapezoidal"]["label"], "PR-AUC (trapezoidal)")
         self.assertEqual(
             metrics["pr_auc_trapezoidal"]["default_orientation"],
             "higher_is_better",
         )
-
-        pearson = metrics["pearson"]
-        pearson_index = pearson["allowed_ranking_equivalence_families"].index(
-            "pearson"
-        )
-        self.assertEqual(
-            pearson["wide_display_families"][pearson_index],
-            "pearson",
-        )
-        self.assertEqual(
-            metrics["squared_pearson"]["allowed_ranking_equivalence_families"],
-            ["squared-pearson"],
-        )
-        self.assertEqual(
-            metrics["squared_pearson"]["wide_display_families"],
-            ["squared-pearson"],
-        )
         self.assertNotIn("set_overlap_at_n", metrics)
-        self.assertIn(
-            "transposed-retrieval-top5-MSE",
-            metrics["topk_retrieval_accuracy"]["allowed_ranking_equivalence_families"],
+        self.assertEqual(
+            metrics["topk_retrieval_accuracy"]["wide_display_derivation"],
+            "perturbation_discrimination",
         )
         self.assertEqual(
-            metrics["correlation_matrix_l1"]["default_orientation"],
+            v3_derive_wide_display_family(
+                {
+                    "metric_canonical": "topk_retrieval_accuracy",
+                    "cross_perturbation_method": "predicted_query_rank",
+                    "perturbation_discrimination": {
+                        "distance_metric": "mse",
+                        "top_k": 5,
+                    },
+                },
+                metrics["topk_retrieval_accuracy"],
+            ),
+            "transposed-retrieval-top5-mse",
+        )
+        self.assertEqual(
+            metrics["correlation_matrix_frobenius_distance"]["default_orientation"],
             "lower_is_better",
         )
         self.assertEqual(
             metrics["cosine_similarity_matrix_frobenius"]["default_orientation"],
             "lower_is_better",
         )
+        self.assertEqual(metrics["auroc"]["default_orientation"], "higher_is_better")
+        self.assertEqual(metrics["l2_distance"]["default_orientation"], "lower_is_better")
         self.assertEqual(
-            metrics["auroc"]["allowed_ranking_equivalence_families"],
-            ["auroc"],
+            metrics["squared_euclidean_distance"]["default_orientation"],
+            "lower_is_better",
         )
-        self.assertEqual(
-            metrics["roc_auc"]["allowed_ranking_equivalence_families"],
-            ["auroc"],
-        )
-        self.assertEqual(metrics["roc_auc"]["default_orientation"], "higher_is_better")
-        self.assertEqual(
-            metrics["mse"]["allowed_ranking_equivalence_families"],
-            ["squared-error"],
-        )
-        self.assertEqual(
-            metrics["l2"]["allowed_ranking_equivalence_families"],
-            ["squared-error"],
-        )
-        self.assertEqual(metrics["l2"]["default_orientation"], "lower_is_better")
-        self.assertEqual(
-            metrics["l1"]["allowed_ranking_equivalence_families"],
-            ["absolute-error"],
-        )
-        self.assertEqual(metrics["l1"]["default_orientation"], "lower_is_better")
-        self.assertEqual(
-            metrics["pearson"]["allowed_ranking_equivalence_families"],
-            ["pearson"],
-        )
-        self.assertEqual(
-            metrics["spearman"]["allowed_ranking_equivalence_families"],
-            ["spearman"],
-        )
-        self.assertEqual(
-            metrics["jaccard"]["allowed_ranking_equivalence_families"],
-            ["jaccard"],
-        )
-        self.assertEqual(
-            metrics["fraction_within_relative_error"]["allowed_ranking_equivalence_families"],
-            ["relative-error-within-5-percent"],
-        )
-        for retired in (
-            "MAE",
-            "MSE",
-            "cosine-similarity",
-            "cross-perturbation-effect-size-spearman",
-            "deg-identification-auroc",
-            "euclidean-l2",
-            "hit-retrieval-auroc",
-            "jaccard-index",
-            "l2-distance",
-            "mse",
-            "pearson-correlation",
-            "pooled-pearson",
-            "pooled-squared-error",
-            "relative-error-threshold-5pct",
-            "relative-error-tolerance-5-percent",
-            "roc-auc",
-            "topk-jaccard",
-            "correlation-unspecified",
-            "gene-wise-emd-reported",
-            "mmd-gaussian",
-            "negative-log-likelihood",
-            "significant-success-count",
-            "significant-success-rate",
-            "variance-weighted-explained-variance",
-            "biased-multibandwidth-rbf-MMD",
-            "deg-set-intersection",
-            "gene-wise-wasserstein",
-            "mean-marginal-wasserstein",
-            "mmd-rbf-squared",
-            "three-class-accuracy",
-        ):
-            self.assertNotIn(retired, equivalences)
+        self.assertEqual(metrics["l1_distance"]["default_orientation"], "lower_is_better")
         for retired_metric in (
+            "area_under_precision_recall_curve",
             "correlation_unspecified",
+            "direction_agreement",
+            "direction_reach_at_90_percent_purity",
+            "earth_movers_distance",
+            "exact_wasserstein_2",
+            "excess_kurtosis_relative_mae",
             "gene_wise_emd_reported",
             "importance_weighted_negative_log_likelihood",
+            "jaccard_index",
+            "l1",
+            "l2",
+            "l2_norm",
+            "linear_regression_r2",
+            "mean_gene_wise_wasserstein_1",
+            "mean_marginal_wasserstein",
             "mean_reciprocal_rank",
+            "mean_rowwise_rmse",
+            "mmd_gaussian",
+            "normalized_frobenius_error",
             "observed_query_retrieval_rank",
+            "pearson_correlation",
+            "per_class_f1",
+            "per_class_precision",
+            "per_class_recall",
+            "proportion_within_relative_error",
             "random_baseline_significant_cosine_shift_count",
+            "roc_auc",
             "significant_cosine_shift_accuracy",
             "significant_positive_cosine_shift_count",
+            "sinkhorn",
+            "skewness_relative_mae",
+            "squared_euclidean_between_means",
             "squared_ground_energy_statistic",
+            "variance_relative_mae",
             "variance_weighted_explained_variance",
+            "wasserstein_distance",
+            "weighted_mae",
         ):
             self.assertNotIn(retired_metric, metrics)
-        for metric_id, item in metrics.items():
-            wide = item["wide_display_families"]
-            if len(set(wide)) == 1:
-                self.assertEqual(len(wide), 1, metric_id)
         for lower_metric in (
             "mmd_rbf",
             "mmd_rbf_squared",
             "wasserstein_1",
-            "exact_wasserstein_2",
+            "wasserstein_2",
             "sliced_wasserstein_1",
             "symmetric_gaussian_kl",
-            "sinkhorn",
+            "sinkhorn_distance",
         ):
             self.assertEqual(metrics[lower_metric]["default_orientation"], "lower_is_better")
         for higher_metric in (
@@ -731,18 +847,14 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             self.assertEqual(metrics[higher_metric]["default_orientation"], "higher_is_better")
 
         self.assertNotEqual(
-            displays("sinkhorn_distance"),
-            displays("sinkhorn_divergence"),
+            display("sinkhorn_distance"),
+            display("sinkhorn_divergence"),
         )
-        self.assertNotEqual(
-            metrics["direction_agreement"]["allowed_ranking_equivalence_families"],
-            metrics["opposite_direction_fraction"]["allowed_ranking_equivalence_families"],
-        )
-        self.assertNotEqual(displays("r2"), displays("r2_clipped_at_zero"))
-        self.assertNotEqual(displays("r2"), displays("explained_variance"))
-        self.assertEqual(metrics["r2"]["label"], "R²")
+        self.assertNotEqual(display("r2"), display("r2_clipped_at_zero"))
+        self.assertNotEqual(display("r2"), display("explained_variance"))
+        self.assertEqual(metrics["r2"]["label"], "Coefficient of determination (R²)")
         self.assertEqual(metrics["r2_clipped_at_zero"]["label"], "R² (clipped at 0)")
-        self.assertEqual(metrics["explained_variance"]["label"], "Explained variance")
+        self.assertEqual(metrics["explained_variance"]["label"], "Explained variance score")
         self.assertEqual(metrics["topk_overlap"]["label"], "Top-K set overlap")
         self.assertEqual(metrics["topk_precision"]["label"], "Precision@K")
         self.assertEqual(metrics["recall_at_k"]["label"], "Recall@K")
@@ -753,6 +865,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertNotIn("topk_recall", metrics)
 
     def test_equal_size_topk_precision_and_recall_use_overlap_family(self) -> None:
+        metrics = v3_load_registries()
         data_dir = Path(__file__).resolve().parents[1] / "records"
         expected = {
             ("hyperMap", "recall_top20_cross_context"),
@@ -773,7 +886,9 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
                 if key in expected:
                     observed[key] = (
                         protocol["metric_canonical"],
-                        protocol["ranking_equivalence_family"],
+                        v3_derive_wide_display_family(
+                            protocol, metrics[protocol["metric_canonical"]]
+                        ),
                     )
         self.assertEqual(
             observed,
@@ -794,7 +909,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         )
         self.assertEqual(protocol["metric_reported"], "Spearman correlation")
         self.assertEqual(protocol["metric_canonical"], "spearman")
-        self.assertEqual(protocol["ranking_equivalence_family"], "spearman")
+        self.assertNotIn("ranking_equivalence_family", protocol)
         self.assertIn("final_metric_panel", protocol["evidence"])
         evidence = {item["id"]: item for item in data["evidence"]}
         self.assertEqual(
@@ -804,6 +919,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertIn("Spearman correlation", evidence["final_metric_panel"]["excerpt"])
 
     def test_evidence_backed_rbf_mmd_is_not_left_generic(self) -> None:
+        metrics = v3_load_registries()
         data_dir = Path(__file__).resolve().parents[1] / "records"
         expected = {
             ("slim", "mmd_all"): ("biased_multibandwidth_rbf_mmd_squared", "mmd-rbf"),
@@ -820,7 +936,9 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
                 if key in expected:
                     observed[key] = (
                         protocol["metric_canonical"],
-                        protocol["ranking_equivalence_family"],
+                        v3_derive_wide_display_family(
+                            protocol, metrics[protocol["metric_canonical"]]
+                        ),
                     )
         self.assertEqual(observed, expected)
 
@@ -863,15 +981,26 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertEqual(
             metric_family({"population": "VAR"}), "centroid"
         )
+        self.assertEqual(metric_family({"population": "pseudobulk"}), "centroid")
+        self.assertEqual(metric_family({"population": "gene_var"}), "centroid")
+        self.assertEqual(metric_family({"population": "gene_other_stat"}), "centroid")
+        self.assertEqual(
+            metric_family({"population": "differential_expression"}),
+            "differential_expression",
+        )
+        self.assertEqual(
+            metric_family({"population": "cell_composition"}),
+            "composition",
+        )
         self.assertEqual(
             metric_family(
-                {"population": "SC", "metric_family": "marginal_distribution"}
+                {"population": "single_cell", "metric_family": "marginal_distribution"}
             ),
             "marginal_distribution",
         )
         self.assertEqual(
             metric_family(
-                {"population": "SC", "metric_family": "joint_distribution"}
+                {"population": "single_cell", "metric_family": "joint_distribution"}
             ),
             "joint_distribution",
         )
@@ -918,23 +1047,31 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             with self.subTest(protocol_id=protocol_id):
                 self.assertEqual(protocol(file_name, protocol_id)["metric_family"], family)
 
+        metrics = v3_load_registries()
         cellflow_energy = protocol("cellflow.yaml", "reported_energy_pca30")
         self.assertEqual(cellflow_energy["metric_family"], "centroid")
         self.assertEqual(
             cellflow_energy["observed_representation"]["output"]["population"],
-            "PBULK",
+            "pseudobulk",
         )
         self.assertEqual(
-            cellflow_energy["metric_canonical"], "squared_euclidean_between_means"
+            cellflow_energy["metric_canonical"], "squared_euclidean_distance"
         )
-        self.assertEqual(cellflow_energy["ranking_equivalence_family"], "squared-error")
+        self.assertEqual(
+            v3_derive_wide_display_family(
+                cellflow_energy, metrics[cellflow_energy["metric_canonical"]]
+            ),
+            "mse",
+        )
 
         cellflow_sinkhorn = protocol("cellflow.yaml", "sinkhorn_pca30")
         self.assertEqual(
             cellflow_sinkhorn["metric_canonical"], "sinkhorn_divergence"
         )
         self.assertEqual(
-            cellflow_sinkhorn["ranking_equivalence_family"],
+            v3_derive_wide_display_family(
+                cellflow_sinkhorn, metrics[cellflow_sinkhorn["metric_canonical"]]
+            ),
             "sinkhorn-divergence",
         )
 
@@ -946,7 +1083,9 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             pertdiff_energy["metric_canonical"], "energy_distance"
         )
         self.assertEqual(
-            pertdiff_energy["ranking_equivalence_family"],
+            v3_derive_wide_display_family(
+                pertdiff_energy, metrics[pertdiff_energy["metric_canonical"]]
+            ),
             "energy-distance",
         )
         self.assertEqual(pertdiff_energy["confidence"], "explicit")
@@ -964,7 +1103,10 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         protocols = {item["id"]: item for item in myllia["protocols"]}
         pooled_cosine = protocols["pooled_weighted_cosine"]
         self.assertEqual(
-            pooled_cosine["feature_weighting"]["weighting"], "continuous"
+            pooled_cosine["feature_weighting"]["scheme"], "weighted"
+        )
+        self.assertEqual(
+            pooled_cosine["feature_weighting"]["weight_source"], "other"
         )
         self.assertEqual(
             pooled_cosine["comparison_axis"], "across_conditions_and_features"
@@ -1004,7 +1146,11 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertEqual(
             mse["metric_canonical"], "sampling_corrected_panel_mse_ratio"
         )
-        self.assertNotEqual(mse["ranking_equivalence_family"], "squared-error")
+        metrics = v3_load_registries()
+        self.assertNotEqual(
+            v3_derive_wide_display_family(mse, metrics[mse["metric_canonical"]]),
+            "mse",
+        )
         self.assertEqual(mse["comparison_axis"], "across_conditions_and_features")
         self.assertNotIn("cross_perturbation_group", mse)
         self.assertNotIn("cross_perturbation_method", mse)
@@ -1077,15 +1223,15 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         scgen = yaml.safe_load((data_dir / "scGen.yaml").read_text())
         self.assertTrue(
             all(
-                protocol["observed_representation"]["input_state"]["population"] == "SC"
+                protocol["observed_representation"]["input_state"]["population"] == "single_cell"
                 and protocol["observed_representation"]["steps"][0]["operation"]
                 == "mean_expression_across_cells"
                 and protocol["observed_representation"]["output"]["population"]
-                == "PBULK"
+                == "pseudobulk"
                 and protocol["predicted_representation"]["input_state"]["population"]
-                == "SC"
+                == "single_cell"
                 and protocol["predicted_representation"]["output"]["population"]
-                == "PBULK"
+                == "pseudobulk"
                 and protocol["code_review"]["outcome"] == "code_evidence_linked"
                 for protocol in scgen["protocols"]
             )
@@ -1112,7 +1258,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertTrue(
             all(
                 protocol["observed_representation"]["input_state"]["population"]
-                == "DE"
+                == "differential_expression"
                 and protocol["observed_representation"]["steps"] == []
                 and protocol["predicted_representation"]["steps"] == []
                 and protocol["code_review"]["outcome"] == "no_verifiable_code"
@@ -1146,12 +1292,13 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             self.assertTrue(protocol["code_review"].get("discrepancy"))
         for protocol_id in ("deg_rmse", "systema_rmse"):
             self.assertEqual(
-                mvc_protocols[protocol_id]["ranking_equivalence_family"],
-                "mean-per-perturbation-rmse",
+                mvc_protocols[protocol_id]["metric_canonical"],
+                "rmse",
             )
+            self.assertNotIn("ranking_equivalence_family", mvc_protocols[protocol_id])
         self.assertEqual(
             mvc_protocols["direction_acc"]["observed_representation"]["input_state"]["population"],
-            "PBULK",
+            "pseudobulk",
         )
         self.assertEqual(
             mvc_protocols["direction_acc"]["code_review"]["outcome"],
@@ -1166,7 +1313,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertNotIn("cross_perturbation_group", scdrp_protocol)
         self.assertEqual(
             scdrp_protocol["observed_representation"]["input_state"]["population"],
-            "SC",
+            "single_cell",
         )
         self.assertEqual(
             scdrp_protocol["predicted_representation"]["steps"][0]["operation"],
@@ -1193,7 +1340,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertTrue(
             all(
                 protocol["observed_representation"]["input_state"]["population"]
-                == "SC"
+                == "single_cell"
                 and protocol["observed_representation"]["steps"][0]["target"]["value"]
                 == 10_000
                 and protocol["code_review"]["outcome"] == "code_evidence_linked"
@@ -1221,7 +1368,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertTrue(
             all(
                 protocol["predicted_representation"]["input_state"]["population"]
-                == "PBULK"
+                == "pseudobulk"
                 and protocol["predicted_representation"]["steps"] == []
                 and protocol["confidence"] == "code_backed"
                 for protocol in garm["protocols"]
@@ -1231,12 +1378,26 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
 
         perturbvae = yaml.safe_load((data_dir / "perturbVAE.yaml").read_text())
         perturbvae_protocols = {item["id"]: item for item in perturbvae["protocols"]}
+        metrics = v3_load_registries()
         self.assertEqual(
-            perturbvae_protocols["rmse_all"]["ranking_equivalence_family"],
-            "mean-per-perturbation-rmse",
+            perturbvae_protocols["rmse_all"]["metric_canonical"],
+            "rmse",
         )
         self.assertEqual(
-            perturbvae_protocols["regression_r2_all"]["ranking_equivalence_family"],
+            v3_derive_wide_display_family(
+                perturbvae_protocols["rmse_all"], metrics["rmse"]
+            ),
+            "mse",
+        )
+        self.assertEqual(
+            perturbvae_protocols["regression_r2_all"]["metric_canonical"],
+            "squared_pearson",
+        )
+        self.assertEqual(
+            v3_derive_wide_display_family(
+                perturbvae_protocols["regression_r2_all"],
+                metrics["squared_pearson"],
+            ),
             "squared-pearson",
         )
         self.assertTrue(
@@ -1253,7 +1414,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         )
         self.assertEqual(
             presage_protocols["phenocopy_recall_at_10"]["predicted_representation"]["input_state"]["population"],
-            "PBULK",
+            "pseudobulk",
         )
         self.assertIn(
             "training-observed",
@@ -1293,7 +1454,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         raw = perturbhd_protocols["mae_all"]
         self.assertEqual(
             raw["predicted_representation"]["input_state"]["population"],
-            "PBULK",
+            "pseudobulk",
         )
         systema = perturbhd_protocols["systema_pearson_all"]
         self.assertEqual(
@@ -1308,7 +1469,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         )
         self.assertEqual(
             [step["target_space"] for step in discovery["predicted_representation"]["steps"]],
-            ["PCA", "BIO"],
+            ["pca", "biological_program"],
         )
         self.assertIn("max(1, floor(0.02 * n_test))", discovery["hit_truth_threshold"])
 
@@ -1318,7 +1479,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             protocol = scbig_protocols[protocol_id]
             self.assertEqual(
                 protocol["observed_representation"]["output"]["population"],
-                "PBULK",
+                "pseudobulk",
             )
             self.assertEqual(protocol["confidence"], "code_backed")
             self.assertIn("mse_mae_implementation_code", protocol["evidence"])
@@ -1455,6 +1616,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertEqual(mae_accuracy["cross_perturbation_group"], "perturbation_discrimination")
         self.assertEqual(mae_accuracy["cross_perturbation_method"], "observed_query_rank")
         self.assertEqual(mae_accuracy["perturbation_discrimination"]["distance_metric"], "mae")
+        self.assertEqual(mae_accuracy["perturbation_discrimination"]["top_k"], 1)
         self.assertEqual(mae_accuracy["perturbation_discrimination"]["rank_denominator"], "not_applicable")
         self.assertEqual(
             pipelines["norman_mae_accuracy__reported"]["steps"][0]["function"],
@@ -2181,7 +2343,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             "feature_set": "All",
             "feature_k": 8561,
             "centering": "control-centered",
-            "ranking_equivalence_family": "class-recall",
+            "ranking_equivalence_family": "recall",
             "population": "DE",
             "space": "GEX",
             "de_object": "class",
@@ -2190,7 +2352,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         }
         self.assertEqual(
             matrix_column(protocol),
-            "class-recall | DE | control-centered | All | GEX | "
+            "recall | DE | control-centered | All | GEX | "
             "object:class | evidence:mixed | calling:threshold",
         )
 
@@ -2198,7 +2360,7 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         base = {
             "feature_set": "All",
             "centering": "control-centered",
-            "ranking_equivalence_family": "class-recall",
+            "ranking_equivalence_family": "recall",
             "population": "DE",
             "space": "GEX",
             "de_object": "class",
@@ -2362,14 +2524,20 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             )
 
     def test_ranking_equivalence_families_are_canonicalized_safely(self) -> None:
+        metrics = v3_load_registries()
         data_dir = (
             Path(__file__).resolve().parents[1]
             / "records"
         )
         deprecated = {
+            "class-f1",
+            "class-precision",
+            "class-recall",
             "direction-accuracy",
             "sign-agreement",
             "direction-error",
+            "opposite-direction-fraction",
+            "retrieval-rank-rmse",
             "transposed-retrieval-rank-euclidean",
             "transposed-retrieval-rank-rmse",
             "transposed-retrieval-rank-l1",
@@ -2378,22 +2546,31 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
             "transposed-retrieval-rank-weighted-pearson",
             "weighted-r2",
             "weighted-squared-error",
+            "MSE",
+            "MAE",
+            "retrieval-rank-MSE",
+            "retrieval-rank-MAE",
+            "transposed-retrieval-rank-MSE",
+            "transposed-retrieval-rank-MAE",
         }
         families = {}
         for path in data_dir.glob("*.yaml"):
             data = yaml.safe_load(path.read_text())
             for protocol in data["protocols"]:
-                families[(data["paper"]["citekey"], protocol["id"])] = protocol[
-                    "ranking_equivalence_family"
-                ]
+                self.assertNotIn("ranking_equivalence_family", protocol)
+                families[(data["paper"]["citekey"], protocol["id"])] = (
+                    v3_derive_wide_display_family(
+                        protocol, metrics[protocol["metric_canonical"]]
+                    )
+                )
         self.assertFalse(deprecated & set(families.values()))
         self.assertEqual(
             families[("attentionPert", "opposite_direction_top20_de")],
-            "opposite-direction-fraction",
+            "direction-concordance",
         )
         self.assertEqual(
             families[("sbb", "pds_wmse")],
-            "transposed-retrieval-rank-MSE",
+            "transposed-retrieval-rank-mse",
         )
 
     def test_context_rejects_grouped_dataset_placeholder(self) -> None:
@@ -2416,7 +2593,6 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
                 "operation": "aggregation",
                 "unit": "perturbation",
                 "function": "mean",
-                "weight_source": "uniform",
                 "evidence": ["metric"],
                 "confidence": "explicit",
             },
@@ -2437,7 +2613,6 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
                 "operation": "aggregation",
                 "unit": "metric",
                 "function": "mean",
-                "weight_source": "uniform",
                 "evidence": ["summary"],
                 "confidence": "explicit",
             },
@@ -2452,9 +2627,9 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
 
         self.assertEqual(
             post_metric_summary(steps),
-            "aggregate:perturbation:mean[uniform] > "
+            "aggregate:perturbation:mean > "
             "normalize:metric:fraction_of_reference_gap > "
-            "aggregate:metric:mean[uniform]",
+            "aggregate:metric:mean",
         )
 
     def test_step_evidence_is_globalized_for_public_table(self) -> None:
@@ -2474,20 +2649,85 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
         self.assertEqual(steps[0]["evidence"], ["summary"])
 
     def test_equal_weight_mean_must_be_explicit(self) -> None:
-        with self.assertRaisesRegex(ValueError, "mean requires weight_source 'uniform'"):
+        self.assertEqual(
+            UNWEIGHTED_AGGREGATION_FUNCTIONS,
+            {"mean", "median", "sum", "mean_rank", "median_rank"},
+        )
+        # Unweighted aggregation functions omit weight_source and [uniform] in summary
+        for fn in sorted(UNWEIGHTED_AGGREGATION_FUNCTIONS):
+            step = {
+                "operation": "aggregation",
+                "unit": "perturbation",
+                "function": fn,
+                "evidence": ["summary"],
+                "confidence": "explicit",
+            }
+            if fn in {"mean_rank", "median_rank"}:
+                step["tie_handling"] = "average_rank"
             validate_post_metric_steps(
-                [
-                    {
-                        "operation": "aggregation",
-                        "unit": "perturbation",
-                        "function": "mean",
-                        "evidence": ["summary"],
-                        "confidence": "explicit",
-                    }
-                ],
+                [step],
                 path=Path("example.yaml"),
                 protocol_id="example",
                 evidence_ids=EVIDENCE_IDS,
+            )
+            self.assertEqual(post_metric_summary([step]), f"aggregate:perturbation:{fn}")
+            self.assertNotIn("[uniform]", post_metric_summary([step]))
+
+            # Every unweighted function rejects weight_source (including "uniform")
+            for forbidden_ws in ("uniform", "cell_count"):
+                with self.subTest(fn=fn, forbidden_ws=forbidden_ws):
+                    with self.assertRaisesRegex(
+                        ValueError, "unweighted function .* cannot set weight_source"
+                    ):
+                        validate_post_metric_steps(
+                            [{**step, "weight_source": forbidden_ws}],
+                            path=Path("example.yaml"),
+                            protocol_id="example",
+                            evidence_ids=EVIDENCE_IDS,
+                        )
+
+        # weighted_mean requires a valid weight_source in AGGREGATION_WEIGHT_SOURCES
+        for invalid_ws in (None, "uniform", "bogus"):
+            bad_weighted = {
+                "operation": "aggregation",
+                "unit": "perturbation",
+                "function": "weighted_mean",
+                "evidence": ["summary"],
+                "confidence": "explicit",
+            }
+            if invalid_ws is not None:
+                bad_weighted["weight_source"] = invalid_ws
+            with self.subTest(invalid_ws=invalid_ws):
+                with self.assertRaisesRegex(
+                    ValueError, "weighted_mean requires weight_source"
+                ):
+                    validate_post_metric_steps(
+                        [bad_weighted],
+                        path=Path("example.yaml"),
+                        protocol_id="example",
+                        evidence_ids=EVIDENCE_IDS,
+                    )
+
+        for valid_ws in sorted(AGGREGATION_WEIGHT_SOURCES):
+            weighted_step = {
+                "operation": "aggregation",
+                "unit": "perturbation",
+                "function": "weighted_mean",
+                "weight_source": valid_ws,
+                "evidence": ["summary"],
+                "confidence": "explicit",
+            }
+            if valid_ws == "other":
+                weighted_step["details"] = "Custom weighting scheme."
+            validate_post_metric_steps(
+                [weighted_step],
+                path=Path("example.yaml"),
+                protocol_id="example",
+                evidence_ids=EVIDENCE_IDS,
+            )
+            self.assertEqual(
+                post_metric_summary([weighted_step]),
+                f"aggregate:perturbation:weighted_mean[{valid_ws}]",
             )
 
     def test_fraction_of_gap_requires_positive_reference(self) -> None:
@@ -2581,7 +2821,6 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
                     "operation": "aggregation",
                     "unit": "metric",
                     "function": "mean",
-                    "weight_source": "uniform",
                     "evidence": ["summary"],
                     "confidence": "explicit",
                 }
@@ -2635,16 +2874,278 @@ class EvaluationProtocolPilotTests(unittest.TestCase):
                             "operation": "aggregation",
                             "unit": "perturbation",
                             "function": "mean",
-                            "weight_source": "uniform",
                             "evidence": ["metric"],
                             "confidence": "explicit",
                         }
                     ],
                 },
                 path=Path("example.yaml"),
-            ),
+                ),
             "encoded",
         )
+
+    def test_v3_validate_feature_weighting_enforces_scheme_and_keys(self) -> None:
+        self.assertEqual(V3_WEIGHTING_SCHEMES, {"unweighted", "weighted"})
+        self.assertEqual(
+            V3_WEIGHT_SOURCES,
+            {"de_statistic", "effect_magnitude", "variance_ratio", "other"},
+        )
+
+        # Valid unweighted
+        v3_validate_feature_weighting(
+            {"scheme": "unweighted"}, path=Path("example.yaml"), protocol_id="p1"
+        )
+
+        # Reject non-mapping and legacy weighting key
+        with self.assertRaisesRegex(ValueError, "must be a mapping"):
+            v3_validate_feature_weighting(
+                "unweighted", path=Path("example.yaml"), protocol_id="p1"
+            )
+        with self.assertRaisesRegex(ValueError, "retired key feature_weighting.weighting"):
+            v3_validate_feature_weighting(
+                {"weighting": "uniform"}, path=Path("example.yaml"), protocol_id="p1"
+            )
+        with self.assertRaisesRegex(ValueError, "invalid feature_weighting.scheme"):
+            v3_validate_feature_weighting(
+                {"scheme": "uniform"}, path=Path("example.yaml"), protocol_id="p1"
+            )
+
+        # Reject extra keys on scheme: unweighted
+        for extra_key, extra_val in (
+            ("weight_source", "de_statistic"),
+            ("details", "Should be rejected"),
+            ("transform", "none"),
+        ):
+            with self.subTest(extra_key=extra_key):
+                with self.assertRaisesRegex(
+                    ValueError, "unweighted protocol .* cannot set feature_weighting keys"
+                ):
+                    v3_validate_feature_weighting(
+                        {"scheme": "unweighted", extra_key: extra_val},
+                        path=Path("example.yaml"),
+                        protocol_id="p1",
+                    )
+
+        # Valid weighted schemes (including optional details) and matrix_column formatting
+        metrics = v3_load_registries()
+        for source in sorted(V3_WEIGHT_SOURCES):
+            weighted_block = {
+                "scheme": "weighted",
+                "weight_source": source,
+                "reference_population": "control",
+                "data": "observed",
+                "transform": "normalized squared t-statistic",
+                "details": "Explicit weighting details.",
+            }
+            v3_validate_feature_weighting(
+                weighted_block, path=Path("example.yaml"), protocol_id="p1"
+            )
+            proto = {
+                "observed_representation": {
+                    "output": {"population": "pseudobulk", "space": "gene_expression"},
+                    "steps": [],
+                },
+                "comparison_features": {
+                    "feature_set": "all",
+                    "target_gene_policy": {"policy": "ordinary"},
+                },
+                "feature_weighting": weighted_block,
+                "reference_population": "control",
+                "metric_canonical": "mse",
+                "comparison_axis": "across_features_per_condition",
+            }
+            col = v3_matrix_column(proto, metrics["mse"])
+            self.assertIn(f"__weighted-{source}__mse", col)
+
+        # Missing required keys on scheme: weighted
+        base_weighted = {
+            "scheme": "weighted",
+            "weight_source": "de_statistic",
+            "reference_population": "control",
+            "data": "observed",
+            "transform": "squared",
+        }
+        for req_key in ("weight_source", "reference_population", "data", "transform"):
+            incomplete = {k: v for k, v in base_weighted.items() if k != req_key}
+            with self.subTest(missing_key=req_key):
+                with self.assertRaisesRegex(ValueError, "feature_weighting missing"):
+                    v3_validate_feature_weighting(
+                        incomplete, path=Path("example.yaml"), protocol_id="p1"
+                    )
+
+        # Unsupported key, invalid weight_source, or blank string fields on scheme: weighted
+        with self.assertRaisesRegex(ValueError, "unsupported keys"):
+            v3_validate_feature_weighting(
+                {**base_weighted, "unknown_key": 1},
+                path=Path("example.yaml"),
+                protocol_id="p1",
+            )
+        with self.assertRaisesRegex(ValueError, "invalid weight_source"):
+            v3_validate_feature_weighting(
+                {**base_weighted, "weight_source": "continuous_DE"},
+                path=Path("example.yaml"),
+                protocol_id="p1",
+            )
+        for text_key in ("reference_population", "data", "transform"):
+            with self.assertRaisesRegex(ValueError, "must be a non-empty string"):
+                v3_validate_feature_weighting(
+                    {**base_weighted, text_key: "   "},
+                    path=Path("example.yaml"),
+                    protocol_id="p1",
+                )
+
+    def test_gene_other_stat_and_single_cell_matrix_column_disambiguation(self) -> None:
+        self.assertEqual(
+            V3_GENE_OTHER_STATS, {"skewness", "excess_kurtosis", "zero_count"}
+        )
+        metrics = v3_load_registries()
+
+        def make_stat_rep(stat: str | None, *, include_step: bool = True) -> dict:
+            steps = []
+            if include_step:
+                step: dict = {"operation": "compute_gene_other_stat"}
+                if stat is not None:
+                    step["statistic"] = stat
+                steps.append(step)
+            return {
+                "input_state": {
+                    "population": "single_cell",
+                    "space": "gene_expression",
+                    "expression_scale": "log_expression",
+                },
+                "steps": steps,
+                "output": {"population": "gene_other_stat", "space": "gene_expression"},
+                "pipeline_completeness": "complete",
+                "evidence": ["metric"],
+            }
+
+        def make_stat_protocol(obs_stat: str, pred_stat: str) -> dict:
+            return {
+                "id": f"rel_mae_{obs_stat}",
+                "contexts": ["ctx"],
+                "observed_representation": make_stat_rep(obs_stat),
+                "predicted_representation": make_stat_rep(pred_stat),
+                "comparison_features": {
+                    "feature_set": "all",
+                    "target_gene_policy": {
+                        "policy": "ordinary",
+                        "confidence": "explicit",
+                        "evidence": ["metric"],
+                        "details": "All genes scored.",
+                    },
+                },
+                "feature_weighting": {"scheme": "unweighted"},
+                "metric_family": "centroid",
+                "metric_reported": f"Relative MAE ({obs_stat})",
+                "metric_canonical": "relative_mae",
+                "comparison_axis": "across_features_per_condition",
+                "reference_population": "none",
+                "code_review": {
+                    "outcome": "no_verifiable_code",
+                    "details": "Unit test fixture.",
+                },
+                "evidence": ["metric"],
+                "confidence": "explicit",
+            }
+
+        # Valid statistics pass and produce distinct matrix columns
+        cols = {}
+        for stat in sorted(V3_GENE_OTHER_STATS):
+            proto = make_stat_protocol(stat, stat)
+            v3_validate_protocol(
+                proto,
+                path=Path("example.yaml"),
+                context_ids={"ctx"},
+                evidence_ids=EVIDENCE_IDS,
+                metrics=metrics,
+            )
+            cols[stat] = v3_matrix_column(proto, metrics["relative_mae"])
+            self.assertEqual(
+                cols[stat],
+                f"gene_other_stat__{stat}__gene_expression__uncentered__all__target-ordinary__unweighted__relative-mae",
+            )
+        self.assertNotEqual(cols["skewness"], cols["excess_kurtosis"])
+        self.assertEqual(len(set(cols.values())), 3)
+
+        # Missing compute_gene_other_stat when output population is gene_other_stat
+        with self.assertRaisesRegex(
+            ValueError, "output population 'gene_other_stat' requires a compute_gene_other_stat step"
+        ):
+            v3_validate_representation(
+                make_stat_rep(None, include_step=False),
+                path=Path("example.yaml"),
+                owner="observed",
+                evidence_ids=EVIDENCE_IDS,
+            )
+
+        # Invalid statistic or unsupported keys on compute_gene_other_stat
+        for bad_stat in (None, "variance", "mean", "kurtosis"):
+            with self.assertRaisesRegex(
+                ValueError, "compute_gene_other_stat invalid statistic"
+            ):
+                v3_validate_representation(
+                    make_stat_rep(bad_stat),
+                    path=Path("example.yaml"),
+                    owner="observed",
+                    evidence_ids=EVIDENCE_IDS,
+                )
+        bad_extra_rep = make_stat_rep("skewness")
+        bad_extra_rep["steps"][0]["extra"] = True
+        with self.assertRaisesRegex(
+            ValueError, "compute_gene_other_stat has unsupported keys"
+        ):
+            v3_validate_representation(
+                bad_extra_rep,
+                path=Path("example.yaml"),
+                owner="observed",
+                evidence_ids=EVIDENCE_IDS,
+            )
+
+        # Mismatched observed vs predicted statistic fails v3_validate_protocol
+        with self.assertRaisesRegex(
+            ValueError, "observed and predicted compute_gene_other_stat statistics differ"
+        ):
+            v3_validate_protocol(
+                make_stat_protocol("skewness", "excess_kurtosis"),
+                path=Path("example.yaml"),
+                context_ids={"ctx"},
+                evidence_ids=EVIDENCE_IDS,
+                metrics=metrics,
+            )
+
+        # single_cell marginal vs joint disambiguation in v3_matrix_column
+        sc_base = {
+            "observed_representation": {
+                "output": {"population": "single_cell", "space": "gene_expression"},
+                "steps": [],
+            },
+            "comparison_features": {
+                "feature_set": "hvg",
+                "k": 2000,
+                "target_gene_policy": {"policy": "ordinary"},
+            },
+            "feature_weighting": {"scheme": "unweighted"},
+            "reference_population": "none",
+            "metric_canonical": "wasserstein_1",
+            "comparison_axis": "across_cells_and_features_per_condition",
+        }
+        col_marginal = v3_matrix_column(
+            {**sc_base, "metric_family": "marginal_distribution"},
+            metrics["wasserstein_1"],
+        )
+        col_joint = v3_matrix_column(
+            {**sc_base, "metric_family": "joint_distribution"},
+            metrics["wasserstein_1"],
+        )
+        self.assertEqual(
+            col_marginal,
+            "single_cell__marginal__gene_expression__uncentered__hvg->1000__target-ordinary__unweighted__wasserstein-1",
+        )
+        self.assertEqual(
+            col_joint,
+            "single_cell__joint__gene_expression__uncentered__hvg->1000__target-ordinary__unweighted__wasserstein-1",
+        )
+        self.assertNotEqual(col_marginal, col_joint)
 
 
 if __name__ == "__main__":

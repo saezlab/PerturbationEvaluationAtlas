@@ -75,14 +75,14 @@ protocols:
   - unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -92,13 +92,13 @@ protocols:
     details: Observed class from DESeq2 pseudobulk contrast.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -107,7 +107,7 @@ protocols:
     - aggregation
     details: Model answers a binary question about the target gene.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: TahoeQA gene–drug queries selected from measured response labels.
     target_gene_policy:
       policy: not_applicable
@@ -119,11 +119,10 @@ protocols:
       - aggregation
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -166,14 +165,14 @@ protocols:
   - unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -183,13 +182,13 @@ protocols:
     details: Observed class from DESeq2 pseudobulk contrast.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -198,7 +197,7 @@ protocols:
     - aggregation
     details: Model answers a binary question about the target gene.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: TahoeQA gene–drug queries selected from measured response labels.
     target_gene_policy:
       policy: not_applicable
@@ -210,11 +209,10 @@ protocols:
       - aggregation
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -257,14 +255,14 @@ protocols:
   - unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -274,13 +272,13 @@ protocols:
     details: Observed class from DESeq2 pseudobulk contrast.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -289,7 +287,7 @@ protocols:
     - aggregation
     details: Model answers a binary question about the target gene.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: TahoeQA gene–drug queries selected from measured response labels.
     target_gene_policy:
       policy: not_applicable
@@ -301,11 +299,10 @@ protocols:
       - aggregation
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -348,14 +345,14 @@ protocols:
   - unseen_drugs
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -365,13 +362,13 @@ protocols:
     details: Observed class from DESeq2 pseudobulk contrast.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task
@@ -380,7 +377,7 @@ protocols:
     - aggregation
     details: Model answers a binary question about the target gene.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: TahoeQA gene–drug queries selected from measured response labels.
     target_gene_policy:
       policy: not_applicable
@@ -392,11 +389,10 @@ protocols:
       - aggregation
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   code_review:
@@ -448,7 +444,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     confidence: explicit

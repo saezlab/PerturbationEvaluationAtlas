@@ -86,34 +86,34 @@ protocols:
   - independent_crispri_validation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted DEG lists derived separately; public paper does not specify the DE test, threshold,
       ranking rule, or N construction
@@ -141,11 +141,10 @@ protocols:
         and the paper prose does not state whether perturbed target genes are retained ordinarily, excluded, or
         specially handled inside the CellEval DEG calling and DEG-based metric computations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap at N
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -196,34 +195,34 @@ protocols:
   - independent_crispri_validation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted DEG lists derived separately; public paper does not specify the DE test, threshold,
       ranking rule, or N construction
@@ -250,11 +249,10 @@ protocols:
         and the paper prose does not state whether perturbed target genes are retained ordinarily, excluded, or
         specially handled inside the CellEval DEG calling and DEG-based metric computations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE-direction
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -303,34 +301,34 @@ protocols:
   - independent_crispri_validation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted DEG lists derived separately; public paper does not specify the DE test, threshold,
       ranking rule, or N construction
@@ -357,11 +355,10 @@ protocols:
         and the paper prose does not state whether perturbed target genes are retained ordinarily, excluded, or
         specially handled inside the CellEval DEG calling and DEG-based metric computations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ROC-AUC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -394,7 +391,7 @@ protocols:
     reference_population: control
     multiple_testing: unknown
     evidence_basis: unknown
-    evaluated_object: signed_classes
+    evaluated_object: binary_calls
     thresholds: []
     applies_to: both
     ranking_details: observed and predicted DEG lists derived separately; public paper does not specify the DE test,
@@ -410,34 +407,34 @@ protocols:
   - independent_crispri_validation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted DEG lists derived separately; public paper does not specify the DE test, threshold,
       ranking rule, or N construction
@@ -464,11 +461,10 @@ protocols:
         and the paper prose does not state whether perturbed target genes are retained ordinarily, excluded, or
         specially handled inside the CellEval DEG calling and DEG-based metric computations.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: PR-AUC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -501,7 +497,7 @@ protocols:
     reference_population: control
     multiple_testing: unknown
     evidence_basis: unknown
-    evaluated_object: signed_classes
+    evaluated_object: binary_calls
     thresholds: []
     applies_to: both
     ranking_details: observed and predicted DEG lists derived separately; public paper does not specify the DE test,
@@ -517,36 +513,36 @@ protocols:
   - independent_crispri_validation
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: wild-type cells of the same annotated cell type
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: wild-type cells of the same annotated cell type
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus perturbed target genes
     k: approximately 5000 plus targets
     target_gene_policy:
@@ -557,11 +553,10 @@ protocols:
       details: top 5,000 HVGs plus perturbed target genes; the union is the actual evaluated feature matrix, not
         only a model-input vocabulary.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -597,30 +592,30 @@ protocols:
   - independent_crispri_validation
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus perturbed target genes
     k: approximately 5000 plus targets
     target_gene_policy:
@@ -631,11 +626,10 @@ protocols:
       details: top 5,000 HVGs plus perturbed target genes; the union is the actual evaluated feature matrix, not
         only a model-input vocabulary.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -659,36 +653,36 @@ protocols:
   - independent_crispri_validation
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: wild-type cells of the same annotated cell type
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: wild-type cells of the same annotated cell type
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus perturbed target genes
     k: approximately 5000 plus targets
     target_gene_policy:
@@ -699,11 +693,10 @@ protocols:
       details: top 5,000 HVGs plus perturbed target genes; the union is the actual evaluated feature matrix, not
         only a model-input vocabulary.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE-delta
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -738,36 +731,36 @@ protocols:
   - independent_crispri_validation
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: wild-type cells of the same annotated cell type
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
       reference_population: control
       details: wild-type cells of the same annotated cell type
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 5,000 HVGs plus perturbed target genes
     k: approximately 5000 plus targets
     target_gene_policy:
@@ -778,11 +771,10 @@ protocols:
       details: top 5,000 HVGs plus perturbed target genes; the union is the actual evaluated feature matrix, not
         only a model-input vocabulary.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L1 Discrimination Score
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -811,7 +803,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -825,44 +817,44 @@ protocols:
   - independent_crispri_validation
   observed_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: pertTF
       fit_scope: training_split
       details: pertTF cell embeddings extracted from the training-split model and averaged within predicted and
         observed perturbed populations.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   predicted_representation:
     input_state:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: FM
+      target_space: foundation_model
       method: foundation_model
       resource: pertTF
       fit_scope: training_split
       details: pertTF cell embeddings extracted from the training-split model and averaged within predicted and
         observed perturbed populations.
     output:
-      population: PBULK
-      space: FM
+      population: pseudobulk
+      space: foundation_model
     pipeline_completeness: partial
     details: CellEval comparisons use the top 5,000 HVGs plus perturbed target genes for pertTF, scGPT, and GEARS;
       the scFoundation-only approximately 20,000-gene comparison is retained only in details
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -870,11 +862,10 @@ protocols:
       details: Evaluates cosine similarity between predicted and observed pertTF latent cell embeddings (FM space)
         rather than gene-expression coordinates; gene-level target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: cosine similarity of predicted and true perturbed cell embeddings
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:

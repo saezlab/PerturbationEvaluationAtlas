@@ -139,30 +139,30 @@ protocols:
   - unseen_drug_combinations
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbed-versus-control genes ranked by absolute Scanpy z-score separately for each test
       condition
@@ -187,11 +187,10 @@ protocols:
       details: Evaluated contexts use only non-genetic chemical and environmental/biological perturbations with
         no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -214,30 +213,30 @@ protocols:
   - unseen_drug_combinations
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbed-versus-control genes ranked by absolute Scanpy z-score separately for each test
       condition
@@ -262,11 +261,10 @@ protocols:
       details: Evaluated contexts use only non-genetic chemical and environmental/biological perturbations with
         no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -288,36 +286,36 @@ protocols:
   - unseen_drug_combinations
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbed-versus-control genes ranked by absolute Scanpy z-score separately for each test
       condition
@@ -342,11 +340,10 @@ protocols:
       details: Evaluated contexts use only non-genetic chemical and environmental/biological perturbations with
         no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -379,36 +376,36 @@ protocols:
   - unseen_drug_combinations
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbed-versus-control genes ranked by absolute Scanpy z-score separately for each test
       condition
@@ -433,11 +430,10 @@ protocols:
       details: Evaluated contexts use only non-genetic chemical and environmental/biological perturbations with
         no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -470,30 +466,30 @@ protocols:
   - unseen_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbed-versus-control genes ranked by absolute Scanpy z-score separately for each test
       condition
@@ -518,7 +514,7 @@ protocols:
       details: Evaluated contexts use only non-genetic chemical and environmental/biological perturbations with
         no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Reviewed manuscript text does not specify whether or how observed and predicted cell counts are matched
@@ -535,7 +531,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -557,30 +552,30 @@ protocols:
   - unseen_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbed-versus-control genes ranked by absolute Scanpy z-score separately for each test
       condition
@@ -605,7 +600,7 @@ protocols:
       details: Evaluated contexts use only non-genetic chemical and environmental/biological perturbations with
         no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Reviewed manuscript text does not specify whether or how observed and predicted cell counts are matched
@@ -622,7 +617,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -644,30 +638,30 @@ protocols:
   - unseen_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbed-versus-control genes ranked by absolute Scanpy z-score separately for each test
       condition
@@ -692,7 +686,7 @@ protocols:
       details: Evaluated contexts use only non-genetic chemical and environmental/biological perturbations with
         no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Reviewed manuscript text does not specify whether or how observed and predicted cell counts are matched
@@ -709,7 +703,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: KL divergence
   metric_canonical: kl_divergence
-  ranking_equivalence_family: kl-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -732,30 +725,30 @@ protocols:
   - unseen_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbed-versus-control genes ranked by absolute Scanpy z-score separately for each test
       condition
@@ -780,7 +773,7 @@ protocols:
       details: Evaluated contexts use only non-genetic chemical and environmental/biological perturbations with
         no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Reviewed manuscript text does not specify whether or how observed and predicted cell counts are matched
@@ -797,7 +790,6 @@ protocols:
   metric_family: marginal_distribution
   metric_reported: KL divergence
   metric_canonical: kl_divergence
-  ranking_equivalence_family: kl-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -820,30 +812,30 @@ protocols:
   - unseen_drug_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Dataset-specific training-fitted preprocessing; expression metrics are evaluated on truth-ranked top-100
       or top-5,000 gene panels in each dataset's retained normalized expression space
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed perturbed-versus-control genes ranked by absolute Scanpy z-score separately for each test
       condition
@@ -868,7 +860,7 @@ protocols:
       details: Evaluated contexts use only non-genetic chemical and environmental/biological perturbations with
         no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Reviewed manuscript text does not specify whether or how observed and predicted cell counts are matched
@@ -885,7 +877,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Wasserstein distance
   metric_canonical: wasserstein_1
-  ranking_equivalence_family: wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -908,30 +899,30 @@ protocols:
   - unseen_drug_combinations
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: The evaluator receives the observed top-100 DE ranking after upstream perturbed-versus-control Scanpy
       differential-expression analysis. The retained expression preprocessing is dataset-specific and partial.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: linear_normalized_expression
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     details: The evaluator receives a predicted top-100 DE ranking, but the public source does not establish the
       upstream predicted-versus-control DE method, statistic, or preprocessing order.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed and predicted perturbed-versus-control genes ranked separately by differential-expression
       statistic
@@ -956,11 +947,10 @@ protocols:
       details: Evaluated contexts use only non-genetic chemical and environmental/biological perturbations with
         no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Common-DEGs
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

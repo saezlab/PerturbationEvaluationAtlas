@@ -25,7 +25,7 @@ ScholarlyRecord
   │     ├── PredictedRepresentation
   │     ├── ComparisonFeatures
   │     ├── FeatureWeighting
-  │     ├── optional CellSampleSize (required on SC)
+  │     ├── optional CellSampleSize (required on single_cell)
   │     ├── optional DEConstruction
   │     └── CodeReview
   └── ReportingPipeline ── consumes one or more AtomicProtocols
@@ -299,12 +299,12 @@ protocols:
     observed_representation: {...}
     predicted_representation: {...}
     comparison_features: {...}
-    feature_weighting: {...}
+    feature_weighting: {scheme: unweighted}
     metric_family: centroid
     metric_reported: Pearson delta
     metric_canonical: pearson
-    ranking_equivalence_family: pearson
     reference_population: control
+    comparison_axis: across_features_per_condition
     code_review: {...}
     evidence: [metric_definition]
     confidence: explicit
@@ -317,8 +317,8 @@ Both sides use the same structure and are never implicitly assumed equal:
 ```yaml
 observed_representation:
   input_state:
-    population: SC
-    space: GEX
+    population: single_cell
+    space: gene_expression
     expression_scale: counts
   steps:
     - operation: normalize_counts
@@ -336,25 +336,33 @@ observed_representation:
     - operation: subtract_reference
       reference_population: control
   output:
-    population: PBULK
-    space: GEX
+    population: pseudobulk
+    space: gene_expression
   pipeline_completeness: complete
   evidence: [preprocessing_code]
   details: ...
 ```
 
+All canonical database enumerations use uniform `lowercase_snake_case` tokens
+(while dense matrix headers render compact display labels such as `PBULK`, `SC`,
+`DE`, `COMP`, `VAR`, `STAT`, `GEX`, `PCA`, `HVG`, `DEG`).
+
 Population values are:
 
-- `SC`: cell-level vectors remain represented;
-- `PBULK`: one aggregated expression vector per condition;
-- `VAR`: one gene-wise dispersion vector per condition;
-- `DE`: differential-expression evidence, rankings, calls, or classes;
-- `COMP`: cell-state/type composition, whose values normally sum to one within a
+- `single_cell` (`SC`): cell-level vectors remain represented;
+- `pseudobulk` (`PBULK`): one aggregated expression vector per condition;
+- `gene_var` (`VAR`): one gene-wise dispersion vector (variance or SD) per condition;
+- `gene_other_stat` (`STAT`): one non-mean, non-dispersion per-gene statistic
+  vector (`skewness`, `excess_kurtosis`, or `zero_count`) per condition;
+- `differential_expression` (`DE`): differential-expression evidence, rankings, calls, or classes;
+- `cell_composition` (`COMP`): cell-state/type composition, whose values normally sum to one within a
   condition. As a temporary schema approximation, U-Pert population-mass outputs
-  are also encoded as `COMP`; their record details explicitly state that these
+  are also encoded as `cell_composition`; their record details explicitly state that these
   values are unconstrained abundance rather than true composition.
 
-Spaces are `GEX`, `PCA`, `NLE`, `FM`, `BIO`, `OTHER`, and `NR`.
+Spaces are `gene_expression` (`GEX`), `pca` (`PCA`), `nonlinear_latent` (`NLE`),
+`foundation_model` (`FM`), `biological_program` (`BIO`), `other`, and
+`not_applicable`.
 
 The input `expression_scale` is `counts`, `linear_normalized_expression`,
 `log_expression`, `standardized_expression`, `not_applicable`, `other`, or
@@ -399,6 +407,7 @@ Controlled representation operations are:
 - `embed`
 - `compute_differential_expression`
 - `compute_gene_variance`
+- `compute_gene_other_stat` (`statistic: skewness | excess_kurtosis | zero_count`)
 - `compute_cell_state_composition`
 - `other`
 
@@ -436,11 +445,11 @@ Embedding and biological-scoring projections use:
 
 ```yaml
 operation: embed
-target_space: PCA            # PCA | NLE | FM | BIO | OTHER
+target_space: pca            # pca | nonlinear_latent | foundation_model |
+                             # biological_program | other
 method: pca                  # pca | foundation_model | nonlinear_latent |
-                             # aucell | consensus | gsea | gsva | mdt | mlm |
-                             # ora | scanpy_score_genes | udt | ulm | viper |
-                             # waggr | zscore | other | unknown
+                             # aucell | gsea | ora | scanpy_score_genes |
+                             # ulm | waggr | other | unknown
 resource: PROGENy            # optional prior-knowledge network or gene-set resource
 dimensions: 50               # optional positive integer when fixed and known
 fit_scope: training_split    # training_split | controls_only | observed_data |
@@ -452,8 +461,9 @@ evidence: [pca_code]         # optional evidence IDs
 
 `embed.method` disambiguates the scoring or projection algorithm from any
 prior-knowledge gene-set or network collection (`resource`, such as `PROGENy`,
-`MSigDB Hallmark`, `KEGG 2021 Human`, `Reactome`, or `Gene Ontology`); its
-enrichment methods reuse the `decoupler`-aligned algorithm vocabulary.
+`MSigDB Hallmark`, `KEGG 2021 Human`, `Reactome`, or `Gene Ontology`), keeping
+controlled tokens only for enrichment algorithms observed in the curated
+literature (use `other` with `details` for custom or unattested scoring rules).
 `dimensions` is populated only when the output dimensionality is a fixed, known
 positive integer; adaptive rank caps (such as `min(100, n_cells - 1, n_genes)`)
 or additional post-projections (such as covariance-shrunk sphering or graph
@@ -474,7 +484,7 @@ predicted representation:
 
 ```yaml
 comparison_features:
-  feature_set: DEG        # All | HVG | HEG | DEG | Curated | Other
+  feature_set: deg        # all | hvg | heg | deg | curated | other
   feature_ranking_basis: effect  # significance | effect | expression | other
   k: 20                   # exact integer or source-reported dynamic rule
   details: ranked by absolute observed log-fold change
@@ -489,7 +499,7 @@ comparison_features:
 ```
 
 `feature_k_bin` is derived only for the readable wide table and is never source
-ontology. `feature_set: All` never receives a top-K bin.
+ontology. `feature_set: all` never receives a top-K bin.
 
 Every comparison-feature block must declare a nested `target_gene_policy`
 sub-object. Controlled values for `target_gene_policy.policy` are:
@@ -556,10 +566,10 @@ universe, the universe is encoded separately rather than left only in prose:
 
 ```yaml
 comparison_features:
-  feature_set: DEG
+  feature_set: deg
   feature_ranking_basis: effect
   k: 20
-  feature_universe_set: HVG
+  feature_universe_set: hvg
   feature_universe_k: 200
   feature_universe_ranking: control_variance
 ```
@@ -573,24 +583,27 @@ not be smaller than an integer inner `k`. Controlled universe rankings are
 
 ```yaml
 feature_weighting:
-  weighting: continuous       # uniform | continuous
-  weight_source: DE_statistic # DE_statistic | effect_magnitude |
+  scheme: weighted            # unweighted | weighted
+  weight_source: de_statistic # de_statistic | effect_magnitude |
                               # variance_ratio | other
   reference_population: control
   data: observed
   transform: absolute → minmax → square
 ```
 
-Weighted metrics retain their base canonical metric and equivalence family;
-weighting is an orthogonal construction.
+Unweighted protocols set `feature_weighting: {scheme: unweighted}` and cannot
+set weight metadata keys; `scheme: weighted` requires `weight_source`,
+`reference_population`, `data`, and `transform`. Weighted metrics retain their
+base canonical metric and display family; weighting is an orthogonal construction.
 
 ### Cell sample-size control
 
 Single-cell distributional scores (such as biased MMD, Wasserstein/Sinkhorn,
 and energy distance) can exhibit substantial finite-sample bias when observed
-and predicted cell counts differ or are subsampled. Every `SC` AtomicProtocol
-must declare a top-level `cell_sample_size` sub-object; the block is optional
-on `PBULK`, `VAR`, `DE`, and `COMP` protocols.
+and predicted cell counts differ or are subsampled. Every `single_cell`
+AtomicProtocol must declare a top-level `cell_sample_size` sub-object; the block
+is optional on `pseudobulk`, `gene_var`, `gene_other_stat`,
+`differential_expression`, and `cell_composition` protocols.
 
 ```yaml
 cell_sample_size:
@@ -655,15 +668,32 @@ U-Pert's population-mass comparisons temporarily use `composition`. This is a
 documented schema approximation, not a claim that unconstrained abundance is
 mathematically compositional.
 
-`metric_reported` preserves author terminology. `metric_canonical` and
-`ranking_equivalence_family` are controlled keys defined in
-`metric_registry.yaml` and `ranking_equivalence_registry.yaml`.
+`metric_reported` preserves author terminology as free-text provenance.
+`metric_canonical` is a controlled `lowercase_snake_case` mathematical metric
+key defined in `metric_registry.yaml` (version `4.0`), where every entry carries
+a clear human-readable `label`, a concise mathematical `definition` (placeholder
+definitions are rejected by `build.py`), `default_orientation`, and
+`scope_kind` (`within_or_general` vs. `cross_perturbation`).
 
-A canonical metric may permit several exact equivalence families when its name
-is deliberately broader than the complete construction. Every AtomicProtocol
-still selects exactly one allowed family. The registry also maps that family to
-a readable `wide_display_family`. Equivalence means identical model rankings
-when all other ranking-relevant protocol fields are fixed.
+Every non-discrimination canonical metric maps deterministically to one scalar
+`lowercase-kebab-case` `wide_display_family` in `metric_registry.yaml`,
+coarsening rank-equivalent parameterizations (such as `mse`, `rmse`, and
+`l2_distance` → `mse`) and closely related estimators (such as
+`average_precision` and `pr_auc_trapezoidal` → `auprc`) into Atlas matrix
+columns. The four `perturbation_discrimination` canonical metrics declare
+`wide_display_derivation: perturbation_discrimination` and derive their
+`wide_display_family` deterministically from query direction
+(`predicted_query_rank`, `observed_query_rank`, or `unspecified_query_rank`),
+`perturbation_discrimination.distance_metric`, and (for `topk_retrieval_accuracy`)
+`perturbation_discrimination.top_k`. Baseline-normalized ratios (such as
+no-change or additive-baseline MSE/RMSE ratios) and cross-condition score
+averaging remain strictly in `ReportingPipeline`.
+
+In `matrix_column`, `single_cell` protocols append `marginal` or `joint`,
+`differential_expression` protocols append `de-score`, `de-ranking`, `deg-set`,
+or `deg-direction`, and `gene_other_stat` protocols append their `statistic`
+(`skewness`, `excess_kurtosis`, or `zero_count`) so distinct evaluated objects
+never collide.
 
 ### Public prose style
 
@@ -762,6 +792,7 @@ de_definition:
   multiple_testing: benjamini_hochberg
   evidence_basis: adjusted_p_value
   evaluated_object: binary_calls
+  target_class: up                 # optional on protocol-level signed_classes: up | down | unchanged
   thresholds:
     - quantity: adjusted_p_value
       operator: lt
@@ -771,6 +802,7 @@ de_definition:
   ranking_direction: descending
   top_k: 20
   top_k_rule: fixed
+  tie_handling: ordinal            # optional: best_rank | worst_rank | average_rank | ordinal | random | other | unspecified
   applies_to: both
   details: ...
 ```
@@ -796,7 +828,20 @@ Use `mixed` only for a deliberate combination of at least two established
 evidence types. Use `unknown` when the source does not establish the evidence
 basis. Reserve `other` for a known evidence signal that the controlled
 vocabulary does not yet model. Evaluated objects are continuous evidence,
-ranked genes, binary calls, signed classes, and top-K sets. `applies_to` is
+ranked genes, binary calls, signed classes, and top-K sets. On protocol-level
+`de_definition` (forbidden on `comparison_features.de_definition`),
+`evaluated_object: signed_classes` may set `target_class` (`up`, `down`, or
+`unchanged`); `target_class` is required when `metric_canonical` is `f1`,
+`precision`, or `recall` on `signed_classes`, and forbidden on joint multi-class
+metrics (`macro_f1`, `accuracy`, `balanced_accuracy`, `direction_accuracy`,
+`opposite_direction_fraction`, `direction_fidelity_yield`, etc.). For `DE`
+protocols, `matrix_column` includes the coarse DE object slot (`de-score`,
+`de-ranking`, `deg-set`, or `deg-direction`) immediately after `DE` so unsigned
+DEG-set and signed direction protocols never collide. Optional
+`tie_handling` (from the shared `tie_handling` vocabulary: `best_rank`,
+`worst_rank`, `average_rank`, `ordinal`, `random`, `other`, `unspecified`) may
+be recorded when `top_k` is set or `evaluated_object` is `ranked_genes` /
+`top_k_set`. `applies_to` is
 `observed`, `predicted`, or `both`, enabling asymmetric DE evaluation.
 
 ### Comparison axis
@@ -877,24 +922,31 @@ uses one of four canonical metric keys (`perturbation_discrimination_score`,
 
 ```yaml
 perturbation_discrimination:
-  distance_metric: l1              # l1 | euclidean | mse | rmse | squared_euclidean | cosine | pearson | energy | mae | topk_recall | unspecified
+  distance_metric: l1_distance     # canonical metric_registry.yaml key (l1_distance | mae | l2_distance | squared_euclidean_distance | mse | rmse | cosine_distance | cosine_similarity | pearson | energy_distance | topk_overlap) | unspecified
+  top_k: 5                         # required positive int iff metric_canonical == 'topk_retrieval_accuracy' (forbidden otherwise)
   candidate_pool: held_out_only    # held_out_only | held_out_plus_training | held_out_plus_controls | cross_context_pooled | subsampled | other | unspecified
-  tie_handling: index_order        # strict | inclusive | midrank | index_order | random_shuffle | other | unspecified
+  tie_handling: ordinal            # shared tie_handling: best_rank | worst_rank | average_rank | ordinal | random | other | unspecified
   rank_denominator: n              # n | n_minus_1 | not_applicable | unspecified
   details: ...                     # optional; required if candidate_pool or tie_handling is 'other'
 ```
 
-Validation enforces consistency between `distance_metric`,
-`cross_perturbation_method`, `ranking_equivalence_family`, and `rank_denominator`
-(`not_applicable` is required for `topk_retrieval_accuracy`,
-`retrieval_median_rank`, and `retrieval_reciprocal_rank`, and forbidden for
-`perturbation_discrimination_score`). Target-gene masking remains orthogonal on
+Every resolved `distance_metric` token (everything other than `unspecified`) reuses
+an authoritative canonical ID from `metric_registry.yaml`. `top_k` is required
+on `topk_retrieval_accuracy` and forbidden on the other three discrimination
+metrics; `rank_denominator: not_applicable` is required for
+`topk_retrieval_accuracy`, `retrieval_median_rank`, and
+`retrieval_reciprocal_rank`, and forbidden for
+`perturbation_discrimination_score`. `wide_display_family` is derived
+deterministically from `cross_perturbation_method`, `metric_canonical`,
+`distance_metric`, and `top_k`. Target-gene masking remains orthogonal on
 `comparison_features.target_gene_policy`. The `perturbation_discrimination`
-fields are exported to `protocols.csv` as `discrimination_*` columns for
+fields are exported to `protocols.csv` as `discrimination_*` columns (including
+`discrimination_top_k`) for
 filtering and analysis, while `matrix_column` remains coarse-grained via
-`wide_display_family` (grouping e.g. `l1`/`mae` and `euclidean`/`mse`/`rmse`
-for visualization without splitting matrix columns by candidate pool, tie
-handling, or rank denominator).
+`wide_display_family` (grouping e.g. `l1_distance`/`mae`,
+`l2_distance`/`squared_euclidean_distance`/`mse`/`rmse`, and
+`cosine_distance`/`cosine_similarity` for visualization without splitting matrix
+columns by candidate pool, tie handling, or rank denominator).
 
 ### Code review
 
@@ -989,13 +1041,12 @@ reporting_pipelines:
       - operation: aggregation
         unit: metric
         function: mean_rank
-        weight_source: uniform
+        tie_handling: average_rank     # required on mean_rank / median_rank (shared tie_handling vocabulary)
         evidence: [leaderboard_code]
         confidence: code_backed
       - operation: aggregation
         unit: dataset
         function: mean
-        weight_source: uniform
         evidence: [leaderboard_code]
         confidence: code_backed
     evidence: [leaderboard_code]
@@ -1006,12 +1057,21 @@ Statuses are `encoded`, `unresolved`, and `not_publicly_documented`.
 Aggregation units include `gene`, `perturbation`, `context`, `dataset`,
 `metric`, `fold`, `seed`, `resample`, `replicate`, and `other`.
 `replicate` is reserved for independently measured technical or biological
-experiments, not model seeds or computational resamples.
+experiments, not model seeds or computational resamples. Unweighted aggregation
+functions (`mean`, `median`, `sum`, `mean_rank`, `median_rank`) forbid
+`weight_source`; `weighted_mean` requires `weight_source` in
+`{"cell_count", "observed_perturbation_strength", "reliability", "prespecified", "other", "unknown"}`
+(`composite` and `other` allow `weight_source` optionally when unequal weights
+apply). Rank-based aggregation steps (`function: mean_rank` or `median_rank`)
+must set `tie_handling` from the shared `tie_handling` vocabulary (`best_rank`,
+`worst_rank`, `average_rank`, `ordinal`, `random`, `other`, `unspecified`);
+non-rank aggregation functions cannot set `tie_handling`.
 
-Baseline normalization retains controlled reference scope, negative and
-positive reference, formula, score orientation, clipping, and invalid-case
-handling. Operation order distinguishes normalize-then-aggregate from
-aggregate-then-normalize.
+Baseline normalization retains controlled reference scope, negative reference
+(`no_change`, `training_perturbation_mean`, `additive_single_perturbations`,
+`random`, or `other`), positive reference, formula, score orientation, clipping,
+and invalid-case handling. Operation order distinguishes
+normalize-then-aggregate from aggregate-then-normalize.
 
 ## Evidence
 

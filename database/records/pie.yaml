@@ -199,8 +199,8 @@ protocols:
   - replogle_nadig_jointly_unseen_context_and_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -224,8 +224,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - labels_and_preprocessing
@@ -236,13 +236,13 @@ protocols:
       to 10,000 inside gpudge DE) over the 6,642 genes shared across the four Replogle-Nadig cell lines.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels_and_preprocessing
@@ -252,7 +252,7 @@ protocols:
       profiles or pseudobulk shifts converted to DE probabilities and calls via heterogeneous model-specific pipelines
       (gpudge).
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 6642
     target_gene_policy:
       policy: ordinary
@@ -262,11 +262,10 @@ protocols:
       details: Pinned ArcInstitute/pie metrics.py evaluates all tested/DE genes without removing the perturbed target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -325,8 +324,8 @@ protocols:
   - replogle_nadig_jointly_unseen_context_and_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -350,8 +349,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - labels_and_preprocessing
@@ -362,13 +361,13 @@ protocols:
       to 10,000 inside gpudge DE) over the 6,642 genes shared across the four Replogle-Nadig cell lines.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels_and_preprocessing
@@ -378,7 +377,7 @@ protocols:
       profiles or pseudobulk shifts converted to DE probabilities and calls via heterogeneous model-specific pipelines
       (gpudge).
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 6642
     target_gene_policy:
       policy: exclude_own_target
@@ -389,11 +388,10 @@ protocols:
       - pie_row_metrics_code
       details: Pinned ArcInstitute/pie metrics.py explicitly removes the perturbed target gene from this metric.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Jaccard score
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -448,8 +446,8 @@ protocols:
   - replogle_nadig_jointly_unseen_context_and_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -473,8 +471,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - labels_and_preprocessing
@@ -485,14 +483,14 @@ protocols:
       to 10,000 inside gpudge DE) over the 6,642 genes shared across the four Replogle-Nadig cell lines.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels_and_preprocessing
@@ -502,7 +500,7 @@ protocols:
       generate expression profiles or pseudobulk shifts converted to LFCs via heterogeneous model-specific pipelines
       (gpudge).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed two-sided Wilcoxon against controls with mean CPM >5 and BH-FDR <0.05; no LFC threshold
     de_definition:
@@ -527,11 +525,10 @@ protocols:
       details: Pinned ArcInstitute/pie metrics.py evaluates all tested/DE genes without removing the perturbed target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE direction match
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -584,8 +581,8 @@ protocols:
   - replogle_nadig_jointly_unseen_context_and_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -609,8 +606,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - labels_and_preprocessing
@@ -621,14 +618,14 @@ protocols:
       to 10,000 inside gpudge DE) over the 6,642 genes shared across the four Replogle-Nadig cell lines.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels_and_preprocessing
@@ -638,7 +635,7 @@ protocols:
       generate expression profiles or pseudobulk shifts converted to LFCs via heterogeneous model-specific pipelines
       (gpudge).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed two-sided Wilcoxon against controls with mean CPM >5 and BH-FDR <0.05; no LFC threshold
     de_definition:
@@ -663,11 +660,10 @@ protocols:
       details: Pinned ArcInstitute/pie metrics.py evaluates all tested/DE genes without removing the perturbed target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman LFC
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -720,8 +716,8 @@ protocols:
   - replogle_nadig_jointly_unseen_context_and_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -745,8 +741,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - labels_and_preprocessing
@@ -757,13 +753,13 @@ protocols:
       to 10,000 inside gpudge DE) over the 6,642 genes shared across the four Replogle-Nadig cell lines.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels_and_preprocessing
@@ -773,7 +769,7 @@ protocols:
       profiles or pseudobulk shifts converted to DE probabilities and calls via heterogeneous model-specific pipelines
       (gpudge).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed BH-FDR<0.05 versus predicted DE probability >=0.5
     de_definition:
@@ -798,11 +794,10 @@ protocols:
       details: Pinned ArcInstitute/pie metrics.py evaluates all tested/DE genes without removing the perturbed target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Spearman effect size
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -859,8 +854,8 @@ protocols:
   - replogle_nadig_jointly_unseen_context_and_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -889,8 +884,8 @@ protocols:
       reference_population: control
       details: matched controls within each cell-line context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - labels_and_preprocessing
@@ -901,16 +896,16 @@ protocols:
       to 10,000 inside gpudge DE) over the 6,642 genes shared across the four Replogle-Nadig cell lines.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: matched controls within each cell-line context
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels_and_preprocessing
@@ -918,7 +913,7 @@ protocols:
     details: PIE directly predicts pseudobulk shift delta_p_pred added to control and clamped at zero before subtracting
       control, whereas compared baselines operate on heterogeneous single-cell or pseudobulk pipelines.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 6642
     target_gene_policy:
       policy: exclude_own_target
@@ -929,11 +924,10 @@ protocols:
       - pie_discrimination_l1_code
       details: Pinned ArcInstitute/pie metrics.py explicitly removes the perturbed target gene from this metric.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Discrimination Score L1
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -971,9 +965,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: For each predicted control-delta profile, count the other observed perturbation profiles that are closer
     by L1 distance than its matching profile and return 1-r/N. The genetic target gene is removed from all candidate
@@ -988,7 +982,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -996,7 +989,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -1004,7 +996,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metric_overview
     confidence: explicit
@@ -1022,7 +1013,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -1030,7 +1020,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -1038,7 +1027,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metric_overview
     confidence: explicit
@@ -1056,7 +1044,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -1064,7 +1051,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -1072,7 +1058,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metric_overview
     confidence: explicit
@@ -1090,7 +1075,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -1098,7 +1082,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -1106,7 +1089,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metric_overview
     confidence: explicit
@@ -1124,7 +1106,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -1134,7 +1115,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metric_overview
     confidence: explicit
@@ -1152,7 +1132,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -1160,7 +1139,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation
     - pie_aggregation_code
@@ -1168,7 +1146,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metric_overview
     confidence: explicit

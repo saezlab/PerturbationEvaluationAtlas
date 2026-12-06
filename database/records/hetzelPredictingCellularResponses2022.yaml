@@ -212,8 +212,8 @@ protocols:
   - unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -237,8 +237,8 @@ protocols:
       - condition_means
       - condition_scores
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw SciPlex-3 counts are normalized per cell to median total counts via sc.pp.normalize_per_cell, log1p-transformed,
       and averaged across cells per condition.
@@ -249,8 +249,8 @@ protocols:
     - condition_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -262,8 +262,8 @@ protocols:
       - condition_scores
       - scgen_comparator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: All evaluated models (chemCPA, CPA, scGen, and control baseline) output single-cell predictions on
       the shared median-total log1p expression scale and are averaged across cells per condition.
@@ -273,7 +273,7 @@ protocols:
     - condition_scores
     - scgen_comparator
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -282,11 +282,10 @@ protocols:
     k: 977
     details: '977-gene panel: shared L1000/sci-Plex genes.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: r²
   metric_canonical: r2_clipped_at_zero
-  ranking_equivalence_family: clipped-r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -314,8 +313,8 @@ protocols:
   - unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -339,8 +338,8 @@ protocols:
       - condition_means
       - condition_scores
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw SciPlex-3 counts are normalized per cell to median total counts via sc.pp.normalize_per_cell, log1p-transformed,
       and averaged across cells per condition.
@@ -351,8 +350,8 @@ protocols:
     - condition_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -364,8 +363,8 @@ protocols:
       - condition_scores
       - scgen_comparator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: All evaluated models (chemCPA, CPA, scGen, and control baseline) output single-cell predictions on
       the shared median-total log1p expression scale and are averaged across cells per condition.
@@ -375,7 +374,7 @@ protocols:
     - condition_scores
     - scgen_comparator
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -383,7 +382,7 @@ protocols:
       details: The evaluated interventions have no genetic target in the comparison panel.
     k: 50
     details: '977-gene panel: shared L1000/sci-Plex genes.'
-    feature_universe_set: Curated
+    feature_universe_set: curated
     feature_universe_k: 977
     feature_universe_ranking: other
     feature_ranking_basis: significance
@@ -401,11 +400,10 @@ protocols:
       details: 'Condition- and cell-line-specific Scanpy sc.tl.rank_genes_groups against matched controls (rankby_abs=True;
         Scanpy defaults: t-test and Benjamini-Hochberg), selecting top-50 names ranked by absolute test statistic.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: r²
   metric_canonical: r2_clipped_at_zero
-  ranking_equivalence_family: clipped-r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -435,8 +433,8 @@ protocols:
   - unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -460,8 +458,8 @@ protocols:
       - condition_means
       - condition_scores
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw SciPlex-3 counts are normalized per cell to median total counts via sc.pp.normalize_per_cell, log1p-transformed,
       and averaged across cells per condition.
@@ -472,8 +470,8 @@ protocols:
     - condition_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -485,8 +483,8 @@ protocols:
       - condition_scores
       - scgen_comparator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: All evaluated models (chemCPA, CPA, scGen, and control baseline) output single-cell predictions on
       the shared median-total log1p expression scale and are averaged across cells per condition.
@@ -496,7 +494,7 @@ protocols:
     - condition_scores
     - scgen_comparator
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -505,11 +503,10 @@ protocols:
     k: 2000
     details: '2000-gene panel: 977 shared genes plus 1,023 additional sci-Plex HVGs.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: r²
   metric_canonical: r2_clipped_at_zero
-  ranking_equivalence_family: clipped-r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -534,8 +531,8 @@ protocols:
   - unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -559,8 +556,8 @@ protocols:
       - condition_means
       - condition_scores
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw SciPlex-3 counts are normalized per cell to median total counts via sc.pp.normalize_per_cell, log1p-transformed,
       and averaged across cells per condition.
@@ -571,8 +568,8 @@ protocols:
     - condition_scores
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -584,8 +581,8 @@ protocols:
       - condition_scores
       - scgen_comparator
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: All evaluated models (chemCPA, CPA, scGen, and control baseline) output single-cell predictions on
       the shared median-total log1p expression scale and are averaged across cells per condition.
@@ -595,7 +592,7 @@ protocols:
     - condition_scores
     - scgen_comparator
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: not_applicable
       confidence: explicit
@@ -603,7 +600,7 @@ protocols:
       details: The evaluated interventions have no genetic target in the comparison panel.
     k: 50
     details: '2000-gene panel: 977 shared genes plus 1,023 additional sci-Plex HVGs.'
-    feature_universe_set: Curated
+    feature_universe_set: curated
     feature_universe_k: 2000
     feature_universe_ranking: other
     feature_ranking_basis: significance
@@ -621,11 +618,10 @@ protocols:
       details: 'Condition- and cell-line-specific Scanpy sc.tl.rank_genes_groups against matched controls (rankby_abs=True;
         Scanpy defaults: t-test and Benjamini-Hochberg), selecting top-50 names ranked by absolute test statistic.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: r²
   metric_canonical: r2_clipped_at_zero
-  ranking_equivalence_family: clipped-r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -661,7 +657,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - table_reductions
     confidence: explicit
@@ -681,7 +676,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - table_reductions
     confidence: explicit

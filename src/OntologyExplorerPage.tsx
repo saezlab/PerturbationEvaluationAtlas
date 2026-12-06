@@ -3,22 +3,26 @@ import { loadOntologyReference } from './data'
 import { bandValueExpandedLabel, bandValueLabel, displayToken, formatRegistryLabel } from './model'
 import type {
   CanonicalMetricEntry,
+  MatrixBandMapping,
+  MetricScopeKind,
   OntologyEntitySpec,
   OntologyReferenceData,
-  RankingEquivalenceEntry,
   VocabularyGroup,
+  VocabularyTerm,
   WideDisplayFamilyEntry,
 } from './ontologyReferenceTypes'
 import { bandValueTone, colorFor } from './palette'
 import type { WideProtocol } from './types'
 import './OntologyExplorerPage.css'
 
-export type ExplorerTab = 'entities' | 'vocabularies' | 'metrics' | 'examples'
+export type ExplorerTab = 'entities' | 'vocabularies' | 'matrix' | 'metrics' | 'examples'
+export type MetricScopeFilter = 'all' | 'per-condition' | 'cross-condition'
 
 const TAB_ITEMS: Array<{ id: ExplorerTab; label: string; shortLabel: string }> = [
   { id: 'entities', label: 'Entity & relationship model', shortLabel: 'Entities' },
-  { id: 'vocabularies', label: 'Controlled vocabularies & matrix bands', shortLabel: 'Vocabularies' },
-  { id: 'metrics', label: 'Metric & equivalence registries', shortLabel: 'Metrics' },
+  { id: 'vocabularies', label: 'Controlled vocabularies', shortLabel: 'Vocabularies' },
+  { id: 'matrix', label: 'Atlas matrix projection', shortLabel: 'Matrix' },
+  { id: 'metrics', label: 'Metric registry & families', shortLabel: 'Metrics' },
   { id: 'examples', label: 'Curated record walkthroughs', shortLabel: 'Examples' },
 ]
 
@@ -42,7 +46,13 @@ const EXAMPLE_BAND_ORDER: Array<{ key: string; label: string; paletteKey: string
 ]
 
 function parseTabFromSection(section?: string): ExplorerTab {
-  if (section === 'vocabularies' || section === 'metrics' || section === 'examples' || section === 'entities') {
+  if (
+    section === 'vocabularies'
+    || section === 'matrix'
+    || section === 'metrics'
+    || section === 'examples'
+    || section === 'entities'
+  ) {
     return section
   }
   return 'entities'
@@ -55,11 +65,50 @@ function buildAtlasFilterHref(
 ): string {
   const params = new URLSearchParams()
   params.set('intervention', 'all')
-  params.set(filterKey, filterValue)
   if (options?.crossPerturbationOnly) {
     params.set('evaluationScope', 'cross-condition')
   }
+  params.set(filterKey, filterValue)
   return `#/atlas?${params.toString()}`
+}
+
+function resolveScopeKind(item: {
+  scope_kind?: MetricScopeKind
+  cross_perturbation_only?: boolean
+}): MetricScopeKind {
+  return item.scope_kind ?? (item.cross_perturbation_only ? 'cross_perturbation' : 'within_or_general')
+}
+
+function perConditionProtocols(item: {
+  per_condition_protocol_count?: number
+  protocol_count: number
+  cross_perturbation_only?: boolean
+}): number {
+  return item.per_condition_protocol_count ?? (item.cross_perturbation_only ? 0 : item.protocol_count)
+}
+
+function perConditionPapers(item: {
+  per_condition_paper_count?: number
+  paper_count: number
+  cross_perturbation_only?: boolean
+}): number {
+  return item.per_condition_paper_count ?? (item.cross_perturbation_only ? 0 : item.paper_count)
+}
+
+function crossConditionProtocols(item: {
+  cross_condition_protocol_count?: number
+  protocol_count: number
+  cross_perturbation_only?: boolean
+}): number {
+  return item.cross_condition_protocol_count ?? (item.cross_perturbation_only ? item.protocol_count : 0)
+}
+
+function crossConditionPapers(item: {
+  cross_condition_paper_count?: number
+  paper_count: number
+  cross_perturbation_only?: boolean
+}): number {
+  return item.cross_condition_paper_count ?? (item.cross_perturbation_only ? item.paper_count : 0)
 }
 
 function orientationBadge(orientation: string): { text: string; tone: 'higher' | 'lower' | 'neutral' } {
@@ -215,29 +264,47 @@ function EntityModelSection({
 function VocabulariesSection({
   data,
   focusedVocabId,
-  onFocusVocab,
   onClearFocusedVocab,
-  onOpenMetrics,
+  onOpenMatrixProjection,
 }: {
   data: OntologyReferenceData
   focusedVocabId: string | null
-  onFocusVocab: (vocabId: string) => void
   onClearFocusedVocab: () => void
-  onOpenMetrics: () => void
+  onOpenMatrixProjection: () => void
 }) {
   const [query, setQuery] = useState('')
   const [entityFilter, setEntityFilter] = useState<string>('all')
-  const [matrixOnly, setMatrixOnly] = useState(false)
 
   const entityNames = useMemo(
     () => new Map(data.entities.map((e) => [e.id, e.name])),
     [data.entities],
   )
 
+  const vocabEntities = useMemo(() => {
+    const map = new Map<string, Set<string>>()
+    for (const vocab of data.vocabularies) {
+      map.set(vocab.id, new Set([vocab.entity_id]))
+    }
+    for (const entity of data.entities) {
+      for (const field of entity.fields) {
+        if (field.vocabulary_id) {
+          if (!map.has(field.vocabulary_id)) map.set(field.vocabulary_id, new Set())
+          map.get(field.vocabulary_id)!.add(entity.id)
+        }
+      }
+    }
+    return map
+  }, [data.vocabularies, data.entities])
+
   const entityOptions = useMemo(() => {
-    const ids = [...new Set(data.vocabularies.map((v) => v.entity_id))]
+    const ids = [...new Set([
+      ...data.vocabularies.map((v) => v.entity_id),
+      ...data.entities
+        .filter((e) => e.fields.some((f) => Boolean(f.vocabulary_id)))
+        .map((e) => e.id),
+    ])]
     return ids.map((id) => ({ id, name: entityNames.get(id) ?? id }))
-  }, [data.vocabularies, entityNames])
+  }, [data.vocabularies, data.entities, entityNames])
 
   const filteredVocabularies = useMemo(() => {
     if (focusedVocabId) {
@@ -246,8 +313,7 @@ function VocabulariesSection({
     const term = query.trim().toLowerCase()
     return data.vocabularies
       .filter((vocab) => {
-        if (entityFilter !== 'all' && vocab.entity_id !== entityFilter) return false
-        if (matrixOnly && !vocab.matrix_band_key) return false
+        if (entityFilter !== 'all' && !vocabEntities.get(vocab.id)?.has(entityFilter)) return false
         if (!term) return true
         const vocabMatch = `${vocab.title} ${vocab.field_path} ${vocab.description}`.toLowerCase().includes(term)
         if (vocabMatch) return true
@@ -266,64 +332,32 @@ function VocabulariesSection({
           ),
         }
       })
-  }, [data.vocabularies, entityFilter, focusedVocabId, matrixOnly, query])
+  }, [data.vocabularies, entityFilter, focusedVocabId, query, vocabEntities])
+
+  const hasActiveSearch = Boolean(query.trim())
 
   return (
     <section className="onto-section" id="vocabularies" aria-labelledby="onto-vocab-heading">
       <div className="onto-section-head">
         <div>
-          <p className="page-kicker">Controlled vocabulary &amp; display projection</p>
-          <h2 id="onto-vocab-heading">Controlled vocabularies &amp; Atlas matrix bands</h2>
+          <p className="page-kicker">Canonical schema enumerations</p>
+          <h2 id="onto-vocab-heading">Controlled vocabularies</h2>
         </div>
         <p className="onto-section-lead">
-          Every value below is exported directly from <code>database/build.py</code> and paired with live counts from the Atlas. Where a field projects onto the Atlas matrix, you can compare the raw database token against its compact and expanded display labels and open matching rows directly.
+          Every value below is a strictly canonical database enumeration validated by <code>database/build.py</code> and paired with live counts from the Atlas. Display bins and column-grouping rules used in the Evaluation Atlas table live separately under{' '}
+          <button type="button" className="onto-inline-jump onto-inline-jump-flush" onClick={onOpenMatrixProjection}>
+            Atlas matrix projection →
+          </button>
+          .
         </p>
       </div>
-
-      <details className="onto-band-map" open={!focusedVocabId}>
-        <summary>
-          <span>How ontology fields map to the 9 Atlas matrix header bands</span>
-          <span className="onto-band-map-hint">Includes projection rules (e.g. FM → NLE, unspecified → Ordinary)</span>
-        </summary>
-        <div className="onto-band-map-grid">
-          {data.matrix_bands.map((band) => (
-            <article className="onto-band-card" key={band.key}>
-              <div className="onto-band-card-head">
-                <strong>{band.label}</strong>
-                <code>{band.source_field}</code>
-              </div>
-              <p>{band.derivation}</p>
-              <p className="onto-band-note">{band.grouping_note}</p>
-              <div className="onto-band-card-footer">
-                {band.vocabulary_id ? (
-                  <button
-                    type="button"
-                    className="onto-band-jump"
-                    onClick={() => onFocusVocab(band.vocabulary_id!)}
-                  >
-                    Inspect values →
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="onto-band-jump"
-                    onClick={onOpenMetrics}
-                  >
-                    Open metric registries →
-                  </button>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </details>
 
       <div className="onto-toolbar">
         <label className="onto-search">
           <span className="sr-only">Search controlled vocabularies</span>
           <input
             type="search"
-            placeholder="Search tokens, labels, fields, or definitions…"
+            placeholder="Search canonical tokens, labels, fields, or definitions…"
             value={query}
             onChange={(event) => {
               setQuery(event.target.value)
@@ -356,22 +390,11 @@ function VocabulariesSection({
             </button>
           ))}
         </div>
-        <label className="onto-checkbox-toggle">
-          <input
-            type="checkbox"
-            checked={matrixOnly}
-            onChange={(event) => {
-              setMatrixOnly(event.target.checked)
-              if (focusedVocabId) onClearFocusedVocab()
-            }}
-          />
-          <span>Matrix bands only</span>
-        </label>
       </div>
 
       {focusedVocabId ? (
         <div className="onto-focus-banner">
-          <span>Filtered to vocabulary <code>{focusedVocabId}</code> from the entity inspector.</span>
+          <span>Filtered to vocabulary <code>{focusedVocabId}</code>.</span>
           <button type="button" onClick={onClearFocusedVocab}>Show all vocabularies</button>
         </div>
       ) : null}
@@ -385,6 +408,7 @@ function VocabulariesSection({
               key={vocab.id}
               vocab={vocab}
               entityName={entityNames.get(vocab.entity_id) ?? vocab.entity_id}
+              forceExpandUnused={hasActiveSearch}
             />
           ))}
         </div>
@@ -393,12 +417,84 @@ function VocabulariesSection({
   )
 }
 
-function VocabCard({ vocab, entityName }: { vocab: VocabularyGroup; entityName: string }) {
-  const hasAnyActions = vocab.values.some(
-    (term) =>
-      Boolean(vocab.atlas_filter_key && term.atlas_filter_value && term.item_count > 0)
-      || Boolean(term.framework_page && term.framework_page !== vocab.framework_page),
+function VocabTermRow({
+  term,
+  vocab,
+  hasAnyActions,
+}: {
+  term: VocabularyTerm
+  vocab: VocabularyGroup
+  hasAnyActions: boolean
+}) {
+  const tone = bandValueTone(term.atlas_filter_value ?? term.value)
+  const accent = vocab.palette_key
+    ? colorFor(vocab.palette_key, term.atlas_filter_value ?? term.value)
+    : null
+  const showSideSplit =
+    term.item_count > 0
+    && typeof term.observed_count === 'number'
+    && typeof term.predicted_count === 'number'
+  return (
+    <tr>
+      <td><code className="onto-token">{term.value}</code></td>
+      <td>
+        <span
+          className={`onto-value-pill${accent && tone === 'normal' ? ' is-tinted' : ''}${tone === 'recessed' ? ' is-recessed' : ''}`}
+          style={accent && tone === 'normal' ? ({ '--onto-pill-accent': accent } as CSSProperties) : undefined}
+        >
+          {term.compact_label}
+        </span>
+        {term.expanded_label !== term.compact_label ? (
+          <span className="onto-expanded-label">{term.expanded_label}</span>
+        ) : null}
+      </td>
+      <td>{term.definition}</td>
+      <td className="onto-usage-cell">
+        <strong>{term.item_count.toLocaleString('en-US')}</strong>
+        <span>
+          {' '}{vocab.count_unit}
+          {vocab.count_unit !== 'sources' && term.paper_count > 0
+            ? ` · ${term.paper_count} ${term.paper_count === 1 ? 'source' : 'sources'}`
+            : ''}
+        </span>
+        {showSideSplit ? (
+          <span className="onto-side-counts">
+            {term.observed_count!.toLocaleString('en-US')} obs · {term.predicted_count!.toLocaleString('en-US')} pred
+          </span>
+        ) : null}
+      </td>
+      {hasAnyActions ? (
+        <td className="onto-actions-cell">
+          <span className="onto-actions-inner">
+            {term.framework_page && term.framework_page !== vocab.framework_page ? (
+              <a className="onto-topic-mini-link" href={`#/framework/${term.framework_page}`}>
+                Guide →
+              </a>
+            ) : null}
+          </span>
+        </td>
+      ) : null}
+    </tr>
   )
+}
+
+function VocabCard({
+  vocab,
+  entityName,
+  forceExpandUnused,
+}: {
+  vocab: VocabularyGroup
+  entityName: string
+  forceExpandUnused: boolean
+}) {
+  const hasAnyActions = vocab.values.some(
+    (term) => Boolean(term.framework_page && term.framework_page !== vocab.framework_page),
+  )
+  const observedTerms = vocab.values.filter((term) => term.item_count > 0)
+  const unusedTerms = vocab.values.filter((term) => term.item_count === 0)
+  const mainTerms = observedTerms.length > 0 ? observedTerms : vocab.values
+  const trailingUnused = observedTerms.length > 0 ? unusedTerms : []
+
   return (
     <article className="onto-vocab-card" id={`vocab-${vocab.id}`}>
       <header className="onto-vocab-card-head">
@@ -406,7 +502,6 @@ function VocabCard({ vocab, entityName }: { vocab: VocabularyGroup; entityName: 
           <div className="onto-vocab-meta">
             <span className="onto-entity-tag">{entityName}</span>
             <code>{vocab.field_path}</code>
-            {vocab.matrix_band_key ? <span className="onto-matrix-tag">Matrix band</span> : null}
           </div>
           <h3>{vocab.title}</h3>
           <p>{vocab.description}</p>
@@ -422,83 +517,386 @@ function VocabCard({ vocab, entityName }: { vocab: VocabularyGroup; entityName: 
           <thead>
             <tr>
               <th>DB token</th>
-              <th>Display label</th>
+              <th>Canonical label</th>
               <th>Definition</th>
               <th>Atlas usage</th>
-              {hasAnyActions ? <th>Explore</th> : null}
+              {hasAnyActions ? <th>Guide</th> : null}
             </tr>
           </thead>
           <tbody>
-            {vocab.values.map((term) => {
-              const tone = bandValueTone(term.atlas_filter_value ?? term.value)
-              const accent = vocab.palette_key
-                ? colorFor(vocab.palette_key, term.atlas_filter_value ?? term.value)
-                : null
-              const canDeepLink = Boolean(vocab.atlas_filter_key && term.atlas_filter_value && term.item_count > 0)
-              return (
-                <tr key={term.value}>
-                  <td><code className="onto-token">{term.value}</code></td>
-                  <td>
-                    <span
-                      className={`onto-value-pill${accent && tone === 'normal' ? ' is-tinted' : ''}${tone === 'recessed' ? ' is-recessed' : ''}`}
-                      style={accent && tone === 'normal' ? ({ '--onto-pill-accent': accent } as CSSProperties) : undefined}
-                    >
-                      {term.compact_label}
-                    </span>
-                    {term.expanded_label !== term.compact_label ? (
-                      <span className="onto-expanded-label">{term.expanded_label}</span>
-                    ) : null}
-                  </td>
-                  <td>{term.definition}</td>
-                  <td className="onto-usage-cell">
-                    <strong>{term.item_count.toLocaleString('en-US')}</strong>
-                    <span>
-                      {' '}{vocab.count_unit}
-                      {vocab.count_unit !== 'sources' && term.paper_count > 0
-                        ? ` · ${term.paper_count} ${term.paper_count === 1 ? 'source' : 'sources'}`
-                        : ''}
-                    </span>
-                  </td>
-                  {hasAnyActions ? (
-                    <td className="onto-actions-cell">
-                      <span className="onto-actions-inner">
-                        {canDeepLink ? (
-                          <a
-                            className="onto-atlas-link"
-                            href={buildAtlasFilterHref(vocab.atlas_filter_key!, term.atlas_filter_value!)}
-                          >
-                            Atlas ↗
-                          </a>
-                        ) : null}
-                        {term.framework_page && term.framework_page !== vocab.framework_page ? (
-                          <a className="onto-topic-mini-link" href={`#/framework/${term.framework_page}`}>
-                            Guide
-                          </a>
-                        ) : null}
-                      </span>
-                    </td>
-                  ) : null}
-                </tr>
-              )
-            })}
+            {mainTerms.map((term) => (
+              <VocabTermRow key={term.value} term={term} vocab={vocab} hasAnyActions={hasAnyActions} />
+            ))}
           </tbody>
         </table>
       </div>
+      {trailingUnused.length > 0 ? (
+        <details className="onto-unused-terms" open={forceExpandUnused}>
+          <summary>
+            <span>
+              Schema-permitted {trailingUnused.length === 1 ? 'value' : 'values'} with 0 curated {vocab.count_unit} ({trailingUnused.length}):
+            </span>
+            <span className="onto-unused-token-list">
+              {trailingUnused.map((t) => <code key={t.value} className="onto-token">{t.value}</code>)}
+            </span>
+          </summary>
+          <div className="onto-table-wrap">
+            <table className="onto-vocab-table onto-vocab-table-unused">
+              <tbody>
+                {trailingUnused.map((term) => (
+                  <VocabTermRow key={term.value} term={term} vocab={vocab} hasAnyActions={hasAnyActions} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      ) : null}
     </article>
   )
 }
 
-function MetricRegistrySection({ data }: { data: OntologyReferenceData }) {
-  const [viewMode, setViewMode] = useState<'hierarchy' | 'table'>('hierarchy')
+function MatrixProjectionSection({
+  data,
+  onInspectVocabulary,
+  onOpenMetrics,
+}: {
+  data: OntologyReferenceData
+  onInspectVocabulary: (vocabId: string) => void
+  onOpenMetrics: () => void
+}) {
+  return (
+    <section className="onto-section" id="matrix" aria-labelledby="onto-matrix-heading">
+      <div className="onto-section-head">
+        <div>
+          <p className="page-kicker">From detailed schema to readable columns</p>
+          <h2 id="onto-matrix-heading">Atlas matrix projection</h2>
+        </div>
+        <p className="onto-section-lead">
+          To keep the <a href="#/atlas">Evaluation Atlas</a> readable, each <code>AtomicProtocol</code> deterministically projects from the canonical ontology onto nine matrix header bands.
+        </p>
+      </div>
+
+      <div className="onto-projection-flow" aria-label="Ontology to matrix projection overview">
+        <div>
+          <strong>1. Canonical ontology</strong>
+          <small>Detailed AtomicProtocol &amp; DEConstruction fields</small>
+        </div>
+        <span className="onto-flow-arrow" aria-hidden="true">→</span>
+        <div>
+          <strong>2. Deterministic projection</strong>
+          <small>Maps fine-grained values into display bins (e.g. exact k → 1–50)</small>
+        </div>
+        <span className="onto-flow-arrow" aria-hidden="true">→</span>
+        <div>
+          <strong>3. Evaluation Atlas matrix</strong>
+          <small>Nine readable header bands with direct Atlas filters</small>
+        </div>
+      </div>
+
+      <div className="onto-vocab-list">
+        {data.matrix_bands.map((band, index) => (
+          <MatrixBandCard
+            key={band.key}
+            band={band}
+            bandNumber={index + 1}
+            summary={data.summary}
+            onInspectVocabulary={onInspectVocabulary}
+            onOpenMetrics={onOpenMetrics}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function MatrixBandCard({
+  band,
+  bandNumber,
+  summary,
+  onInspectVocabulary,
+  onOpenMetrics,
+}: {
+  band: MatrixBandMapping
+  bandNumber: number
+  summary: OntologyReferenceData['summary']
+  onInspectVocabulary: (vocabId: string) => void
+  onOpenMetrics: () => void
+}) {
+  const isLossyOrDerived = band.projection_kind !== 'direct'
+  return (
+    <article className="onto-vocab-card" id={`band-${band.key}`}>
+      <header className="onto-vocab-card-head">
+        <div>
+          <div className="onto-vocab-meta">
+            <span className="onto-entity-tag">Band {bandNumber}</span>
+            <span className={`onto-projection-tag${isLossyOrDerived ? ' is-transformed' : ''}`}>
+              {band.projection_badge}
+            </span>
+            <code>{band.source_field}</code>
+          </div>
+          <h3>{band.label}</h3>
+          <p>{band.derivation} {band.grouping_note}</p>
+        </div>
+        <div className="onto-band-head-actions">
+          {band.vocabulary_id ? (
+            <button
+              type="button"
+              className="onto-band-jump"
+              onClick={() => onInspectVocabulary(band.vocabulary_id!)}
+            >
+              Canonical vocabulary →
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="onto-band-jump"
+              onClick={onOpenMetrics}
+            >
+              Metric registries →
+            </button>
+          )}
+          {band.framework_page ? (
+            <a className="onto-topic-link" href={`#/framework/${band.framework_page}`}>
+              Conceptual guide →
+            </a>
+          ) : null}
+        </div>
+      </header>
+
+      {band.key === 'metric' ? (
+        <div className="onto-metric-band-summary">
+          <p>
+            Resolves free-text author metric names (~{(summary.reported_metric_names ?? 0).toLocaleString('en-US')} source labels) across{' '}
+            <strong>{summary.canonical_metrics} canonical metrics</strong> into{' '}
+            <strong>{summary.wide_display_families} matrix metric families</strong> used as column headings (for example, grouping MSE, RMSE, Euclidean L2 distance, and relative L2 error under <em>MSE</em> while preserving exact formulas in the drawer).
+          </p>
+          <button type="button" className="onto-atlas-link" onClick={onOpenMetrics}>
+            Explore all {summary.wide_display_families} matrix metric headings →
+          </button>
+        </div>
+      ) : (
+        <div className="onto-table-wrap">
+          <table className="onto-vocab-table">
+            <thead>
+              <tr>
+                <th>Matrix band label</th>
+                <th>Canonical ontology rule</th>
+                <th>Band meaning</th>
+                <th>Atlas usage</th>
+                <th>Explore</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(band.values ?? []).map((item) => {
+                const tone = bandValueTone(item.atlas_filter_value)
+                const accent = band.palette_key
+                  ? colorFor(band.palette_key, item.atlas_filter_value)
+                  : null
+                const canDeepLink = Boolean(band.atlas_filter_key && item.protocol_count > 0)
+                return (
+                  <tr key={item.value}>
+                    <td>
+                      <span
+                        className={`onto-value-pill${accent && tone === 'normal' ? ' is-tinted' : ''}${tone === 'recessed' ? ' is-recessed' : ''}`}
+                        style={accent && tone === 'normal' ? ({ '--onto-pill-accent': accent } as CSSProperties) : undefined}
+                      >
+                        {item.compact_label}
+                      </span>
+                      {item.expanded_label !== item.compact_label ? (
+                        <span className="onto-expanded-label">{item.expanded_label}</span>
+                      ) : null}
+                    </td>
+                    <td>
+                      <code className="onto-token">{item.source_rule}</code>
+                    </td>
+                    <td>{item.definition}</td>
+                    <td className="onto-usage-cell">
+                      <strong>{item.protocol_count.toLocaleString('en-US')}</strong>
+                      <span>
+                        {' '}protocols
+                        {item.paper_count > 0
+                          ? ` · ${item.paper_count} ${item.paper_count === 1 ? 'source' : 'sources'}`
+                          : ''}
+                      </span>
+                    </td>
+                    <td className="onto-actions-cell">
+                      {canDeepLink ? (
+                        <a
+                          className="onto-atlas-link"
+                          href={buildAtlasFilterHref(band.atlas_filter_key!, item.atlas_filter_value)}
+                        >
+                          Atlas ↗
+                        </a>
+                      ) : null}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </article>
+  )
+}
+
+const METRIC_SCOPE_SECTIONS: ReadonlyArray<{
+  kind: MetricScopeKind
+  title: string
+  subtitle: string
+}> = [
+  {
+    kind: 'within_or_general',
+    title: 'Profile, distribution & set comparison metrics',
+    subtitle:
+      'Condition-level centroid, distributional, differential-expression, and composition formulas (which may also be pooled or correlated across conditions).',
+  },
+  {
+    kind: 'cross_perturbation',
+    title: 'Cross-perturbation retrieval & relational metrics',
+    subtitle:
+      'Multi-perturbation identity retrieval, neighborhood agreement, clustering, and panel-level relational formulas.',
+  },
+]
+
+function MetricCanonicalTable({
+  metrics,
+  scopeFilter,
+}: {
+  metrics: CanonicalMetricEntry[]
+  scopeFilter: MetricScopeFilter
+}) {
+  return (
+    <div className="onto-table-wrap onto-metric-table-card">
+      <table className="onto-vocab-table">
+        <thead>
+          <tr>
+            <th>Canonical metric</th>
+            <th>Orientation</th>
+            <th>Matrix metric family</th>
+            <th>Observed paper names</th>
+            <th>Atlas usage</th>
+            <th>Explore</th>
+          </tr>
+        </thead>
+        <tbody>
+          {metrics.map((metric) => {
+            const badge = orientationBadge(metric.default_orientation)
+            const primaryWide = metric.wide_display_families[0]
+            const perCnt = perConditionProtocols(metric)
+            const crossCnt = crossConditionProtocols(metric)
+            const shownProtocols = scopeFilter === 'per-condition'
+              ? perCnt
+              : scopeFilter === 'cross-condition'
+                ? crossCnt
+                : metric.protocol_count
+            const shownPapers = scopeFilter === 'per-condition'
+              ? perConditionPapers(metric)
+              : scopeFilter === 'cross-condition'
+                ? crossConditionPapers(metric)
+                : metric.paper_count
+            const scopeKind = resolveScopeKind(metric)
+            const showCrossBreakdown = scopeFilter === 'all'
+              && scopeKind === 'within_or_general'
+              && crossCnt > 0
+            const deepLinkCross = scopeFilter === 'cross-condition'
+              || (scopeFilter === 'all' && metric.cross_perturbation_only)
+            return (
+              <tr key={metric.id}>
+                <td>
+                  <strong>{formatRegistryLabel(metric.id, metric.label)}</strong>
+                  <div><code className="onto-token">{metric.id}</code></div>
+                  {metric.definition ? (
+                    <p className="onto-canonical-def">{metric.definition}</p>
+                  ) : null}
+                </td>
+                <td><span className={`onto-orient onto-orient-${badge.tone}`}>{badge.text}</span></td>
+                <td>
+                  <div className="onto-mapping-cell">
+                    {metric.wide_display_families.length > 0 ? (
+                      <div className="onto-mapping-families">
+                        {metric.wide_display_families.map((id) => (
+                          <span className="onto-mapping-family" key={id}>
+                            <strong>{displayToken(id)}</strong>{' '}
+                            <code className="onto-token">{id}</code>
+                          </span>
+                        ))}
+                      </div>
+                    ) : metric.wide_display_derivation !== 'perturbation_discrimination' ? (
+                      <span className="onto-muted">—</span>
+                    ) : null}
+                    {metric.wide_display_derivation === 'perturbation_discrimination' ? (
+                      <small className="onto-derivation-note">By query direction × distance</small>
+                    ) : null}
+                  </div>
+                </td>
+                <td>
+                  {metric.reported_names.length ? (
+                    <div className="onto-reported-chips">
+                      {metric.reported_names.slice(0, 4).map((name) => <span key={name}>{name}</span>)}
+                    </div>
+                  ) : <span className="onto-muted">—</span>}
+                </td>
+                <td className="onto-usage-cell">
+                  <strong>{shownProtocols}</strong>
+                  <span> protocols · {shownPapers} {shownPapers === 1 ? 'source' : 'sources'}</span>
+                  {showCrossBreakdown && primaryWide ? (
+                    <div className="onto-usage-subrow">
+                      <a
+                        className="onto-also-cross-link onto-also-cross-inline"
+                        href={buildAtlasFilterHref('metric', primaryWide, { crossPerturbationOnly: true })}
+                      >
+                        Also used cross-condition ({crossCnt}) ↗
+                      </a>
+                    </div>
+                  ) : null}
+                </td>
+                <td className="onto-actions-cell">
+                  {primaryWide && shownProtocols > 0 ? (
+                    <a
+                      className="onto-atlas-link"
+                      href={buildAtlasFilterHref('metric', primaryWide, {
+                        crossPerturbationOnly: deepLinkCross,
+                      })}
+                    >
+                      Atlas ↗
+                    </a>
+                  ) : null}
+                  {metric.framework_page ? (
+                    <a className="onto-topic-mini-link" href={`#/framework/${metric.framework_page}`}>
+                      Guide
+                    </a>
+                  ) : null}
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function MetricRegistrySection({
+  data,
+  initialViewMode = 'hierarchy',
+  initialScopeFilter = 'all',
+}: {
+  data: OntologyReferenceData
+  initialViewMode?: 'hierarchy' | 'table'
+  initialScopeFilter?: MetricScopeFilter
+}) {
+  const [viewMode, setViewMode] = useState<'hierarchy' | 'table'>(initialViewMode)
+  const [scopeFilter, setScopeFilter] = useState<MetricScopeFilter>(initialScopeFilter)
   const [query, setQuery] = useState('')
   const [multiMemberOnly, setMultiMemberOnly] = useState(false)
   const [observedOnly, setObservedOnly] = useState(true)
   const [sortBy, setSortBy] = useState<'protocols' | 'papers' | 'label'>('protocols')
 
-  const { wide_display_families, ranking_equivalence_families, canonical_metrics } = data.metric_hierarchy
-  const eqById = useMemo(
-    () => new Map<string, RankingEquivalenceEntry>(ranking_equivalence_families.map((f) => [f.id, f])),
-    [ranking_equivalence_families],
+  const { wide_display_families, canonical_metrics } = data.metric_hierarchy
+  const wideById = useMemo(
+    () => new Map<string, WideDisplayFamilyEntry>(wide_display_families.map((w) => [w.id, w])),
+    [wide_display_families],
   )
   const canonicalById = useMemo(
     () => new Map<string, CanonicalMetricEntry>(canonical_metrics.map((m) => [m.id, m])),
@@ -507,83 +905,173 @@ function MetricRegistrySection({ data }: { data: OntologyReferenceData }) {
 
   const filteredWideFamilies = useMemo(() => {
     const term = query.trim().toLowerCase()
-    return wide_display_families.filter((wide) => {
-      if (observedOnly && wide.protocol_count === 0) return false
-      if (multiMemberOnly && wide.canonical_metrics.length < 2 && wide.ranking_equivalence_families.length < 2) {
+    const matches = wide_display_families.filter((wide) => {
+      const perCnt = perConditionProtocols(wide)
+      const crossCnt = crossConditionProtocols(wide)
+      const scopeKind = resolveScopeKind(wide)
+      if (scopeFilter === 'per-condition') {
+        if (observedOnly ? perCnt === 0 : perCnt === 0 && scopeKind !== 'within_or_general') return false
+      } else if (scopeFilter === 'cross-condition') {
+        if (observedOnly ? crossCnt === 0 : crossCnt === 0 && scopeKind !== 'cross_perturbation') return false
+      } else if (observedOnly && wide.protocol_count === 0) {
+        return false
+      }
+      if (multiMemberOnly && wide.canonical_metrics.length < 2) {
         return false
       }
       if (!term) return true
       if (`${wide.id} ${wide.label} ${displayToken(wide.id)}`.toLowerCase().includes(term)) return true
-      for (const eqId of wide.ranking_equivalence_families) {
-        const eq = eqById.get(eqId)
-        if (eq && `${eq.id} ${eq.label}`.toLowerCase().includes(term)) return true
-      }
       for (const metricId of wide.canonical_metrics) {
         const metric = canonicalById.get(metricId)
         if (
           metric &&
-          `${metric.id} ${metric.label} ${metric.reported_names.join(' ')}`.toLowerCase().includes(term)
+          `${metric.id} ${metric.label} ${metric.definition} ${metric.reported_names.join(' ')}`.toLowerCase().includes(term)
         ) {
           return true
         }
       }
       return false
     })
-  }, [wide_display_families, observedOnly, multiMemberOnly, query, eqById, canonicalById])
+    return [...matches].sort((left, right) => {
+      const leftCount = scopeFilter === 'per-condition'
+        ? perConditionProtocols(left)
+        : scopeFilter === 'cross-condition'
+          ? crossConditionProtocols(left)
+          : left.protocol_count
+      const rightCount = scopeFilter === 'per-condition'
+        ? perConditionProtocols(right)
+        : scopeFilter === 'cross-condition'
+          ? crossConditionProtocols(right)
+          : right.protocol_count
+      return rightCount - leftCount || left.id.localeCompare(right.id)
+    })
+  }, [wide_display_families, scopeFilter, observedOnly, multiMemberOnly, query, canonicalById])
 
   const filteredCanonical = useMemo(() => {
     const term = query.trim().toLowerCase()
     const items = canonical_metrics.filter((metric) => {
-      if (observedOnly && metric.protocol_count === 0) return false
+      const perCnt = perConditionProtocols(metric)
+      const crossCnt = crossConditionProtocols(metric)
+      const scopeKind = resolveScopeKind(metric)
+      if (scopeFilter === 'per-condition') {
+        if (observedOnly ? perCnt === 0 : perCnt === 0 && scopeKind !== 'within_or_general') return false
+      } else if (scopeFilter === 'cross-condition') {
+        if (observedOnly ? crossCnt === 0 : crossCnt === 0 && scopeKind !== 'cross_perturbation') return false
+      } else if (observedOnly && metric.protocol_count === 0) {
+        return false
+      }
       if (multiMemberOnly) {
-        const eqs = metric.allowed_ranking_equivalence_families.map((id) => eqById.get(id))
-        const grouped = eqs.some((eq) => (eq?.canonical_metrics.length ?? 0) > 1)
+        const grouped = metric.wide_display_families.some(
+          (wideId) => (wideById.get(wideId)?.canonical_metrics.length ?? 0) >= 2,
+        )
         if (!grouped) return false
       }
       if (!term) return true
-      return `${metric.id} ${metric.label} ${metric.allowed_ranking_equivalence_families.join(' ')} ${metric.wide_display_families.join(' ')} ${metric.reported_names.join(' ')}`
+      const wideLabels = metric.wide_display_families
+        .map((id) => `${id} ${displayToken(id)}`)
+        .join(' ')
+      return `${metric.id} ${metric.label} ${metric.definition} ${wideLabels} ${metric.reported_names.join(' ')}`
         .toLowerCase()
         .includes(term)
     })
     return [...items].sort((left, right) => {
       if (sortBy === 'label') return left.label.localeCompare(right.label)
-      if (sortBy === 'papers') return right.paper_count - left.paper_count || right.protocol_count - left.protocol_count
-      return right.protocol_count - left.protocol_count || left.label.localeCompare(right.label)
+      const leftProtocols = scopeFilter === 'per-condition'
+        ? perConditionProtocols(left)
+        : scopeFilter === 'cross-condition'
+          ? crossConditionProtocols(left)
+          : left.protocol_count
+      const rightProtocols = scopeFilter === 'per-condition'
+        ? perConditionProtocols(right)
+        : scopeFilter === 'cross-condition'
+          ? crossConditionProtocols(right)
+          : right.protocol_count
+      const leftPapers = scopeFilter === 'per-condition'
+        ? perConditionPapers(left)
+        : scopeFilter === 'cross-condition'
+          ? crossConditionPapers(left)
+          : left.paper_count
+      const rightPapers = scopeFilter === 'per-condition'
+        ? perConditionPapers(right)
+        : scopeFilter === 'cross-condition'
+          ? crossConditionPapers(right)
+          : right.paper_count
+      if (sortBy === 'papers') return rightPapers - leftPapers || rightProtocols - leftProtocols
+      return rightProtocols - leftProtocols || left.label.localeCompare(right.label)
     })
-  }, [canonical_metrics, observedOnly, multiMemberOnly, query, sortBy, eqById])
+  }, [canonical_metrics, scopeFilter, observedOnly, multiMemberOnly, query, sortBy, wideById])
 
   return (
     <section className="onto-section" id="metrics" aria-labelledby="onto-metrics-heading">
       <div className="onto-section-head">
         <div>
-          <p className="page-kicker">Three-tier metric resolution</p>
-          <h2 id="onto-metrics-heading">Metric &amp; ranking-equivalence registries</h2>
+          <p className="page-kicker">Two-level controlled metric ontology</p>
+          <h2 id="onto-metrics-heading">Metric registry &amp; matrix families</h2>
         </div>
         <p className="onto-section-lead">
-          Papers often use different names for equivalent formulas—or the same name for different ones. The Atlas resolves every source-reported name through <strong>{data.summary.canonical_metrics} canonical metrics</strong>, <strong>{data.summary.ranking_equivalence_families} ranking-equivalence families</strong> (identical model orderings when all other protocol choices are fixed), and <strong>{data.summary.wide_display_families} wide display families</strong> used as Atlas matrix columns.
+          Papers often use different names for equivalent formulas—or the same name for different ones. The Atlas preserves verbatim author wording as free-text provenance (<code>metric_reported</code>, ~{(data.summary.reported_metric_names ?? 0).toLocaleString('en-US')} labels) and resolves every evaluation through two controlled ontology levels: <strong>{data.summary.canonical_metrics} canonical metrics</strong> in <code>metric_registry.yaml</code> and <strong>{data.summary.wide_display_families} matrix metric families</strong> (<code>wide_display_family</code>) used as Evaluation Atlas columns.
         </p>
       </div>
 
-      <div className="onto-metric-flow" aria-label="Three-tier metric hierarchy">
-        <div><span>1. Source prose</span><strong>metric_reported</strong><small>Author wording preserved for provenance</small></div>
+      <div className="onto-metric-flow" aria-label="Free-text provenance and two-level controlled metric hierarchy">
+        <div className="onto-flow-provenance">
+          <span className="onto-provenance-badge">Source provenance</span>
+          <strong>metric_reported</strong>
+          <small>Verbatim author wording (~{(data.summary.reported_metric_names ?? 0).toLocaleString('en-US')} labels)</small>
+        </div>
         <span className="onto-flow-arrow" aria-hidden="true">→</span>
-        <div><span>2. Standardized formula</span><strong>metric_canonical ({data.summary.canonical_metrics})</strong><small>Defined in metric_registry.yaml</small></div>
+        <div className="onto-flow-controlled">
+          <span>1. Standardized formula</span>
+          <strong>metric_canonical ({data.summary.canonical_metrics})</strong>
+          <small>Defined in metric_registry.yaml</small>
+        </div>
         <span className="onto-flow-arrow" aria-hidden="true">→</span>
-        <div><span>3. Order-preserving family</span><strong>ranking_equivalence_family ({data.summary.ranking_equivalence_families})</strong><small>Preserves model ranking</small></div>
-        <span className="onto-flow-arrow" aria-hidden="true">→</span>
-        <div><span>4. Atlas matrix column</span><strong>wide_display_family ({data.summary.wide_display_families})</strong><small>Readable column heading</small></div>
+        <div className="onto-flow-controlled">
+          <span>2. Matrix metric family</span>
+          <strong>wide_display_family ({data.summary.wide_display_families})</strong>
+          <small>Rank-equivalent &amp; comparable column group</small>
+        </div>
       </div>
 
       <div className="onto-toolbar">
         <label className="onto-search">
-          <span className="sr-only">Search metrics, equivalence families, or reported paper names</span>
+          <span className="sr-only">Search canonical metrics, matrix metric families, or reported paper names</span>
           <input
             type="search"
-            placeholder="Search canonical metric, equivalence family, or paper name (e.g. RMSE, PDS, MMD)…"
+            placeholder="Search canonical metric, definition, matrix family, or paper name (e.g. RMSE, PDS, MMD)…"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
         </label>
+        <div className="onto-scope-filter" role="group" aria-label="Metric evaluation scope">
+          <span className="onto-toolbar-label">Scope</span>
+          <div className="segmented-control">
+            <button
+              type="button"
+              className={scopeFilter === 'all' ? 'is-active' : ''}
+              aria-pressed={scopeFilter === 'all'}
+              onClick={() => setScopeFilter('all')}
+            >
+              All
+            </button>
+            <button
+              type="button"
+              className={scopeFilter === 'per-condition' ? 'is-active' : ''}
+              aria-pressed={scopeFilter === 'per-condition'}
+              onClick={() => setScopeFilter('per-condition')}
+            >
+              Per-condition
+            </button>
+            <button
+              type="button"
+              className={scopeFilter === 'cross-condition' ? 'is-active' : ''}
+              aria-pressed={scopeFilter === 'cross-condition'}
+              onClick={() => setScopeFilter('cross-condition')}
+            >
+              Cross-condition
+            </button>
+          </div>
+        </div>
         <div className="segmented-control" role="group" aria-label="Registry view mode">
           <button
             type="button"
@@ -631,86 +1119,73 @@ function MetricRegistrySection({ data }: { data: OntologyReferenceData }) {
       </div>
 
       {viewMode === 'hierarchy' ? (
-        <div className="onto-wide-list">
-          {filteredWideFamilies.length === 0 ? (
-            <p className="onto-empty">No metric families match the current filter.</p>
-          ) : (
-            filteredWideFamilies.map((wide, index) => (
+        filteredWideFamilies.length === 0 ? (
+          <p className="onto-empty">No metric families match the current filter.</p>
+        ) : scopeFilter === 'all' ? (
+          <div className="onto-scope-sections">
+            {METRIC_SCOPE_SECTIONS.map((sec) => {
+              const sectionItems = filteredWideFamilies.filter((w) => resolveScopeKind(w) === sec.kind)
+              if (sectionItems.length === 0) return null
+              return (
+                <div className="onto-metric-scope-section" key={sec.kind}>
+                  <header className="onto-metric-scope-head">
+                    <div className="onto-metric-scope-title-row">
+                      <h3>{sec.title}</h3>
+                      <span className="onto-count-badge">{sectionItems.length} {sectionItems.length === 1 ? 'family' : 'families'}</span>
+                    </div>
+                    <p>{sec.subtitle}</p>
+                  </header>
+                  <div className="onto-wide-list">
+                    {sectionItems.map((wide) => (
+                      <WideFamilyCard
+                        key={wide.id}
+                        wide={wide}
+                        scopeFilter={scopeFilter}
+                        canonicalById={canonicalById}
+                        defaultOpen={Boolean(query.trim())}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        ) : (
+          <div className="onto-wide-list">
+            {filteredWideFamilies.map((wide) => (
               <WideFamilyCard
                 key={wide.id}
                 wide={wide}
-                eqById={eqById}
+                scopeFilter={scopeFilter}
                 canonicalById={canonicalById}
-                defaultOpen={index < 3 || Boolean(query.trim()) || multiMemberOnly}
+                defaultOpen={Boolean(query.trim())}
               />
-            ))
-          )}
+            ))}
+          </div>
+        )
+      ) : filteredCanonical.length === 0 ? (
+        <p className="onto-empty">No canonical metrics match the current filter.</p>
+      ) : scopeFilter === 'all' ? (
+        <div className="onto-scope-sections">
+          {METRIC_SCOPE_SECTIONS.map((sec) => {
+            const sectionItems = filteredCanonical.filter((m) => resolveScopeKind(m) === sec.kind)
+            if (sectionItems.length === 0) return null
+            return (
+              <div className="onto-metric-scope-section" key={sec.kind}>
+                <header className="onto-metric-scope-head">
+                  <div className="onto-metric-scope-title-row">
+                    <h3>{sec.title}</h3>
+                    <span className="onto-count-badge">{sectionItems.length} {sectionItems.length === 1 ? 'metric' : 'metrics'}</span>
+                  </div>
+                  <p>{sec.subtitle}</p>
+                </header>
+                <MetricCanonicalTable metrics={sectionItems} scopeFilter={scopeFilter} />
+              </div>
+            )
+          })}
         </div>
       ) : (
-        <div className="onto-table-wrap onto-metric-table-card">
-          <table className="onto-vocab-table">
-            <thead>
-              <tr>
-                <th>Canonical metric</th>
-                <th>Orientation</th>
-                <th>Ranking-equivalence → Matrix family</th>
-                <th>Observed paper names</th>
-                <th>Atlas usage</th>
-                <th>Explore</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredCanonical.map((metric) => {
-                const badge = orientationBadge(metric.default_orientation)
-                const primaryWide = metric.wide_display_families[0]
-                return (
-                  <tr key={metric.id}>
-                    <td>
-                      <strong>{formatRegistryLabel(metric.id, metric.label)}</strong>
-                      <div><code className="onto-token">{metric.id}</code></div>
-                    </td>
-                    <td><span className={`onto-orient onto-orient-${badge.tone}`}>{badge.text}</span></td>
-                    <td>
-                      <div className="onto-mapping-chain">
-                        <code>{metric.allowed_ranking_equivalence_families.join(', ')}</code>
-                        <span>→</span>
-                        <strong>{metric.wide_display_families.map((id) => displayToken(id)).join(', ')}</strong>
-                      </div>
-                    </td>
-                    <td>
-                      {metric.reported_names.length ? (
-                        <div className="onto-reported-chips">
-                          {metric.reported_names.slice(0, 4).map((name) => <span key={name}>{name}</span>)}
-                        </div>
-                      ) : <span className="onto-muted">—</span>}
-                    </td>
-                    <td className="onto-usage-cell">
-                      <strong>{metric.protocol_count}</strong>
-                      <span> protocols · {metric.paper_count} {metric.paper_count === 1 ? 'source' : 'sources'}</span>
-                    </td>
-                    <td className="onto-actions-cell">
-                      {primaryWide && metric.protocol_count > 0 ? (
-                        <a
-                          className="onto-atlas-link"
-                          href={buildAtlasFilterHref('metric', primaryWide, {
-                            crossPerturbationOnly: metric.cross_perturbation_only,
-                          })}
-                        >
-                          Atlas ↗
-                        </a>
-                      ) : null}
-                      {metric.framework_page ? (
-                        <a className="onto-topic-mini-link" href={`#/framework/${metric.framework_page}`}>
-                          Guide
-                        </a>
-                      ) : null}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
+        <MetricCanonicalTable metrics={filteredCanonical} scopeFilter={scopeFilter} />
       )}
     </section>
   )
@@ -718,16 +1193,35 @@ function MetricRegistrySection({ data }: { data: OntologyReferenceData }) {
 
 function WideFamilyCard({
   wide,
-  eqById,
+  scopeFilter,
   canonicalById,
   defaultOpen,
 }: {
   wide: WideDisplayFamilyEntry
-  eqById: Map<string, RankingEquivalenceEntry>
+  scopeFilter: MetricScopeFilter
   canonicalById: Map<string, CanonicalMetricEntry>
   defaultOpen: boolean
 }) {
   const displayName = displayToken(wide.id)
+  const scopeKind = resolveScopeKind(wide)
+  const perCnt = perConditionProtocols(wide)
+  const crossCnt = crossConditionProtocols(wide)
+  const shownProtocols = scopeFilter === 'per-condition'
+    ? perCnt
+    : scopeFilter === 'cross-condition'
+      ? crossCnt
+      : wide.protocol_count
+  const shownPapers = scopeFilter === 'per-condition'
+    ? perConditionPapers(wide)
+    : scopeFilter === 'cross-condition'
+      ? crossConditionPapers(wide)
+      : wide.paper_count
+  const showWithinCrossBreakdown = scopeFilter === 'all'
+    && scopeKind === 'within_or_general'
+    && crossCnt > 0
+  const deepLinkCross = scopeFilter === 'cross-condition'
+    || (scopeFilter === 'all' && wide.cross_perturbation_only)
+
   return (
     <details className="onto-wide-card" open={defaultOpen}>
       <summary>
@@ -737,24 +1231,34 @@ function WideFamilyCard({
           {wide.canonical_metrics.length > 1 ? (
             <span className="onto-group-chip">{wide.canonical_metrics.length} canonical metrics</span>
           ) : null}
-          {wide.cross_perturbation_only ? (
-            <span className="onto-scope-chip">Cross-condition</span>
+          {showWithinCrossBreakdown ? (
+            <span className="onto-cross-breakdown-pill">
+              {perCnt} per-condition · {crossCnt} cross-condition
+            </span>
           ) : null}
         </div>
         <div className="onto-wide-summary-right">
-          <span><strong>{wide.protocol_count}</strong> protocols · <strong>{wide.paper_count}</strong> sources</span>
+          <span><strong>{shownProtocols}</strong> protocols · <strong>{shownPapers}</strong> {shownPapers === 1 ? 'source' : 'sources'}</span>
         </div>
       </summary>
       <div className="onto-wide-body">
         <div className="onto-wide-actions">
-          {wide.protocol_count > 0 ? (
+          {shownProtocols > 0 ? (
             <a
               className="onto-atlas-link"
               href={buildAtlasFilterHref('metric', wide.id, {
-                crossPerturbationOnly: wide.cross_perturbation_only,
+                crossPerturbationOnly: deepLinkCross,
               })}
             >
               Open “{displayName}” in Atlas ↗
+            </a>
+          ) : null}
+          {showWithinCrossBreakdown ? (
+            <a
+              className="onto-also-cross-link"
+              href={buildAtlasFilterHref('metric', wide.id, { crossPerturbationOnly: true })}
+            >
+              Also used cross-condition ({crossCnt}) ↗
             </a>
           ) : null}
           {wide.framework_page ? (
@@ -763,44 +1267,43 @@ function WideFamilyCard({
             </a>
           ) : null}
         </div>
-        <div className="onto-eq-list">
-          {wide.ranking_equivalence_families.map((eqId) => {
-            const eq = eqById.get(eqId)
-            if (!eq) return null
+        <div className="onto-canonical-grid">
+          {wide.canonical_metrics.map((metricId) => {
+            const metric = canonicalById.get(metricId)
+            if (!metric) return null
+            const badge = orientationBadge(metric.default_orientation)
+            const metricProtocols = scopeFilter === 'per-condition'
+              ? perConditionProtocols(metric)
+              : scopeFilter === 'cross-condition'
+                ? crossConditionProtocols(metric)
+                : metric.protocol_count
+            const metricPapers = scopeFilter === 'per-condition'
+              ? perConditionPapers(metric)
+              : scopeFilter === 'cross-condition'
+                ? crossConditionPapers(metric)
+                : metric.paper_count
             return (
-              <div className="onto-eq-group" key={eq.id}>
-                <div className="onto-eq-head">
-                  <div>
-                    <span className="onto-eq-kicker">Ranking-equivalence family</span>
-                    <h4>{formatRegistryLabel(eq.id, eq.label)} <code>{eq.id}</code></h4>
+              <div className="onto-canonical-card" key={metric.id}>
+                <div className="onto-canonical-top">
+                  <strong>{formatRegistryLabel(metric.id, metric.label)}</strong>
+                  <span className={`onto-orient onto-orient-${badge.tone}`}>{badge.text}</span>
+                </div>
+                <code className="onto-token">{metric.id}</code>
+                {metric.definition ? (
+                  <p className="onto-canonical-def">{metric.definition}</p>
+                ) : null}
+                <div className="onto-canonical-meta">
+                  <span>{metricProtocols} protocols · {metricPapers} {metricPapers === 1 ? 'source' : 'sources'}</span>
+                  {metric.wide_display_derivation === 'perturbation_discrimination' ? (
+                    <span className="onto-derivation-note">By query direction × distance</span>
+                  ) : null}
+                </div>
+                {metric.reported_names.length > 0 ? (
+                  <div className="onto-reported-chips">
+                    <span className="onto-reported-label">Reported as:</span>
+                    {metric.reported_names.slice(0, 5).map((name) => <span key={name}>{name}</span>)}
                   </div>
-                  <span className="onto-eq-counts">{eq.protocol_count} protocols · {eq.paper_count} sources</span>
-                </div>
-                <div className="onto-canonical-grid">
-                  {eq.canonical_metrics.map((metricId) => {
-                    const metric = canonicalById.get(metricId)
-                    if (!metric) return null
-                    const badge = orientationBadge(metric.default_orientation)
-                    return (
-                      <div className="onto-canonical-card" key={metric.id}>
-                        <div className="onto-canonical-top">
-                          <strong>{formatRegistryLabel(metric.id, metric.label)}</strong>
-                          <span className={`onto-orient onto-orient-${badge.tone}`}>{badge.text}</span>
-                        </div>
-                        <code className="onto-token">{metric.id}</code>
-                        <div className="onto-canonical-meta">
-                          <span>{metric.protocol_count} protocols · {metric.paper_count} sources</span>
-                        </div>
-                        {metric.reported_names.length > 0 ? (
-                          <div className="onto-reported-chips">
-                            <span className="onto-reported-label">Reported as:</span>
-                            {metric.reported_names.slice(0, 5).map((name) => <span key={name}>{name}</span>)}
-                          </div>
-                        ) : null}
-                      </div>
-                    )
-                  })}
-                </div>
+                ) : null}
               </div>
             )
           })}
@@ -914,7 +1417,6 @@ function ExamplesSection({ data }: { data: OntologyReferenceData }) {
               <ol>
                 <li><span>metric_reported</span><strong>{example.metric_reported}</strong></li>
                 <li><span>metric_canonical</span><code>{example.metric_canonical}</code></li>
-                <li><span>ranking_equivalence_family</span><code>{example.ranking_equivalence_family}</code></li>
                 <li><span>wide_display_family</span><code>{example.wide_display_family}</code></li>
               </ol>
             </div>
@@ -942,9 +1444,13 @@ function ExamplesSection({ data }: { data: OntologyReferenceData }) {
 export function OntologyExplorerView({
   data,
   initialSection,
+  initialMetricsView,
+  initialMetricsScope,
 }: {
   data: OntologyReferenceData
   initialSection?: string
+  initialMetricsView?: 'hierarchy' | 'table'
+  initialMetricsScope?: MetricScopeFilter
 }) {
   const [tabOverride, setTabOverride] = useState<{ section: string | undefined; tab: ExplorerTab } | null>(null)
   const [selectedEntityId, setSelectedEntityId] = useState<string>(data.entities[0]?.id ?? 'scholarly_record')
@@ -985,15 +1491,9 @@ export function OntologyExplorerView({
           </div>
           <h1>Evaluation-protocol ontology</h1>
           <p>
-            While the <a href="#/framework">Evaluation Framework</a> introduces the conceptual taxonomy, this explorer exposes the formal data model behind the Atlas—entities, controlled vocabularies, ranking-equivalence registries, and how curated YAML records project onto matrix columns.
+            While the <a href="#/framework">Evaluation Framework</a> introduces the conceptual taxonomy, this explorer documents the formal data model behind the Atlas and how it maps onto simplified matrix columns.
           </p>
         </div>
-        <dl className="onto-hero-stats" aria-label="Ontology summary counts">
-          <div><dt>Entities</dt><dd>{data.summary.entities}</dd></div>
-          <div><dt>Vocabularies</dt><dd>{data.summary.vocabulary_groups} <small>({data.summary.vocabulary_terms} terms)</small></dd></div>
-          <div><dt>Canonical metrics</dt><dd>{data.summary.canonical_metrics}</dd></div>
-          <div><dt>Equivalence → Matrix</dt><dd>{data.summary.ranking_equivalence_families} → {data.summary.wide_display_families}</dd></div>
-        </dl>
       </header>
 
       <nav className="onto-tabs" aria-label="Ontology sections" role="tablist">
@@ -1028,13 +1528,26 @@ export function OntologyExplorerView({
         <VocabulariesSection
           data={data}
           focusedVocabId={focusedVocabId}
-          onFocusVocab={handleInspectVocabulary}
           onClearFocusedVocab={() => setFocusedVocabId(null)}
+          onOpenMatrixProjection={() => setActiveTab('matrix')}
+        />
+      ) : null}
+
+      {activeTab === 'matrix' ? (
+        <MatrixProjectionSection
+          data={data}
+          onInspectVocabulary={handleInspectVocabulary}
           onOpenMetrics={() => setActiveTab('metrics')}
         />
       ) : null}
 
-      {activeTab === 'metrics' ? <MetricRegistrySection data={data} /> : null}
+      {activeTab === 'metrics' ? (
+        <MetricRegistrySection
+          data={data}
+          initialViewMode={initialMetricsView}
+          initialScopeFilter={initialMetricsScope}
+        />
+      ) : null}
 
       {activeTab === 'examples' ? <ExamplesSection data={data} /> : null}
     </div>

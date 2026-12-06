@@ -83,8 +83,8 @@ protocols:
   - replogle_rpe1_single_tf
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -97,21 +97,21 @@ protocols:
     - operation: compute_differential_expression
       details: Assign positives to the 100 largest absolute changes within the candidate universe.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     details: Observed positives for one TF perturbation.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -119,7 +119,7 @@ protocols:
     details: Predicted gene-ranking scores derived from the static or control-cell contextual gene representations.
       The main paper does not specify every candidate-universe or scoring detail.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Candidate response genes after gene-identity matching, with the top 100 measured changes labeled positive.
     target_gene_policy:
       policy: unspecified
@@ -129,11 +129,10 @@ protocols:
       details: The sources do not specify a separate rule for scoring the directly perturbed gene.
       unresolved_reason: Panel eligibility alone does not establish target-specific handling.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUROC for retrieval of observed response genes
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -178,8 +177,8 @@ protocols:
   - replogle_rpe1_single_tf
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -192,8 +191,8 @@ protocols:
     - operation: compute_differential_expression
       details: Assign positives to the 100 largest absolute changes within the candidate universe.
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -201,13 +200,13 @@ protocols:
       relative to control).
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - split
@@ -215,7 +214,7 @@ protocols:
     details: Predicted gene-ranking scores derived from static or control-cell contextual gene representations.
       The main paper does not specify every candidate-universe or scoring detail.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Candidate response genes after gene-identity matching, with the top 100 measured changes labeled positive.
     target_gene_policy:
       policy: unspecified
@@ -225,11 +224,10 @@ protocols:
       details: The sources do not specify a separate rule for scoring the directly perturbed gene.
       unresolved_reason: Panel eligibility alone does not establish target-specific handling.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Prevalence-normalized AUPRC (AUPRC lift)
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

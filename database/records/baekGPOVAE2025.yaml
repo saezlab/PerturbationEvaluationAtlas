@@ -125,8 +125,8 @@ protocols:
   - replogle_rpe1_three_unseen_genes
   observed_representation: &id001
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -152,8 +152,8 @@ protocols:
       evidence:
       - observed_ate_construction_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - observed_ate_construction_code
@@ -161,8 +161,8 @@ protocols:
       subtraction.
   predicted_representation: &id002
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -188,15 +188,15 @@ protocols:
       evidence:
       - predicted_ate_construction_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - predicted_ate_construction_code
     details: Generated counts are normalized to 10,000, log2(+1)-transformed, averaged over model particles by condition,
       and centered by the generated non-targeting-control mean.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -207,11 +207,10 @@ protocols:
         average treatment effect Pearson correlation and R2 are computed across all panel genes by flattening data_ate.X
         and model_ate.X without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ATE-rho
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -261,7 +260,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -272,11 +271,10 @@ protocols:
         average treatment effect Pearson correlation and R2 are computed across all panel genes by flattening data_ate.X
         and model_ate.X without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ATE-R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -326,7 +324,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate observed and predicted rankings by absolute average treatment effect
     k: 50
@@ -353,11 +351,10 @@ protocols:
         ATE magnitude (np.argpartition(np.abs(data_ate.X.copy()), data_ate.shape[1] - 50)[:, -50:]) without excluding
         or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Jaccard similarity between top 50 model-predicted and true DEGs
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -413,7 +410,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - jaccard_mean_code
     confidence: code_backed

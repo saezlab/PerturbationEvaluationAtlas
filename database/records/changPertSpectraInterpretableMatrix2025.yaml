@@ -233,8 +233,8 @@ protocols:
   - chang2025_a549_combinatorial
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -242,8 +242,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scoring
@@ -255,8 +255,8 @@ protocols:
     details: Observed normalized-expression mean restricted to the test perturbation among TNF-positive cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -264,8 +264,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scoring
@@ -277,7 +277,7 @@ protocols:
     details: The paper defines a predicted mean for each held-out perturbation. The released scorer instead reuses the
       same fold-wide predicted reconstruction mean, as documented in the code-review discrepancy.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The paper specifies 5,000 HVGs. The released panel additionally retains genes matching perturbation labels
       and subsequently removes noise-prefix genes. The final feature count can differ from 5,000.
     target_gene_policy:
@@ -294,11 +294,10 @@ protocols:
         noise-prefix filter can remove even those targets. The scorer uses all retained expression columns.
     k: 5000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -356,8 +355,8 @@ protocols:
   - norman2019
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -365,8 +364,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scoring
@@ -378,8 +377,8 @@ protocols:
     details: Observed normalized-expression mean restricted to the test perturbation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -387,8 +386,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - scoring
@@ -400,7 +399,7 @@ protocols:
     details: The paper defines a predicted mean for each held-out perturbation. The released scorer instead reuses the
       same fold-wide predicted reconstruction mean, as documented in the code-review discrepancy.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The paper specifies 5,000 HVGs. The released panel additionally retains genes matching perturbation labels
       and subsequently removes noise-prefix genes. The final feature count can differ from 5,000.
     target_gene_policy:
@@ -417,11 +416,10 @@ protocols:
         noise-prefix filter can remove even those targets. The scorer uses all retained expression columns.
     k: 5000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:

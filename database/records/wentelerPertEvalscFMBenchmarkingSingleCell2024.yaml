@@ -367,8 +367,8 @@ protocols:
   - norman_spectra_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: other
@@ -400,8 +400,8 @@ protocols:
       - released_preprocessing_pairing
       - released_effect_target
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -415,14 +415,14 @@ protocols:
       (pert_effect = y - input_expr).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - effect_object
@@ -432,7 +432,7 @@ protocols:
       directly output the predicted log-scale perturbation effect delta (preds = self.forward(x)) without
       count normalization or evaluation-time control subtraction.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: The paper reports 2,000 HVGs in Appendix A.2, while Appendix G.1 explicitly records 2,061 HVGs in
       fine-tuning because released preprocessing unions perturbation targets missing from that 2,000-HVG set
@@ -448,7 +448,7 @@ protocols:
         preprocessing unions perturbation targets missing from the 2,000-HVG set into the actual evaluated
         feature matrix rather than only into a model-input vocabulary.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -460,7 +460,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MSE across 2,000 HVGs
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_cell
   reference_population: control
   reference_construction:
@@ -520,8 +519,8 @@ protocols:
   - norman_spectra_unseen_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: other
@@ -553,8 +552,8 @@ protocols:
       - released_preprocessing_pairing
       - released_effect_target
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -568,14 +567,14 @@ protocols:
       (pert_effect = y - input_expr).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - effect_object
@@ -585,9 +584,9 @@ protocols:
       directly output the predicted log-scale perturbation effect delta (preds = self.forward(x)) without
       count normalization or evaluation-time control subtraction.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     details: Observed perturbation-versus-control genes discovered within the 2,000-HVG universe (diff_exp_refactored.ipynb)
@@ -623,7 +622,7 @@ protocols:
         ordered by descending abs_scores via df.nlargest(20, 'abs_scores')) and sliced via preds[:, de_idx] and
         targets[:, de_idx] without target-specific inclusion or exclusion overrides in the top-20 DEG subset.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -635,7 +634,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MSE across top 20 DEGs
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_cell
   reference_population: control
   reference_construction:
@@ -705,7 +703,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_hvg_mse
@@ -715,7 +712,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_seed_config
@@ -737,7 +733,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_deg_mse
@@ -748,7 +743,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_deg_sig_perts
@@ -761,7 +755,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_seed_config
@@ -788,7 +781,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_hvg_mse
@@ -798,7 +790,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_seed_config
@@ -808,7 +799,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: other
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - auspc_reduction
@@ -831,7 +821,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_deg_mse
@@ -842,7 +831,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_deg_sig_perts
@@ -855,7 +843,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_seed_config
@@ -867,7 +854,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: other
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - auspc_reduction
@@ -895,7 +881,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_hvg_mse
@@ -905,7 +890,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_seed_config
@@ -915,7 +899,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: other
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - auspc_reduction
@@ -957,7 +940,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_deg_mse
@@ -968,7 +950,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_deg_sig_perts
@@ -981,7 +962,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - released_seed_config
@@ -993,7 +973,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: other
-    weight_source: uniform
     evidence:
     - metric_and_auc
     - auspc_reduction

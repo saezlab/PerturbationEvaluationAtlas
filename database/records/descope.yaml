@@ -563,8 +563,8 @@ protocols:
   - norman_combo_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -584,8 +584,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -594,15 +594,15 @@ protocols:
       total-count normalized to 10,000 UMIs per cell, and log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -612,7 +612,7 @@ protocols:
       scGPT, CPA, GEARS, Linear, scPerturb baselines) are evaluated on log-normalized expression via cell-eval without
       uniformly documented model-output transforms.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: cell-eval v0.6.6 filters observed and predicted pdex DE genes at FDR < 0.05 and ranks descending by
       abs_log2_fold_change (effective cutoff k_eff = min(50, #real_sig))
@@ -647,11 +647,10 @@ protocols:
         predicted DE results at FDR < 0.05 and ranks by abs_log2_fold_change without excluding the perturbed target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -744,8 +743,8 @@ protocols:
   - norman_combo_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -765,8 +764,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -775,15 +774,15 @@ protocols:
       total-count normalized to 10,000 UMIs per cell, and log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -793,7 +792,7 @@ protocols:
       scGPT, CPA, GEARS, Linear) are evaluated on log-normalized expression via cell-eval without uniformly documented
       model-output transforms.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: cell-eval v0.6.6 filters observed and predicted pdex DE genes at FDR < 0.05 and ranks descending by
       abs_log2_fold_change (effective cutoff k_eff = min(100, #real_sig))
@@ -828,11 +827,10 @@ protocols:
         predicted DE results at FDR < 0.05 and ranks by abs_log2_fold_change without excluding the perturbed target
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -925,8 +923,8 @@ protocols:
   - norman_combo_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -951,8 +949,8 @@ protocols:
       reference_population: control
       details: subtracts observed control pseudobulk from observed perturbation pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -961,8 +959,8 @@ protocols:
       total-count normalized to 10,000 UMIs per cell, and log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -974,8 +972,8 @@ protocols:
       details: DeSCOPE subtracts shared observed controls concatenated into predicted_adata; baseline models emitting
         generated controls subtract their own predicted control pseudobulks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -985,7 +983,7 @@ protocols:
       scGPT, CPA, GEARS, Linear) are evaluated on log-normalized expression via cell-eval without uniformly documented
       model-output transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -994,11 +992,10 @@ protocols:
       details: cell-eval v0.6.6 pearson_delta (src/cell_eval/metrics/_anndata.py) evaluates the deduplicated full-gene
         expression profile in _generic_evaluation without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1043,8 +1040,8 @@ protocols:
   - norman_combo_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1069,8 +1066,8 @@ protocols:
       reference_population: control
       details: subtracts observed control pseudobulk from observed perturbation pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -1079,8 +1076,8 @@ protocols:
       total-count normalized to 10,000 UMIs per cell, and log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1092,8 +1089,8 @@ protocols:
       details: DeSCOPE subtracts shared observed controls concatenated into predicted_adata; baseline models emitting
         generated controls subtract their own predicted control pseudobulks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -1103,7 +1100,7 @@ protocols:
       scGPT, CPA, GEARS, Linear) are evaluated on log-normalized expression via cell-eval without uniformly documented
       model-output transforms.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: ascending observed FDR via descope.utils.pearson_delta_on_topk_de (topk=20)
     k: 20
@@ -1130,11 +1127,10 @@ protocols:
         ranked by ascending FDR and computes Pearson correlation without excluding or force-including the perturbed
         target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1190,8 +1186,8 @@ protocols:
   - norman_combo_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1213,8 +1209,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -1223,8 +1219,8 @@ protocols:
       total-count normalized to 10,000 UMIs per cell, and log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1232,8 +1228,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -1243,7 +1239,7 @@ protocols:
       scGPT, CPA, GEARS, Linear) are evaluated on log-normalized expression via cell-eval without uniformly documented
       model-output transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1252,11 +1248,10 @@ protocols:
       details: cell-eval v0.6.6 mae (src/cell_eval/metrics/_anndata.py) evaluates the deduplicated full-gene expression
         profile in _generic_evaluation without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1283,8 +1278,8 @@ protocols:
   - norman_combo_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1309,8 +1304,8 @@ protocols:
       reference_population: control
       details: subtracts observed control pseudobulk from observed perturbation pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -1319,8 +1314,8 @@ protocols:
       total-count normalized to 10,000 UMIs per cell, and log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1332,8 +1327,8 @@ protocols:
       details: DeSCOPE subtracts shared observed controls concatenated into predicted_adata; baseline models emitting
         generated controls subtract their own predicted control pseudobulks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -1343,7 +1338,7 @@ protocols:
       scGPT, CPA, GEARS, Linear) are evaluated on log-normalized expression via cell-eval without uniformly documented
       model-output transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: not_applicable
@@ -1354,11 +1349,10 @@ protocols:
       details: The current perturbation target gene is removed from the expression-space comparison before distance,
         set, or rank scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Discrimination Score (PDS)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1391,9 +1385,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: For each prediction, L1 distance ranks its matching observed response among all observed responses after
     excluding the perturbed target gene. The released score is 1-rank/N, whose minimum is 1/N rather than zero.
@@ -1412,8 +1406,8 @@ protocols:
   - norman_combo_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1435,8 +1429,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -1445,8 +1439,8 @@ protocols:
       and log1p-transformed before pseudobulk averaging.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1454,8 +1448,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_metrics_methods
@@ -1464,7 +1458,7 @@ protocols:
     details: DeSCOPE outputs predicted cells directly in log1p(10,000) space, whereas compared baselines are evaluated
       on log-normalized expression via cell-eval without uniformly documented model-output transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -1473,11 +1467,10 @@ protocols:
       details: descope.utils.pearson computes uncentered post-perturbation pseudobulk Pearson correlation across the
         deduplicated full-gene expression profile without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1508,8 +1501,8 @@ protocols:
   - norman_combo_seen2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1534,8 +1527,8 @@ protocols:
       reference_population: control
       details: subtracts observed control pseudobulk from observed perturbation pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -1544,8 +1537,8 @@ protocols:
       and log1p-transformed before pseudobulk delta computation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1556,8 +1549,8 @@ protocols:
       reference_population: control
       details: DeSCOPE subtracts shared observed controls concatenated into predicted_adata
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - norman_combo_gi_benchmarks
@@ -1566,7 +1559,7 @@ protocols:
     details: DeSCOPE outputs predicted cells directly in log1p(10,000) space with real observed control cells
       concatenated into predicted_adata.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: top-100 up-regulated (percent_change > 0) and top-100 down-regulated (percent_change < 0) observed DEGs
       ranked by ascending FDR in descope.utils.direction_match_on_topk_de (while Fig. 4e and Extended Data Fig. 6c
@@ -1591,11 +1584,10 @@ protocols:
       - descope_utils_dirmatch_code
       details: direction_match_on_topk_de indexes data.genes without removing the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Direction Match on Top-k DE
-  metric_canonical: direction_agreement
-  ranking_equivalence_family: direction-agreement
+  metric_canonical: direction_accuracy
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1634,8 +1626,8 @@ protocols:
   - loo_h1_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1653,8 +1645,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -1662,15 +1654,15 @@ protocols:
       to high H1 sequencing depth), and log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -1679,7 +1671,7 @@ protocols:
     details: DeSCOPE outputs predicted H1 cells directly in log1p(50,000) space, whereas compared baselines are evaluated
       on log-normalized expression via cell-eval without uniformly documented model-output transforms.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: cell-eval v0.6.6 filters observed and predicted pdex DE genes at FDR < 0.05 and ranks descending by
       abs_log2_fold_change (effective cutoff k_eff = min(50, #real_sig))
@@ -1713,11 +1705,10 @@ protocols:
       details: cell-eval v0.6.6 DEComparison.compute_overlap filters observed and predicted DE results at FDR < 0.05
         and ranks by abs_log2_fold_change without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1797,8 +1788,8 @@ protocols:
   - loo_h1_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1816,8 +1807,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -1825,15 +1816,15 @@ protocols:
       to high H1 sequencing depth), and log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -1842,7 +1833,7 @@ protocols:
     details: DeSCOPE outputs predicted H1 cells directly in log1p(50,000) space, whereas compared baselines are evaluated
       on log-normalized expression via cell-eval without uniformly documented model-output transforms.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: cell-eval v0.6.6 filters observed and predicted pdex DE genes at FDR < 0.05 and ranks descending by
       abs_log2_fold_change (effective cutoff k_eff = min(100, #real_sig))
@@ -1876,11 +1867,10 @@ protocols:
       details: cell-eval v0.6.6 DEComparison.compute_overlap filters observed and predicted DE results at FDR < 0.05
         and ranks by abs_log2_fold_change without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1960,8 +1950,8 @@ protocols:
   - loo_h1_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1984,8 +1974,8 @@ protocols:
       reference_population: control
       details: subtracts observed H1 control pseudobulk from observed perturbation pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -1993,8 +1983,8 @@ protocols:
       log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2006,8 +1996,8 @@ protocols:
       details: DeSCOPE subtracts shared observed H1 controls concatenated into predicted_adata; baseline models subtract
         their own predicted control pseudobulks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -2016,7 +2006,7 @@ protocols:
     details: DeSCOPE outputs predicted H1 cells directly in log1p(50,000) space, whereas compared baselines lack uniformly
       documented model-output transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -2025,11 +2015,10 @@ protocols:
       details: cell-eval v0.6.6 pearson_delta evaluates the deduplicated full-gene expression profile without excluding
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2063,8 +2052,8 @@ protocols:
   - loo_h1_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2087,8 +2076,8 @@ protocols:
       reference_population: control
       details: subtracts observed H1 control pseudobulk from observed perturbation pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -2096,8 +2085,8 @@ protocols:
       log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2109,8 +2098,8 @@ protocols:
       details: DeSCOPE subtracts shared observed H1 controls concatenated into predicted_adata; baseline models subtract
         their own predicted control pseudobulks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -2119,7 +2108,7 @@ protocols:
     details: DeSCOPE outputs predicted H1 cells directly in log1p(50,000) space, whereas compared baselines lack uniformly
       documented model-output transforms.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: ascending observed FDR via descope.utils.pearson_delta_on_topk_de (topk=20)
     k: 20
@@ -2145,11 +2134,10 @@ protocols:
       details: Pearson Delta20 restricts the deduplicated full-gene expression profile to the top 20 observed DE genes
         ranked by ascending FDR without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2194,8 +2182,8 @@ protocols:
   - loo_h1_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2215,8 +2203,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -2224,8 +2212,8 @@ protocols:
       log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2233,8 +2221,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -2243,7 +2231,7 @@ protocols:
     details: DeSCOPE outputs predicted H1 cells directly in log1p(50,000) space, whereas compared baselines lack uniformly
       documented model-output transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -2252,11 +2240,10 @@ protocols:
       details: cell-eval v0.6.6 mae evaluates the deduplicated full-gene expression profile without excluding the perturbed
         target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2274,8 +2261,8 @@ protocols:
   - loo_h1_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2298,8 +2285,8 @@ protocols:
       reference_population: control
       details: subtracts observed H1 control pseudobulk from observed perturbation pseudobulk
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -2307,8 +2294,8 @@ protocols:
       log1p-transformed before cell-eval evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2320,8 +2307,8 @@ protocols:
       details: DeSCOPE subtracts shared observed H1 controls concatenated into predicted_adata; baseline models subtract
         their own predicted control pseudobulks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - metric_panel
@@ -2330,7 +2317,7 @@ protocols:
     details: DeSCOPE outputs predicted H1 cells directly in log1p(50,000) space, whereas compared baselines lack uniformly
       documented model-output transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: not_applicable
@@ -2341,11 +2328,10 @@ protocols:
       details: The current perturbation target gene is removed from the expression-space comparison before distance,
         set, or rank scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Discrimination Score (PDS)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -2376,9 +2362,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: H1 50,000-UMI variant of PDS; L1 distance ranks matching observed response after excluding the perturbed
     target gene (1-rank/N).
@@ -2388,8 +2374,8 @@ protocols:
   - loo_h1_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2409,8 +2395,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - rna_preprocessing
@@ -2418,8 +2404,8 @@ protocols:
       log1p-transformed before pseudobulk averaging.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2427,8 +2413,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - evaluation_metrics_methods
@@ -2437,7 +2423,7 @@ protocols:
     details: DeSCOPE outputs predicted H1 cells directly in log1p(50,000) space, whereas compared baselines lack uniformly
       documented model-output transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -2446,11 +2432,10 @@ protocols:
       details: descope.utils.pearson computes uncentered post-perturbation pseudobulk Pearson correlation across the
         deduplicated full-gene expression profile without excluding the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2475,7 +2460,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2492,7 +2476,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2509,7 +2492,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2526,7 +2508,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2543,7 +2524,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2560,7 +2540,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2577,7 +2556,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation_metrics_methods
     - descope_utils_pearson_code
@@ -2595,7 +2573,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - descope_utils_dirmatch_code
     confidence: code_backed
@@ -2612,7 +2589,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2629,7 +2605,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2646,7 +2621,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2663,7 +2637,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2680,7 +2653,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2697,7 +2669,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_panel
     confidence: explicit
@@ -2714,7 +2685,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - evaluation_metrics_methods
     - descope_utils_pearson_code
@@ -2737,7 +2707,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - norman_combo_gi_benchmarks
     - norman_gi_subtype_methods

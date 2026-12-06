@@ -260,8 +260,8 @@ protocols:
   - parse
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -271,8 +271,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -283,8 +283,8 @@ protocols:
       by training-control gene scales before squaring and negated for utility.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -294,8 +294,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -305,7 +305,7 @@ protocols:
     details: S and M share the observed and predicted reference, while model-input sharing varies. Errors are divided
       by training-control gene scales before squaring and negated for utility.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: S and M share the observed and predicted reference, while model-input sharing varies. Errors are divided
       by training-control gene scales before squaring and negated for utility.
     target_gene_policy:
@@ -319,7 +319,7 @@ protocols:
       details: This intervention has no directly perturbed gene in the comparison panel.
     k: 2000
   feature_weighting:
-    weighting: continuous
+    scheme: weighted
     weight_source: variance_ratio
     reference_population: control
     data: observed
@@ -327,7 +327,6 @@ protocols:
   metric_family: centroid
   metric_reported: Negative standardized effect MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -364,8 +363,8 @@ protocols:
   - parse
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -375,8 +374,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -387,8 +386,8 @@ protocols:
       Errors are divided by training-control gene scales before squaring and negated for utility.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -398,8 +397,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -409,7 +408,7 @@ protocols:
     details: P, O and D separate observation and prediction controls; model input can coincide with either or neither.
       Errors are divided by training-control gene scales before squaring and negated for utility.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: P, O and D separate observation and prediction controls; model input can coincide with either or neither.
       Errors are divided by training-control gene scales before squaring and negated for utility.
     target_gene_policy:
@@ -423,7 +422,7 @@ protocols:
       details: This intervention has no directly perturbed gene in the comparison panel.
     k: 2000
   feature_weighting:
-    weighting: continuous
+    scheme: weighted
     weight_source: variance_ratio
     reference_population: control
     data: observed
@@ -431,7 +430,6 @@ protocols:
   metric_family: centroid
   metric_reported: Negative standardized effect MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -468,8 +466,8 @@ protocols:
   - parse
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -479,8 +477,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -492,14 +490,14 @@ protocols:
       utility.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -509,7 +507,7 @@ protocols:
     details: The observed effect uses the designated observed control. The model directly emits an effect, without a
       second reference subtraction.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The observed effect uses the designated observed control. The model directly emits an effect, without a
       second reference subtraction. Errors are divided by training-control gene scales before squaring and negated for
       utility.
@@ -524,7 +522,7 @@ protocols:
       details: This intervention has no directly perturbed gene in the comparison panel.
     k: 2000
   feature_weighting:
-    weighting: continuous
+    scheme: weighted
     weight_source: variance_ratio
     reference_population: control
     data: observed
@@ -532,7 +530,6 @@ protocols:
   metric_family: centroid
   metric_reported: Negative standardized effect MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -569,8 +566,8 @@ protocols:
   - kang
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -580,8 +577,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -592,8 +589,8 @@ protocols:
       are divided by training-control gene scales before squaring and negated for utility.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -603,8 +600,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -614,7 +611,7 @@ protocols:
     details: Observation and prediction controls are disjoint four-cell blocks; rotate the model-input block. Errors
       are divided by training-control gene scales before squaring and negated for utility.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Observation and prediction controls are disjoint four-cell blocks; rotate the model-input block. Errors
       are divided by training-control gene scales before squaring and negated for utility.
     target_gene_policy:
@@ -628,7 +625,7 @@ protocols:
       details: This intervention has no directly perturbed gene in the comparison panel.
     k: 5000
   feature_weighting:
-    weighting: continuous
+    scheme: weighted
     weight_source: variance_ratio
     reference_population: control
     data: observed
@@ -636,7 +633,6 @@ protocols:
   metric_family: centroid
   metric_reported: Negative standardized effect MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -675,8 +671,8 @@ protocols:
   - norman
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -686,8 +682,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -698,8 +694,8 @@ protocols:
       by training-control gene scales before squaring and negated for utility.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -709,8 +705,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -720,7 +716,7 @@ protocols:
     details: S and M share the observed and predicted reference, while model-input sharing varies. Errors are divided
       by training-control gene scales before squaring and negated for utility.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: S and M share the observed and predicted reference, while model-input sharing varies. Errors are divided
       by training-control gene scales before squaring and negated for utility.
     target_gene_policy:
@@ -736,7 +732,7 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: continuous
+    scheme: weighted
     weight_source: variance_ratio
     reference_population: control
     data: observed
@@ -744,7 +740,6 @@ protocols:
   metric_family: centroid
   metric_reported: Negative standardized effect MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -779,8 +774,8 @@ protocols:
   - norman
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -790,8 +785,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -802,8 +797,8 @@ protocols:
       Errors are divided by training-control gene scales before squaring and negated for utility.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -813,8 +808,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -824,7 +819,7 @@ protocols:
     details: P, O and D separate observation and prediction controls; model input can coincide with either or neither.
       Errors are divided by training-control gene scales before squaring and negated for utility.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: P, O and D separate observation and prediction controls; model input can coincide with either or neither.
       Errors are divided by training-control gene scales before squaring and negated for utility.
     target_gene_policy:
@@ -840,7 +835,7 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: continuous
+    scheme: weighted
     weight_source: variance_ratio
     reference_population: control
     data: observed
@@ -848,7 +843,6 @@ protocols:
   metric_family: centroid
   metric_reported: Negative standardized effect MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -883,8 +877,8 @@ protocols:
   - norman
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -894,8 +888,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -908,14 +902,14 @@ protocols:
       utility.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - state
@@ -926,7 +920,7 @@ protocols:
     details: The observed effect uses the designated observed control. The model directly emits an effect, without a
       second reference subtraction.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: The observed effect uses the designated observed control. The model directly emits an effect, without a
       second reference subtraction. Errors are divided by training-control gene scales before squaring and negated for
       utility.
@@ -945,7 +939,7 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: continuous
+    scheme: weighted
     weight_source: variance_ratio
     reference_population: control
     data: observed
@@ -953,7 +947,6 @@ protocols:
   metric_family: centroid
   metric_reported: Negative standardized effect MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -990,8 +983,8 @@ protocols:
   - flu_extension
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1001,14 +994,14 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       fit_scope: pretrained
       details: Unweighted mean of standardized effects across intersecting genes in each Hallmark set.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - flu_program
@@ -1019,8 +1012,8 @@ protocols:
       Hallmark set.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1031,14 +1024,14 @@ protocols:
       reference_population: control
       details: For state-output models only. Direct-effect models supply their emitted effects.
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       fit_scope: pretrained
       details: Unweighted mean of standardized effects across intersecting genes in each Hallmark set.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - flu_program
@@ -1048,7 +1041,7 @@ protocols:
     details: State-output prediction uses B1 for input and prediction centering. Direct-effect models emit the effect.
       Average gene effects standardized by training scales within each eligible Hallmark set.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 37 eligible pathway coordinates derived from the fixed 2,000-gene panel.
     target_gene_policy:
       policy: not_applicable
@@ -1060,11 +1053,10 @@ protocols:
       - program_report
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Squared error of standardized Hallmark program responses
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1102,8 +1094,8 @@ protocols:
   - flu_extension
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1113,14 +1105,14 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       fit_scope: pretrained
       details: Unweighted mean of standardized effects across intersecting genes in each Hallmark set.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - flu_program
@@ -1131,8 +1123,8 @@ protocols:
       Hallmark set.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -1143,14 +1135,14 @@ protocols:
       reference_population: control
       details: For state-output models only. Direct-effect models supply their emitted effects.
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       fit_scope: pretrained
       details: Unweighted mean of standardized effects across intersecting genes in each Hallmark set.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - flu_program
@@ -1160,7 +1152,7 @@ protocols:
     details: State-output prediction uses B1 for input and prediction centering. Direct-effect models emit the effect.
       Average gene effects standardized by training scales within each eligible Hallmark set.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 37 eligible pathway coordinates derived from the fixed 2,000-gene panel.
     target_gene_policy:
       policy: not_applicable
@@ -1172,11 +1164,10 @@ protocols:
       - program_report
       details: This intervention has no directly perturbed gene in the comparison panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Squared error of standardized Hallmark program responses
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1225,7 +1216,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Average eligible task utilities within each donor. Parse gives each eligible cytokine and cell-type task
       equal weight.
     evidence:
@@ -1236,7 +1226,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Average assignments within a given reference-role pattern.
     evidence:
     - parse
@@ -1246,7 +1235,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     details: Average control allocations within reference depth.
     evidence:
     - parse
@@ -1256,7 +1244,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     details: Average utilities from separately scored fits.
     evidence:
     - parse
@@ -1266,7 +1253,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     details: Give each of eight held donors equal weight.
     evidence:
     - parse
@@ -1287,7 +1273,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Average eligible Hallmark programs and five cell types within donor, separately for each scored fit.
     evidence:
     - program_report
@@ -1296,7 +1281,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     details: Average errors across fitted seeds.
     evidence:
     - program_report
@@ -1305,7 +1289,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     details: Average the eight original donors equally.
     evidence:
     - program_report
@@ -1326,7 +1309,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Average eligible Hallmark programs and two cell types within donor, separately for each scored fit.
     evidence:
     - prospective
@@ -1336,7 +1318,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     details: Average errors across fitted seeds.
     evidence:
     - prospective
@@ -1346,7 +1327,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     details: Average the 39 additional donors within batch and capture orientation.
     evidence:
     - prospective
@@ -1356,7 +1336,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Average both capture orientations within batch.
     evidence:
     - prospective
@@ -1366,7 +1345,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     details: Average the eight batches equally.
     evidence:
     - prospective

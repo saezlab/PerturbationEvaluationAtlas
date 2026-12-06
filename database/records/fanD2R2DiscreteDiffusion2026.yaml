@@ -114,8 +114,8 @@ protocols:
   - combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -125,8 +125,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pearson
@@ -135,8 +135,8 @@ protocols:
     details: Predicted and observed condition means are both centered by the control mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -146,8 +146,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pearson
@@ -155,7 +155,7 @@ protocols:
     - summary
     details: Predicted and observed condition means are both centered by the control mean.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Predicted and observed condition means are both centered by the control mean.
     target_gene_policy:
       policy: unspecified
@@ -169,11 +169,10 @@ protocols:
         or handled separately in this panel.
     k: 1000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -202,8 +201,8 @@ protocols:
   - combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -213,8 +212,8 @@ protocols:
     - operation: other
       details: Compute log2 fold change of each condition mean relative to the same control mean with pseudocount 0.1.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - logfc
@@ -223,8 +222,8 @@ protocols:
     details: Compute log2 fold change relative to control with pseudocount 0.1.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -234,8 +233,8 @@ protocols:
     - operation: other
       details: Compute log2 fold change of each condition mean relative to the same control mean with pseudocount 0.1.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - logfc
@@ -243,7 +242,7 @@ protocols:
     - summary
     details: Compute log2 fold change relative to control with pseudocount 0.1.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Compute log2 fold change relative to control with pseudocount 0.1.
     target_gene_policy:
       policy: unspecified
@@ -257,11 +256,10 @@ protocols:
         or handled separately in this panel.
     k: 1000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cos. LogFC
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -290,12 +288,12 @@ protocols:
   - combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: unknown
       details: Reference PCA basis. The paper does not identify the cells used to fit it.
@@ -304,8 +302,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - pca
@@ -314,12 +312,12 @@ protocols:
     details: Project into the reference PCA space and compare condition centroids.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: unknown
       details: Reference PCA basis. The paper does not identify the cells used to fit it.
@@ -328,8 +326,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - pca
@@ -337,7 +335,7 @@ protocols:
     - summary
     details: Project into the reference PCA space and compare condition centroids.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Coordinates of reference PCA fitted to the 1,000-HVG input. The number of retained components is unspecified.
     target_gene_policy:
       policy: unspecified
@@ -350,11 +348,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cos. PCA
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -373,18 +370,18 @@ protocols:
   - combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: unknown
       details: Reference PCA basis. The paper does not identify the cells used to fit it.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - kl
@@ -393,18 +390,18 @@ protocols:
     details: Symmetrized KL in reference PCA space. The distributional estimator is unspecified.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: unknown
       details: Reference PCA basis. The paper does not identify the cells used to fit it.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - kl
@@ -412,7 +409,7 @@ protocols:
     - summary
     details: Symmetrized KL in reference PCA space. The distributional estimator is unspecified.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Coordinates of reference PCA fitted to the 1,000-HVG input. The number of retained components is unspecified.
     target_gene_policy:
       policy: unspecified
@@ -425,11 +422,10 @@ protocols:
       unresolved_reason: The scoring description does not establish whether intervention targets were included, excluded
         or handled separately in this panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: Sym. KL
   metric_canonical: symmetrized_kl_divergence
-  ranking_equivalence_family: symmetrized-kl-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -457,8 +453,8 @@ protocols:
   - combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -468,8 +464,8 @@ protocols:
     - operation: other
       details: Compute log2 fold change of each condition mean relative to the same control mean with pseudocount 0.1.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - logfc
@@ -479,8 +475,8 @@ protocols:
     details: Compute log2 fold change relative to control with pseudocount 0.1.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -490,8 +486,8 @@ protocols:
     - operation: other
       details: Compute log2 fold change of each condition mean relative to the same control mean with pseudocount 0.1.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - logfc
@@ -500,7 +496,7 @@ protocols:
     - rank
     details: Compute log2 fold change relative to control with pseudocount 0.1.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Compute log2 fold change relative to control with pseudocount 0.1.
     target_gene_policy:
       policy: unspecified
@@ -514,11 +510,10 @@ protocols:
         or handled separately in this panel.
     k: 1000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cos. LogFC Rank
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   code_review:
@@ -536,7 +531,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_similarity
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -570,7 +565,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - summary
     confidence: explicit
@@ -578,7 +572,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seeds
     confidence: explicit

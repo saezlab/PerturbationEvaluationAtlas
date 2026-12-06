@@ -139,8 +139,8 @@ protocols:
   - combosciplex_heldout_drug_pairs
   observed_representation: &id001
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -156,8 +156,8 @@ protocols:
       evidence:
       - preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -165,7 +165,7 @@ protocols:
       generated and observed cell rows are paired for elementwise error.
   predicted_representation: *id001
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     details: Highly variable genes selected using training cells only; the exact variance implementation is not
       reported.
@@ -180,7 +180,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting: &id002
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     details: Paired elementwise cell-level MAE reconstruction error; unpaired two-sample cell-count matching does
@@ -191,7 +191,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review: &id003
@@ -211,7 +210,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id001
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     details: Highly variable genes selected using training cells only; the exact variance implementation is not
       reported.
@@ -236,7 +235,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review: *id003
@@ -253,8 +251,8 @@ protocols:
   - combosciplex_heldout_drug_pairs
   observed_representation: &id004
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -272,8 +270,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -282,9 +280,9 @@ protocols:
       ranking quantity, or reduction order.
   predicted_representation: *id004
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: other
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: unknown
     details: The metric is restricted to an unspecified differential-expression ranking inside the training-selected
@@ -314,7 +312,6 @@ protocols:
   metric_family: differential_expression
   metric_reported: DE-Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -343,8 +340,8 @@ protocols:
   - norman_excluded_interventions
   observed_representation: &id006
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -366,8 +363,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -376,7 +373,7 @@ protocols:
       paper does not state correlation and aggregation axes.
   predicted_representation: *id006
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     details: Highly variable genes selected using training cells only; the exact variance implementation is not
       reported.
@@ -394,7 +391,6 @@ protocols:
   metric_family: centroid
   metric_reported: Effect Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: unresolved
   reference_population: control
   reference_construction:
@@ -422,8 +418,8 @@ protocols:
   - combosciplex_heldout_drug_pairs
   observed_representation: &id007
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -443,8 +439,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -453,7 +449,7 @@ protocols:
       ReliFlow does not restate the exact scDFM implementation.
   predicted_representation: *id007
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     details: Highly variable genes selected using training cells only; the exact variance implementation is not
       reported.
@@ -472,13 +468,12 @@ protocols:
   metric_family: centroid
   metric_reported: DS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: none
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: unspecified
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -496,7 +491,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id001
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     details: Highly variable genes selected using training cells only; the exact variance implementation is not
       reported.
@@ -520,7 +515,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: mmd
-  ranking_equivalence_family: mmd
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review: *id003
@@ -535,8 +529,8 @@ protocols:
   - norman_seen_single_combinations
   observed_representation: &id008
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -560,8 +554,8 @@ protocols:
       details: For pair a,b, subtract the additive population-mean reference xa + xb - c from the observed or generated
         double response.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -570,7 +564,7 @@ protocols:
       and matched control; the paper does not report the correlation reduction order.
   predicted_representation: *id008
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     details: Highly variable genes selected using training cells only; the exact variance implementation is not
       reported.
@@ -588,7 +582,6 @@ protocols:
   metric_family: centroid
   metric_reported: Resid. r
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: additive_single_perturbations
   reference_construction:
@@ -615,7 +608,7 @@ protocols:
   observed_representation: *id008
   predicted_representation: *id008
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     details: Highly variable genes selected using training cells only; the exact variance implementation is not
       reported.
@@ -633,7 +626,6 @@ protocols:
   metric_family: centroid
   metric_reported: Resid. MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: additive_single_perturbations
   reference_construction:
@@ -659,8 +651,8 @@ protocols:
   - norman_seen_single_combinations
   observed_representation: &id009
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -685,8 +677,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -695,9 +687,9 @@ protocols:
       sign handling, or the exact ranking statistic.
   predicted_representation: *id009
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 5000
     feature_universe_ranking: unknown
     details: Source-defined top-k interaction-associated genes inside the training-selected 5,000-HVG universe;
@@ -729,7 +721,6 @@ protocols:
   metric_family: differential_expression
   metric_reported: Top-k F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_features_per_condition
   reference_population: additive_single_perturbations
   reference_construction:

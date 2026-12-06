@@ -1,0 +1,16 @@
+schema_version: 3
+record_kind: dataset
+slug: saunders2023_zebrafish_embryo
+short_name: Saunders zebrafish embryos
+name: Saunders et al. · embryo-scale reverse genetics in zebrafish
+status: canonical
+source_year: 2023
+organism_taxonomy_ids:
+- 7955
+intervention_mechanisms:
+- crispr_ko
+cell_system: Whole zebrafish embryos sampled at multiple developmental ages after CRISPR mutagenesis.
+source_urls:
+- https://doi.org/10.1038/s41586-023-06720-2
+originating_papers: []
+identifiers: []

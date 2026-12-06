@@ -192,16 +192,16 @@ protocols:
   - interferon
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       details: The validation program evaluates the model in coordinates centered on the supplied observational-data
         mean.
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -213,16 +213,16 @@ protocols:
     details: Predictive log density under the intervention.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       details: The validation program evaluates the model in coordinates centered on the supplied observational-data
         mean.
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -233,7 +233,7 @@ protocols:
     - nll_model
     details: Predictive log density under the intervention.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 61 selected genes.
     target_gene_policy:
       policy: exclude_own_target
@@ -246,11 +246,10 @@ protocols:
       - nll_model
       - code_interventional_negative_log_likelihood
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: I-NLL
-  metric_canonical: interventional_negative_log_likelihood
-  ranking_equivalence_family: interventional-negative-log-likelihood
+  metric_canonical: joint_negative_log_likelihood
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -291,15 +290,15 @@ protocols:
   - interferon
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       details: Use the coordinates centered by the supplied observational-data mean.
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -317,15 +316,15 @@ protocols:
       means.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: other
       details: Use the coordinates centered by the supplied observational-data mean.
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -342,7 +341,7 @@ protocols:
       to each held-out cell, takes the absolute difference before averaging, and then equally weights the held-out intervention
       means.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 61 selected genes.
     target_gene_policy:
       policy: ordinary
@@ -354,11 +353,10 @@ protocols:
       details: Absolute residuals include every one of the 61 retained coordinates, including the directly perturbed
         gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: I-MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review:
@@ -424,7 +422,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - cell_forward
     - notebook_likelihood
@@ -433,7 +430,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - figure4
     - split

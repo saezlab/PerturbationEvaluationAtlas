@@ -124,8 +124,8 @@ protocols:
   - tahoe_structural_holdout
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: sum_counts_across_cells
@@ -158,8 +158,8 @@ protocols:
       evidence:
       - model
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocess
@@ -170,14 +170,14 @@ protocols:
       natural log1p-transformed, centered by matched-plate DMSO control mean, and averaged across plates.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - model
@@ -186,7 +186,7 @@ protocols:
       delta vectors (or unweighted train/reference delta baselines), directly outputting target-condition delta
       vectors on the same scale.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: 19,020 protein-coding genes in the full Tahoe panel.
     target_gene_policy:
       policy: not_applicable
@@ -194,11 +194,10 @@ protocols:
       evidence: []
       details: Chemical intervention with no single genetically targeted transcript.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Average test Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -234,7 +233,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - report
     - implementation

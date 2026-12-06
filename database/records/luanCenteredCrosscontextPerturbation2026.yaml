@@ -221,8 +221,8 @@ protocols:
   - vcc_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -241,8 +241,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_and_preprocessing
@@ -251,8 +251,8 @@ protocols:
       Mann-Whitney U testing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -261,8 +261,8 @@ protocols:
       - data_and_preprocessing
       - metric_definitions
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_and_preprocessing
@@ -271,7 +271,7 @@ protocols:
       before comparison with the separately predicted non-targeting control. These deterministic repeated rows are
       the evaluator's single-cell input shape and do not represent predicted cellular heterogeneity.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: separate observed and predicted strict BH-FDR<0.05 lists ranked by absolute log2 fold change
     k: observed significant DEG count
@@ -302,11 +302,10 @@ protocols:
         compute_overlap intersects the ranked significant gene lists (np.intersect1d(real_subset, pred_subset).size
         / k_eff) without excluding or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Differential Expression Score (DES)
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -377,8 +376,8 @@ protocols:
   - vcc_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -402,8 +401,8 @@ protocols:
       reference_population: control
       details: separate observed and predicted non-targeting-control pseudobulks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_and_preprocessing
@@ -411,16 +410,16 @@ protocols:
       per-target and observed-control means are then formed and subtracted.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: separate observed and predicted non-targeting-control pseudobulks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_and_preprocessing
@@ -428,7 +427,7 @@ protocols:
     details: Predictions already enter evaluation as TRAIN-scale log1p mean profiles; the predicted non-targeting-control
       mean is subtracted independently. Repetition to public cell counts does not alter these means.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: not_applicable
@@ -440,11 +439,10 @@ protocols:
       details: The current perturbation target gene is removed from the expression-space comparison before distance,
         set, or rank scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbation Discrimination Score (PDS)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -484,9 +482,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
   details: Each predicted control-delta pseudobulk queries the complete observed control-delta panel using L1 distance.
     The matching target receives 1-r/N for zero-based rank r, and the query target-gene coordinate is excluded.
@@ -495,8 +493,8 @@ protocols:
   - vcc_h1_cross_context_test100
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -517,8 +515,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_and_preprocessing
@@ -526,13 +524,13 @@ protocols:
       then averaged within each target before all-gene error is computed.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_and_preprocessing
@@ -540,7 +538,7 @@ protocols:
     details: Predictions already enter evaluation as TRAIN-scale log1p mean profiles. Repetition to each target's
       public cell count does not change the mean supplied to MAE.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -552,11 +550,10 @@ protocols:
         to _generic_evaluation(data, skm.mean_absolute_error, use_delta=False) across the full unmasked bulk_array
         gene vectors without excluding the perturbed target gene (unlike discrimination_score).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean Absolute Error (MAE)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -587,7 +584,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - composite_definition
     confidence: explicit
@@ -620,7 +616,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - composite_definition
     confidence: explicit
@@ -653,7 +648,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - composite_definition
     confidence: explicit
@@ -688,7 +682,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: metric
     function: mean
-    weight_source: uniform
     evidence:
     - composite_definition
     confidence: explicit

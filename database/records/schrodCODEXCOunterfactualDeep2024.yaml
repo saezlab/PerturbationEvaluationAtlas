@@ -259,8 +259,8 @@ protocols:
   - a549_dose_interpolation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -268,8 +268,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dose
@@ -279,8 +279,8 @@ protocols:
       are normalized and log-transformed.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -288,8 +288,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dose
@@ -298,7 +298,7 @@ protocols:
     details: Compare the observed and predicted mean gene-expression vectors at the withheld dose. The input profiles
       are normalized and log-transformed.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -307,11 +307,10 @@ protocols:
       details: The scored features have no directly targeted gene in this chemical perturbation comparison.
     details: Highly variable genes retained for scoring (5,000 stated in paper vs 4,999 default in CODEX_dose_experiment.py#L14).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² of mean post-perturbation expression
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -343,8 +342,8 @@ protocols:
   - a549_dose_interpolation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -352,8 +351,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dose
@@ -363,8 +362,8 @@ protocols:
       are normalized and log-transformed.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -372,8 +371,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dose
@@ -382,7 +381,7 @@ protocols:
     details: Compare the observed and predicted mean gene-expression vectors at the withheld dose. The input profiles
       are normalized and log-transformed.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 50
     target_gene_policy:
       policy: not_applicable
@@ -403,11 +402,10 @@ protocols:
         codex/dose_utils.py#L87-L98 provides a Scanpy rank_genes_groups fallback helper, while the precomputed file's
         DE test remains external.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² of mean post-perturbation expression
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -441,8 +439,8 @@ protocols:
   - combosciplex_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -453,8 +451,8 @@ protocols:
       - combosciplex_paper
       - codex_r2_v2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - combosciplex_paper
@@ -465,8 +463,8 @@ protocols:
       cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -477,8 +475,8 @@ protocols:
       - combosciplex_paper
       - codex_r2_v2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - combosciplex_paper
@@ -486,7 +484,7 @@ protocols:
     details: Predicted single-cell gene expression vectors generated from control_test cells are averaged per condition
       (yp_m = mean_predict.mean(0)).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -495,11 +493,10 @@ protocols:
       details: Small-molecule drug combinations on A549 cells; no directly targeted genetic knockout locus.
     details: Top 5,000 highly variable genes selected in data/Preprocess_Combosciplex.py#L64.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R^2 (all genes)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -533,8 +530,8 @@ protocols:
   - combosciplex_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -545,8 +542,8 @@ protocols:
       - combosciplex_paper
       - codex_r2_v2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - combosciplex_paper
@@ -556,8 +553,8 @@ protocols:
       condition (yt_m = y_true.mean(axis=0)) for conditions with >30 cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -568,8 +565,8 @@ protocols:
       - combosciplex_paper
       - codex_r2_v2_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - combosciplex_paper
@@ -577,7 +574,7 @@ protocols:
     details: Predicted single-cell gene expression vectors generated from control_test cells are averaged per condition
       (yp_m = mean_predict.mean(0)).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 50
     target_gene_policy:
@@ -599,11 +596,10 @@ protocols:
       details: Preprocess_Combosciplex.py#L29-L37 calls sc.tl.rank_genes_groups(adata, groupby=groupby, rankby_abs=True,
         reference='DMSO_DMSO', n_genes=50) with Scanpy defaults (method='t-test', corr_method='benjamini-hochberg').
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R^2 (top 50 DEGs)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -638,8 +634,8 @@ protocols:
   - replogle_gene_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -650,8 +646,8 @@ protocols:
       - gene_pert_paper
       - codex_mse_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gene_pert_paper
@@ -661,8 +657,8 @@ protocols:
       (yt_m = y_true.mean(axis=0)) for conditions with >30 cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -673,8 +669,8 @@ protocols:
       - gene_pert_paper
       - codex_mse_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gene_pert_paper
@@ -682,7 +678,7 @@ protocols:
     details: Predicted single-cell expression vectors from control_test cells are averaged per condition (yp_m =
       mean_predict.mean(0)).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All ~5,045 genes provided by GEARS PertData.
     target_gene_policy:
       policy: ordinary
@@ -693,11 +689,10 @@ protocols:
       details: evaluate_mse (codex/CODEX_reconstruction.py#L195) computes pearsonr(yt_m, yp_m)[0] across all genes
         without excluding perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC (all genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -732,8 +727,8 @@ protocols:
   - replogle_gene_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -744,8 +739,8 @@ protocols:
       - gene_pert_paper
       - codex_mse_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gene_pert_paper
@@ -755,8 +750,8 @@ protocols:
       for conditions with >30 cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -767,8 +762,8 @@ protocols:
       - gene_pert_paper
       - codex_mse_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gene_pert_paper
@@ -776,7 +771,7 @@ protocols:
     details: Predicted single-cell expression vectors from control_test cells are averaged per condition (yp_m =
       mean_predict.mean(0)).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Precomputed GEARS per-condition adata.uns['top_non_zero_de_20'] genes assigned in reconstruction_utils.py#L59.
     k: 20
@@ -802,11 +797,10 @@ protocols:
       details: evaluate_mse (codex/CODEX_reconstruction.py#L174, L198) indexes var_names.isin(top_non_zero_de_20)
         without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC (top 20 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -841,8 +835,8 @@ protocols:
   - replogle_gene_perturbation
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -853,8 +847,8 @@ protocols:
       - gene_pert_paper
       - codex_mse_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gene_pert_paper
@@ -864,8 +858,8 @@ protocols:
       for conditions with >30 cells.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -876,8 +870,8 @@ protocols:
       - gene_pert_paper
       - codex_mse_eval_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gene_pert_paper
@@ -885,7 +879,7 @@ protocols:
     details: Predicted single-cell expression vectors from control_test cells are averaged per condition (yp_m =
       mean_predict.mean(0)).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Precomputed GEARS per-condition adata.uns['top_non_zero_de_20'] genes assigned in reconstruction_utils.py#L59.
     k: 20
@@ -911,11 +905,10 @@ protocols:
       details: evaluate_mse (codex/CODEX_reconstruction.py#L174, L197) indexes var_names.isin(top_non_zero_de_20)
         without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Normalized MSE (top 20 DEGs)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:

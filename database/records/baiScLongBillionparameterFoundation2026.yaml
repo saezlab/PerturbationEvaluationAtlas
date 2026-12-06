@@ -258,32 +258,32 @@ protocols:
   - norman_single_unseen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - figure
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - figure
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Highest variance within the observed perturbed condition according to Methods. The figure calls this
       a DEG panel. The released evaluator has separate ranked-DE and non-dropout-DE panels. The link between its
       metric keys and the plotted values is unavailable.
@@ -303,7 +303,7 @@ protocols:
         formula or a specific GEARS DE branch.
     k: 20
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     details: Paper-defined per-sample paired cell-level endpoint MSE; unpaired two-sample cell-count matching does
@@ -314,7 +314,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_cell
   reference_population: none
   code_review:
@@ -366,8 +365,8 @@ protocols:
   - norman_single_unseen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -375,16 +374,16 @@ protocols:
       evidence:
       - score
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - pcc_formula
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -392,14 +391,14 @@ protocols:
       evidence:
       - score
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - pcc_formula
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Highest variance within the observed perturbed condition according to Methods. The figure calls this
       a DEG panel. The released evaluator has separate ranked-DE and non-dropout-DE panels. The link between its
       metric keys and the plotted values is unavailable.
@@ -419,7 +418,7 @@ protocols:
         formula or a specific GEARS DE branch.
     k: 20
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: not_applicable
     details: Paper-defined per-sample paired cell-level delta Pearson correlation; unpaired two-sample cell-count
@@ -431,7 +430,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_cell
   reference_population: control
   reference_construction:
@@ -500,14 +498,14 @@ protocols:
   - lincs_l1000_unseen_compound
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - l1000_results
@@ -517,14 +515,14 @@ protocols:
       referred to in Methods L270 as post-perturbation gene expression profiles).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - l1000_results
@@ -532,7 +530,7 @@ protocols:
     - l1000_metric_code
     details: Model-predicted 978-gene response profiles trained directly against DeepCE Level-5 signatures.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 978
     details: Fixed panel of 978 LINCS L1000 landmark genes.
     target_gene_policy:
@@ -541,11 +539,10 @@ protocols:
       evidence: []
       details: Chemical perturbation benchmark with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -590,14 +587,14 @@ protocols:
   - lincs_l1000_unseen_compound
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - l1000_results
@@ -606,14 +603,14 @@ protocols:
     details: Prepared LINCS L1000 Level-5 moderated differential z-score signatures across 978 landmark genes (`DeepCE/data/signature_test.csv`).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - l1000_results
@@ -621,7 +618,7 @@ protocols:
     - l1000_metric_code
     details: Model-predicted 978-gene response profiles trained directly against DeepCE Level-5 signatures.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 978
     details: Fixed panel of 978 LINCS L1000 landmark genes.
     target_gene_policy:
@@ -630,11 +627,10 @@ protocols:
       evidence: []
       details: Chemical perturbation benchmark with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -668,14 +664,14 @@ protocols:
   - lincs_l1000_unseen_compound
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - l1000_results
@@ -684,14 +680,14 @@ protocols:
     details: Prepared LINCS L1000 Level-5 moderated differential z-score signatures across 978 landmark genes (`DeepCE/data/signature_test.csv`).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - l1000_results
@@ -699,7 +695,7 @@ protocols:
     - l1000_metric_code
     details: Model-predicted 978-gene response profiles trained directly against DeepCE Level-5 signatures.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 978
     details: Fixed panel of 978 LINCS L1000 landmark genes.
     target_gene_policy:
@@ -708,11 +704,10 @@ protocols:
       evidence: []
       details: Chemical perturbation benchmark with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -746,14 +741,14 @@ protocols:
   - lincs_l1000_unseen_compound
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - l1000_results
@@ -762,14 +757,14 @@ protocols:
     details: Prepared LINCS L1000 Level-5 moderated differential z-score signatures across 978 landmark genes (`DeepCE/data/signature_test.csv`).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - l1000_results
@@ -777,7 +772,7 @@ protocols:
     - l1000_metric_code
     details: Model-predicted 978-gene response profiles trained directly against DeepCE Level-5 signatures.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Separate observed and predicted top-100 genes with highest signed response values (`np.argsort(...)[:, -100:]`).
     k: 100
@@ -801,11 +796,10 @@ protocols:
       evidence: []
       details: Chemical perturbation benchmark with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pos-P@100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -840,14 +834,14 @@ protocols:
   - lincs_l1000_unseen_compound
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - l1000_results
@@ -856,14 +850,14 @@ protocols:
     details: Prepared LINCS L1000 Level-5 moderated differential z-score signatures across 978 landmark genes (`DeepCE/data/signature_test.csv`).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - l1000_results
@@ -871,7 +865,7 @@ protocols:
     - l1000_metric_code
     details: Model-predicted 978-gene response profiles trained directly against DeepCE Level-5 signatures.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Separate observed and predicted top-100 genes with lowest signed response values (`np.argsort(...)[:, :100]`).
     k: 100
@@ -895,11 +889,10 @@ protocols:
       evidence: []
       details: Chemical perturbation benchmark with no gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Neg-P@100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -939,7 +932,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - case_reduction
@@ -950,7 +942,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - figure
     - implementation
@@ -973,7 +964,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - score
     - case_reduction
@@ -984,7 +974,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - figure
     - implementation
@@ -1007,7 +996,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - l1000_methods
     - l1000_metric_code
@@ -1017,7 +1005,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - l1000_results
     - l1000_train_sh
@@ -1040,7 +1027,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - l1000_metric_code
     - l1000_driver_code
@@ -1049,7 +1035,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - l1000_results
     - l1000_train_sh
@@ -1072,7 +1057,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - l1000_metric_code
     - l1000_driver_code
@@ -1081,7 +1065,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - l1000_results
     - l1000_train_sh
@@ -1104,7 +1087,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - l1000_metric_code
     - l1000_driver_code
@@ -1113,7 +1095,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - l1000_results
     - l1000_train_sh
@@ -1135,7 +1116,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - l1000_metric_code
     - l1000_driver_code
@@ -1144,7 +1124,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - l1000_results
     - l1000_train_sh

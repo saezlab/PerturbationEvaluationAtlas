@@ -274,8 +274,8 @@ protocols:
   - norman_combination_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -303,8 +303,8 @@ protocols:
       evidence:
       - code_systema_all_gene_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw single-cell counts are total-count normalized to median input total (sc.pp.normalize_total default),
       log1p-transformed, subset to 5,000 HVGs plus perturbed non-HVGs, and averaged per perturbation.
@@ -315,16 +315,16 @@ protocols:
     - perturbed_reference_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares heterogeneous models (CPA, GEARS, scGPT, matching-mean, non-control mean) evaluated as post-perturbation
       centroids in median-normalized log1p space.
@@ -332,7 +332,7 @@ protocols:
     - preprocessing
     - code_systema_all_gene_metrics
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -341,11 +341,10 @@ protocols:
       details: evaluation/benchmark_all.ipynb#L133-L166 evaluates all panel genes without excluding or force-including
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -381,8 +380,8 @@ protocols:
   - norman_combination_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -410,8 +409,8 @@ protocols:
       evidence:
       - code_systema_all_gene_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw single-cell counts are total-count normalized to median input total (sc.pp.normalize_total default),
       log1p-transformed, subset to 5,000 HVGs plus perturbed non-HVGs, and averaged per perturbation.
@@ -422,16 +421,16 @@ protocols:
     - perturbed_reference_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: controls
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares heterogeneous models (CPA, GEARS, scGPT, matching-mean, non-control mean) evaluated as post-perturbation
       centroids in median-normalized log1p space.
@@ -439,7 +438,7 @@ protocols:
     - preprocessing
     - code_systema_all_gene_metrics
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed-response non-dropout top-20 genes ranked by absolute GEARS/Scanpy t-test z-score
     k: 20
@@ -464,11 +463,10 @@ protocols:
         (adata.uns['top_non_dropout_de_20'][condition_name]) and computes Pearson correlation and RMSE without excluding
         or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -504,8 +502,8 @@ protocols:
   - norman_combination_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -534,8 +532,8 @@ protocols:
       - perturbed_reference_code
       - code_systema_all_gene_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw single-cell counts are total-count normalized to median input total (sc.pp.normalize_total default),
       log1p-transformed, subset to 5,000 HVGs plus perturbed non-HVGs, and averaged per perturbation.
@@ -546,16 +544,16 @@ protocols:
     - perturbed_reference_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: training_perturbations
       details: equal-weight mean of training perturbation centroids
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares heterogeneous models (CPA, GEARS, scGPT, matching-mean, non-control mean) evaluated as post-perturbation
       centroids in median-normalized log1p space.
@@ -563,7 +561,7 @@ protocols:
     - preprocessing
     - code_systema_all_gene_metrics
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -573,11 +571,10 @@ protocols:
       details: In evaluation/benchmark_all.ipynb (lines 133-188), all-gene perturbation-reference Pearson correlation
         is computed across all panel genes in condition_df without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta with perturbed-centroid reference
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -608,8 +605,8 @@ protocols:
   - norman_combination_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -638,8 +635,8 @@ protocols:
       - perturbed_reference_code
       - code_systema_all_gene_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw single-cell counts are total-count normalized to median input total (sc.pp.normalize_total default),
       log1p-transformed, subset to 5,000 HVGs plus perturbed non-HVGs, and averaged per perturbation.
@@ -650,16 +647,16 @@ protocols:
     - perturbed_reference_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: training_perturbations
       details: equal-weight mean of training perturbation centroids
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares heterogeneous models (CPA, GEARS, scGPT, matching-mean, non-control mean) evaluated as post-perturbation
       centroids in median-normalized log1p space.
@@ -667,7 +664,7 @@ protocols:
     - preprocessing
     - code_systema_all_gene_metrics
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed-response non-dropout top-20 genes ranked by absolute GEARS/Scanpy t-test z-score
     k: 20
@@ -693,11 +690,10 @@ protocols:
         (adata.uns['top_non_dropout_de_20'][condition_name]) and computes Pearson correlation and RMSE without excluding
         or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta20 with perturbed-centroid reference
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -733,8 +729,8 @@ protocols:
   - norman_combination_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -757,8 +753,8 @@ protocols:
       evidence:
       - perturbed_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw single-cell counts are total-count normalized to median input total (sc.pp.normalize_total default),
       log1p-transformed, subset to 5,000 HVGs plus perturbed non-HVGs, and averaged per perturbation.
@@ -769,13 +765,13 @@ protocols:
     - perturbed_reference_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares heterogeneous models (CPA, GEARS, scGPT, matching-mean, non-control mean) evaluated as post-perturbation
       centroids in median-normalized log1p space.
@@ -783,7 +779,7 @@ protocols:
     - preprocessing
     - code_systema_all_gene_metrics
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -793,11 +789,10 @@ protocols:
       details: evaluation/benchmark_all.ipynb#L133-L166 evaluates all panel genes without excluding or force-including
         perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -822,8 +817,8 @@ protocols:
   - norman_combination_ood
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -846,8 +841,8 @@ protocols:
       evidence:
       - perturbed_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw single-cell counts are total-count normalized to median input total (sc.pp.normalize_total default),
       log1p-transformed, subset to 5,000 HVGs plus perturbed non-HVGs, and averaged per perturbation.
@@ -858,13 +853,13 @@ protocols:
     - perturbed_reference_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares heterogeneous models (CPA, GEARS, scGPT, matching-mean, non-control mean) evaluated as post-perturbation
       centroids in median-normalized log1p space.
@@ -872,7 +867,7 @@ protocols:
     - preprocessing
     - code_systema_all_gene_metrics
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed-response non-dropout top-20 genes ranked by absolute GEARS/Scanpy t-test z-score
     k: 20
@@ -898,11 +893,10 @@ protocols:
         (adata.uns['top_non_dropout_de_20'][condition_name]) and computes Pearson correlation and RMSE without excluding
         or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE20
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -925,8 +919,8 @@ protocols:
   - single_gene_ood_suite
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -949,8 +943,8 @@ protocols:
       evidence:
       - perturbed_reference_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     details: Raw single-cell counts are total-count normalized to median input total (sc.pp.normalize_total default),
       log1p-transformed, subset to 5,000 HVGs plus perturbed non-HVGs, and averaged per perturbation.
@@ -961,13 +955,13 @@ protocols:
     - perturbed_reference_code
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Compares heterogeneous models (CPA, GEARS, scGPT, matching-mean, non-control mean) evaluated as post-perturbation
       centroids in median-normalized log1p space; evaluation/centroid_accuracy.ipynb#L1502-L1505 first averages
@@ -978,7 +972,7 @@ protocols:
     - code_systema_all_gene_metrics
     - centroid_accuracy_notebook_code
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -988,11 +982,10 @@ protocols:
         across all gene columns (cdist(agg_post_pred_df, post_gt_all_df, metric='euclidean')) without excluding
         the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Centroid Accuracy
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1010,9 +1003,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_plus_training
-    tie_handling: strict
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
     details: "Excludes combinatorial double_perts and builds the candidate pool from all single-gene perturbations
       (train plus test) in the dataset (evaluation/centroid_accuracy.ipynb#L1466-L1477). Uses strict greater-than
@@ -1034,7 +1027,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation
     - benchmark_aggregation_code
@@ -1054,7 +1046,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation
     - benchmark_aggregation_code
@@ -1075,7 +1066,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation
     - benchmark_aggregation_code
@@ -1096,7 +1086,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation
     - benchmark_aggregation_code
@@ -1117,7 +1106,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation
     - benchmark_aggregation_code
@@ -1137,7 +1125,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_aggregation
     - benchmark_aggregation_code
@@ -1158,7 +1145,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - centroid_accuracy_notebook_code
     - centroid_accuracy_code

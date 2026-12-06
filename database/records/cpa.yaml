@@ -548,8 +548,8 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -578,8 +578,8 @@ protocols:
       - cpa_api_evaluate_r2_code
       - cpa_evaluate_r2_helper_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -592,8 +592,8 @@ protocols:
       natural log1p, 5,000-HVG selection, and per-condition mean aggregation (y_true.mean(axis=0)).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -604,8 +604,8 @@ protocols:
       - cpa_api_evaluate_r2_code
       - cpa_evaluate_r2_helper_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -614,7 +614,7 @@ protocols:
     details: CPA outputs per-cell predicted mean parameters on the 5,000-HVG log1p scale before averaging across
       cells per condition (mean_predict.mean(0)); comparator baselines differ in decoder parameterization.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: ordinary
@@ -628,11 +628,10 @@ protocols:
         254-283), all-gene R2 is computed across the 5,000-HVG panel without excluding or force-including the perturbed
         target gene(s) (chemical contexts have no gene perturbation target).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on mean expression, all genes
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -669,8 +668,8 @@ protocols:
   - combosciplex_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -697,8 +696,8 @@ protocols:
       - cpa_api_evaluate_r2_code
       - cpa_evaluate_r2_helper_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -710,8 +709,8 @@ protocols:
       and per-condition mean aggregation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -722,8 +721,8 @@ protocols:
       - cpa_api_evaluate_r2_code
       - cpa_evaluate_r2_helper_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -732,7 +731,7 @@ protocols:
     details: CPA outputs per-cell predicted mean parameters on the 5,000-HVG log1p scale before averaging across
       cells per condition (mean_predict.mean(0)); comparator baselines differ in decoder parameterization.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: condition- and cell-line-specific observed Scanpy score against matched controls, ranked by absolute
       score; method argument omitted
@@ -757,11 +756,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on mean expression, top 50 DEGs
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -794,8 +792,8 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -819,8 +817,8 @@ protocols:
       - cpa_api_evaluate_r2_code
       - cpa_fig4d_norman_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -830,8 +828,8 @@ protocols:
       subset to 5,000 HVGs in preprocessing/Norman19.ipynb#L573-L575, and averaged per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -842,8 +840,8 @@ protocols:
       - cpa_api_evaluate_r2_code
       - cpa_fig4d_norman_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -852,7 +850,7 @@ protocols:
     details: CPA outputs per-cell predicted mean parameters on the 5,000-HVG log1p scale before averaging across
       cells per condition; linear and random-control baselines differ in construction.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed combination-versus-control differential-expression ranking
     k: 100
@@ -880,11 +878,10 @@ protocols:
         DEGs are ranked over the 5,000-HVG panel via Scanpy rank_genes_groups (rankby_abs=True) and scored via r2_score
         without excluding or force-including the perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on mean expression, top 100 DEGs
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -924,8 +921,8 @@ protocols:
   - sciplex3_unseen_high_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -950,8 +947,8 @@ protocols:
       - cpa_api_evaluate_r2_code
       details: y_true.var(axis=0) in facebookresearch/CPA cpa/api.py#L1389 uses NumPy default ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -962,8 +959,8 @@ protocols:
       in sci-Plex3 sciplex3.ipynb), log1p transformation, 5,000-HVG selection, and biased (ddof=0) gene-wise variance.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -973,8 +970,8 @@ protocols:
       details: cpa/api.py#L1392 averages CPA-decoded per-cell negative-binomial log-scale variance parameters via
         var_predict.mean(0), rather than taking sample variance across decoded cells.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -982,7 +979,7 @@ protocols:
     details: CPA outputs per-cell predicted variance parameters on the 5,000-HVG log1p scale and averages them
       per condition (var_predict.mean(0)) in cpa/api.py#L1392.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -990,11 +987,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on expression variance, all genes
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1020,8 +1016,8 @@ protocols:
   - sciplex3_unseen_high_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1046,8 +1042,8 @@ protocols:
       - cpa_api_evaluate_r2_code
       details: y_true.var(axis=0) in facebookresearch/CPA cpa/api.py#L1389 uses NumPy default ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1058,8 +1054,8 @@ protocols:
       in sci-Plex3 sciplex3.ipynb), log1p transformation, 5,000-HVG selection, and biased (ddof=0) gene-wise variance.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -1069,8 +1065,8 @@ protocols:
       details: cpa/api.py#L1392 averages CPA-decoded per-cell negative-binomial log-scale variance parameters via
         var_predict.mean(0), rather than taking sample variance across decoded cells.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -1078,7 +1074,7 @@ protocols:
     details: CPA outputs per-cell predicted variance parameters on the 5,000-HVG log1p scale and averages them
       per condition (var_predict.mean(0)) in cpa/api.py#L1392.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: condition- and cell-line-specific observed Scanpy score against matched controls, ranked by absolute
       score; method argument omitted
@@ -1103,11 +1099,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on expression variance, top 50 DEGs
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1131,8 +1126,8 @@ protocols:
   - sciplex3_unseen_second_highest_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1149,8 +1144,8 @@ protocols:
       - preprocessing
       - cpa_sciplex3_norm_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1160,20 +1155,20 @@ protocols:
       subset to 5,000 HVGs, retaining control and 1000 nM OOD cells in SuppFig_7.ipynb#L67.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cpa_suppfig7_dose1000_code
     details: SuppFig_7.ipynb loads pre-saved single-cell predictions preds_{model}_{ct}.h5ad (cpa, cpa_sample, scgen)
       on the 5,000-HVG log1p scale; the script generating those files is unreleased.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -1181,7 +1176,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Legacy CPA evaluate_emd and notebooks/SuppFig_7.ipynb pass all observed OOD cells at dose 1000 and
@@ -1199,8 +1194,7 @@ protocols:
       and whose predicted cell counts are not documented in the paper.'
   metric_family: marginal_distribution
   metric_reported: gene-wise Wasserstein distance, all genes
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1225,8 +1219,8 @@ protocols:
   - sciplex3_unseen_second_highest_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1243,8 +1237,8 @@ protocols:
       - preprocessing
       - cpa_sciplex3_norm_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1254,20 +1248,20 @@ protocols:
       subset to 5,000 HVGs, retaining control and 1000 nM OOD cells in SuppFig_7.ipynb#L67.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cpa_suppfig7_dose1000_code
     details: SuppFig_7.ipynb loads pre-saved single-cell predictions preds_{model}_{ct}.h5ad (cpa, cpa_sample, scgen)
       on the 5,000-HVG log1p scale; the script generating those files is unreleased.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: condition- and cell-line-specific observed differential-expression ranking against matched controls
     k: 50
@@ -1290,7 +1284,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: unspecified
     details: Legacy CPA evaluate_emd and notebooks/SuppFig_7.ipynb pass all observed OOD cells at dose 1000 and
@@ -1308,8 +1302,7 @@ protocols:
       and whose predicted cell counts are not documented in the paper.'
   metric_family: marginal_distribution
   metric_reported: gene-wise Wasserstein distance, DEGs
-  metric_canonical: mean_marginal_wasserstein_1
-  ranking_equivalence_family: mean-marginal-wasserstein-1
+  metric_canonical: wasserstein_1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1336,8 +1329,8 @@ protocols:
   - sciplex3_unseen_second_highest_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1361,8 +1354,8 @@ protocols:
       - cpa_evaluate_r2_helper_code
       - cpa_suppfig7_dose1000_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1372,8 +1365,8 @@ protocols:
       across observed 1000 nM OOD cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1384,8 +1377,8 @@ protocols:
       - cpa_evaluate_r2_helper_code
       - cpa_suppfig7_dose1000_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cpa_evaluate_r2_helper_code
@@ -1393,7 +1386,7 @@ protocols:
     details: SuppFig_7.ipynb loads sampled predicted single-cell profiles (cpa_sample, scgen) from pre-saved preds_{model}_{ct}.h5ad
       files and averages pred_adata_.X.mean(0) per condition.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -1401,11 +1394,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on mean expression, all genes (sampled CPA vs. scGen)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1427,8 +1419,8 @@ protocols:
   - sciplex3_unseen_second_highest_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1452,8 +1444,8 @@ protocols:
       - cpa_evaluate_r2_helper_code
       - cpa_suppfig7_dose1000_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1463,8 +1455,8 @@ protocols:
       across observed 1000 nM OOD cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1475,8 +1467,8 @@ protocols:
       - cpa_evaluate_r2_helper_code
       - cpa_suppfig7_dose1000_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cpa_evaluate_r2_helper_code
@@ -1484,7 +1476,7 @@ protocols:
     details: SuppFig_7.ipynb loads sampled predicted single-cell profiles (cpa_sample, scgen) from pre-saved preds_{model}_{ct}.h5ad
       files and averages pred_adata_.X.mean(0) per condition.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: condition- and cell-line-specific observed Scanpy score against matched controls, ranked by absolute
       score
@@ -1508,11 +1500,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on mean expression, top 50 DEGs (sampled CPA vs. scGen)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1536,8 +1527,8 @@ protocols:
   - sciplex3_unseen_second_highest_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1559,8 +1550,8 @@ protocols:
       - cpa_evaluate_r2_var_code
       details: adata_.X.var(0) in cpa/helper.py#L265 uses NumPy ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1570,8 +1561,8 @@ protocols:
       via biased (ddof=0) gene-wise variance at 1000 nM.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -1582,15 +1573,15 @@ protocols:
       details: SuppFig_7.ipynb evaluates cpa_sample (sampled=True) and scgen via pred_adata_.X.var(0) (ddof=0) in
         cpa/helper.py#L265.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cpa_evaluate_r2_var_code
     - cpa_suppfig7_dose1000_code
     details: Biased (ddof=0) sample variance across sampled predicted single-cell profiles in preds_{model}_{ct}.h5ad.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: not_applicable
@@ -1598,11 +1589,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on expression variance, all genes (sampled CPA vs. scGen)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1624,8 +1614,8 @@ protocols:
   - sciplex3_unseen_second_highest_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1647,8 +1637,8 @@ protocols:
       - cpa_evaluate_r2_var_code
       details: sub_adata_.X.var(0) in cpa/helper.py#L284 uses NumPy ddof=0.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1658,8 +1648,8 @@ protocols:
       via biased (ddof=0) gene-wise variance at 1000 nM.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_gene_variance
@@ -1670,15 +1660,15 @@ protocols:
       details: SuppFig_7.ipynb evaluates cpa_sample (sampled=True) and scgen via sub_pred_adata_.X.var(0) (ddof=0)
         in cpa/helper.py#L284.
     output:
-      population: VAR
-      space: GEX
+      population: gene_var
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cpa_evaluate_r2_var_code
     - cpa_suppfig7_dose1000_code
     details: Biased (ddof=0) sample variance across sampled predicted single-cell profiles in preds_{model}_{ct}.h5ad.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: condition- and cell-line-specific observed Scanpy score against matched controls, ranked by absolute
       score
@@ -1702,11 +1692,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on expression variance, top 50 DEGs (sampled CPA vs. scGen)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1731,8 +1720,8 @@ protocols:
   - chemcpa_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1755,8 +1744,8 @@ protocols:
       evidence:
       - chemcpa_condition_score_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1768,8 +1757,8 @@ protocols:
       and averaged per cell-line--compound--dose condition (y_true.mean(0)).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1779,8 +1768,8 @@ protocols:
       evidence:
       - chemcpa_condition_score_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - chemcpa_condition_score_code
@@ -1788,7 +1777,7 @@ protocols:
     details: chemCPA computes predicted cell-level expression means over the 2,000-gene L1000+HVG space on the
       log1p scale before averaging across cells per condition (mean_pred.mean(0) in notebooks/utils.py#L283).
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: union of 977 L1000 landmark genes and 1,023 highly variable genes
     k: 2000
     target_gene_policy:
@@ -1797,11 +1786,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on mean expression, all genes
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1840,8 +1828,8 @@ protocols:
   - chemcpa_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1864,8 +1852,8 @@ protocols:
       evidence:
       - chemcpa_condition_score_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -1877,8 +1865,8 @@ protocols:
       and averaged per cell-line--compound--dose condition (y_true.mean(0)).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1888,8 +1876,8 @@ protocols:
       evidence:
       - chemcpa_condition_score_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - chemcpa_condition_score_code
@@ -1897,7 +1885,7 @@ protocols:
     details: chemCPA computes predicted cell-level expression means over the 2,000-gene L1000+HVG space on the
       log1p scale before averaging across cells per condition (mean_pred.mean(0) in notebooks/utils.py#L283).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: condition- and cell-line-specific observed Scanpy score against matched controls, ranked by absolute
       score; method argument omitted
@@ -1922,11 +1910,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on mean expression, DEGs
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1966,8 +1953,8 @@ protocols:
   - chemcpa_panobinostat_single_unseen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1989,8 +1976,8 @@ protocols:
       evidence:
       - chemcpa_tasks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -2000,8 +1987,8 @@ protocols:
       genes).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2011,15 +1998,15 @@ protocols:
       evidence:
       - chemcpa_tasks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - chemcpa_tasks
     details: chemCPA ComboSciPlex prediction and evaluation scripts for Fig. 4E-H are not released in theislab/chemCPA
       or theislab/cpa-reproducibility.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: ComboSciPlex chemCPA all-gene panel (unreleased script; cpa uses 5,000 HVGs while chemCPA sci-Plex3
       uses 977 L1000 + 1,023 HVGs)
     target_gene_policy:
@@ -2028,11 +2015,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on mean expression, all genes (chemCPA ComboSciPlex)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2055,8 +2041,8 @@ protocols:
   - chemcpa_panobinostat_single_unseen
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2078,8 +2064,8 @@ protocols:
       evidence:
       - chemcpa_tasks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -2088,8 +2074,8 @@ protocols:
       for Fig. 4E-H is unreleased.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2099,15 +2085,15 @@ protocols:
       evidence:
       - chemcpa_tasks
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - chemcpa_tasks
     details: chemCPA ComboSciPlex prediction and evaluation scripts for Fig. 4E-H are not released in theislab/chemCPA
       or theislab/cpa-reproducibility.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: condition-specific observed top-50 DEGs against matched controls
     k: 50
@@ -2129,11 +2115,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2 on mean expression, DEGs (chemCPA ComboSciPlex)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2158,7 +2143,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - wasserstein_reporting_code
     confidence: code_backed
@@ -2176,7 +2160,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - wasserstein_reporting_code
     confidence: code_backed
@@ -2194,7 +2177,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - chemcpa_aggregate_code
     confidence: code_backed
@@ -2213,7 +2195,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - chemcpa_aggregate_code
     confidence: code_backed
@@ -2232,7 +2213,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - chemcpa_aggregate_code
     - chemcpa_reporting_code
@@ -2255,7 +2235,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - chemcpa_aggregate_code
     - chemcpa_reporting_code
@@ -2278,7 +2257,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_sciplex3_caption
     - cpa_fig2_28splits
@@ -2301,7 +2279,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_sciplex3_caption
     - cpa_fig2_28splits
@@ -2323,7 +2300,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_norman_caption
     - cpa_fig4d_norman_code
@@ -2343,7 +2319,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_sciplex3_caption
     - cpa_fig2_boxplot_code
@@ -2362,7 +2337,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_sciplex3_caption
     - cpa_fig2_boxplot_code
@@ -2381,7 +2355,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_suppfig7_r2_reporting_code
     confidence: code_backed
@@ -2398,7 +2371,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_suppfig7_r2_reporting_code
     confidence: code_backed
@@ -2415,7 +2387,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_suppfig7_r2_reporting_code
     confidence: code_backed
@@ -2432,7 +2403,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_suppfig7_r2_reporting_code
     confidence: code_backed
@@ -2449,7 +2419,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_fig4h_caption
     confidence: explicit
@@ -2466,7 +2435,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: median
-    weight_source: uniform
     evidence:
     - cpa_fig4h_caption
     confidence: explicit

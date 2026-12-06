@@ -42,17 +42,27 @@ export const REPRESENTATION_BAND_ORDER = [
   'population', 'space', 'referencePopulation', 'featureSet', 'size', 'targetPolicy', 'weighting',
 ] as const satisfies ReadonlyArray<keyof WideProtocol>
 export const POPULATION_REPRESENTATION_ORDER = [
-  'PBULK', 'DE', 'SC', 'COMP', 'VAR',
+  'pseudobulk', 'differential_expression', 'single_cell', 'cell_composition', 'gene_var', 'gene_other_stat',
 ] as const
 export const BAND_VALUE_ORDER: Partial<Record<keyof WideProtocol, readonly string[]>> = {
   population: POPULATION_REPRESENTATION_ORDER,
-  space: ['GEX', 'PCA', 'NLE', 'BIO', 'OTHER', 'NR'],
+  space: ['gene_expression', 'pca', 'nonlinear_latent', 'biological_program', 'other', 'not_applicable'],
   referencePopulation: ['None', 'Control', 'Training Perturbations', 'Additive Single Perturbations', 'Other'],
-  featureSet: ['All', 'HVG', 'HEG', 'DEG', 'Curated', 'Other'],
+  featureSet: ['all', 'hvg', 'heg', 'deg', 'curated', 'other'],
   size: ['N/A', '1-50', '51-250', '251-1000', '>1000', 'truth-set-sized', 'variable'],
   targetPolicy: ['ordinary', 'exclude_own_target', 'exclude_all_panel_targets', 'force_include_target', 'not_applicable'],
-  weighting: ['uniform', 'weighted'],
+  weighting: ['unweighted', 'weighted'],
   deObject: ['N/A', 'DEG set', 'DEG direction', 'DE ranking', 'DE score', 'Pending evidence review'],
+  crossPerturbation: [
+    'Per condition',
+    'Perturbation Discrimination',
+    'Relational Structure',
+    'Effect Size',
+    'Hit Retrieval',
+    'Across Conditions Per Feature',
+    'Across Conditions And Features',
+    'Other',
+  ],
 }
 export const METRIC_BAND_ORDER = [
   'deObject', 'metric',
@@ -143,117 +153,173 @@ export function formatCoverageNote(value = ''): string {
 
 const DISPLAY_TOKENS: Record<string, string> = {
   '1nn': '1-NN', ari: 'ARI', auc: 'AUC', aucell: 'AUCell', auprc: 'AUPRC', auroc: 'AUROC',
-  benjamini: 'Benjamini', bio: 'BIO', cds: 'CDS', de: 'DE', deg: 'DEG', degs: 'DEGs',
-  deseq2: 'DESeq2', edger: 'edgeR', elbo: 'ELBO', euclidean: 'Euclidean', f1: 'F1',
-  fdr: 'FDR', fm: 'FM', frechet: 'Fréchet', frobenius: 'Frobenius', gaussian: 'Gaussian',
-  gex: 'GEX', gsea: 'GSEA', gsva: 'GSVA', heg: 'HEG', hegs: 'HEGs', hochberg: 'Hochberg',
-  hvg: 'HVG', hvgs: 'HVGs', ilisi: 'iLISI', jsd: 'JSD', k: 'K', kl: 'KL', knn: 'kNN',
+  benjamini: 'Benjamini', bio: 'BIO', ccc: 'CCC', cds: 'CDS', comp: 'COMP', de: 'DE',
+  deg: 'DEG', degs: 'DEGs', deseq2: 'DESeq2', edger: 'edgeR', elbo: 'ELBO',
+  euclidean: 'Euclidean', f1: 'F1', fdr: 'FDR', fm: 'FM', frechet: 'Fréchet',
+  frobenius: 'Frobenius', gaussian: 'Gaussian', gex: 'GEX', gsea: 'GSEA', gsva: 'GSVA',
+  heg: 'HEG', hegs: 'HEGs', hochberg: 'Hochberg', hvg: 'HVG', hvgs: 'HVGs',
+  ilisi: 'iLISI', iwelbo: 'IWELBO', jsd: 'JSD', k: 'K', kl: 'KL', knn: 'kNN',
   ks: 'KS', l1: 'L1', l2: 'L2', limma: 'limma', mae: 'MAE', mann: 'Mann',
-  manhattan: 'Manhattan', mdt: 'MDT', mlm: 'MLM', mmd: 'MMD', mse: 'MSE', n: 'N',
-  nb: 'NB', nle: 'NLE', nll: 'NLL', nmi: 'NMI', ora: 'ORA', ot: 'OT', pbulk: 'PBULK',
-  pca: 'PCA', pcs: 'PCs', pds: 'PDS', pearson: 'Pearson', pr: 'PR', r2: 'R²',
-  rand: 'Rand', rbf: 'RBF', rbo: 'RBO', rmse: 'RMSE', sc: 'SC', sinkhorn: 'Sinkhorn',
-  spearman: 'Spearman', svd: 'SVD', top1: 'Top-1', top5: 'Top-5', top10: 'Top-10',
-  topk: 'Top-K', tvd: 'TVD', udt: 'UDT', ulm: 'ULM', umap: 'UMAP', umi: 'UMI',
-  var: 'VAR', viper: 'VIPER', waggr: 'WAGGR', wasserstein: 'Wasserstein', whitney: 'Whitney',
+  manhattan: 'Manhattan', mcc: 'MCC', mdt: 'MDT', mlm: 'MLM', mmd: 'MMD',
+  mrr: 'MRR', mse: 'MSE', msre: 'MSRE', n: 'N', nb: 'NB', nle: 'NLE', nll: 'NLL',
+  nmi: 'NMI', ols: 'OLS', ora: 'ORA', ot: 'OT', pbulk: 'PBULK', pca: 'PCA',
+  pcs: 'PCs', pds: 'PDS', pearson: 'Pearson', pr: 'PR', r2: 'R²', rand: 'Rand',
+  rbf: 'RBF', rbo: 'RBO', rmse: 'RMSE', sc: 'SC', sd: 'SD', sinkhorn: 'Sinkhorn',
+  spearman: 'Spearman', stat: 'STAT', svd: 'SVD', top1: 'Top-1', top5: 'Top-5',
+  top10: 'Top-10', topk: 'Top-K', tvd: 'TVD', udt: 'UDT', ulm: 'ULM',
+  umap: 'UMAP', umi: 'UMI', var: 'VAR', viper: 'VIPER', waggr: 'WAGGR',
+  wasserstein: 'Wasserstein', whitney: 'Whitney',
 }
 
 const DISPLAY_LABELS: Record<string, string> = {
   'adjusted-p-value': 'Adjusted p-value',
   'adjusted-rand-index': 'Adjusted Rand index',
+  'balanced-accuracy': 'Balanced accuracy',
   'benjamini-hochberg': 'Benjamini–Hochberg',
   biased_multibandwidth_rbf_mmd_squared: 'Biased multi-bandwidth RBF MMD²',
   biased_singlebandwidth_rbf_mmd: 'Biased single-bandwidth RBF MMD',
+  biased_singlebandwidth_rbf_mmd_squared: 'Biased single-bandwidth RBF MMD²',
   'classifier-two-sample-error': 'Classifier two-sample error',
+  clipped_mean_relative_absolute_error: 'Clipped mean relative absolute error',
   'clipped-r2': 'R² (clipped at 0)',
+  compute_gene_other_stat: 'Compute other per-gene statistic',
   'concordance-correlation': 'Concordance correlation coefficient',
-  'control-scaled-squared-error': 'Control-scaled squared error',
-  'correlation-matrix-l1': 'Correlation-matrix L1 distance',
+  'correlation-matrix-frobenius': 'Correlation-matrix Frobenius distance',
+  correlation_matrix_frobenius_distance: 'Correlation-matrix Frobenius distance',
+  cosine_similarity_matrix_frobenius: 'Cosine similarity matrix Frobenius',
   'cross-perturbation-effect-size-agreement': 'Effect-size agreement across perturbations',
-  'de-set-overlap-accuracy': 'DE-set overlap accuracy',
-  'deg-set-overlap': 'DEG-set overlap',
-  'deg-set-precision': 'DEG-set precision',
-  'direction-reach-at-90-percent-purity': 'Direction reach at 90% purity',
+  deattenuated_cosine_similarity: 'De-attenuated cosine similarity',
+  deattenuated_mse: 'De-attenuated squared error',
+  'deattenuated-norm-ratio': 'De-attenuated norm ratio',
+  'direction-concordance': 'Direction concordance',
+  'direction-fidelity-yield': 'Direction fidelity yield',
+  'direction-reach': 'Direction reach at fixed purity',
+  direction_reach_at_fixed_purity: 'Direction reach at fixed purity',
   'earth-movers-distance': "Earth mover's distance",
   'effect-size-only': 'Effect size only',
-  'entropy-regularized-wasserstein': 'Entropy-regularized Wasserstein',
-  'exact-wasserstein-2': 'Exact Wasserstein-2',
+  'effect-size-recovery': 'Effect-size recovery ratio',
+  'energy-distance': 'Energy distance',
+  'explained-variance': 'Explained variance',
+  'fraction-within-relative-error': 'Fraction within relative error',
   'frechet-distance': 'Fréchet distance',
+  'importance-weighted-elbo': 'Importance-weighted ELBO',
+  'jensen-shannon-divergence': 'Jensen–Shannon divergence',
+  'joint-nll': 'Joint negative log-likelihood',
+  joint_negative_log_likelihood: 'Joint negative log-likelihood',
+  'kl-divergence': 'KL divergence',
   'knn-manifold-precision': 'Generative manifold precision',
   'knn-manifold-recall': 'Generative manifold recall',
-  'two-sample-1nn-accuracy': 'Two-sample 1-NN accuracy',
-  'reported-correlation-unspecified': 'Correlation (definition unresolved)',
-  'log-likelihood': 'Importance-weighted ELBO',
+  'macro-auroc': 'Macro-AUROC',
+  'macro-f1': 'Macro-F1',
+  mae: 'MAE',
   'mann-whitney-u': 'Mann–Whitney U',
   'marginal-nll': 'Per-gene marginal NLL',
-  'mean-marginal-wasserstein-1': 'Mean marginal Wasserstein-1',
-  mean_marginal_biased_singlebandwidth_rbf_mmd_squared: 'Mean marginal biased single-bandwidth RBF MMD²',
-  'mean-rowwise-rmse': 'Mean row-wise RMSE',
+  marginal_negative_log_likelihood: 'Per-gene marginal NLL',
+  'matthews-correlation-coefficient': 'Matthews correlation (MCC)',
+  'mean-relative-absolute-error': 'Clipped mean relative error',
+  'mean-squared-relative-error': 'Mean squared relative error',
+  mmd: 'MMD',
+  mmd_linear: 'Linear-kernel MMD',
   'mmd-rbf': 'MMD (Gaussian/RBF)',
-  'normalized-frobenius-error': 'Normalized Frobenius error',
-  normalized_frobenius_error: 'Normalized Frobenius error',
+  mmd_rbf_squared: 'Squared Gaussian/RBF MMD²',
+  mse: 'MSE',
   'neighborhood-agreement-rbo': 'Neighborhood agreement (RBO)',
-  'p-value': 'p-value',
+  'normalized-frobenius-error': 'Normalized Frobenius error',
+  ols_regression_slope: 'Linear regression slope (OLS)',
+  'pattern-consistency': 'Pattern consistency',
   perturbation_discrimination_score: 'Perturbation Discrimination Score',
+  'p-value': 'p-value',
+  'pr-auc-davis-goadrich': 'PR-AUC (Davis–Goadrich)',
   'pr-auc-trapezoidal': 'PR-AUC (trapezoidal)',
-  pr_auc_trapezoidal: 'PR-AUC (trapezoidal)',
+  'precision-at-fixed-recall': 'Precision at target recall',
+  'projection-slope': 'Uncentered projection slope',
   'r2-clipped-at-zero': 'R² (clipped at 0)',
   'recall-at-fdr': 'Recall at empirical FDR',
   'recall-at-k': 'Recall@K',
-  'relative-error-within-5-percent': 'Within 5% relative error',
+  'regression-slope': 'Linear regression slope',
+  'relative-mae': 'Relative MAE',
+  'relative-orthogonal-residual': 'Relative orthogonal residual',
+  'replicate-stable-operator-recovery': 'Replicate-stable operator recovery',
+  'retrieval-median-rank-cosine': 'Identity-retrieval median rank (cosine)',
+  'retrieval-median-rank-mae': 'Identity-retrieval median rank (MAE)',
+  'retrieval-median-rank-mse': 'Identity-retrieval median rank (MSE)',
   'retrieval-rank-cosine': 'Identity-retrieval rank (cosine)',
   'retrieval-rank-energy': 'Identity-retrieval rank (energy distance)',
-  'retrieval-rank-rmse': 'Identity-retrieval rank (RMSE)',
+  'retrieval-rank-mae': 'Identity-retrieval rank (MAE)',
+  'retrieval-rank-mse': 'Identity-retrieval rank (MSE)',
+  'retrieval-rank-pearson': 'Identity-retrieval rank (Pearson)',
   'retrieval-rank-topk-recall': 'Identity-retrieval rank (Top-K overlap)',
+  'retrieval-rank-unspecified': 'Identity-retrieval rank (distance unspecified)',
+  'retrieval-reciprocal-rank-cosine': 'Identity-retrieval reciprocal rank (cosine)',
+  'retrieval-reciprocal-rank-mse': 'Identity-retrieval reciprocal rank (MSE)',
+  'retrieval-top1-cosine': 'Top-1 identity retrieval (cosine)',
+  'retrieval-top1-mae': 'Top-1 identity retrieval (MAE)',
+  'retrieval-top1-mse': 'Top-1 identity retrieval (MSE)',
+  'retrieval-top5-cosine': 'Top-5 identity retrieval (cosine)',
+  'retrieval-top5-mse': 'Top-5 identity retrieval (MSE)',
+  'retrieval-top10-cosine': 'Top-10 identity retrieval (cosine)',
   retrieval_median_rank: 'Retrieval median rank',
   retrieval_reciprocal_rank: 'Retrieval reciprocal rank (MRR)',
-  'retrieval-top1-MAE': 'Top-1 identity retrieval (MAE)',
-  'sampling-corrected-panel-MSE-ratio': 'Sampling-corrected panel MSE ratio',
+  robust_standardized_specificity: 'Robust standardized set specificity',
+  'running-sum-enrichment': 'Running-sum enrichment (KS)',
+  'sampling-corrected-panel-mse-ratio': 'Sampling-corrected panel MSE ratio',
+  'scaled-ilisi': 'Scaled iLISI',
   'scanpy-score-genes': 'Scanpy score_genes',
+  'set-intersection-count': 'Set intersection count',
+  'set-overlap': 'Set overlap',
   'set-overlap-at-truth-size': 'Set overlap at truth-set size',
   'similarity-matrix-frobenius': 'Similarity-matrix Frobenius distance',
-  'sinkhorn-wasserstein-2': 'Sinkhorn Wasserstein-2',
+  'sinkhorn-distance': 'Sinkhorn distance',
+  'sinkhorn-divergence': 'Sinkhorn divergence',
   'sliced-wasserstein-1': 'Sliced Wasserstein-1',
-  'source-cell-retrieval-rank-MSE': 'Source-cell retrieval rank (MSE)',
+  'source-cell-retrieval-rank-mse': 'Source-cell retrieval rank (MSE)',
+  source_cell_retrieval_score: 'Source-cell proximity rank score',
   'squared-pearson': 'Squared Pearson correlation',
-  'squared-error': 'Squared error',
-  sum_marginal_wasserstein_1: 'Sum marginal Wasserstein-1',
+  'standardized-set-specificity': 'Standardized set specificity',
+  sum_wasserstein_1: 'Summed 1-Wasserstein distance',
   'symmetric-gaussian-kl': 'Symmetric Gaussian KL',
+  'symmetrized-kl-divergence': 'Symmetrized KL divergence',
   't-test': 't-test',
   't-test-distance': 't-test distance',
   't-test-overestim-var': 't-test (overestim. var.)',
-  'three-class-down-f1': 'Three-class F1: down',
-  'three-class-down-precision': 'Three-class precision: down',
-  'three-class-down-recall': 'Three-class recall: down',
-  'three-class-not-de-f1': 'Three-class F1: not DE',
-  'three-class-not-de-precision': 'Three-class precision: not DE',
-  'three-class-not-de-recall': 'Three-class recall: not DE',
-  'three-class-up-f1': 'Three-class F1: up',
-  'three-class-up-precision': 'Three-class precision: up',
-  'three-class-up-recall': 'Three-class recall: up',
-  'top-prefix-overlap-AUC': 'Top-prefix overlap AUC',
+  'top-prefix-overlap-auc': 'Top-prefix overlap AUC',
   'topk-overlap': 'Top-K set overlap',
   'topk-precision': 'Precision@K',
   topk_retrieval_accuracy: 'Top-K retrieval accuracy',
-  'transposed-retrieval-median-rank-MSE': 'Prediction-query median rank (MSE)',
   'transposed-retrieval-median-rank-cosine': 'Prediction-query median rank (cosine)',
+  'transposed-retrieval-median-rank-mae': 'Prediction-query median rank (MAE)',
+  'transposed-retrieval-median-rank-mse': 'Prediction-query median rank (MSE)',
   'transposed-retrieval-rank-cosine': 'Prediction-query retrieval rank (cosine)',
-  'transposed-retrieval-rank-MAE': 'Prediction-query retrieval rank (MAE)',
-  'transposed-retrieval-rank-MSE': 'Prediction-query retrieval rank (MSE)',
+  'transposed-retrieval-rank-energy': 'Prediction-query retrieval rank (energy distance)',
+  'transposed-retrieval-rank-mae': 'Prediction-query retrieval rank (MAE)',
+  'transposed-retrieval-rank-mse': 'Prediction-query retrieval rank (MSE)',
   'transposed-retrieval-rank-pearson': 'Prediction-query retrieval rank (Pearson)',
+  'transposed-retrieval-rank-topk-recall': 'Prediction-query retrieval rank (Top-K overlap)',
   'transposed-retrieval-rank-unspecified': 'Prediction-query retrieval rank (distance unspecified)',
   'transposed-retrieval-reciprocal-rank-cosine': 'Prediction-query reciprocal rank (cosine)',
+  'transposed-retrieval-reciprocal-rank-mse': 'Prediction-query reciprocal rank (MSE)',
   'transposed-retrieval-top1-cosine': 'Prediction-query Top-1 accuracy (cosine)',
-  'transposed-retrieval-top10-cosine': 'Prediction-query Top-10 accuracy (cosine)',
-  'transposed-retrieval-top5-MSE': 'Prediction-query Top-5 accuracy (MSE)',
+  'transposed-retrieval-top1-mae': 'Prediction-query Top-1 accuracy (MAE)',
+  'transposed-retrieval-top1-mse': 'Prediction-query Top-1 accuracy (MSE)',
   'transposed-retrieval-top5-cosine': 'Prediction-query Top-5 accuracy (cosine)',
+  'transposed-retrieval-top5-mae': 'Prediction-query Top-5 accuracy (MAE)',
+  'transposed-retrieval-top5-mse': 'Prediction-query Top-5 accuracy (MSE)',
+  'transposed-retrieval-top10-cosine': 'Prediction-query Top-10 accuracy (cosine)',
+  'transposed-retrieval-top10-mse': 'Prediction-query Top-10 accuracy (MSE)',
   'truth-topk-predicted-rank': 'Predicted rank of observed Top-K',
+  'two-sample-1nn-accuracy': 'Two-sample 1-NN accuracy',
   unbiased_multibandwidth_rbf_mmd_squared: 'Unbiased multi-bandwidth RBF MMD²',
   unbiased_singlebandwidth_rbf_mmd_squared: 'Unbiased single-bandwidth RBF MMD²',
+  uncentered_projection_slope: 'Uncentered projection slope',
+  'unspecified-retrieval-rank-cosine': 'Retrieval rank (cosine, query unspecified)',
+  'unspecified-retrieval-rank-mae': 'Retrieval rank (MAE, query unspecified)',
+  'unspecified-retrieval-rank-mse': 'Retrieval rank (MSE, query unspecified)',
+  'unspecified-retrieval-rank-pearson': 'Retrieval rank (Pearson, query unspecified)',
+  'unspecified-retrieval-rank-unspecified': 'Retrieval rank (distance & query unspecified)',
+  unweighted_enrichment_score: 'Running-sum enrichment (KS)',
+  wasserstein: 'Wasserstein distance',
   'wasserstein-1': 'Wasserstein-1',
   'wasserstein-2': 'Wasserstein-2',
-  wasserstein_2: 'Wasserstein-2',
-  'weighted-program-proportion-L1': 'Weighted program-proportion L1',
   'wilcoxon-mann-whitney': 'Wilcoxon–Mann–Whitney',
   'wilcoxon-rank-sum': 'Wilcoxon rank-sum',
   'z-score-features': 'Z-score features',
@@ -266,28 +332,91 @@ const NORMALIZED_DISPLAY_LABELS = new Map(
   ]),
 )
 
+const RETRIEVAL_DISTANCE_LABELS: Record<string, string> = {
+  cosine: 'cosine',
+  energy: 'energy distance',
+  mae: 'MAE',
+  mse: 'MSE',
+  pearson: 'Pearson',
+  'topk-recall': 'Top-K overlap',
+  unspecified: 'distance unspecified',
+}
+
+function formatDerivedRetrievalFamily(normalized: string): string | null {
+  const match = normalized.match(
+    /^(retrieval|transposed-retrieval|unspecified-retrieval)-(rank|median-rank|reciprocal-rank|top\d+)-(.+)$/,
+  )
+  if (!match) return null
+  const [, prefix, summary, distRaw] = match
+  const dist = RETRIEVAL_DISTANCE_LABELS[distRaw] ?? displayToken(distRaw)
+  const topMatch = summary.match(/^top(\d+)$/)
+  if (prefix === 'unspecified-retrieval') {
+    const suffix = distRaw === 'unspecified' ? 'distance & query unspecified' : `${dist}, query unspecified`
+    if (topMatch) return `Top-${topMatch[1]} retrieval accuracy (${suffix})`
+    if (summary === 'median-rank') return `Retrieval median rank (${suffix})`
+    if (summary === 'reciprocal-rank') return `Retrieval reciprocal rank (${suffix})`
+    return `Retrieval rank (${suffix})`
+  }
+  if (prefix === 'transposed-retrieval') {
+    if (topMatch) return `Prediction-query Top-${topMatch[1]} accuracy (${dist})`
+    if (summary === 'median-rank') return `Prediction-query median rank (${dist})`
+    if (summary === 'reciprocal-rank') return `Prediction-query reciprocal rank (${dist})`
+    return `Prediction-query retrieval rank (${dist})`
+  }
+  if (topMatch) return `Top-${topMatch[1]} identity retrieval (${dist})`
+  if (summary === 'median-rank') return `Identity-retrieval median rank (${dist})`
+  if (summary === 'reciprocal-rank') return `Identity-retrieval reciprocal rank (${dist})`
+  return `Identity-retrieval rank (${dist})`
+}
+
 const METRIC_DESCRIPTIONS: Record<string, string> = {
-  auprc: 'Area under the precision–recall curve. Groups average precision (step-function area), trapezoidal PR-AUC, and unpinned AUPRC under one heading; open a filled cell for the exact estimator and evidence.',
+  auprc: 'Area under the precision–recall curve. Groups average precision (step-function area), trapezoidal PR-AUC, Davis–Goadrich PR-AUC, and unpinned AUPRC under one heading; open a filled cell for the exact estimator and evidence.',
   'clipped-r2': 'Standard R² with every negative value replaced by zero. This can create ties among poorly performing predictions. Open a filled cell for the exact aggregation and evidence.',
+  'correlation-matrix-frobenius': 'Frobenius norm of the difference between predicted and observed feature–feature correlation matrices within a condition.',
+  'deattenuated-norm-ratio': 'Split-replicate noise-corrected ratio comparing observed and predicted perturbation response norms (1.0 indicates matched amplitude).',
   'direction-concordance': 'Agreement (or disagreement) in up- versus down-regulation sign between predicted and observed responses. Open a filled cell to verify polarity (higher-is-better agreement vs. lower-is-better opposite-direction fraction) and evidence.',
+  'direction-reach': 'Largest fraction of observed ground-truth DEGs recoverable in a predicted-confidence prefix while maintaining sign concordance above a prespecified purity threshold.',
   'energy-distance': 'Distance-based two-sample discrepancy between predicted and observed cell distributions. Open a filled cell for feature space, implementation details, and evidence.',
   'explained-variance': 'Explained-variance score; unlike R², it does not penalize a constant prediction offset. Open a filled cell for the exact aggregation and evidence.',
-  'log-likelihood': 'Importance-weighted evidence lower bound (IWELBO) over held-out cells. Higher is better; open a filled cell for the exact generative likelihood.',
-  'marginal-nll': 'Mean negative log density of observed log-expression values under independently predicted per-gene distributions. The current protocols use histograms, truncated Gaussians, or zero-inflated truncated Gaussians—not Poisson or negative-binomial count likelihoods.',
-  'normalized-frobenius-error': 'Relative error for an entire response matrix: the Frobenius norm of prediction minus observation, divided by the Frobenius norm of the observation. Lower is better; 0 is perfect and 1 matches predicting no response.',
-  'recall-at-k': 'Fraction of the observed truth set recovered among the top K predictions. Its truth-set denominator can differ from K.',
+  'fraction-within-relative-error': 'Proportion of evaluated features whose prediction falls within a prespecified relative-error tolerance of the observed value.',
+  'importance-weighted-elbo': 'Multi-sample importance-weighted evidence lower bound (IWELBO) on conditional log-likelihood over held-out cells. Higher is better; open a filled cell for the exact generative likelihood.',
+  'joint-nll': 'Mean negative log predictive density of held-out cells under a multivariate conditional or causal generative model. Lower is better.',
+  mae: 'Metrics in this family (such as MAE and L1 distance) produce the same model ranking as mean absolute error when their stated normalization and evaluation set are fixed. Open a filled cell for the exact reported metric and formula.',
+  'marginal-nll': 'Mean negative log density of observed values under independently modeled per-gene 1D marginal distributions. Open a filled cell for the exact distributional family and evidence.',
+  'mean-relative-absolute-error': 'Mean across features of absolute error divided by a lower-bounded observed magnitude.',
+  'mean-squared-relative-error': 'Mean across features of coordinate-wise squared relative errors.',
+  mse: 'Metrics in this family (such as MSE, per-condition RMSE, Euclidean L2 distance, relative L2 error, linear-kernel MMD, and de-attenuated squared error) measure squared Euclidean discrepancy. Open a filled cell for the exact reported metric and formula.',
+  'projection-slope': 'Uncentered orthogonal projection coefficient through the origin (1.0 indicates unbiased amplitude along the observed response vector).',
   r2: 'Standard coefficient of determination; may be negative. Open a filled cell for the exact aggregation and evidence.',
+  'recall-at-k': 'Fraction of the observed truth set recovered among the top K predictions. Its truth-set denominator can differ from K.',
+  'regression-slope': 'Centered ordinary least-squares slope of predicted values regressed on observed values (1.0 indicates unattenuated scale).',
+  'relative-orthogonal-residual': 'Component of the prediction orthogonal to the observed response vector, normalized by target norm.',
+  'retrieval-rank-mse': 'Observed-query identity retrieval ranking using squared-error / Euclidean distance among candidate perturbations. Open a filled cell for candidate pool, tie handling, and normalization details.',
+  'retrieval-top1-mae': 'Top-1 observed-query identity retrieval accuracy using L1 / MAE distance among candidate perturbations.',
+  'running-sum-enrichment': 'Maximum running-sum deviation (one-sided two-sample Kolmogorov–Smirnov enrichment statistic) of an observed feature set along a predicted ranking.',
+  'sampling-corrected-panel-mse-ratio': 'Ratio of jackknife-debiased prediction MSE to jackknife-debiased control-shift MSE summed across held-out perturbations.',
+  'set-intersection-count': 'Raw overlap count between variable-sized thresholded observed and predicted feature sets.',
+  'set-overlap': 'Normalized overlap between observed and predicted sets when the exact denominator or cutoff convention is unspecified.',
   'sinkhorn-distance': 'Biased (or unpinned-debiasing) entropy-regularized optimal transport cost between cell distributions. Unlike Sinkhorn divergence, its self-distance is positive for nonzero regularization; open a filled cell for ground cost, regularization, and evidence.',
   'sinkhorn-divergence': 'Debiased entropic optimal transport divergence between cell distributions (zero when the distributions coincide). Open a filled cell for ground cost, regularization, and evidence.',
-  'squared-error': 'Metrics in this family produce the same model ranking as squared error when their stated normalization and evaluation set are fixed. Open a filled cell for the exact reported metric and formula.',
+  'source-cell-retrieval-rank-mse': 'Normalized rank proximity of each generated perturbed cell to its paired input control cell among all control cells.',
+  'standardized-set-specificity': 'Robust z-score comparing predicted effect magnitude on a target feature set against size-matched random background sets.',
+  'top-prefix-overlap-auc': 'Average fractional prefix intersection across prefix depths of two perturbation rankings.',
   'topk-overlap': 'Intersection of independently selected observed and predicted top-K sets. It is usually divided by K; fixed-K counts differ only by a constant scale. The construction is symmetric and equals both precision and recall when both sets contain exactly K items.',
   'topk-precision': 'Fraction of the predicted top-K or effective predicted prefix that belongs to the observed truth set.',
-  'transposed-retrieval-rank-MSE': 'Prediction-query retrieval ranking using squared-error / Euclidean distance: tests whether each predicted perturbation is closer to its matching observed perturbation than to other observed perturbations. Open a filled cell for exact rank vs. accuracy formula and evidence.',
+  'transposed-retrieval-median-rank-mse': 'Prediction-query median retrieval rank using squared-error / Euclidean distance across candidate observed perturbations.',
+  'transposed-retrieval-rank-mae': 'Prediction-query retrieval ranking using L1 / MAE distance: tests whether each predicted perturbation is closer to its matching observed perturbation than to other observed perturbations.',
+  'transposed-retrieval-rank-mse': 'Prediction-query retrieval ranking using squared-error / Euclidean distance: tests whether each predicted perturbation is closer to its matching observed perturbation than to other observed perturbations. Open a filled cell for exact rank vs. accuracy formula and evidence.',
+  'transposed-retrieval-top5-mse': 'Fraction of predicted perturbation profiles whose true matching observed perturbation ranks within the top 5 candidates under squared-error / Euclidean distance.',
+  'unspecified-retrieval-rank-cosine': 'Continuous perturbation retrieval rank under cosine similarity/distance when primary sources do not resolve whether observed or predicted profiles serve as queries.',
 }
 
 export function displayToken(value = ''): string {
-  const direct = DISPLAY_LABELS[value] ?? NORMALIZED_DISPLAY_LABELS.get(value.toLowerCase().replaceAll('_', '-'))
+  const normalized = value.toLowerCase().replaceAll('_', '-')
+  const direct = DISPLAY_LABELS[value] ?? NORMALIZED_DISPLAY_LABELS.get(normalized)
   if (direct) return direct
+  const derivedRetrieval = formatDerivedRetrievalFamily(normalized)
+  if (derivedRetrieval) return derivedRetrieval
   return value
     .replaceAll('_', ' ')
     .replaceAll('-', ' ')
@@ -317,6 +446,8 @@ export type DisplayLabelMode = 'compact' | 'expanded'
 export type ProtocolDisplayField =
   | 'population'
   | 'space'
+  | 'geneOtherStat'
+  | 'embedTargetSpace'
   | 'expressionScale'
   | 'inputReferencePopulation'
   | 'centering'
@@ -335,6 +466,7 @@ export type ProtocolDisplayField =
   | 'metricFamily'
   | 'comparisonAxis'
   | 'crossPerturbation'
+  | 'crossPerturbationMethod'
   | 'discriminationDistanceMetric'
   | 'discriminationCandidatePool'
   | 'discriminationTieHandling'
@@ -343,7 +475,10 @@ export type ProtocolDisplayField =
   | 'discrepancyKind'
   | 'discrepancyRankingImpact'
   | 'weightSource'
+  | 'aggregationWeightSource'
+  | 'negativeReference'
   | 'deObject'
+  | 'deTargetClass'
   | 'size'
   | 'interventionMechanism'
   | 'targetContextData'
@@ -358,9 +493,14 @@ const ONTOLOGY_VOCABS = ontologyReferenceSource.vocabularies as Record<
   string,
   { terms: Record<string, OntologyVocabTerm> }
 >
+const ONTOLOGY_DISPLAY_VOCABS = (
+  ontologyReferenceSource as {
+    display_vocabularies?: Record<string, { terms: Record<string, OntologyVocabTerm> }>
+  }
+).display_vocabularies ?? {}
 
 function vocabLabels(vocabId: string, extra: FieldLabels = {}): FieldLabels {
-  const terms = ONTOLOGY_VOCABS[vocabId]?.terms ?? {}
+  const terms = ONTOLOGY_VOCABS[vocabId]?.terms ?? ONTOLOGY_DISPLAY_VOCABS[vocabId]?.terms ?? {}
   const entries: Record<string, DisplayLabel> = {}
   for (const [key, meta] of Object.entries(terms)) {
     const item = label(meta.compact, meta.expanded ?? meta.compact)
@@ -383,6 +523,8 @@ const crossGroupLabels = vocabLabels('cross_perturbation_group')
 export const PROTOCOL_DISPLAY_LABELS: Readonly<Record<ProtocolDisplayField, FieldLabels>> = {
   population: vocabLabels('population'),
   space: vocabLabels('space'),
+  geneOtherStat: vocabLabels('gene_other_stat'),
+  embedTargetSpace: vocabLabels('embed_target_space'),
   expressionScale: vocabLabels('expression_scale'),
   inputReferencePopulation: vocabLabels('input_reference_population'),
   centering: {
@@ -408,11 +550,7 @@ export const PROTOCOL_DISPLAY_LABELS: Readonly<Record<ProtocolDisplayField, Fiel
   targetExclusionStage: vocabLabels('target_policy_exclusion_stage'),
   targetPolicyBackfill: vocabLabels('target_policy_backfill'),
   cellSampleSizePolicy: vocabLabels('cell_sample_size_policy'),
-  weighting: vocabLabels('weighting', {
-    Uniform: vocabLabels('weighting').uniform,
-    weighted: label('Weighted', 'Continuously weighted'),
-    Weighted: label('Weighted', 'Continuously weighted'),
-  }),
+  weighting: vocabLabels('weighting'),
   metricFamily: vocabLabels('metric_family', {
     Other: label('Other metric family'),
   }),
@@ -421,6 +559,10 @@ export const PROTOCOL_DISPLAY_LABELS: Readonly<Record<ProtocolDisplayField, Fiel
     '': label('Per-condition'),
     'Per condition': label('Per-condition'),
     ...crossGroupLabels,
+    'Perturbation Discrimination': crossGroupLabels.perturbation_discrimination,
+    'Relational Structure': crossGroupLabels.relational_structure,
+    'Effect Size': crossGroupLabels.effect_size,
+    'Hit Retrieval': crossGroupLabels.hit_retrieval,
     across_conditions_per_feature: comparisonAxisLabels.across_conditions_per_feature,
     'Across Conditions Per Feature': comparisonAxisLabels.across_conditions_per_feature,
     across_conditions_and_features: comparisonAxisLabels.across_conditions_and_features,
@@ -428,19 +570,17 @@ export const PROTOCOL_DISPLAY_LABELS: Readonly<Record<ProtocolDisplayField, Fiel
     other: label('Other cross-condition', comparisonAxisLabels.other.expanded),
     Other: label('Other cross-condition', comparisonAxisLabels.other.expanded),
   },
+  crossPerturbationMethod: vocabLabels('cross_perturbation_method'),
   discriminationDistanceMetric: vocabLabels('discrimination_distance_metric'),
   discriminationCandidatePool: vocabLabels('discrimination_candidate_pool'),
-  discriminationTieHandling: vocabLabels('discrimination_tie_handling'),
+  discriminationTieHandling: vocabLabels('tie_handling'),
   discriminationRankDenominator: vocabLabels('discrimination_rank_denominator'),
   codeReview: vocabLabels('code_review_outcome'),
   discrepancyKind: vocabLabels('code_review_discrepancy_kinds'),
   discrepancyRankingImpact: vocabLabels('code_review_discrepancy_ranking_impact'),
-  weightSource: {
-    DE_statistic: label('DE statistic', 'Differential-expression statistic'),
-    effect_magnitude: label('Effect magnitude'),
-    variance_ratio: label('Variance ratio'),
-    other: label('Other', 'Other weight source'),
-  },
+  weightSource: vocabLabels('weight_source'),
+  aggregationWeightSource: vocabLabels('aggregation_weight_source'),
+  negativeReference: vocabLabels('negative_reference'),
   deObject: {
     'N/A': label('N/A', 'Not applicable'),
     'DE score': label('DE score', 'Differential-expression score'),
@@ -448,6 +588,7 @@ export const PROTOCOL_DISPLAY_LABELS: Readonly<Record<ProtocolDisplayField, Fiel
     'DEG set': label('DEG set', 'Differentially expressed gene set'),
     'DEG direction': label('DEG direction', 'Differential-expression direction'),
   },
+  deTargetClass: vocabLabels('de_target_class'),
   size: vocabLabels('feature_k_bin', {
     'N/A': label('N/A', 'Not applicable'),
   }),
@@ -506,17 +647,19 @@ const OBJECT_DESCRIPTIONS: Record<string, string> = {
 }
 
 const REPRESENTATION_DESCRIPTIONS: Record<string, string> = {
-  PBULK: 'One pseudobulk or centroid vector represents each perturbation condition.',
-  SC: 'The evaluation retains the collection of individual cells for each condition.',
-  DE: 'The evaluated representation consists of differential-expression results.',
-  COMP: 'The evaluated representation consists of cell-type or cell-state proportions; documented exceptions may temporarily encode unconstrained population abundance here.',
-  VAR: 'One per-feature variance vector represents each perturbation condition.',
+  pseudobulk: 'One pseudobulk or centroid vector represents each perturbation condition.',
+  single_cell: 'The evaluation retains the collection of individual cells for each condition.',
+  differential_expression: 'The evaluated representation consists of differential-expression results.',
+  cell_composition: 'The evaluated representation consists of cell-type or cell-state proportions; documented exceptions may temporarily encode unconstrained population abundance here.',
+  gene_var: 'One per-gene variance or standard-deviation vector represents expression variability across cells in a condition.',
+  gene_other_stat: 'One per-gene non-mean, non-variance summary vector (sample skewness, excess kurtosis, or zero-expression cell count) represents each perturbation condition.',
 }
 
 export function bandValueDescription(field: keyof WideProtocol, value: string): string {
   if (field === 'metricFamily') return OBJECT_DESCRIPTIONS[value] ?? 'Evaluated biological or statistical object.'
   if (field === 'metric') {
     return METRIC_DESCRIPTIONS[value]
+      ?? METRIC_DESCRIPTIONS[value.toLowerCase()]
       ?? `${bandValueLabel(field, value)} groups related metric implementations in the matrix. Open a filled cell for the exact formula and supporting evidence.`
   }
   if (field === 'population') return REPRESENTATION_DESCRIPTIONS[value] ?? 'Population-level object supplied to the metric.'
@@ -546,8 +689,8 @@ export function bandValueDescription(field: keyof WideProtocol, value: string): 
     ? 'Target genes enter the comparison feature panel ordinarily without special exclusion or forced inclusion; protocols with unspecified target-gene handling are grouped here in the matrix. Open a filled cell for paper-level evidence.'
     : `Uses the ${bandValueExpandedLabel(field, value).toLowerCase()} target-gene policy. Open a filled cell for scope, ordering, and evidence.`
   if (field === 'space') return `Compares responses in ${bandValueExpandedLabel(field, value)}.`
-  if (field === 'weighting') return value === 'uniform'
-    ? 'Every evaluated feature contributes equally.'
+  if (field === 'weighting') return value === 'unweighted'
+    ? 'Every evaluated feature contributes equally without feature weights.'
     : 'Features receive unequal weights. Open a filled cell for the weight source and transformation.'
   return 'Readable matrix display bin.'
 }
@@ -691,10 +834,6 @@ export function visibleIdentity(protocol: Protocol): string {
   return protocol.matrix_column.replace(/(^|__)target-unspecified(?=__|$)/, '$1target-ordinary')
 }
 
-function visibleFeatureSet(value: string): string {
-  return value === 'DEG-effect' || value === 'DEG-significance' ? 'DEG' : value
-}
-
 export function metricFamily(protocol: Protocol): string {
   return ({
     centroid: 'Expression centroid',
@@ -706,7 +845,7 @@ export function metricFamily(protocol: Protocol): string {
 }
 
 function deObject(protocol: Protocol): string {
-  if (protocol.metric_family !== 'differential_expression' && protocol.population !== 'DE') {
+  if (protocol.metric_family !== 'differential_expression' && protocol.population !== 'differential_expression') {
     return 'N/A'
   }
   if (!protocol.de_definition) return 'N/A'
@@ -729,7 +868,7 @@ export const CROSS_CONDITION_AXES = new Set([
 ])
 
 export function wideProtocol(protocol: Protocol): WideProtocol {
-  const featureSet = visibleFeatureSet(protocol.feature_set)
+  const featureSet = protocol.feature_set
   const crossPerturbation = protocol.cross_perturbation_group
     ? formatToken(protocol.cross_perturbation_group)
     : protocol.comparison_axis && CROSS_CONDITION_AXES.has(protocol.comparison_axis)
@@ -743,11 +882,9 @@ export function wideProtocol(protocol: Protocol): WideProtocol {
     referencePopulation: formatToken(protocol.reference_population || 'none'),
     featureSet,
     targetPolicy: visibleTargetPolicy(protocol.target_gene_policy),
-    size: featureSet === 'All' ? 'N/A' : (protocol.feature_k_bin || 'N/A'),
-    space: protocol.space === 'FM' ? 'NLE' : protocol.space,
-    weighting: !protocol.weighting || protocol.weighting === 'uniform' || protocol.weighting === 'unspecified'
-      ? 'uniform'
-      : 'weighted',
+    size: featureSet === 'all' ? 'N/A' : (protocol.feature_k_bin || 'N/A'),
+    space: protocol.space === 'foundation_model' ? 'nonlinear_latent' : protocol.space,
+    weighting: protocol.weighting === 'weighted' ? 'weighted' : 'unweighted',
     deObject: deObject(protocol),
     crossPerturbation,
     prevalence: 0,

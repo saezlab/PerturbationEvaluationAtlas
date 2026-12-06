@@ -505,8 +505,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -531,8 +531,8 @@ protocols:
       - mean_metrics_def
       - released_mse_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -543,8 +543,8 @@ protocols:
       full-K562, and RPE1 evaluation scripts are absent from uhlerlab/sccvae.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -569,8 +569,8 @@ protocols:
       - mean_metrics_def
       - released_mse_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -583,7 +583,7 @@ protocols:
       len(adata_predicted) != len(adata_true); scGPT, Linear, full-K562, and
       RPE1 scripts are absent from uhlerlab/sccvae.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: >-
       All essential panel genes (8,563 genes in K562; 8,749 genes in RPE1).
     target_gene_policy:
@@ -596,11 +596,10 @@ protocols:
         Evaluates all supplied panel genes without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (all essential genes)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -635,8 +634,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -661,8 +660,8 @@ protocols:
       - mean_metrics_def
       - released_mse_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -673,8 +672,8 @@ protocols:
       full-K562, and RPE1 evaluation scripts are absent from uhlerlab/sccvae.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -699,8 +698,8 @@ protocols:
       - mean_metrics_def
       - released_mse_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -712,7 +711,7 @@ protocols:
       len(adata_predicted) != len(adata_true); scGPT, Linear, full-K562, and
       RPE1 scripts are absent from uhlerlab/sccvae.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 50
     details: >-
       Paper states top 50 most highly variable genes (HVGs); pinned code uses a
@@ -728,11 +727,10 @@ protocols:
         Evaluates the fixed 50-gene panel (top_50_marker) without excluding or
         force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE (top 50 genes)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -778,8 +776,8 @@ protocols:
   - k562_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -814,8 +812,8 @@ protocols:
         uhlerlab/sccvae@3fe62d4e, which omits control subtraction (see
         discrepancy).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -829,8 +827,8 @@ protocols:
       B.4 is missing from LiteratureDB.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -865,8 +863,8 @@ protocols:
         subtraction and resamples predicted cells via np.random.choice
         (metrics.py#L228-L229) when len(adata_predicted) != len(adata_true).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -879,7 +877,7 @@ protocols:
       resamples predicted cells via np.random.choice (#L228-L229) and computes
       raw-mean Pearson without control subtraction.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: >-
       All essential panel genes (8,563 genes in K562).
     target_gene_policy:
@@ -892,11 +890,10 @@ protocols:
         Evaluates all supplied panel genes without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of expression change (all essential genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -963,8 +960,8 @@ protocols:
   - k562_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -999,8 +996,8 @@ protocols:
         pinned uhlerlab/sccvae@3fe62d4e, which omits control subtraction (see
         discrepancy).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1014,8 +1011,8 @@ protocols:
       is missing from LiteratureDB.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1050,8 +1047,8 @@ protocols:
         subtraction and resamples predicted cells via np.random.choice
         (metrics.py#L228-L229) when len(adata_predicted) != len(adata_true).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1064,7 +1061,7 @@ protocols:
       resamples predicted cells via np.random.choice (#L228-L229) and computes
       raw-mean Pearson without control subtraction.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 50
     details: >-
       Paper states top 50 most highly variable genes (HVGs); pinned code uses a
@@ -1080,11 +1077,10 @@ protocols:
         Evaluates the fixed 50-gene panel (top_50_marker) without excluding or
         force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation of expression change (top 50 genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1155,8 +1151,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1181,8 +1177,8 @@ protocols:
       - mean_metrics_def
       - released_pearson_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1195,8 +1191,8 @@ protocols:
       Note C.7 is missing from LiteratureDB.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1221,8 +1217,8 @@ protocols:
       - mean_metrics_def
       - released_pearson_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1234,7 +1230,7 @@ protocols:
       len(adata_predicted) != len(adata_true) (metrics.py#L228-L229); full-K562
       and RPE1 scripts are absent from uhlerlab/sccvae.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: >-
       All essential panel genes (8,563 genes in K562; 8,749 genes in RPE1).
     target_gene_policy:
@@ -1247,11 +1243,10 @@ protocols:
         Evaluates all supplied panel genes without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PearsonR (all essential genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1287,8 +1282,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1313,8 +1308,8 @@ protocols:
       - mean_metrics_def
       - released_pearson_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1327,8 +1322,8 @@ protocols:
       Note C.7 is missing from LiteratureDB.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1353,8 +1348,8 @@ protocols:
       - mean_metrics_def
       - released_pearson_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1366,7 +1361,7 @@ protocols:
       len(adata_predicted) != len(adata_true) (metrics.py#L228-L229); full-K562
       and RPE1 scripts are absent from uhlerlab/sccvae.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 50
     details: >-
       Paper states top 50 most highly variable genes (HVGs); pinned code uses a
@@ -1382,11 +1377,10 @@ protocols:
         Evaluates the fixed 50-gene panel (top_50_marker) without excluding or
         force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PearsonR (top 50 genes)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1440,8 +1434,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1459,8 +1453,8 @@ protocols:
       - released_log_preprocessing
       - gears_baseline_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1471,8 +1465,8 @@ protocols:
       are absent from uhlerlab/sccvae.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1490,8 +1484,8 @@ protocols:
       - released_log_preprocessing
       - gears_baseline_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1501,7 +1495,7 @@ protocols:
       (Linear is pseudobulk-only and not evaluated on MMD); scGPT, full-K562,
       and RPE1 evaluation scripts are absent from uhlerlab/sccvae.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: >-
       All essential panel genes (8,563 genes in K562; 8,749 genes in RPE1).
     target_gene_policy:
@@ -1514,7 +1508,7 @@ protocols:
         Evaluates all supplied panel genes without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 32
@@ -1530,7 +1524,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD (all essential genes)
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1561,8 +1554,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1580,8 +1573,8 @@ protocols:
       - released_log_preprocessing
       - gears_baseline_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1592,8 +1585,8 @@ protocols:
       are absent from uhlerlab/sccvae.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1611,8 +1604,8 @@ protocols:
       - released_log_preprocessing
       - gears_baseline_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1622,7 +1615,7 @@ protocols:
       scGPT, full-K562, and RPE1 evaluation scripts are absent from
       uhlerlab/sccvae.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 50
     details: >-
       Paper states top 50 most highly variable genes (HVGs); pinned code uses a
@@ -1638,7 +1631,7 @@ protocols:
         Evaluates the fixed 50-gene panel (top_50_marker) without excluding or
         force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 32
@@ -1654,7 +1647,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD (top 50 genes)
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1698,8 +1690,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1717,8 +1709,8 @@ protocols:
       - released_log_preprocessing
       - gears_baseline_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1731,8 +1723,8 @@ protocols:
       uhlerlab/sccvae.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1750,8 +1742,8 @@ protocols:
       - released_log_preprocessing
       - gears_baseline_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1764,7 +1756,7 @@ protocols:
       with replacement (np.random.choice, metrics.py#L90-L91) before
       32-cell mini-batch energy distance scoring (#L104-L120).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: >-
       All essential panel genes (8,563 genes in K562; 8,749 genes in RPE1).
     target_gene_policy:
@@ -1777,7 +1769,7 @@ protocols:
         Evaluates all supplied panel genes without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 32
@@ -1793,7 +1785,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Energy Dist. (all essential genes)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1841,7 +1832,7 @@ protocols:
     Single-cell 32-cell mini-batch energy distance using squared coordinate
     differences d(X,Y)=E[(X-Y)^2] and np.random.permutation(32) in
     metrics.py#L111-L115. Registry-verified choice uses metric_canonical:
-    energy_distance and ranking_equivalence_family: energy-distance (the only
+    energy_distance (the only
     registered energy-distance key in metric_registry.yaml for SC
     joint_distribution protocols) rather than mse/squared-error, because the
     1/32 permutation fixed-point variance bias +(2/32)*(Var(X)+Var(Y)) breaks
@@ -1855,8 +1846,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1874,8 +1865,8 @@ protocols:
       - released_log_preprocessing
       - gears_baseline_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1888,8 +1879,8 @@ protocols:
       uhlerlab/sccvae.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1907,8 +1898,8 @@ protocols:
       - released_log_preprocessing
       - gears_baseline_code
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -1920,7 +1911,7 @@ protocols:
       resampled with replacement (np.random.choice, metrics.py#L90-L91) before
       32-cell mini-batch energy distance scoring (#L104-L120).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 50
     details: >-
       Paper states top 50 most highly variable genes (HVGs); pinned code uses a
@@ -1936,7 +1927,7 @@ protocols:
         Evaluates the fixed 50-gene panel (top_50_marker) without excluding or
         force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 32
@@ -1952,7 +1943,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Energy Dist. (top 50 genes)
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -2003,8 +1993,7 @@ protocols:
     Single-cell 32-cell mini-batch energy distance on the top-50 gene subset
     using squared coordinate differences d(X,Y)=E[(X-Y)^2] and
     np.random.permutation(32) in metrics.py#L111-L115. Registry-verified choice
-    uses metric_canonical: energy_distance and ranking_equivalence_family:
-    energy-distance (the only registered energy-distance key in
+    uses metric_canonical: energy_distance (the only registered energy-distance key in
     metric_registry.yaml for SC joint_distribution protocols) rather than
     mse/squared-error, because the 1/32 permutation fixed-point variance bias
     breaks ranking equivalence with MSE (empirically inverting PLOS Table 2
@@ -2017,8 +2006,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2038,8 +2027,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -2050,8 +2039,8 @@ protocols:
       control mean on normalize_total + log1p scale.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2071,8 +2060,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -2082,7 +2071,7 @@ protocols:
       Sign of predicted condition mean minus shared training-split non-targeting
       control mean on normalize_total + log1p scale.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: >-
       All essential panel genes (8,563 genes in K562; 8,749 genes in RPE1).
     target_gene_policy:
@@ -2095,11 +2084,10 @@ protocols:
         Evaluates all supplied panel genes without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Frac. Same (all essential genes)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2152,8 +2140,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2173,8 +2161,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -2185,8 +2173,8 @@ protocols:
       control mean on normalize_total + log1p scale.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2206,8 +2194,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -2217,7 +2205,7 @@ protocols:
       Sign of predicted condition mean minus shared training-split non-targeting
       control mean on normalize_total + log1p scale.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 50
     details: >-
       Paper states top 50 most highly variable genes (HVGs); pinned code uses a
@@ -2233,11 +2221,10 @@ protocols:
         Evaluates the fixed 50-gene panel (top_50_marker) without excluding or
         force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Frac. Same (top 50 genes)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2305,8 +2292,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2326,8 +2313,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -2338,8 +2325,8 @@ protocols:
       control mean on normalize_total + log1p scale.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2359,8 +2346,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -2370,7 +2357,7 @@ protocols:
       Sign of predicted condition mean minus shared training-split non-targeting
       control mean on normalize_total + log1p scale.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: >-
       All essential panel genes (8,563 genes in K562; 8,749 genes in RPE1).
     target_gene_policy:
@@ -2383,11 +2370,10 @@ protocols:
         Evaluates all supplied panel genes without excluding or force-including
         the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Frac. Changed (all essential genes)
   metric_canonical: opposite_direction_fraction
-  ranking_equivalence_family: opposite-direction-fraction
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2441,8 +2427,8 @@ protocols:
   - rpe1_essential_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2462,8 +2448,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -2474,8 +2460,8 @@ protocols:
       control mean on normalize_total + log1p scale.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2495,8 +2481,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - released_log_preprocessing
@@ -2506,7 +2492,7 @@ protocols:
       Sign of predicted condition mean minus shared training-split non-targeting
       control mean on normalize_total + log1p scale.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 50
     details: >-
       Paper states top 50 most highly variable genes (HVGs); pinned code uses a
@@ -2522,11 +2508,10 @@ protocols:
         Evaluates the fixed 50-gene panel (top_50_marker) without excluding or
         force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Frac. Changed (top 50 genes)
   metric_canonical: opposite_direction_fraction
-  ranking_equivalence_family: opposite-direction-fraction
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2597,7 +2582,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2622,7 +2606,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2646,7 +2629,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2671,7 +2653,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2696,7 +2677,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - rpe1_table6
@@ -2720,7 +2700,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - rpe1_table6
@@ -2744,7 +2723,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2768,7 +2746,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2792,7 +2769,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2817,7 +2793,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2842,7 +2817,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2866,7 +2840,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2890,7 +2863,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code
@@ -2914,7 +2886,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - top50_hvg_claim
     - tables_eval_code

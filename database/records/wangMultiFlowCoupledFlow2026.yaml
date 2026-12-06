@@ -263,8 +263,8 @@ protocols:
   - held_out_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -282,8 +282,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - eligible
@@ -293,8 +293,8 @@ protocols:
       same cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -304,8 +304,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - eligible
@@ -314,7 +314,7 @@ protocols:
     details: Start at the log1p CP10k prediction (supplied directly or computed from counts) and match the predicted
       number of rows to the measured perturbed population before comparison.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 100
     feature_ranking_basis: significance
     details: Within a held-out cell type, take the 100 highest absolute Welch t statistics for observed perturbed
@@ -340,15 +340,14 @@ protocols:
       - panel_select
       details: The measured perturbation target competes with other eligible coordinates in the rank and selection
         code.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 13431
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -396,8 +395,8 @@ protocols:
   - held_out_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -415,8 +414,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - eligible
@@ -426,8 +425,8 @@ protocols:
       same cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -437,8 +436,8 @@ protocols:
     - operation: subtract_reference
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - eligible
@@ -447,7 +446,7 @@ protocols:
     details: Start at the log1p CP10k prediction (supplied directly or computed from counts) and match the predicted
       number of rows to the measured perturbed population before comparison.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 100
     feature_ranking_basis: significance
     details: Within a held-out cell type, take the 100 highest absolute Welch t statistics for observed perturbed
@@ -473,15 +472,14 @@ protocols:
       - panel_select
       details: The measured perturbation target competes with other eligible coordinates in the rank and selection
         code.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 13431
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: delta MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -529,8 +527,8 @@ protocols:
   - held_out_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -542,14 +540,14 @@ protocols:
       base: e
       pseudocount: 1
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: pooled_observed_and_predicted
       details: Select observed top 100 RNA genes, independently subsample up to 2,000 cells per population, and
         fit a jointly centered PCA of up to 20 components.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - eligible
@@ -560,19 +558,19 @@ protocols:
     details: The observed and predicted populations use the same retained RNA gene set and PCA fit.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: pooled_observed_and_predicted
       details: Select observed top 100 RNA genes, independently subsample up to 2,000 cells per population, and
         fit a jointly centered PCA of up to 20 components.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - eligible
@@ -584,7 +582,7 @@ protocols:
     details: Start at the log1p CP10k prediction (supplied directly or computed from counts) and match the predicted
       number of rows to the measured perturbed population before comparison.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 100
     feature_ranking_basis: significance
     details: Within a held-out cell type, take the 100 highest absolute Welch t statistics for observed perturbed
@@ -610,11 +608,11 @@ protocols:
       - panel_select
       details: The measured perturbation target competes with other eligible coordinates in the rank and selection
         code.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 13431
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 2000
@@ -628,7 +626,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: mmd_rbf_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -689,8 +686,8 @@ protocols:
   - held_out_cell_type
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -702,14 +699,14 @@ protocols:
       base: e
       pseudocount: 1
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: pooled_observed_and_predicted
       details: Select observed top 100 RNA genes, independently subsample up to 2,000 cells per population, and
         fit a jointly centered PCA of up to 20 components.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - eligible
@@ -720,19 +717,19 @@ protocols:
     details: The observed and predicted populations use the same retained RNA gene set and PCA fit.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       fit_scope: pooled_observed_and_predicted
       details: Select observed top 100 RNA genes, independently subsample up to 2,000 cells per population, and
         fit a jointly centered PCA of up to 20 components.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - eligible
@@ -744,7 +741,7 @@ protocols:
     details: Start at the log1p CP10k prediction (supplied directly or computed from counts) and match the predicted
       number of rows to the measured perturbed population before comparison.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     k: 100
     feature_ranking_basis: significance
     details: Within a held-out cell type, take the 100 highest absolute Welch t statistics for observed perturbed
@@ -770,11 +767,11 @@ protocols:
       - panel_select
       details: The measured perturbation target competes with other eligible coordinates in the rank and selection
         code.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 13431
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 2000
@@ -788,7 +785,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: iLISI
   metric_canonical: scaled_ilisi
-  ranking_equivalence_family: scaled-ilisi
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -837,7 +833,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_unit
     - eligible
@@ -847,7 +842,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - panel
     confidence: explicit
@@ -867,7 +861,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_unit
     - eligible
@@ -877,7 +870,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - panel
     confidence: explicit
@@ -897,7 +889,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_unit
     - eligible
@@ -907,7 +898,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - panel
     confidence: explicit
@@ -927,7 +917,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - score_unit
     - eligible
@@ -937,7 +926,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - panel
     confidence: explicit

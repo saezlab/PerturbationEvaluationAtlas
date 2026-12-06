@@ -237,8 +237,8 @@ protocols:
   - cook_a549_heldout_day1
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -261,16 +261,16 @@ protocols:
       reference_population: control
       details: disjoint halves of the 0-hour control pool
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -293,14 +293,14 @@ protocols:
       reference_population: control
       details: disjoint halves of the 0-hour control pool
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id002
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon FDR<0.05 genes ranked by absolute observed log2 fold-change
     k: 50
@@ -326,11 +326,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-delta top-50 DEGs
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -362,8 +361,8 @@ protocols:
   - cook_a549_heldout_day1
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -379,16 +378,16 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -406,14 +405,14 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id003
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon FDR<0.05 genes ranked by absolute observed log2 fold-change
     k: 50
@@ -439,11 +438,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Common top-50 DEGs
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -490,8 +488,8 @@ protocols:
   - cook_a549_heldout_day1
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -505,16 +503,16 @@ protocols:
       pseudocount: 1
       evidence: *id001
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -530,14 +528,14 @@ protocols:
       pseudocount: 1
       evidence: *id004
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id004
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: approximately 2000
     target_gene_policy:
       policy: not_applicable
@@ -545,7 +543,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -557,7 +555,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: unbiased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -577,8 +574,8 @@ protocols:
   - cook_a549_heldout_day1
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -592,16 +589,16 @@ protocols:
       pseudocount: 1
       evidence: *id001
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -617,14 +614,14 @@ protocols:
       pseudocount: 1
       evidence: *id005
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id005
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: approximately 2000
     target_gene_policy:
       policy: not_applicable
@@ -632,7 +629,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -644,7 +641,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sliced-Wasserstein distance
   metric_canonical: sliced_wasserstein_1
-  ranking_equivalence_family: sliced-wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -676,8 +672,8 @@ protocols:
   - combo_sciplex_combination_holdout__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -698,16 +694,16 @@ protocols:
       reference_population: control
       details: disjoint halves of the held-out evaluation-control pool
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -730,14 +726,14 @@ protocols:
       reference_population: control
       details: disjoint halves of the held-out evaluation-control pool
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id006
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon FDR<0.05 genes ranked by absolute observed log2 fold-change
     k: 50
@@ -769,11 +765,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC-delta top-50 DEGs
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -817,8 +812,8 @@ protocols:
   - combo_sciplex_combination_holdout__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -834,16 +829,16 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -861,14 +856,14 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id007
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon FDR<0.05 genes ranked by absolute observed log2 fold-change
     k: 50
@@ -899,11 +894,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Common top-50 DEGs
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -958,8 +952,8 @@ protocols:
   - combo_sciplex_combination_holdout__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -973,16 +967,16 @@ protocols:
       pseudocount: 1
       evidence: *id001
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -998,14 +992,14 @@ protocols:
       pseudocount: 1
       evidence: *id008
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id008
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: approximately 2000
     target_gene_policy:
       policy: unspecified
@@ -1018,7 +1012,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -1030,7 +1024,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: unbiased_singlebandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1062,8 +1055,8 @@ protocols:
   - combo_sciplex_combination_holdout__support_2_of_2
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1077,16 +1070,16 @@ protocols:
       pseudocount: 1
       evidence: *id001
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id001
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1102,14 +1095,14 @@ protocols:
       pseudocount: 1
       evidence: *id009
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence: *id009
     details: Counts are normalized to 10,000 and log1p transformed before approximately 2,000-HVG selection. All
       model outputs are harmonized to median-library-size-normalized log1p gene-expression space before scoring.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: approximately 2000
     target_gene_policy:
       policy: unspecified
@@ -1122,7 +1115,7 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 500
@@ -1134,7 +1127,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sliced-Wasserstein distance
   metric_canonical: sliced_wasserstein_1
-  ranking_equivalence_family: sliced-wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1159,7 +1151,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1167,7 +1158,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
@@ -1185,7 +1175,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
@@ -1201,7 +1190,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
@@ -1217,7 +1205,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
@@ -1233,7 +1220,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     confidence: explicit
@@ -1241,14 +1227,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
@@ -1265,14 +1249,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
@@ -1288,14 +1270,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
@@ -1311,14 +1291,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - screen_reporting
     confidence: explicit

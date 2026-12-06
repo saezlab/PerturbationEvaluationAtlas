@@ -86,13 +86,13 @@ protocols:
   - parse_unseen_context_perturbations
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_representation
@@ -101,13 +101,13 @@ protocols:
       and transformation are not stated in the evaluated passage.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_representation
@@ -115,7 +115,7 @@ protocols:
     details: Condition-level pseudobulk means restricted to the 2,000 most highly variable genes; exact count scaling
       and transformation are not stated in the evaluated passage.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: unspecified
@@ -128,11 +128,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: mean Pearson Correlation for each gene
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: none
   code_review:
@@ -151,13 +150,13 @@ protocols:
   - parse_unseen_context_perturbations
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_representation
@@ -166,13 +165,13 @@ protocols:
       and transformation are not stated in the evaluated passage.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_representation
@@ -180,7 +179,7 @@ protocols:
     details: Condition-level pseudobulk means restricted to the 2,000 most highly variable genes; exact count scaling
       and transformation are not stated in the evaluated passage.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: unspecified
@@ -193,11 +192,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean Squared Error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -222,7 +220,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_table
     confidence: explicit
@@ -231,7 +228,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metric_table
     confidence: explicit
@@ -247,7 +243,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - metric_table
     confidence: explicit

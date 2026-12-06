@@ -118,8 +118,8 @@ protocols:
   - nlmt_unseen_tf_payload
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -142,23 +142,23 @@ protocols:
       reference_population: control
       details: batch-matched control mean
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: unknown
       details: 50 PCs computed from the top 5,000 variable genes; source does not specify which data split was used
         to fit the PCA basis.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence: *id001
     details: Library-size normalization and log1p; top 5,000 variable genes projected to 50 PCs; condition pseudobulks
       are centered on batch-matched controls.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -181,21 +181,21 @@ protocols:
       reference_population: control
       details: batch-matched control mean
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: unknown
       details: 50 PCs computed from the top 5,000 variable genes; source does not specify which data split was used
         to fit the PCA basis.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence: *id002
     details: Library-size normalization and log1p; top 5,000 variable genes projected to 50 PCs; condition pseudobulks
       are centered on batch-matched controls.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: unspecified
@@ -208,15 +208,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: continuous
-    weight_source: other
-    reference_population: control
-    data: observed
-    transform: For coordinate i, weight by 1/(y_i-y_ctrl_i)^2, then average weighted squared residuals.
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Control-Scaled mean squared Error
-  metric_canonical: control_scaled_mse
-  ranking_equivalence_family: control-scaled-squared-error
+  metric_canonical: mean_squared_relative_error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -243,14 +238,16 @@ protocols:
   - perturbation_aggregation
   - metric_definitions
   confidence: explicit
+  details: Coordinate-wise mean squared relative error across the 50 control-centered PCA coordinates, averaging
+    (yhat_i - y_i)^2 / (y_i - y_ctrl,i)^2 across features.
 - id: cosine_pca50
   contexts:
   - norman_unseen_tf_payload
   - nlmt_unseen_tf_payload
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -271,23 +268,23 @@ protocols:
       reference_population: control
       details: batch-matched control mean
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: unknown
       details: 50 PCs computed from the top 5,000 variable genes; source does not specify which data split was used
         to fit the PCA basis.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence: *id001
     details: Library-size normalization and log1p; top 5,000 variable genes projected to 50 PCs; condition pseudobulks
       are centered on batch-matched controls.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -310,21 +307,21 @@ protocols:
       reference_population: control
       details: batch-matched control mean
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 50
       fit_scope: unknown
       details: 50 PCs computed from the top 5,000 variable genes; source does not specify which data split was used
         to fit the PCA basis.
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence: *id003
     details: Library-size normalization and log1p; top 5,000 variable genes projected to 50 PCs; condition pseudobulks
       are centered on batch-matched controls.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5000
     target_gene_policy:
       policy: unspecified
@@ -337,11 +334,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Cosine
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -374,8 +370,8 @@ protocols:
   - nlmt_unseen_tf_payload
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -396,22 +392,22 @@ protocols:
       reference_population: control
       details: batch-matched control-derived biological score
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB (M5924 mTOR; M8429 and M8441 Tscm)
       fit_scope: not_applicable
       details: Gene-set activity scores computed with Scanpy score_genes over MSigDB mTOR and Tscm signatures.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id001
     details: Library-size normalization and log1p; top 5,000 variable genes projected to 50 PCs; condition pseudobulks
       are centered on batch-matched controls.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -434,20 +430,20 @@ protocols:
       reference_population: control
       details: batch-matched control-derived biological score
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB (M5924 mTOR; M8429 and M8441 Tscm)
       fit_scope: not_applicable
       details: Gene-set activity scores computed with Scanpy score_genes over MSigDB mTOR and Tscm signatures.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id004
     details: Library-size normalization and log1p; top 5,000 variable genes projected to 50 PCs; condition pseudobulks
       are centered on batch-matched controls.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: MSigDB mTOR score for K562 and Tscm score for NLMT-cx0001
     target_gene_policy:
       policy: not_applicable
@@ -456,11 +452,10 @@ protocols:
       details: Evaluates predicted versus observed scalar MSigDB biological gene-set activity scores (mTOR M5924
         and Tscm M8429/M8441 in BIO space) rather than per-gene expression vectors.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Control-Scaled mean squared Error
-  metric_canonical: control_scaled_mse
-  ranking_equivalence_family: control-scaled-squared-error
+  metric_canonical: mean_squared_relative_error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -487,16 +482,16 @@ protocols:
   - perturbation_aggregation
   - metric_definitions
   confidence: explicit
-  details: The response is a scalar transcriptome-derived gene-set score per payload; the CSE denominator is the
-    observed distance from the control-derived score.
+  details: The response is a scalar transcriptome-derived gene-set score per payload; CSE evaluates mean squared relative
+    error normalized by the observed control-centered score magnitude.
 - id: pearson_gene_set_score
   contexts:
   - norman_unseen_tf_payload
   - nlmt_unseen_tf_payload
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -517,22 +512,22 @@ protocols:
       reference_population: control
       details: batch-matched control-derived biological score
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB (M5924 mTOR; M8429 and M8441 Tscm)
       fit_scope: not_applicable
       details: Gene-set activity scores computed with Scanpy score_genes over MSigDB mTOR and Tscm signatures.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id001
     details: Library-size normalization and log1p; top 5,000 variable genes projected to 50 PCs; condition pseudobulks
       are centered on batch-matched controls.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -555,20 +550,20 @@ protocols:
       reference_population: control
       details: batch-matched control-derived biological score
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB (M5924 mTOR; M8429 and M8441 Tscm)
       fit_scope: not_applicable
       details: Gene-set activity scores computed with Scanpy score_genes over MSigDB mTOR and Tscm signatures.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id005
     details: Library-size normalization and log1p; top 5,000 variable genes projected to 50 PCs; condition pseudobulks
       are centered on batch-matched controls.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: MSigDB mTOR score for K562 and Tscm score for NLMT-cx0001
     target_gene_policy:
       policy: not_applicable
@@ -577,11 +572,10 @@ protocols:
       details: Evaluates predicted versus observed scalar MSigDB biological gene-set activity scores (mTOR M5924
         and Tscm M8429/M8441 in BIO space) rather than per-gene expression vectors.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -615,8 +609,8 @@ protocols:
   - nlmt_unseen_tf_payload
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -637,22 +631,22 @@ protocols:
       reference_population: control
       details: batch-matched control-derived biological score
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB (M5924 mTOR; M8429 and M8441 Tscm)
       fit_scope: not_applicable
       details: Gene-set activity scores computed with Scanpy score_genes over MSigDB mTOR and Tscm signatures.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id001
     details: Library-size normalization and log1p; top 5,000 variable genes projected to 50 PCs; condition pseudobulks
       are centered on batch-matched controls.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -675,20 +669,20 @@ protocols:
       reference_population: control
       details: batch-matched control-derived biological score
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB (M5924 mTOR; M8429 and M8441 Tscm)
       fit_scope: not_applicable
       details: Gene-set activity scores computed with Scanpy score_genes over MSigDB mTOR and Tscm signatures.
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: partial
     evidence: *id006
     details: Library-size normalization and log1p; top 5,000 variable genes projected to 50 PCs; condition pseudobulks
       are centered on batch-matched controls.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: MSigDB mTOR score for K562 and Tscm score for NLMT-cx0001
     target_gene_policy:
       policy: not_applicable
@@ -697,11 +691,10 @@ protocols:
       details: Evaluates predicted versus observed scalar MSigDB biological gene-set activity scores (mTOR M5924
         and Tscm M8429/M8441 in BIO space) rather than per-gene expression vectors.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -749,7 +742,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - cross_validation
     confidence: explicit
@@ -766,7 +758,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - cross_validation
     confidence: explicit
@@ -783,7 +774,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - cross_validation
     confidence: explicit
@@ -800,7 +790,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - cross_validation
     confidence: explicit
@@ -817,7 +806,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     evidence:
     - cross_validation
     confidence: explicit

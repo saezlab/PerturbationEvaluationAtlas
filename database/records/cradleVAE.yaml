@@ -104,8 +104,8 @@ protocols:
   - dixit_unseen_combination
   observed_representation: &id001
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -131,8 +131,8 @@ protocols:
       evidence:
       - observed_ate_construction_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - observed_ate_construction_code
@@ -140,8 +140,8 @@ protocols:
       subtraction.
   predicted_representation: &id002
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -167,15 +167,15 @@ protocols:
       evidence:
       - predicted_ate_construction_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - predicted_ate_construction_code
     details: Generated counts are normalized to 10,000, log2(+1), averaged over particles by condition, then centered
       by the generated non-targeting-control mean.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -186,11 +186,10 @@ protocols:
         ATE matrix (data_ate.X.flatten() and pred_ate.X.flatten()) without excluding the perturbed target gene(s);
         chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ATE-rho
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -238,7 +237,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -249,11 +248,10 @@ protocols:
         ATE matrix (data_ate.X.flatten() and pred_ate.X.flatten()) without excluding the perturbed target gene(s);
         chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ATE-R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -301,7 +299,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: model-predicted and observed differential-expression ranking; exact statistic not reported
     k: 50
@@ -328,11 +326,10 @@ protocols:
         (np.argpartition(np.abs(data_ate.X.copy()), data_ate.shape[1] - k)[:, -k:]) without excluding or force-including
         the perturbed target gene(s); chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Jaccard similarity between top 50 predicted and true DEGs
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -382,7 +379,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed differential-expression ranking; exact statistic not reported
     k: 20
@@ -409,11 +406,10 @@ protocols:
         (np.argpartition(np.abs(data_ate.X.copy()), data_ate.shape[1] - k)[:, -k:]) without excluding or force-including
         the perturbed target gene(s); chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ATE-rho Top 20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -466,7 +462,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: observed differential-expression ranking; exact statistic not reported
     k: 20
@@ -493,11 +489,10 @@ protocols:
         (np.argpartition(np.abs(data_ate.X.copy()), data_ate.shape[1] - k)[:, -k:]) without excluding or force-including
         the perturbed target gene(s); chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: ATE-R2 Top 20
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -550,7 +545,7 @@ protocols:
   observed_representation: *id001
   predicted_representation: *id002
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: model-predicted and observed differential-expression ranking; exact statistic not reported
     k: 20
@@ -577,11 +572,10 @@ protocols:
         (np.argpartition(np.abs(data_ate.X.copy()), data_ate.shape[1] - k)[:, -k:]) without excluding or force-including
         the perturbed target gene(s); chemical contexts have no gene target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Jaccard Top 20
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -634,7 +628,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_and_evaluation
     - training_details
@@ -652,7 +645,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_and_evaluation
     - training_details
@@ -670,14 +662,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - ate_metric_code
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_and_evaluation
     - training_details
@@ -695,7 +685,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_and_evaluation
     - training_details
@@ -714,7 +703,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_and_evaluation
     - training_details
@@ -733,14 +721,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - ate_metric_code
     confidence: code_backed
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - dataset_and_evaluation
     - training_details

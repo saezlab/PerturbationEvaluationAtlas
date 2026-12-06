@@ -295,8 +295,8 @@ protocols:
   - replogle_rpe1_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -325,8 +325,8 @@ protocols:
       - metric_definitions
       - code_scbig_full_11_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_splits
@@ -335,8 +335,8 @@ protocols:
       observed DEGs use Wilcoxon tests with BH-adjusted p<0.05
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -351,8 +351,8 @@ protocols:
       evidence:
       - code_scbig_full_11_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_splits
@@ -361,7 +361,7 @@ protocols:
       partial because compared baselines (GEARS, scGPT, CPA, etc.) generate predictions via heterogeneous internal
       architectures.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs plus perturbation targets in the modeled feature universe
     k: 2000
     target_gene_policy:
@@ -372,11 +372,10 @@ protocols:
       details: top 2,000 HVGs plus perturbation targets in the modeled feature universe; the union is the actual
         evaluated feature matrix, not only a model-input vocabulary.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -415,8 +414,8 @@ protocols:
   - replogle_rpe1_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -445,8 +444,8 @@ protocols:
       - metric_definitions
       - code_scbig_full_11_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_splits
@@ -455,8 +454,8 @@ protocols:
       observed DEGs use Wilcoxon tests with BH-adjusted p<0.05
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -471,8 +470,8 @@ protocols:
       evidence:
       - code_scbig_full_11_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_splits
@@ -481,7 +480,7 @@ protocols:
       partial because compared baselines (GEARS, scGPT, CPA, etc.) generate predictions via heterogeneous internal
       architectures.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: top 20 observed genes ranked by absolute mean control-delta effect
     k: 20
@@ -508,11 +507,10 @@ protocols:
         ranks all genes by absolute observed control-delta and slices the top 20, and compute_full_11_metrics (#L788-L865)
         evaluates that slice without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: rho Delta-D
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -550,8 +548,8 @@ protocols:
   - replogle_rpe1_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -580,8 +578,8 @@ protocols:
       - metric_definitions
       - code_scbig_full_11_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_splits
@@ -590,8 +588,8 @@ protocols:
       observed DEGs use Wilcoxon tests with BH-adjusted p<0.05
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -606,8 +604,8 @@ protocols:
       evidence:
       - code_scbig_full_11_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_splits
@@ -616,7 +614,7 @@ protocols:
       partial because compared baselines (GEARS, scGPT, CPA, etc.) generate predictions via heterogeneous internal
       architectures.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs plus perturbation targets in the modeled feature universe
     k: 2000
     target_gene_policy:
@@ -627,11 +625,10 @@ protocols:
       details: top 2,000 HVGs plus perturbation targets in the modeled feature universe; the union is the actual
         evaluated feature matrix, not only a model-input vocabulary.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ACC Delta
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -669,8 +666,8 @@ protocols:
   - replogle_rpe1_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -699,8 +696,8 @@ protocols:
       - metric_definitions
       - code_scbig_full_11_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_splits
@@ -709,8 +706,8 @@ protocols:
       observed DEGs use Wilcoxon tests with BH-adjusted p<0.05
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -725,8 +722,8 @@ protocols:
       evidence:
       - code_scbig_full_11_metrics
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_splits
@@ -735,7 +732,7 @@ protocols:
       partial because compared baselines (GEARS, scGPT, CPA, etc.) generate predictions via heterogeneous internal
       architectures.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: top 20 observed genes ranked by absolute mean control-delta effect
     k: 20
@@ -762,11 +759,10 @@ protocols:
         ranks all genes by absolute observed control-delta and slices the top 20, and compute_full_11_metrics (#L788-L865)
         evaluates that slice without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: ACC Delta-D
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -804,8 +800,8 @@ protocols:
   - replogle_rpe1_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -827,8 +823,8 @@ protocols:
       - code_scbig_wilcoxon_de
       - code_scbig_de_spearman_sig
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_splits
@@ -837,15 +833,15 @@ protocols:
       observed DEGs use Wilcoxon tests with BH-adjusted p<0.05
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_splits
@@ -854,7 +850,7 @@ protocols:
       partial because compared baselines (GEARS, scGPT, CPA, etc.) generate predictions via heterogeneous internal
       architectures.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon BH-adjusted p<0.05 genes
     de_definition:
@@ -882,11 +878,10 @@ protocols:
         and compute_de_spearman_sig_inline (#L572-L616) computes Spearman correlation over those significant indices
         without excluding or force-including perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DES
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -950,8 +945,8 @@ protocols:
   - replogle_rpe1_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -974,8 +969,8 @@ protocols:
       - metric_definitions
       - mse_mae_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_splits
@@ -984,8 +979,8 @@ protocols:
       observed DEGs use Wilcoxon tests with BH-adjusted p<0.05
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -993,8 +988,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_splits
@@ -1003,7 +998,7 @@ protocols:
       partial because compared baselines (GEARS, scGPT, CPA, etc.) generate predictions via heterogeneous internal
       architectures.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs plus perturbation targets in the modeled feature universe
     k: 2000
     target_gene_policy:
@@ -1018,11 +1013,10 @@ protocols:
         and pert2) via include_mask[g_idx] = False before computing Manhattan (L1) distances across the remaining
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -1041,9 +1035,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n_minus_1
   details: Predicted-query rank of the matching observed perturbation among all observed states using L1 distance
     with np.argsort index-order tie handling (#L670), normalized by N - 1 and averaged over perturbations; own-target
@@ -1056,8 +1050,8 @@ protocols:
   - replogle_rpe1_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1081,8 +1075,8 @@ protocols:
       - mse_mae_implementation_code
       - code_scbig_l2_mean_inline
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_splits
@@ -1091,8 +1085,8 @@ protocols:
       observed DEGs use Wilcoxon tests with BH-adjusted p<0.05
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1102,8 +1096,8 @@ protocols:
       evidence:
       - code_scbig_l2_mean_inline
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_splits
@@ -1112,7 +1106,7 @@ protocols:
       partial because compared baselines (GEARS, scGPT, CPA, etc.) generate predictions via heterogeneous internal
       architectures.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs plus perturbation targets in the modeled feature universe
     k: 2000
     target_gene_policy:
@@ -1123,11 +1117,10 @@ protocols:
       details: top 2,000 HVGs plus perturbation targets in the modeled feature universe; the union is the actual
         evaluated feature matrix, not only a model-input vocabulary.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: L2
-  metric_canonical: l2
-  ranking_equivalence_family: squared-error
+  metric_canonical: l2_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1155,8 +1148,8 @@ protocols:
   - replogle_rpe1_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1179,8 +1172,8 @@ protocols:
       - metric_definitions
       - mse_mae_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_splits
@@ -1189,8 +1182,8 @@ protocols:
       observed DEGs use Wilcoxon tests with BH-adjusted p<0.05
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1198,8 +1191,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_splits
@@ -1208,7 +1201,7 @@ protocols:
       partial because compared baselines (GEARS, scGPT, CPA, etc.) generate predictions via heterogeneous internal
       architectures.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs plus perturbation targets in the modeled feature universe
     k: 2000
     target_gene_policy:
@@ -1222,11 +1215,10 @@ protocols:
         are scored without target exclusion; confidence is explicit because the released repo omits the upstream
         HVG-plus-target preprocessing script.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1257,8 +1249,8 @@ protocols:
   - replogle_rpe1_unseen_genes
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1281,8 +1273,8 @@ protocols:
       - metric_definitions
       - mse_mae_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_splits
@@ -1291,8 +1283,8 @@ protocols:
       observed DEGs use Wilcoxon tests with BH-adjusted p<0.05
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1300,8 +1292,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_splits
@@ -1310,7 +1302,7 @@ protocols:
       partial because compared baselines (GEARS, scGPT, CPA, etc.) generate predictions via heterogeneous internal
       architectures.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: top 2,000 HVGs plus perturbation targets in the modeled feature universe
     k: 2000
     target_gene_policy:
@@ -1324,11 +1316,10 @@ protocols:
         are scored without target exclusion; confidence is explicit because the released repo omits the upstream
         HVG-plus-target preprocessing script.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1361,7 +1352,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_scbig_full_11_metrics
@@ -1379,7 +1369,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_scbig_full_11_metrics
@@ -1397,7 +1386,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_scbig_full_11_metrics
@@ -1415,7 +1403,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_scbig_full_11_metrics
@@ -1433,7 +1420,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_scbig_de_spearman_sig
@@ -1451,7 +1437,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_scbig_pds_inline
@@ -1469,7 +1454,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - code_scbig_l2_mean_inline
@@ -1487,7 +1471,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - mse_mae_implementation_code
@@ -1505,7 +1488,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definitions
     - mse_mae_implementation_code

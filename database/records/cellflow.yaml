@@ -851,8 +851,8 @@ protocols:
   - new_donor__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -877,8 +877,8 @@ protocols:
       - pbmc_metrics
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -887,8 +887,8 @@ protocols:
       HVGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -899,8 +899,8 @@ protocols:
       - pbmc_metrics
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pbmc_preprocessing
@@ -908,7 +908,7 @@ protocols:
     details: Predicted cells enter evaluation in log1p(CP10K) gene space (CellFlow decodes from 100-PC latent X_recon,
       while baselines act directly on log1p expression); upstream model-specific generation pipelines are heterogeneous.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: condition-, donor-, and cell-type-specific observed Wilcoxon ranking against matched controls
     k: 50
@@ -931,11 +931,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R squared
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -959,8 +958,8 @@ protocols:
   - new_donor__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -985,7 +984,7 @@ protocols:
       - reported_energy_implementation_code
       - pbmc_execution_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
@@ -994,8 +993,8 @@ protocols:
       - pbmc_preprocessing
       - pbmc_pca_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -1005,8 +1004,8 @@ protocols:
       onto 30 centered PCs fit to the full PBMC dataset.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1017,7 +1016,7 @@ protocols:
       - reported_energy_implementation_code
       - pbmc_execution_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
@@ -1027,8 +1026,8 @@ protocols:
       - pbmc_pca_code
       - pbmc_execution_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - pbmc_preprocessing
@@ -1037,7 +1036,7 @@ protocols:
     details: Predicted cells enter evaluation in log1p(CP10K) gene space (CellFlow decodes from 100-PC latent X_recon,
       while baselines act directly on log1p expression); upstream model-specific generation pipelines are heterogeneous.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1045,11 +1044,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: energy distance
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1086,8 +1084,8 @@ protocols:
   - new_donor__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1105,7 +1103,7 @@ protocols:
       - pbmc_preprocessing
       - pbmc_preprocessing_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
@@ -1114,8 +1112,8 @@ protocols:
       - pbmc_preprocessing
       - pbmc_pca_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -1125,12 +1123,12 @@ protocols:
       to the full PBMC dataset.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
@@ -1140,8 +1138,8 @@ protocols:
       - pbmc_pca_code
       - pbmc_execution_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - pbmc_preprocessing
@@ -1150,7 +1148,7 @@ protocols:
     details: Predicted cells enter evaluation in log1p(CP10K) gene space (CellFlow decodes from 100-PC latent X_recon,
       while baselines act directly on log1p expression); upstream model-specific generation pipelines are heterogeneous.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1158,7 +1156,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 10000
@@ -1177,7 +1175,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: mmd_rbf_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1199,8 +1196,8 @@ protocols:
   - new_donor__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1218,7 +1215,7 @@ protocols:
       - pbmc_preprocessing
       - pbmc_preprocessing_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
@@ -1227,8 +1224,8 @@ protocols:
       - pbmc_preprocessing
       - pbmc_pca_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -1238,12 +1235,12 @@ protocols:
       to the full PBMC dataset.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: observed_data
@@ -1253,8 +1250,8 @@ protocols:
       - pbmc_pca_code
       - pbmc_execution_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - pbmc_preprocessing
@@ -1263,7 +1260,7 @@ protocols:
     details: Predicted cells enter evaluation in log1p(CP10K) gene space (CellFlow decodes from 100-PC latent X_recon,
       while baselines act directly on log1p expression); upstream model-specific generation pipelines are heterogeneous.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1271,7 +1268,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 10000
@@ -1290,7 +1287,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sinkhorn divergence
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1326,8 +1322,8 @@ protocols:
   - sciplex3_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1351,8 +1347,8 @@ protocols:
       - sciplex3_results
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - sciplex3_preprocessing
@@ -1361,8 +1357,8 @@ protocols:
       and within-condition cell mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1373,8 +1369,8 @@ protocols:
       - sciplex3_results
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - sciplex3_preprocessing
@@ -1382,7 +1378,7 @@ protocols:
     details: Predicted cells enter evaluation in log1p gene space (CellFlow decodes from latent space into X_recon_pred,
       while compared models chemCPA, CondOT, biolord, and baselines use heterogeneous internal decoders/representations).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: condition- and cell-type-specific observed Scanpy differential-expression ranking (top-50 DEGs against
       Vehicle control); note allocate_results_ood_competing_methods.ipynb#L764-L800 contains a bug writing 20-PC
@@ -1408,11 +1404,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R squared DEG
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1457,8 +1452,8 @@ protocols:
   - sciplex3_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1482,7 +1477,7 @@ protocols:
       - reported_energy_implementation_code
       - sciplex3_eval_pca_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -1491,8 +1486,8 @@ protocols:
       evidence:
       - sciplex3_eval_pca_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - sciplex3_preprocessing
@@ -1502,8 +1497,8 @@ protocols:
       and within-condition cell mean projected onto 20 centered PCs fit to the full sciPlex3 reference dataset.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1514,7 +1509,7 @@ protocols:
       - reported_energy_implementation_code
       - sciplex3_eval_pca_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -1522,8 +1517,8 @@ protocols:
       evidence:
       - sciplex3_eval_pca_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - sciplex3_preprocessing
@@ -1532,7 +1527,7 @@ protocols:
     details: Predicted cells enter evaluation in log1p gene space (CellFlow decodes from latent space into X_recon_pred,
       while compared models chemCPA, CondOT, biolord, and baselines use heterogeneous internal decoders/representations).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1540,11 +1535,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: energy distance
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1582,8 +1576,8 @@ protocols:
   - new_donor__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1608,8 +1602,8 @@ protocols:
       - pbmc_supplementary_metrics
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -1618,8 +1612,8 @@ protocols:
       HVGs (whole-population and wKNN-transferred per-cell-type summaries in Figures S1A and S3A).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1630,8 +1624,8 @@ protocols:
       - pbmc_supplementary_metrics
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - pbmc_preprocessing
@@ -1639,7 +1633,7 @@ protocols:
     details: Predicted cells enter evaluation in log1p(CP10K) gene space over 2,000 HVGs (upstream model-specific
       generation pipelines are heterogeneous).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1647,11 +1641,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R squared
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1677,8 +1670,8 @@ protocols:
   - sciplex3_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1702,8 +1695,8 @@ protocols:
       - sciplex3_results
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - sciplex3_preprocessing
@@ -1712,8 +1705,8 @@ protocols:
       and within-condition cell mean.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1724,15 +1717,15 @@ protocols:
       - sciplex3_results
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - sciplex3_preprocessing
     - sciplex3_preprocessing_code
     details: Predicted cells enter evaluation in log1p gene space (2,000 HVGs); upstream model decoders are heterogeneous.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1740,11 +1733,10 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R squared
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1768,8 +1760,8 @@ protocols:
   - sciplex3_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1786,7 +1778,7 @@ protocols:
       - sciplex3_preprocessing
       - sciplex3_preprocessing_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -1795,8 +1787,8 @@ protocols:
       evidence:
       - sciplex3_eval_pca_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - sciplex3_preprocessing
@@ -1806,12 +1798,12 @@ protocols:
       sciPlex3 dataset.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -1819,8 +1811,8 @@ protocols:
       evidence:
       - sciplex3_eval_pca_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - sciplex3_preprocessing
@@ -1828,7 +1820,7 @@ protocols:
     - sciplex3_eval_pca_code
     details: Predicted cells in log1p gene space projected onto the shared 20 centered PCs.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1836,7 +1828,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -1851,7 +1843,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1876,8 +1867,8 @@ protocols:
   - sciplex3_unseen_compound
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1894,7 +1885,7 @@ protocols:
       - sciplex3_preprocessing
       - sciplex3_preprocessing_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -1902,8 +1893,8 @@ protocols:
       evidence:
       - sciplex3_eval_pca_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - sciplex3_preprocessing
@@ -1911,12 +1902,12 @@ protocols:
     - sciplex3_eval_pca_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -1924,15 +1915,15 @@ protocols:
       evidence:
       - sciplex3_eval_pca_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - sciplex3_preprocessing
     - sciplex3_preprocessing_code
     - sciplex3_eval_pca_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1940,7 +1931,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -1955,7 +1946,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sinkhorn divergence
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1990,8 +1980,8 @@ protocols:
   - combosciplex_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2015,16 +2005,16 @@ protocols:
       - combosciplex_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - combosciplex_methods
     - combosciplex_prep_deg_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2035,14 +2025,14 @@ protocols:
       - combosciplex_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - combosciplex_methods
     - combosciplex_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -2050,11 +2040,10 @@ protocols:
       evidence: []
       details: Chemical drug-combination perturbations; no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R squared
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2074,8 +2063,8 @@ protocols:
   - combosciplex_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2099,16 +2088,16 @@ protocols:
       - combosciplex_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - combosciplex_methods
     - combosciplex_prep_deg_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2119,14 +2108,14 @@ protocols:
       - combosciplex_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - combosciplex_methods
     - combosciplex_eval_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 50
     de_definition:
@@ -2148,11 +2137,10 @@ protocols:
       evidence: []
       details: Chemical drug-combination perturbations; no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R squared DEG
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2173,8 +2161,8 @@ protocols:
   - combosciplex_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2198,7 +2186,7 @@ protocols:
       - combosciplex_eval_code
       - reported_energy_implementation_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: other
@@ -2206,8 +2194,8 @@ protocols:
       evidence:
       - combosciplex_eval_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - combosciplex_methods
@@ -2215,8 +2203,8 @@ protocols:
     - combosciplex_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2227,7 +2215,7 @@ protocols:
       - combosciplex_eval_code
       - reported_energy_implementation_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: other
@@ -2235,14 +2223,14 @@ protocols:
       evidence:
       - combosciplex_eval_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - combosciplex_methods
     - combosciplex_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -2250,11 +2238,10 @@ protocols:
       evidence: []
       details: Chemical drug-combination perturbations; no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: energy distance
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2283,8 +2270,8 @@ protocols:
   - combosciplex_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2301,7 +2288,7 @@ protocols:
       - combosciplex_methods
       - combosciplex_prep_deg_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: other
@@ -2309,8 +2296,8 @@ protocols:
       evidence:
       - combosciplex_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - combosciplex_methods
@@ -2318,12 +2305,12 @@ protocols:
     - combosciplex_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: other
@@ -2331,14 +2318,14 @@ protocols:
       evidence:
       - combosciplex_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - combosciplex_methods
     - combosciplex_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -2346,7 +2333,7 @@ protocols:
       evidence: []
       details: Chemical drug-combination perturbations; no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -2361,7 +2348,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -2381,8 +2367,8 @@ protocols:
   - combosciplex_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2399,7 +2385,7 @@ protocols:
       - combosciplex_methods
       - combosciplex_prep_deg_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: other
@@ -2407,8 +2393,8 @@ protocols:
       evidence:
       - combosciplex_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - combosciplex_methods
@@ -2416,12 +2402,12 @@ protocols:
     - combosciplex_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: other
@@ -2429,14 +2415,14 @@ protocols:
       evidence:
       - combosciplex_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - combosciplex_methods
     - combosciplex_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -2444,7 +2430,7 @@ protocols:
       evidence: []
       details: Chemical drug-combination perturbations; no genetic target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -2459,7 +2445,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sinkhorn divergence
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -2497,8 +2482,8 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2509,8 +2494,8 @@ protocols:
       - norman_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - norman_methods
@@ -2518,8 +2503,8 @@ protocols:
     details: Observed cells come from the preprocessed GEARS/biolord log-normalized 5,045-gene Norman 2019 dataset.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2530,14 +2515,14 @@ protocols:
       - norman_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5045
     target_gene_policy:
       policy: ordinary
@@ -2547,11 +2532,10 @@ protocols:
       - norman_eval_code
       details: All 5,045 GEARS/biolord genes are retained without dropping perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: decoded_ood_r_squared
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2575,8 +2559,8 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2587,7 +2571,7 @@ protocols:
       - norman_eval_code
       - r2_implementation_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: observed_data
@@ -2595,16 +2579,16 @@ protocols:
       evidence:
       - norman_eval_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - norman_methods
     - norman_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2615,7 +2599,7 @@ protocols:
       - norman_eval_code
       - r2_implementation_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: observed_data
@@ -2623,14 +2607,14 @@ protocols:
       evidence:
       - norman_eval_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5045
     target_gene_policy:
       policy: ordinary
@@ -2640,11 +2624,10 @@ protocols:
       - norman_eval_code
       details: All 5,045 GEARS/biolord genes feed the 10-PC PCA without target-gene exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: encoded_ood_r_squared
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2668,8 +2651,8 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2680,16 +2663,16 @@ protocols:
       - norman_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - norman_methods
     - norman_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2700,14 +2683,14 @@ protocols:
       - norman_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 50
     de_definition:
@@ -2730,11 +2713,10 @@ protocols:
       - norman_prep_deg_code
       details: Target genes are not excluded before calling top-50 DEGs (preprocess_norman.ipynb#L99-L125).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: deg_ood_r_squared
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2760,8 +2742,8 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2772,16 +2754,16 @@ protocols:
       - norman_eval_code
       - reported_energy_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - norman_methods
     - norman_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2792,14 +2774,14 @@ protocols:
       - norman_eval_code
       - reported_energy_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5045
     target_gene_policy:
       policy: ordinary
@@ -2809,11 +2791,10 @@ protocols:
       - norman_eval_code
       details: All 5,045 GEARS/biolord genes retained without target-gene exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: decoded_ood_e_distance
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2847,8 +2828,8 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2859,7 +2840,7 @@ protocols:
       - norman_eval_code
       - reported_energy_implementation_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: observed_data
@@ -2867,16 +2848,16 @@ protocols:
       evidence:
       - norman_eval_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - norman_methods
     - norman_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2887,7 +2868,7 @@ protocols:
       - norman_eval_code
       - reported_energy_implementation_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: observed_data
@@ -2895,14 +2876,14 @@ protocols:
       evidence:
       - norman_eval_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5045
     target_gene_policy:
       policy: ordinary
@@ -2912,11 +2893,10 @@ protocols:
       - norman_eval_code
       details: All 5,045 GEARS/biolord genes retained without target-gene exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: encoded_ood_e_distance
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2951,8 +2931,8 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2963,16 +2943,16 @@ protocols:
       - norman_eval_code
       - reported_energy_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - norman_methods
     - norman_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2983,14 +2963,14 @@ protocols:
       - norman_eval_code
       - reported_energy_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 50
     de_definition:
@@ -3013,11 +2993,10 @@ protocols:
       - norman_prep_deg_code
       details: Target genes are not excluded before calling top-50 DEGs.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: deg_ood_e_distance
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3053,32 +3032,32 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - norman_methods
     - norman_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5045
     target_gene_policy:
       policy: ordinary
@@ -3088,7 +3067,7 @@ protocols:
       - norman_eval_code
       details: All 5,045 GEARS/biolord genes retained without target-gene exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -3104,7 +3083,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: decoded_ood_mmd
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3129,12 +3107,12 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: observed_data
@@ -3142,20 +3120,20 @@ protocols:
       evidence:
       - norman_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - norman_methods
     - norman_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: observed_data
@@ -3163,14 +3141,14 @@ protocols:
       evidence:
       - norman_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5045
     target_gene_policy:
       policy: ordinary
@@ -3180,7 +3158,7 @@ protocols:
       - norman_eval_code
       details: All 5,045 GEARS/biolord genes retained without target-gene exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -3196,7 +3174,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: encoded_ood_mmd
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3221,32 +3198,32 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - norman_methods
     - norman_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 50
     de_definition:
@@ -3268,7 +3245,7 @@ protocols:
       - norman_prep_deg_code
       details: Target genes are not excluded before calling top-50 DEGs.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -3284,7 +3261,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: deg_ood_mmd
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3311,12 +3287,12 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: observed_data
@@ -3324,20 +3300,20 @@ protocols:
       evidence:
       - norman_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - norman_methods
     - norman_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 10
       fit_scope: observed_data
@@ -3345,14 +3321,14 @@ protocols:
       evidence:
       - norman_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 5045
     target_gene_policy:
       policy: ordinary
@@ -3362,7 +3338,7 @@ protocols:
       - norman_eval_code
       details: All 5,045 GEARS/biolord genes retained without target-gene exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -3378,7 +3354,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: encoded_ood_sinkhorn_div_1
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3410,32 +3385,32 @@ protocols:
   - norman2019_double_seen_0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - norman_methods
     - norman_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - norman_methods
     - norman_eval_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 50
     de_definition:
@@ -3457,7 +3432,7 @@ protocols:
       - norman_prep_deg_code
       details: Target genes are not excluded before calling top-50 DEGs.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -3473,7 +3448,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: deg_ood_sinkhorn_div_1
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3506,8 +3480,8 @@ protocols:
   - satija_unseen_cell_line_bxpc3
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3531,8 +3505,8 @@ protocols:
       - satija_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - satija_methods
@@ -3540,8 +3514,8 @@ protocols:
     - satija_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -3552,14 +3526,14 @@ protocols:
       - satija_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - satija_methods
     - satija_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8265
     details: Union of 500 HVGs per (cell_line, cytokine) combination and paper pathway program genes (8,265 genes
       total).
@@ -3571,11 +3545,10 @@ protocols:
       - satija_deg_code
       details: utils.py#L77-L79 retains perturbed target genes present in adata.var_names without exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R squared
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3597,8 +3570,8 @@ protocols:
   - satija_unseen_cell_line_bxpc3
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3622,8 +3595,8 @@ protocols:
       - satija_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - satija_methods
@@ -3631,8 +3604,8 @@ protocols:
     - satija_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -3643,14 +3616,14 @@ protocols:
       - satija_eval_code
       - r2_implementation_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - satija_methods
     - satija_eval_code
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 50
     de_definition:
@@ -3673,11 +3646,10 @@ protocols:
       - satija_deg_code
       details: utils.py#L77-L79 retains perturbed target genes without exclusion before DEG ranking.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R squared DEG
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3701,8 +3673,8 @@ protocols:
   - satija_unseen_cell_line_bxpc3
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3726,7 +3698,7 @@ protocols:
       - satija_eval_code
       - reported_energy_implementation_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -3734,8 +3706,8 @@ protocols:
       evidence:
       - satija_eval_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: complete
     evidence:
     - satija_methods
@@ -3743,8 +3715,8 @@ protocols:
     - satija_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -3755,7 +3727,7 @@ protocols:
       - satija_eval_code
       - reported_energy_implementation_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -3763,14 +3735,14 @@ protocols:
       evidence:
       - satija_eval_code
     output:
-      population: PBULK
-      space: PCA
+      population: pseudobulk
+      space: pca
     pipeline_completeness: partial
     evidence:
     - satija_methods
     - satija_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8265
     target_gene_policy:
       policy: ordinary
@@ -3779,11 +3751,10 @@ protocols:
       - satija_deg_code
       details: utils.py#L77-L79 retains perturbed target genes in the 8,265-gene panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: energy distance
-  metric_canonical: squared_euclidean_between_means
-  ranking_equivalence_family: squared-error
+  metric_canonical: squared_euclidean_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -3815,8 +3786,8 @@ protocols:
   - satija_unseen_cell_line_bxpc3
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3833,7 +3804,7 @@ protocols:
       - satija_methods
       - satija_prep_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -3841,8 +3812,8 @@ protocols:
       evidence:
       - satija_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - satija_methods
@@ -3850,12 +3821,12 @@ protocols:
     - satija_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -3863,14 +3834,14 @@ protocols:
       evidence:
       - satija_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - satija_methods
     - satija_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8265
     target_gene_policy:
       policy: ordinary
@@ -3879,7 +3850,7 @@ protocols:
       - satija_deg_code
       details: Perturbed target genes retained in the 8,265-gene panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -3892,7 +3863,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3915,8 +3885,8 @@ protocols:
   - satija_unseen_cell_line_bxpc3
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3933,7 +3903,7 @@ protocols:
       - satija_methods
       - satija_prep_code
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -3941,8 +3911,8 @@ protocols:
       evidence:
       - satija_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - satija_methods
@@ -3950,12 +3920,12 @@ protocols:
     - satija_eval_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 20
       fit_scope: observed_data
@@ -3963,14 +3933,14 @@ protocols:
       evidence:
       - satija_eval_code
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - satija_methods
     - satija_eval_code
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 8265
     target_gene_policy:
       policy: ordinary
@@ -3979,7 +3949,7 @@ protocols:
       - satija_deg_code
       details: Perturbed target genes retained in the 8,265-gene panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: other
     n_cells: 500
@@ -3992,7 +3962,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sinkhorn divergence
   metric_canonical: sinkhorn_divergence
-  ranking_equivalence_family: sinkhorn-divergence
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -4023,8 +3992,8 @@ protocols:
   - satija_unseen_cell_line_cytokine
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -4047,8 +4016,8 @@ protocols:
       - satija_methods
       - satija_bxpc3_zscore_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - satija_methods
@@ -4056,8 +4025,8 @@ protocols:
     - satija_bxpc3_zscore_code
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: other
@@ -4067,14 +4036,14 @@ protocols:
       - satija_methods
       - satija_bxpc3_zscore_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - satija_methods
     - satija_bxpc3_zscore_code
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Highlighted pathway perturbation program target genes from Jiang et al. 2024 Supplementary Table 3
       (Figure S7E).
     target_gene_policy:
@@ -4084,11 +4053,10 @@ protocols:
       - satija_deg_code
       details: Pathway program target genes retained without exclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: z-score Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -4122,7 +4090,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_metrics
     - pbmc_execution_code
@@ -4131,7 +4098,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_metrics
     - pbmc_supplementary_metrics
@@ -4152,7 +4118,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_metrics
     confidence: explicit
@@ -4171,7 +4136,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_supplementary_metrics
     confidence: explicit
@@ -4189,7 +4153,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_supplementary_metrics
     confidence: explicit
@@ -4208,7 +4171,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex3_fig_s6a
     - sciplex3_ood_plots_code
@@ -4235,7 +4197,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex3_results
     - sciplex3_fig_s6a
@@ -4259,7 +4220,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_supplementary_metrics
     - pbmc_additional_plots_code
@@ -4280,7 +4240,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_execution_code
     - pbmc_supplementary_metrics
@@ -4290,7 +4249,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_supplementary_metrics
     - pbmc_additional_plots_code
@@ -4310,7 +4268,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_execution_code
     - pbmc_supplementary_metrics
@@ -4320,7 +4277,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_supplementary_metrics
     - pbmc_additional_plots_code
@@ -4340,7 +4296,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_execution_code
     - pbmc_supplementary_metrics
@@ -4350,7 +4305,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_supplementary_metrics
     - pbmc_additional_plots_code
@@ -4370,7 +4324,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_execution_code
     - pbmc_sinkhorn_figure_trace
@@ -4380,7 +4333,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - pbmc_supplementary_metrics
     - pbmc_sinkhorn_figure_trace
@@ -4400,7 +4352,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex3_results
     - sciplex3_fig_s6a
@@ -4422,7 +4373,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex3_fig_s6a
     - sciplex3_ood_plots_code
@@ -4454,7 +4404,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - combosciplex_results
     - combosciplex_allocation_plots_code
@@ -4473,7 +4422,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - combosciplex_results
     - combosciplex_allocation_plots_code
@@ -4492,7 +4440,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex3_fig_s6a
     - combosciplex_allocation_plots_code
@@ -4511,7 +4458,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex3_fig_s6a
     - combosciplex_allocation_plots_code
@@ -4530,7 +4476,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - sciplex3_fig_s6a
     - combosciplex_allocation_plots_code
@@ -4560,7 +4505,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - norman_eval_code
     - norman_plots_code
@@ -4586,7 +4530,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - satija_methods
     - satija_fig_s7
@@ -4608,7 +4551,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - satija_methods
     - satija_bxpc3_zscore_code

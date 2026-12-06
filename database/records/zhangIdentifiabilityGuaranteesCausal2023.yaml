@@ -191,8 +191,8 @@ protocols:
   - unseen_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -200,8 +200,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - definitions
@@ -212,8 +212,8 @@ protocols:
     details: Average observed and generated cells separately within each held-out gene pair.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -221,8 +221,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - definitions
@@ -232,7 +232,7 @@ protocols:
     - all_pair_scores
     details: Average observed and generated cells separately within each held-out gene pair.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: All 5,000 variable genes.
     target_gene_policy:
       policy: ordinary
@@ -242,11 +242,10 @@ protocols:
       details: The scorer uses every retained gene without special treatment of either perturbed gene.
     k: 5000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² (coefficient of determination, clipped at 0)
   metric_canonical: r2_clipped_at_zero
-  ranking_equivalence_family: clipped-r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -288,8 +287,8 @@ protocols:
   - unseen_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -297,8 +296,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - definitions
@@ -309,8 +308,8 @@ protocols:
     details: Average observed and generated cells separately within each held-out gene pair.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -318,8 +317,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - definitions
@@ -329,7 +328,7 @@ protocols:
     - de_pair_scores
     details: Average observed and generated cells separately within each held-out gene pair.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 20 most differentially expressed genes for each intervention. The notebook uses the supplied ranked
       list without re-testing or applying its own length cutoff. The precomputed list length has not been independently
       established.
@@ -354,11 +353,10 @@ protocols:
       top_k_rule: fixed
       details: Top 20 most differentially expressed genes for each intervention.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R² (coefficient of determination, clipped at 0)
   metric_canonical: r2_clipped_at_zero
-  ranking_equivalence_family: clipped-r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -400,13 +398,13 @@ protocols:
   - unseen_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - definitions
@@ -418,13 +416,13 @@ protocols:
       / sum(observation²)) across the cell-by-gene matrix; cells are aligned by row index without a biological pairing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - definitions
@@ -435,7 +433,7 @@ protocols:
     details: The plot labels the statistic RMSE. The actual per-pair score is sqrt(sum((prediction − observation)²)
       / sum(observation²)) across the cell-by-gene matrix; cells are aligned by row index without a biological pairing.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: All 5,000 variable genes.
     target_gene_policy:
       policy: ordinary
@@ -445,11 +443,10 @@ protocols:
       details: The scorer uses every retained gene without special treatment of either perturbed gene.
     k: 5000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: RMSE
-  metric_canonical: normalized_root_mean_squared_error
-  ranking_equivalence_family: squared-error
+  metric_canonical: relative_l2_error
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -478,8 +475,9 @@ protocols:
   - all_pair_scores
   - residual_pairing
   confidence: code_backed
-  details: The plot labels the statistic RMSE. The actual per-pair score is sqrt(sum((prediction − observation)²) /
-    sum(observation²)) across the cell-by-gene matrix; cells are aligned by row index without a biological pairing.
+  details: The plot labels the statistic RMSE, while the actual per-pair score is the uncentered relative L2 / Frobenius
+    error sqrt(sum((prediction − observation)²) / sum(observation²)) across the cell-by-gene matrix; cells are aligned
+    by row index without a biological pairing.
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -493,13 +491,13 @@ protocols:
   - unseen_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - definitions
@@ -511,13 +509,13 @@ protocols:
       / sum(observation²)) across the cell-by-gene matrix; cells are aligned by row index without a biological pairing.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - definitions
@@ -528,7 +526,7 @@ protocols:
     details: The plot labels the statistic RMSE. The actual per-pair score is sqrt(sum((prediction − observation)²)
       / sum(observation²)) across the cell-by-gene matrix; cells are aligned by row index without a biological pairing.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 20 most differentially expressed genes for each intervention. The notebook uses the supplied ranked
       list without re-testing or applying its own length cutoff. The precomputed list length has not been independently
       established.
@@ -553,11 +551,10 @@ protocols:
       top_k_rule: fixed
       details: Top 20 most differentially expressed genes for each intervention.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: RMSE
-  metric_canonical: normalized_root_mean_squared_error
-  ranking_equivalence_family: squared-error
+  metric_canonical: relative_l2_error
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -586,8 +583,9 @@ protocols:
   - de_pair_scores
   - residual_pairing
   confidence: code_backed
-  details: The plot labels the statistic RMSE. The actual per-pair score is sqrt(sum((prediction − observation)²) /
-    sum(observation²)) across the cell-by-gene matrix; cells are aligned by row index without a biological pairing.
+  details: The plot labels the statistic RMSE, while the actual per-pair score is the uncentered relative L2 / Frobenius
+    error sqrt(sum((prediction − observation)²) / sum(observation²)) across the cell-by-gene matrix; cells are aligned
+    by row index without a biological pairing.
   cell_sample_size:
     policy: not_applicable
     confidence: code_backed
@@ -601,13 +599,13 @@ protocols:
   - unseen_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - appendix
@@ -616,13 +614,13 @@ protocols:
     details: Compare the multivariate gene-expression distributions of equal-sized observed and generated batches.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - appendix
@@ -630,7 +628,7 @@ protocols:
     - mmd_batches
     details: Compare the multivariate gene-expression distributions of equal-sized observed and generated batches.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Variable-gene expression space.
     target_gene_policy:
       policy: ordinary
@@ -641,11 +639,10 @@ protocols:
       details: The scorer uses all retained input features without a target-specific mask.
     k: 5000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: mmd_rbf_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -711,7 +708,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - main
     - r2_summary
@@ -731,7 +727,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: resample
     function: mean
-    weight_source: uniform
     evidence:
     - mmd_summary
     confidence: code_backed
@@ -750,7 +745,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - rmse_summary
     confidence: code_backed

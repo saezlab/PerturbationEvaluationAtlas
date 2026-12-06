@@ -274,13 +274,13 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -290,13 +290,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare DE-positive versus negative query labels.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -304,7 +304,7 @@ protocols:
     - genetic
     details: Use the DE score for ranking and its training-calibrated decision for DE versus non-DE.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Include all labeled queries for this task and population.
     target_gene_policy:
       policy: exclude_own_target
@@ -318,11 +318,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -376,13 +375,13 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -392,13 +391,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare DE-positive versus negative query labels.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -406,7 +405,7 @@ protocols:
     - genetic
     details: Use the DE score for ranking and its training-calibrated decision for DE versus non-DE.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Retain target genes with both test classes within the cell line and evaluation
       population.
     target_gene_policy:
@@ -421,11 +420,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE per-gene balanced accuracy
   metric_canonical: balanced_accuracy
-  ranking_equivalence_family: balanced-accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -480,13 +478,13 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -496,13 +494,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare DE-positive versus negative query labels.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -510,7 +508,7 @@ protocols:
     - genetic
     details: Use the DE score for ranking and its training-calibrated decision for DE versus non-DE.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Retain target genes with both test classes within the cell line and evaluation
       population.
     target_gene_policy:
@@ -525,11 +523,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE per-gene AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -584,13 +581,13 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -600,13 +597,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare up versus down only on observed DE-positive pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -614,7 +611,7 @@ protocols:
     - genetic
     details: Use the direction score for ranking and its training-calibrated decision for up versus down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Restrict to observed positives. Include all labeled queries for this
       task and population.
     target_gene_policy:
@@ -629,11 +626,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -687,13 +683,13 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -703,13 +699,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare up versus down only on observed DE-positive pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -717,7 +713,7 @@ protocols:
     - genetic
     details: Use the direction score for ranking and its training-calibrated decision for up versus down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Restrict to observed positives. Retain target genes with both test classes
       within the cell line and evaluation population.
     target_gene_policy:
@@ -732,11 +728,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction per-gene balanced accuracy
   metric_canonical: balanced_accuracy
-  ranking_equivalence_family: balanced-accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -791,13 +786,13 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -807,13 +802,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare up versus down only on observed DE-positive pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -821,7 +816,7 @@ protocols:
     - genetic
     details: Use the direction score for ranking and its training-calibrated decision for up versus down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Restrict to observed positives. Retain target genes with both test classes
       within the cell line and evaluation population.
     target_gene_policy:
@@ -836,11 +831,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction per-gene AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -895,13 +889,13 @@ protocols:
   - genetak
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - compound
@@ -910,13 +904,13 @@ protocols:
       query labels.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -924,10 +918,10 @@ protocols:
     - chemical_results
     details: Use the DE score for ranking and its training-calibrated decision for DE versus non-DE.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released GeneTAK queries from its 2,000-HVG universe. Include all labeled queries for this task and
       population.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -937,11 +931,10 @@ protocols:
       - compound
       details: The intervention is a compound.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -997,13 +990,13 @@ protocols:
   - genetak
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - compound
@@ -1012,13 +1005,13 @@ protocols:
       query labels.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -1026,10 +1019,10 @@ protocols:
     - chemical_results
     details: Use the DE score for ranking and its training-calibrated decision for DE versus non-DE.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released GeneTAK queries from its 2,000-HVG universe. Retain target genes with both test classes within
       the cell line and evaluation population.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -1039,11 +1032,10 @@ protocols:
       - compound
       details: The intervention is a compound.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE per-gene balanced accuracy
   metric_canonical: balanced_accuracy
-  ranking_equivalence_family: balanced-accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1100,13 +1092,13 @@ protocols:
   - genetak
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - compound
@@ -1115,13 +1107,13 @@ protocols:
       query labels.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -1129,10 +1121,10 @@ protocols:
     - chemical_results
     details: Use the DE score for ranking and its training-calibrated decision for DE versus non-DE.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released GeneTAK queries from its 2,000-HVG universe. Retain target genes with both test classes within
       the cell line and evaluation population.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -1142,11 +1134,10 @@ protocols:
       - compound
       details: The intervention is a compound.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE per-gene AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1203,13 +1194,13 @@ protocols:
   - genetak
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - compound
@@ -1218,13 +1209,13 @@ protocols:
       DE-positive pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -1232,10 +1223,10 @@ protocols:
     - chemical_results
     details: Use the direction score for ranking and its training-calibrated decision for up versus down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released GeneTAK queries from its 2,000-HVG universe. Restrict to observed positives. Include all labeled
       queries for this task and population.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -1245,11 +1236,10 @@ protocols:
       - compound
       details: The intervention is a compound.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1305,13 +1295,13 @@ protocols:
   - genetak
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - compound
@@ -1320,13 +1310,13 @@ protocols:
       DE-positive pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -1334,10 +1324,10 @@ protocols:
     - chemical_results
     details: Use the direction score for ranking and its training-calibrated decision for up versus down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released GeneTAK queries from its 2,000-HVG universe. Restrict to observed positives. Retain target
       genes with both test classes within the cell line and evaluation population.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -1347,11 +1337,10 @@ protocols:
       - compound
       details: The intervention is a compound.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction per-gene balanced accuracy
   metric_canonical: balanced_accuracy
-  ranking_equivalence_family: balanced-accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1408,13 +1397,13 @@ protocols:
   - genetak
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - compound
@@ -1423,13 +1412,13 @@ protocols:
       DE-positive pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -1437,10 +1426,10 @@ protocols:
     - chemical_results
     details: Use the direction score for ranking and its training-calibrated decision for up versus down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released GeneTAK queries from its 2,000-HVG universe. Restrict to observed positives. Retain target
       genes with both test classes within the cell line and evaluation population.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     target_gene_policy:
@@ -1450,11 +1439,10 @@ protocols:
       - compound
       details: The intervention is a compound.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction per-gene AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1512,13 +1500,13 @@ protocols:
   - rpe1_nonoverlap
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -1528,13 +1516,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare DE-positive versus negative query labels.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -1542,7 +1530,7 @@ protocols:
     - transfer
     details: Use the DE score for ranking and its training-calibrated decision for DE versus non-DE.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Include all labeled queries for this task and population.
     target_gene_policy:
       policy: exclude_own_target
@@ -1556,11 +1544,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1613,13 +1600,13 @@ protocols:
   - rpe1_nonoverlap
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -1629,13 +1616,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare DE-positive versus negative query labels.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -1643,7 +1630,7 @@ protocols:
     - transfer
     details: Use the DE score for ranking and its training-calibrated decision for DE versus non-DE.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Retain target genes with both test classes within the cell line and evaluation
       population.
     target_gene_policy:
@@ -1658,11 +1645,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE per-gene balanced accuracy
   metric_canonical: balanced_accuracy
-  ranking_equivalence_family: balanced-accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1716,13 +1702,13 @@ protocols:
   - rpe1_nonoverlap
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -1732,13 +1718,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare DE-positive versus negative query labels.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -1746,7 +1732,7 @@ protocols:
     - transfer
     details: Use the DE score for ranking and its training-calibrated decision for DE versus non-DE.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Retain target genes with both test classes within the cell line and evaluation
       population.
     target_gene_policy:
@@ -1761,11 +1747,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE per-gene AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -1819,13 +1804,13 @@ protocols:
   - rpe1_nonoverlap
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -1835,13 +1820,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare DE-positive versus negative query labels.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -1849,7 +1834,7 @@ protocols:
     - transfer
     details: Use the DE score for ranking and its training-calibrated decision for DE versus non-DE.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Include all labeled queries for this task and population.
     target_gene_policy:
       policy: exclude_own_target
@@ -1863,11 +1848,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE accuracy
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -1920,13 +1904,13 @@ protocols:
   - rpe1_nonoverlap
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -1936,13 +1920,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare up versus down only on observed DE-positive pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -1950,7 +1934,7 @@ protocols:
     - transfer
     details: Use the direction score for ranking and its training-calibrated decision for up versus down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Restrict to observed positives. Include all labeled queries for this
       task and population.
     target_gene_policy:
@@ -1965,11 +1949,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -2022,13 +2005,13 @@ protocols:
   - rpe1_nonoverlap
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -2038,13 +2021,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare up versus down only on observed DE-positive pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -2052,7 +2035,7 @@ protocols:
     - transfer
     details: Use the direction score for ranking and its training-calibrated decision for up versus down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Restrict to observed positives. Retain target genes with both test classes
       within the cell line and evaluation population.
     target_gene_policy:
@@ -2067,11 +2050,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction per-gene balanced accuracy
   metric_canonical: balanced_accuracy
-  ranking_equivalence_family: balanced-accuracy
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -2125,13 +2107,13 @@ protocols:
   - rpe1_nonoverlap
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -2141,13 +2123,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare up versus down only on observed DE-positive pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -2155,7 +2137,7 @@ protocols:
     - transfer
     details: Use the direction score for ranking and its training-calibrated decision for up versus down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Restrict to observed positives. Retain target genes with both test classes
       within the cell line and evaluation population.
     target_gene_policy:
@@ -2170,11 +2152,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction per-gene AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -2228,13 +2209,13 @@ protocols:
   - rpe1_nonoverlap
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -2244,13 +2225,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Compare up versus down only on observed DE-positive pairs.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -2258,7 +2239,7 @@ protocols:
     - transfer
     details: Use the direction score for ranking and its training-calibrated decision for up versus down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Restrict to observed positives. Include all labeled queries for this
       task and population.
     target_gene_policy:
@@ -2273,11 +2254,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Direction accuracy
   metric_canonical: accuracy
-  ranking_equivalence_family: accuracy
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -2330,13 +2310,13 @@ protocols:
   - rpe1_nonoverlap
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -2346,13 +2326,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Assign non-DE, up or down from observed DE status and direction.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -2361,7 +2341,7 @@ protocols:
     details: Gate on the calibrated DE decision. For predicted positives apply the direction readout to assign up
       or down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Include all labeled queries for this task and population.
     target_gene_policy:
       policy: exclude_own_target
@@ -2375,11 +2355,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Three-class response Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -2432,8 +2411,8 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2464,8 +2443,8 @@ protocols:
       evidence:
       - labels
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - profiles
@@ -2474,14 +2453,14 @@ protocols:
       by the perturbation's cell fractions.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - profiles
@@ -2490,7 +2469,7 @@ protocols:
       gene means and transferred contrasts. For the profile baselines that produce expression endpoints, subtract
       the control profile.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Intersection of RELAY response genes and the STATE decoder, 8,198–9,622 target genes per line.
     target_gene_policy:
       policy: unspecified
@@ -2501,11 +2480,10 @@ protocols:
       unresolved_reason: The manuscript does not say whether a perturbation's own gene was removed from the shared
         panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2538,8 +2516,8 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2570,8 +2548,8 @@ protocols:
       evidence:
       - labels
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - profiles
@@ -2580,14 +2558,14 @@ protocols:
       by the perturbation's cell fractions.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - profiles
@@ -2596,7 +2574,7 @@ protocols:
       gene means and transferred contrasts. For the profile baselines that produce expression endpoints, subtract
       the control profile.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Intersection of RELAY response genes and the STATE decoder, 8,198–9,622 target genes per line.
     target_gene_policy:
       policy: unspecified
@@ -2607,11 +2585,10 @@ protocols:
       unresolved_reason: The manuscript does not say whether a perturbation's own gene was removed from the shared
         panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2641,8 +2618,8 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2673,8 +2650,8 @@ protocols:
       evidence:
       - labels
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - profiles
@@ -2683,14 +2660,14 @@ protocols:
       by the perturbation's cell fractions.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - profiles
@@ -2699,7 +2676,7 @@ protocols:
       gene means and transferred contrasts. For the profile baselines that produce expression endpoints, subtract
       the control profile.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Intersection of RELAY response genes and the STATE decoder, 8,198–9,622 target genes per line.
     target_gene_policy:
       policy: unspecified
@@ -2710,11 +2687,10 @@ protocols:
       unresolved_reason: The manuscript does not say whether a perturbation's own gene was removed from the shared
         panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Per-perturbation Pearson r
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2744,8 +2720,8 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2776,8 +2752,8 @@ protocols:
       evidence:
       - labels
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - profiles
@@ -2786,14 +2762,14 @@ protocols:
       by the perturbation's cell fractions.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - profiles
@@ -2802,7 +2778,7 @@ protocols:
       gene means and transferred contrasts. For the profile baselines that produce expression endpoints, subtract
       the control profile.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Intersection of RELAY response genes and the STATE decoder, 8,198–9,622 target genes per line.
     target_gene_policy:
       policy: unspecified
@@ -2813,11 +2789,10 @@ protocols:
       unresolved_reason: The manuscript does not say whether a perturbation's own gene was removed from the shared
         panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Per-gene Pearson r
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -2847,13 +2822,13 @@ protocols:
   - perturbqa
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -2863,13 +2838,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Assign non-DE, up or down from observed DE status and direction.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tasks
@@ -2878,7 +2853,7 @@ protocols:
     details: Gate on the calibrated DE decision. For predicted positives apply the direction readout to assign up
       or down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Include all labeled queries for this task and population.
     target_gene_policy:
       policy: exclude_own_target
@@ -2892,11 +2867,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Three-class response Macro-F1
   metric_canonical: macro_f1
-  ranking_equivalence_family: macro-f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -2945,13 +2919,13 @@ protocols:
   - rpe1_all
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -2961,13 +2935,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Assign non-DE, up or down from observed DE status and direction.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -2976,7 +2950,7 @@ protocols:
     details: Gate on the calibrated DE decision. For predicted positives apply the direction readout to assign up
       or down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Include all labeled queries for this task and population.
     target_gene_policy:
       policy: exclude_own_target
@@ -2990,11 +2964,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: non-DE F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -3020,6 +2993,7 @@ protocols:
     multiple_testing: unknown
     evidence_basis: adjusted_p_value
     evaluated_object: signed_classes
+    target_class: unchanged
     thresholds: []
     applies_to: observed
     details: Use the released PerturbQA labels. Up to 20 top DE genes and 100 sampled negatives per perturbation.
@@ -3047,13 +3021,13 @@ protocols:
   - rpe1_all
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -3063,13 +3037,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Assign non-DE, up or down from observed DE status and direction.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -3078,7 +3052,7 @@ protocols:
     details: Gate on the calibrated DE decision. For predicted positives apply the direction readout to assign up
       or down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Include all labeled queries for this task and population.
     target_gene_policy:
       policy: exclude_own_target
@@ -3092,11 +3066,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: up F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -3122,6 +3095,7 @@ protocols:
     multiple_testing: unknown
     evidence_basis: adjusted_p_value
     evaluated_object: signed_classes
+    target_class: up
     thresholds: []
     applies_to: observed
     details: Use the released PerturbQA labels. Up to 20 top DE genes and 100 sampled negatives per perturbation.
@@ -3149,13 +3123,13 @@ protocols:
   - rpe1_all
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - labels
@@ -3165,13 +3139,13 @@ protocols:
       P cutoffs are < 0.01 and > 0.1. Assign non-DE, up or down from observed DE status and direction.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: not_applicable
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - readout
@@ -3180,7 +3154,7 @@ protocols:
     details: Gate on the calibrated DE decision. For predicted positives apply the direction readout to assign up
       or down.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Released PerturbQA query set. Include all labeled queries for this task and population.
     target_gene_policy:
       policy: exclude_own_target
@@ -3194,11 +3168,10 @@ protocols:
       exclusion_stage: unknown
       backfill: unknown
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: down F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_conditions_and_features
   reference_population: control
   reference_construction:
@@ -3224,6 +3197,7 @@ protocols:
     multiple_testing: unknown
     evidence_basis: adjusted_p_value
     evaluated_object: signed_classes
+    target_class: down
     thresholds: []
     applies_to: observed
     details: Use the released PerturbQA labels. Up to 20 top DE genes and 100 sampled negatives per perturbation.
@@ -3256,7 +3230,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_by_line
     - genetic
@@ -3279,7 +3252,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - genetic_by_line
@@ -3288,7 +3260,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_by_line
     - genetic
@@ -3321,7 +3292,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_by_line
     - genetic
@@ -3344,7 +3314,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - genetic_by_line
@@ -3353,7 +3322,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_by_line
     - genetic
@@ -3376,7 +3344,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_by_line
     - genetic
@@ -3399,7 +3366,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - genetic_by_line
@@ -3408,7 +3374,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_by_line
     - genetic
@@ -3441,7 +3406,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_by_line
     - genetic
@@ -3464,7 +3428,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - genetic_by_line
@@ -3473,7 +3436,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - genetic_by_line
     - genetic
@@ -3496,7 +3458,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - chemical_by_line
     - chemical_results
@@ -3519,7 +3480,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - chemical_by_line
@@ -3528,7 +3488,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - chemical_by_line
     - chemical_results
@@ -3561,7 +3520,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - chemical_by_line
     - chemical_results
@@ -3584,7 +3542,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - chemical_by_line
@@ -3593,7 +3550,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - chemical_by_line
     - chemical_results
@@ -3616,7 +3572,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - chemical_by_line
     - chemical_results
@@ -3639,7 +3594,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - chemical_by_line
@@ -3648,7 +3602,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - chemical_by_line
     - chemical_results
@@ -3681,7 +3634,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - chemical_by_line
     - chemical_results
@@ -3704,7 +3656,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - chemical_by_line
@@ -3713,7 +3664,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - chemical_by_line
     - chemical_results
@@ -3736,7 +3686,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - transfer_split
@@ -3779,7 +3728,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - transfer_split
@@ -3800,7 +3748,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - transfer_split
@@ -3843,7 +3790,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - metrics
     - transfer_split
@@ -3864,7 +3810,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - profiles
     confidence: explicit
@@ -3872,7 +3817,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - profiles
     confidence: explicit
@@ -3891,7 +3835,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - profiles
     confidence: explicit
@@ -3899,7 +3842,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - profiles
     confidence: explicit
@@ -3918,7 +3860,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - profiles
     confidence: explicit
@@ -3926,7 +3867,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - profiles
     confidence: explicit
@@ -3945,7 +3885,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: gene
     function: mean
-    weight_source: uniform
     evidence:
     - profiles
     confidence: explicit
@@ -3953,7 +3892,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - profiles
     confidence: explicit
@@ -3972,7 +3910,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - joint
     confidence: explicit

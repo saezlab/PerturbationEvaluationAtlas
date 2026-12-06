@@ -284,8 +284,8 @@ protocols:
   - wessels_unseen_double_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -305,8 +305,8 @@ protocols:
       - released_normalization
       - released_observed_normalization
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -318,13 +318,13 @@ protocols:
       not as a second metric-layer transform.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - published_metric_clarification
@@ -335,7 +335,7 @@ protocols:
       LCD and CPA generate raw counts normalized to 10,000 and log1p-transformed, whereas GEARS, PePer, SALT, Ctrl,
       and Perturbed operate directly on normalized log1p expression.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific absolute Wilcoxon/Mann-Whitney test-statistic ranking versus control; Scanpy
       also computes BH-adjusted p-values, but the released fixed top-20 panel has no significance threshold
@@ -364,7 +364,7 @@ protocols:
         (lines 105-157) select the top 20 DE genes per condition via Scanpy rank_genes_groups (method='wilcoxon',
         rankby_abs=True, n_genes=20) without target-specific inclusion or exclusion overrides in the top-20 DE mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: fixed_predicted
     n_cells: 1000
@@ -381,7 +381,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: MMD
   metric_canonical: unbiased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -416,8 +415,8 @@ protocols:
   - wessels_unseen_double_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -444,8 +443,8 @@ protocols:
       - metric_implementation
       - released_mmd_rmse
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - published_metric_clarification
@@ -455,8 +454,8 @@ protocols:
       within each held-out condition before RMSE; 1,000 training-derived HVGs form the modeled universe.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: other
     steps:
     - operation: mean_expression_across_cells
@@ -467,8 +466,8 @@ protocols:
       - metric_implementation
       - released_mmd_rmse
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - published_metric_clarification
@@ -479,7 +478,7 @@ protocols:
       LCD and CPA generate raw counts normalized to 10,000 and log1p-transformed, whereas GEARS, PePer, SALT, Ctrl,
       and Perturbed operate directly on normalized log1p expression.'
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific absolute Wilcoxon/Mann-Whitney test-statistic ranking versus control; Scanpy
       also computes BH-adjusted p-values, but the released fixed top-20 panel has no significance threshold
@@ -508,11 +507,10 @@ protocols:
         (lines 105-157) select the top 20 DE genes per condition via Scanpy rank_genes_groups (method='wilcoxon',
         rankby_abs=True, n_genes=20) without target-specific inclusion or exclusion overrides in the top-20 DE mask.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -545,8 +543,8 @@ protocols:
   - wessels_unseen_double_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -581,8 +579,8 @@ protocols:
       - released_pearson_delta
       - released_metric_scope
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - published_metric_clarification
@@ -592,8 +590,8 @@ protocols:
       condition, and centered on the average observed training-perturbation centroid across all 1,000 HVGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: other
     steps:
     - operation: mean_expression_across_cells
@@ -612,8 +610,8 @@ protocols:
       - released_pearson_delta
       - released_metric_scope
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - published_metric_clarification
@@ -624,7 +622,7 @@ protocols:
       LCD and CPA generate raw counts normalized to 10,000 and log1p-transformed, whereas GEARS, PePer, SALT, Ctrl,
       and Perturbed operate directly on normalized log1p expression.'
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: Seurat dispersion estimated from control and single-gene training data
     k: 1000
     target_gene_policy:
@@ -640,11 +638,10 @@ protocols:
         test and train perturbed target genes ahead of HVG dispersion so that every perturbed target gene is force-included
         in the 1,000-gene evaluation panel.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta relative to the perturbed centroid
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:

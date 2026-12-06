@@ -77,7 +77,7 @@ def context_tasks(context: dict[str, Any]) -> set[str]:
 
 
 def main() -> None:
-    metrics, _ = v3_load_registries()
+    metrics = v3_load_registries()
     rows: list[dict[str, str]] = []
     before_works: dict[str, set[str]] = defaultdict(set)
     after_works: dict[str, set[str]] = defaultdict(set)

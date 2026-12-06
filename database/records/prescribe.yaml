@@ -267,8 +267,8 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -298,8 +298,8 @@ protocols:
       - control_pseudobulk_code
       - pearson_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -311,16 +311,16 @@ protocols:
       HVGs plus perturbed genes, and averaged per condition.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -329,7 +329,7 @@ protocols:
       expression from 10-D PCA predictions via NaturalPosteriorNetworkLightningModule.test_step); remains partial
       because external baseline training/inference pipelines are not uniformly documented in the PRESCRIBE repo.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000+
     target_gene_policy:
       policy: force_include_target
@@ -341,11 +341,10 @@ protocols:
         with all perturbed target genes (filter_genes = scperturb_data.var.highly_variable | scperturb_data.var.index.isin(pert_gene)),
         and gears/inference.py (lines 410-510) scores all genes in that panel without target-gene removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -393,8 +392,8 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -428,8 +427,8 @@ protocols:
       evidence:
       - direction_metric_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -441,8 +440,8 @@ protocols:
       HVGs plus perturbed genes, and averaged per condition before subtracting the screen-wide control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -456,8 +455,8 @@ protocols:
       evidence:
       - direction_metric_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -466,7 +465,7 @@ protocols:
       expression from 10-D PCA predictions via NaturalPosteriorNetworkLightningModule.test_step); remains partial
       because external baseline training/inference pipelines are not uniformly documented in the PRESCRIBE repo.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000+
     target_gene_policy:
       policy: force_include_target
@@ -478,11 +477,10 @@ protocols:
         with all perturbed target genes (filter_genes = scperturb_data.var.highly_variable | scperturb_data.var.index.isin(pert_gene)),
         and gears/inference.py (lines 410-510) scores all genes in that panel without target-gene removal.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: directional accuracy
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -539,8 +537,8 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -570,8 +568,8 @@ protocols:
       - control_pseudobulk_code
       - pearson_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -583,16 +581,16 @@ protocols:
       HVGs plus perturbed genes, and averaged per condition.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
       reference_population: control
       details: control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -601,7 +599,7 @@ protocols:
       expression from 10-D PCA predictions via NaturalPosteriorNetworkLightningModule.test_step); remains partial
       because external baseline training/inference pipelines are not uniformly documented in the PRESCRIBE repo.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon adjusted p-value
     k: 20
@@ -636,11 +634,10 @@ protocols:
         20 DE genes per perturbation (rank_genes_groups_cov_all[...][:20]) without target-specific inclusion or
         exclusion overrides in the top-20 DE panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation (top 20 DEGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -693,8 +690,8 @@ protocols:
   - norman_unseen_combination
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -728,8 +725,8 @@ protocols:
       evidence:
       - direction_metric_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - preprocessing
@@ -741,8 +738,8 @@ protocols:
       HVGs plus perturbed genes, and averaged per condition before subtracting the screen-wide control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: subtract_reference
@@ -756,8 +753,8 @@ protocols:
       evidence:
       - direction_metric_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - preprocessing
@@ -766,7 +763,7 @@ protocols:
       expression from 10-D PCA predictions via NaturalPosteriorNetworkLightningModule.test_step); remains partial
       because external baseline training/inference pipelines are not uniformly documented in the PRESCRIBE repo.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed Wilcoxon adjusted p-value
     k: 20
@@ -800,11 +797,10 @@ protocols:
         20 DE genes per perturbation (rank_genes_groups_cov_all[...][:20]) without target-specific inclusion or
         exclusion overrides in the top-20 DE panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: directional accuracy (top 20 DEGs)
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -873,7 +869,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_code
     confidence: code_backed
@@ -890,7 +885,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_code
     confidence: code_backed
@@ -907,7 +901,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_code
     confidence: code_backed
@@ -924,7 +917,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - reporting_code
     confidence: code_backed

@@ -320,8 +320,8 @@ protocols:
   - broad_obesity_heldout_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -352,8 +352,8 @@ protocols:
       details: Subtracts the global perturbed-training centroid (tf150_gtruth.h5ad uns['perturbed_centroid_train']
         sliced by scoring_gene_mask) from the observed perturbation mean.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_dataset
@@ -364,8 +364,8 @@ protocols:
       subtracts perturbed_centroid_train.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -382,8 +382,8 @@ protocols:
       details: Subtracts the same shared observed perturbed-training centroid (perturbed_centroid_train) from the
         predicted perturbation mean.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_and_dataset
@@ -394,7 +394,7 @@ protocols:
       upstream model pipelines; the official scorer (scoring.py#L188-L246) slices by scoring_gene_mask, averages
       across predicted cells per perturbation, and subtracts perturbed_centroid_train.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: official hidden scoring_gene_mask embedded in the ground-truth AnnData
     target_gene_policy:
       policy: unspecified
@@ -411,11 +411,10 @@ protocols:
         whether the 157 perturbed target genes were ordinarily selected, force-included, or excluded when building
         scoring_gene_mask cannot be verified from pinned code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: pearson-delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -448,8 +447,8 @@ protocols:
   - broad_obesity_heldout_single_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -465,8 +464,8 @@ protocols:
       evidence:
       - task_and_dataset
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - task_and_dataset
@@ -476,13 +475,13 @@ protocols:
       log transform.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - task_and_dataset
@@ -492,7 +491,7 @@ protocols:
       upstream model pipelines; the official scorer (scoring.py#L188,L249-L308) evaluates submitted single-cell profiles
       directly on scoring_gene_mask without re-logging.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: official hidden scoring_gene_mask embedded in the ground-truth AnnData
     target_gene_policy:
       policy: unspecified
@@ -509,7 +508,7 @@ protocols:
         whether the 157 perturbed target genes were ordinarily selected, force-included, or excluded when building
         scoring_gene_mask cannot be verified from pinned code.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: matched_equal
     n_cells: 100
@@ -523,7 +522,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: mmd
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -551,8 +549,8 @@ protocols:
   - crunch2_heldout_gene_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -573,8 +571,8 @@ protocols:
       - phase2_input
       details: Organizer-provided cell-state annotations define the observed proportions.
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - task_and_dataset
@@ -584,13 +582,13 @@ protocols:
       signatures. The scorer reads organizer-provided true proportions.
   predicted_representation:
     input_state:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
       expression_scale: not_applicable
     steps: []
     output:
-      population: COMP
-      space: BIO
+      population: cell_composition
+      space: biological_program
     pipeline_completeness: partial
     evidence:
     - task_and_dataset
@@ -598,7 +596,7 @@ protocols:
     - phase2_program_loss
     details: Both phases score submitted proportions. The Crunch 2 validator also checks the reported ratio.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: expert-curated pre-adipocyte, adipocyte, lipogenic, and other programs
     k: 4
     target_gene_policy:
@@ -609,11 +607,14 @@ protocols:
         adipocyte differentiation program proportions (pre_adipo, adipo, lipo, other) in COMP/BIO space rather than
         gene-expression coordinates; gene-level target exclusion is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: weighted
+    weight_source: other
+    reference_population: none
+    data: prespecified
+    transform: fixed coordinate weights [0.75, 0.75, 0.75, 0.25] across three cell-state proportions and conditional lipogenic-to-adipocyte ratio
   metric_family: composition
   metric_reported: l1-distance
-  metric_canonical: weighted_program_proportion_l1
-  ranking_equivalence_family: weighted-program-proportion-L1
+  metric_canonical: l1_distance
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -641,8 +642,8 @@ protocols:
   - crunch2_heldout_gene_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -669,8 +670,8 @@ protocols:
       - phase2_pearson
       details: Subtract the shared training centroid selected by guide count.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - phase2_input
@@ -683,8 +684,8 @@ protocols:
     details: Observed day-14 profile on the hidden mask.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -699,8 +700,8 @@ protocols:
       - phase2_pearson
       details: Subtract the shared training centroid selected by guide count.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - phase2_input
@@ -712,7 +713,7 @@ protocols:
     - phase2_notebook_mask
     details: 100 submitted normalized, log-transformed profiles per perturbation label.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Fixed scoring_gene_mask in private ground truth. Submitted columns are matched by name. The live phase
       instructions specify 1,000 validation genes, the frozen starter specifies 500, and both withhold the test count.
     target_gene_policy:
@@ -727,11 +728,10 @@ protocols:
       unresolved_reason: The executed scorer applies a fixed private mask without per-condition filtering. Construction
         of the phase-specific mask is undisclosed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: pearson-delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   code_review:
@@ -767,8 +767,8 @@ protocols:
   - crunch2_heldout_gene_pairs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -784,8 +784,8 @@ protocols:
       evidence:
       - phase2_input
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - phase2_input
@@ -799,13 +799,13 @@ protocols:
     details: Observed day-14 profile on the hidden mask.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - phase2_input
@@ -818,7 +818,7 @@ protocols:
     - phase2_notebook_mask
     details: 100 submitted normalized, log-transformed profiles per perturbation label.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Fixed scoring_gene_mask in private ground truth. Submitted columns are matched by name. The live phase
       instructions specify 1,000 validation genes, the frozen starter specifies 500, and both withhold the test count.
     target_gene_policy:
@@ -833,11 +833,10 @@ protocols:
       unresolved_reason: The executed scorer applies a fixed private mask without per-condition filtering. Construction
         of the phase-specific mask is undisclosed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: mmd
   metric_canonical: biased_multibandwidth_rbf_mmd_squared
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -876,7 +875,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - scoring_loop
     confidence: code_backed
@@ -893,7 +891,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - scoring_loop
     confidence: code_backed
@@ -910,7 +907,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - scoring_loop
     - phase2_program_loss
@@ -933,7 +929,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - phase2_mean
     confidence: code_backed
@@ -950,7 +945,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - phase2_mean
     confidence: code_backed

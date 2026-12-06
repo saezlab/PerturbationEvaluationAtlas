@@ -521,8 +521,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -542,8 +542,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -553,8 +553,8 @@ protocols:
       log1p-transformed via Scanpy, then averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -562,8 +562,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_expression_panel
@@ -573,7 +573,7 @@ protocols:
       average single-cell log1p(10,000) predictions, while MLP, Random Forest (delta plus matched control), and marginal
       controls emit condition-level predictions directly in the same 13,784-gene log1p(10,000) space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes (detected in >=3 cells and >=1% of cells).
     target_gene_policy:
       policy: not_applicable
@@ -582,11 +582,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -609,8 +608,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -630,8 +629,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -641,8 +640,8 @@ protocols:
       log1p-transformed via Scanpy, then averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -650,8 +649,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_expression_panel
@@ -661,7 +660,7 @@ protocols:
       average single-cell log1p(10,000) predictions, while MLP, Random Forest (delta plus matched control), and marginal
       controls emit condition-level predictions directly in the same 13,784-gene log1p(10,000) space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes (detected in >=3 cells and >=1% of cells).
     target_gene_policy:
       policy: not_applicable
@@ -670,11 +669,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -697,8 +695,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -718,8 +716,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -729,8 +727,8 @@ protocols:
       log1p-transformed via Scanpy, then averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -738,8 +736,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_expression_panel
@@ -749,7 +747,7 @@ protocols:
       average single-cell log1p(10,000) predictions, while MLP, Random Forest (delta plus matched control), and marginal
       controls emit condition-level predictions directly in the same 13,784-gene log1p(10,000) space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes (detected in >=3 cells and >=1% of cells).
     target_gene_policy:
       policy: not_applicable
@@ -758,11 +756,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean squared error
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -784,8 +781,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -805,8 +802,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -816,8 +813,8 @@ protocols:
       log1p-transformed via Scanpy, then averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -825,8 +822,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_expression_panel
@@ -836,7 +833,7 @@ protocols:
       average single-cell log1p(10,000) predictions, while MLP, Random Forest (delta plus matched control), and marginal
       controls emit condition-level predictions directly in the same 13,784-gene log1p(10,000) space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes (detected in >=3 cells and >=1% of cells).
     target_gene_policy:
       policy: not_applicable
@@ -845,11 +842,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean absolute error
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -872,8 +868,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -889,8 +885,8 @@ protocols:
       evidence:
       - tahoe_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -900,13 +896,13 @@ protocols:
       log1p-transformed via Scanpy for single-cell distributional evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_distributional_panel
@@ -915,7 +911,7 @@ protocols:
       all generate single-cell predictions directly in the shared 13,784-gene log1p(10,000) expression space without
       post-hoc count transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes (detected in >=3 cells and >=1% of cells).
     target_gene_policy:
       policy: not_applicable
@@ -924,7 +920,7 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 5000
@@ -941,7 +937,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Maximum mean discrepancy
   metric_canonical: mmd_rbf
-  ranking_equivalence_family: mmd-rbf
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -962,8 +957,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -979,8 +974,8 @@ protocols:
       evidence:
       - tahoe_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -989,13 +984,13 @@ protocols:
       log1p-transformed via Scanpy for single-cell distributional evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - code_perturbldm_wasserstein_ot
@@ -1003,7 +998,7 @@ protocols:
       all generate single-cell predictions directly in the shared 13,784-gene log1p(10,000) expression space without
       post-hoc count transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes (detected in >=3 cells and >=1% of cells).
     target_gene_policy:
       policy: not_applicable
@@ -1012,7 +1007,7 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -1028,7 +1023,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Optimal-transport Wasserstein-1 distance
   metric_canonical: wasserstein_1
-  ranking_equivalence_family: wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1049,8 +1043,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1066,8 +1060,8 @@ protocols:
       evidence:
       - tahoe_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -1077,13 +1071,13 @@ protocols:
       log1p-transformed via Scanpy for single-cell distributional evaluation.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_distributional_panel
@@ -1092,7 +1086,7 @@ protocols:
       all generate single-cell predictions directly in the shared 13,784-gene log1p(10,000) expression space without
       post-hoc count transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes (detected in >=3 cells and >=1% of cells).
     target_gene_policy:
       policy: not_applicable
@@ -1101,7 +1095,7 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 2000
@@ -1115,7 +1109,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Energy distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1148,8 +1141,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1169,8 +1162,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -1180,8 +1173,8 @@ protocols:
       log1p-transformed via Scanpy, then averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1189,8 +1182,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_expression_panel
@@ -1200,7 +1193,7 @@ protocols:
       average single-cell log1p(10,000) predictions, while MLP, Random Forest (delta plus matched control), and marginal
       controls emit condition-level predictions directly in the same 13,784-gene log1p(10,000) space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes.
     target_gene_policy:
       policy: not_applicable
@@ -1209,11 +1202,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1236,8 +1228,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1257,8 +1249,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -1268,8 +1260,8 @@ protocols:
       log1p-transformed via Scanpy, then averaged across cells per condition.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1277,8 +1269,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_expression_panel
@@ -1288,7 +1280,7 @@ protocols:
       average single-cell log1p(10,000) predictions, while MLP, Random Forest (delta plus matched control), and marginal
       controls emit condition-level predictions directly in the same 13,784-gene log1p(10,000) space.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes.
     target_gene_policy:
       policy: not_applicable
@@ -1297,11 +1289,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Root mean squared error
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1322,8 +1313,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1339,8 +1330,8 @@ protocols:
       evidence:
       - tahoe_preprocessing
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -1350,13 +1341,13 @@ protocols:
       log1p-transformed via Scanpy.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_distributional_panel
@@ -1365,7 +1356,7 @@ protocols:
       all generate single-cell predictions directly in the shared 13,784-gene log1p(10,000) expression space without
       post-hoc count transforms.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes.
     target_gene_policy:
       policy: not_applicable
@@ -1374,7 +1365,7 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: independent_cap
     n_cells: 5000
@@ -1389,7 +1380,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Sliced Wasserstein distance
   metric_canonical: sliced_wasserstein_1
-  ranking_equivalence_family: sliced-wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1413,8 +1403,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1440,8 +1430,8 @@ protocols:
       - metric_tahoe_effect_panel
       - code_perturbldm_simple_baselines_effect
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -1451,8 +1441,8 @@ protocols:
       cell-line DMSO control centroid.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1466,8 +1456,8 @@ protocols:
       - metric_tahoe_effect_panel
       - code_perturbldm_simple_baselines_effect
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_tahoe_effect_panel
@@ -1476,7 +1466,7 @@ protocols:
       predictions; MLP, Random Forest, and marginal baselines emitted directly in log1p(10,000) space) centred on
       the same matched cell-line DMSO control profile as observed conditions.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes.
     target_gene_policy:
       policy: not_applicable
@@ -1485,11 +1475,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Effect Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1522,8 +1511,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1549,8 +1538,8 @@ protocols:
       - metric_tahoe_effect_panel
       - code_perturbldm_simple_baselines_effect
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -1560,8 +1549,8 @@ protocols:
       cell-line DMSO control centroid.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1575,8 +1564,8 @@ protocols:
       - metric_tahoe_effect_panel
       - code_perturbldm_simple_baselines_effect
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_tahoe_effect_panel
@@ -1585,7 +1574,7 @@ protocols:
       predictions; MLP, Random Forest, and marginal baselines emitted directly in log1p(10,000) space) centred on
       the same matched cell-line DMSO control profile as observed conditions.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes.
     target_gene_policy:
       policy: not_applicable
@@ -1594,11 +1583,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Effect Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1631,8 +1619,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1658,8 +1646,8 @@ protocols:
       - metric_tahoe_effect_panel
       - code_perturbldm_simple_baselines_effect
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -1669,8 +1657,8 @@ protocols:
       cell-line DMSO control centroid.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1684,8 +1672,8 @@ protocols:
       - metric_tahoe_effect_panel
       - code_perturbldm_simple_baselines_effect
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_tahoe_effect_panel
@@ -1694,7 +1682,7 @@ protocols:
       predictions; MLP, Random Forest, and marginal baselines emitted directly in log1p(10,000) space) centred on
       the same matched cell-line DMSO control profile as observed conditions.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes.
     target_gene_policy:
       policy: not_applicable
@@ -1703,11 +1691,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Effect MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1740,8 +1727,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1767,8 +1754,8 @@ protocols:
       - metric_tahoe_effect_panel
       - metric_tahoe_effect_strata
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -1778,8 +1765,8 @@ protocols:
       cell-line DMSO control centroid.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1793,8 +1780,8 @@ protocols:
       - metric_tahoe_effect_panel
       - metric_tahoe_effect_strata
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_tahoe_effect_panel
@@ -1803,7 +1790,7 @@ protocols:
     details: Condition pseudobulk predictions (PerturbLDM and AdditiveMean in shared 13,784-gene log1p(10,000) space)
       centred on the same matched cell-line DMSO control profile as observed conditions.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All 13,784 Tahoe-100M retained genes.
     target_gene_policy:
       policy: not_applicable
@@ -1812,11 +1799,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Centred RMSE
   metric_canonical: rmse
-  ranking_equivalence_family: mean-per-perturbation-rmse
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1846,8 +1832,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1872,7 +1858,7 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       dimensions: 50
@@ -1882,8 +1868,8 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -1892,8 +1878,8 @@ protocols:
       into 50 signed MSigDB Hallmark v2024.1 mean effect scores.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1906,7 +1892,7 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       dimensions: 50
@@ -1916,15 +1902,15 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - metric_tahoe_hallmark_panel
     details: Predicted log1p(10,000) expression centroids centred on matched DMSO controls and projected onto 50
       signed MSigDB Hallmark v2024.1 gene-set mean effect scores.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 50
     details: 50 predefined MSigDB Hallmark v2024.1 gene sets.
     target_gene_policy:
@@ -1934,11 +1920,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Hallmark-profile Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1967,8 +1952,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1993,7 +1978,7 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       dimensions: 50
@@ -2003,8 +1988,8 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -2013,8 +1998,8 @@ protocols:
       into 50 signed MSigDB Hallmark v2024.1 mean effect scores.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2027,7 +2012,7 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       dimensions: 50
@@ -2037,15 +2022,15 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - metric_tahoe_hallmark_panel
     details: Predicted log1p(10,000) expression centroids centred on matched DMSO controls and projected onto 50
       signed MSigDB Hallmark v2024.1 gene-set mean effect scores.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 50
     details: 50 predefined MSigDB Hallmark v2024.1 gene sets.
     target_gene_policy:
@@ -2055,11 +2040,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Hallmark-score MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2088,8 +2072,8 @@ protocols:
   - tahoe_heldout_drug_cell_line_dose
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2114,7 +2098,7 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       dimensions: 50
@@ -2124,8 +2108,8 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - tahoe_preprocessing
@@ -2134,8 +2118,8 @@ protocols:
       into 50 signed MSigDB Hallmark v2024.1 mean effect scores.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2148,7 +2132,7 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: other
       resource: MSigDB Hallmark
       dimensions: 50
@@ -2158,15 +2142,15 @@ protocols:
       evidence:
       - metric_tahoe_hallmark_panel
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - metric_tahoe_hallmark_panel
     details: Predicted log1p(10,000) expression centroids centred on matched DMSO controls and projected onto 50
       signed MSigDB Hallmark v2024.1 gene-set mean effect scores.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 50
     details: 50 predefined MSigDB Hallmark v2024.1 gene sets.
     target_gene_policy:
@@ -2176,11 +2160,10 @@ protocols:
       details: Evaluated on non-genetic chemical (Tahoe-100M drugs) perturbation context; genetic target-gene policy
         is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Hallmark per-programme Pearson correlation
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_conditions_per_feature
   reference_population: control
   reference_construction:
@@ -2208,8 +2191,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2231,8 +2214,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -2243,8 +2226,8 @@ protocols:
       2,000 transductive Seurat HVGs, and averaged per held-out cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2252,8 +2235,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_pbmc_expression
@@ -2261,7 +2244,7 @@ protocols:
     details: PerturbLDM decodes latent predictions clamped at 0 and compares against scGen in the shared 2,000-HVG
       log1p(10,000) space.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: 2,000 transductive Seurat HVGs selected on adata_used (after removing Megakaryocytes).
     target_gene_policy:
@@ -2270,11 +2253,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PBMC Pearson correlation (2,000 HVGs)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2299,8 +2281,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2322,8 +2304,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -2334,8 +2316,8 @@ protocols:
       2,000 transductive Seurat HVGs, and averaged per held-out cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2343,8 +2325,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_pbmc_expression
@@ -2352,7 +2334,7 @@ protocols:
     details: PerturbLDM decodes latent predictions clamped at 0 and compares against scGen in the shared 2,000-HVG
       log1p(10,000) space.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: 2,000 transductive Seurat HVGs selected on adata_used (after removing Megakaryocytes).
     target_gene_policy:
@@ -2361,11 +2343,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PBMC Spearman correlation (2,000 HVGs)
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2389,8 +2370,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2412,8 +2393,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -2424,8 +2405,8 @@ protocols:
       2,000 transductive Seurat HVGs, and averaged per held-out cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2433,8 +2414,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_pbmc_expression
@@ -2442,7 +2423,7 @@ protocols:
     details: PerturbLDM decodes latent predictions clamped at 0 and compares against scGen in the shared 2,000-HVG
       log1p(10,000) space.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: 2,000 transductive Seurat HVGs selected on adata_used (after removing Megakaryocytes).
     target_gene_policy:
@@ -2451,11 +2432,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PBMC R2 (2,000 HVGs)
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2480,8 +2460,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2503,8 +2483,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -2515,8 +2495,8 @@ protocols:
       2,000 transductive Seurat HVGs, and averaged per held-out cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2524,8 +2504,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_pbmc_expression
@@ -2533,7 +2513,7 @@ protocols:
     details: PerturbLDM decodes latent predictions clamped at 0 and compares against scGen in the shared 2,000-HVG
       log1p(10,000) space.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: 2,000 transductive Seurat HVGs selected on adata_used (after removing Megakaryocytes).
     target_gene_policy:
@@ -2542,11 +2522,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PBMC MAE (2,000 HVGs)
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2570,8 +2549,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2593,8 +2572,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -2605,8 +2584,8 @@ protocols:
       2,000 transductive Seurat HVGs, and averaged per held-out cell type.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -2614,8 +2593,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_expression_panel
@@ -2623,7 +2602,7 @@ protocols:
     details: PerturbLDM decodes latent predictions clamped at 0 and compares against scGen in the shared 2,000-HVG
       log1p(10,000) space.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: 2,000 transductive Seurat HVGs selected on adata_used (after removing Megakaryocytes).
     target_gene_policy:
@@ -2632,11 +2611,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PBMC MSE (2,000 HVGs)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -2660,8 +2638,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2683,8 +2661,8 @@ protocols:
       evidence:
       - metric_common_degs
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -2693,8 +2671,8 @@ protocols:
       against lineage-matched controls over the post-detection 2,000-HVG universe.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -2702,20 +2680,20 @@ protocols:
       evidence:
       - metric_common_degs
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_common_degs
     details: Predicted stimulated profiles in the shared 2,000-HVG log1p(10,000) space compared against the same
       lineage-matched measured controls.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: thresholded bidirectional DEGs
     details: Bidirectional DEG calls at adjusted P < 0.05, |log2FC| > 0.25, and detection in >=10% of either stimulated
       or control cells over the common post-detection 2,000-HVG universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     de_definition:
@@ -2745,11 +2723,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG precision
   metric_canonical: precision
-  ranking_equivalence_family: deg-set-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2798,8 +2775,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2821,8 +2798,8 @@ protocols:
       evidence:
       - metric_common_degs
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -2831,8 +2808,8 @@ protocols:
       against lineage-matched controls over the post-detection 2,000-HVG universe.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -2840,20 +2817,20 @@ protocols:
       evidence:
       - metric_common_degs
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_common_degs
     details: Predicted stimulated profiles in the shared 2,000-HVG log1p(10,000) space compared against the same
       lineage-matched measured controls.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: thresholded bidirectional DEGs
     details: Bidirectional DEG calls at adjusted P < 0.05, |log2FC| > 0.25, and detection in >=10% of either stimulated
       or control cells over the common post-detection 2,000-HVG universe.
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: expression_variance
     de_definition:
@@ -2883,11 +2860,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DEG F1
   metric_canonical: f1
-  ranking_equivalence_family: f1
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -2936,8 +2912,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -2959,7 +2935,7 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: ora
       resource: Gene Ontology
       dimensions: 20
@@ -2968,8 +2944,8 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -2978,8 +2954,8 @@ protocols:
       and mapped to top-20 Enrichr GO Biological Process 2023 terms.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -2987,7 +2963,7 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: ora
       resource: Gene Ontology
       dimensions: 20
@@ -2996,15 +2972,15 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - metric_pbmc_go_panel
     details: Predicted stimulated profiles in the shared 2,000-HVG log1p(10,000) space compared with lineage-matched
       controls to compute upregulated DEGs and top-20 Enrichr GO Biological Process 2023 terms.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 20
     details: Top-20 Enrichr GO Biological Process 2023 terms from upregulated DEGs (tie_correct=True, adj P < 0.05,
       log2FC > 0.25, >=10% stim cells).
@@ -3014,11 +2990,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Top-20 GO-term Jaccard overlap
   metric_canonical: jaccard
-  ranking_equivalence_family: jaccard
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -3069,8 +3044,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3095,7 +3070,7 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: ora
       resource: Gene Ontology
       fit_scope: not_applicable
@@ -3104,8 +3079,8 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -3114,8 +3089,8 @@ protocols:
       and scored by -log10 adjusted P across Enrichr GO Biological Process 2023 terms.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -3126,7 +3101,7 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: ora
       resource: Gene Ontology
       fit_scope: not_applicable
@@ -3135,15 +3110,15 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - metric_pbmc_go_panel
     details: Predicted stimulated profiles in the shared 2,000-HVG log1p(10,000) space compared with lineage-matched
       controls to compute upregulated DEGs and -log10 adjusted P Enrichr GO Biological Process 2023 enrichment profiles.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     details: Enrichr GO Biological Process 2023 library enrichment -log10 adjusted P profiles.
     target_gene_policy:
       policy: not_applicable
@@ -3151,11 +3126,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: GO-enrichment -log10 adjusted-P Spearman correlation
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -3184,8 +3158,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3207,7 +3181,7 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: ora
       resource: Gene Ontology
       dimensions: 7
@@ -3217,8 +3191,8 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -3227,8 +3201,8 @@ protocols:
       and evaluated on 7 selected ground-truth GO Biological Process 2023 terms.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
@@ -3236,7 +3210,7 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: ora
       resource: Gene Ontology
       dimensions: 7
@@ -3246,8 +3220,8 @@ protocols:
       evidence:
       - metric_pbmc_go_panel
     output:
-      population: DE
-      space: BIO
+      population: differential_expression
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - metric_pbmc_go_panel
@@ -3255,7 +3229,7 @@ protocols:
       controls to compute upregulated DEGs and test enrichment at adjusted P < 0.05 across the 7 selected ground-truth
       GO terms.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 7
     details: Seven ground-truth-derived Enrichr GO Biological Process 2023 antiviral/interferon terms (Supplementary
       Table S3).
@@ -3265,11 +3239,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Selected GO-term recovery count (out of 7)
   metric_canonical: set_intersection_count
-  ranking_equivalence_family: enriched-term-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -3321,8 +3294,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3340,7 +3313,7 @@ protocols:
       - pbmc_preprocessing
       - code_perturbldm_pbmc_preprocess
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB Hallmark / Gene Ontology
       fit_scope: pooled_observed_and_predicted
@@ -3362,8 +3335,8 @@ protocols:
       - metric_pbmc_fao_oxphos
       - code_perturbldm_pbmc_fao_oxphos_scoring
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -3373,12 +3346,12 @@ protocols:
       and OXPHOS (31), averaged equally, and centred on lineage-matched measured controls.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB Hallmark / Gene Ontology
       fit_scope: pooled_observed_and_predicted
@@ -3400,8 +3373,8 @@ protocols:
       - metric_pbmc_fao_oxphos
       - code_perturbldm_pbmc_fao_oxphos_scoring
     output:
-      population: PBULK
-      space: BIO
+      population: pseudobulk
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - metric_pbmc_fao_oxphos
@@ -3409,7 +3382,7 @@ protocols:
     details: Predicted log1p(10,000) profiles in the shared 2,000-HVG space scored identically in the combined AnnData
       via sc.tl.score_genes and centred on lineage-matched measured controls.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 1
     details: Equal-weight composite of MSigDB Hallmark OXPHOS (31 genes) and GO:0006635 FAO (7 genes) in the 2,000-HVG
       space.
@@ -3419,11 +3392,10 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: FAO-OXPHOS composite effect absolute error
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -3457,8 +3429,8 @@ protocols:
   - pbmc_heldout_lineage_ifnb
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -3476,7 +3448,7 @@ protocols:
       - pbmc_preprocessing
       - code_perturbldm_pbmc_preprocess
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB Hallmark / Gene Ontology
       fit_scope: pooled_observed_and_predicted
@@ -3488,8 +3460,8 @@ protocols:
       - code_perturbldm_pbmc_fao_oxphos_scoring
       - code_perturbldm_pbmc_fao_oxphos
     output:
-      population: SC
-      space: BIO
+      population: single_cell
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - pbmc_preprocessing
@@ -3499,12 +3471,12 @@ protocols:
       for FAO (7) and OXPHOS (31) averaged equally.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: BIO
+      target_space: biological_program
       method: scanpy_score_genes
       resource: MSigDB Hallmark / Gene Ontology
       fit_scope: pooled_observed_and_predicted
@@ -3516,8 +3488,8 @@ protocols:
       - code_perturbldm_pbmc_fao_oxphos_scoring
       - code_perturbldm_pbmc_fao_oxphos
     output:
-      population: SC
-      space: BIO
+      population: single_cell
+      space: biological_program
     pipeline_completeness: complete
     evidence:
     - metric_pbmc_fao_oxphos
@@ -3525,7 +3497,7 @@ protocols:
     details: Predicted stimulated single cells in the shared 2,000-HVG log1p(10,000) space scored identically in
       the combined AnnData via sc.tl.score_genes.
   comparison_features:
-    feature_set: Curated
+    feature_set: curated
     k: 1
     details: Equal-weight composite of MSigDB Hallmark OXPHOS (31 genes) and GO:0006635 FAO (7 genes) in the 2,000-HVG
       space.
@@ -3535,7 +3507,7 @@ protocols:
       evidence: []
       details: Evaluated on biological IFN-beta PBMC stimulation; genetic target-gene policy is not applicable.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Evaluates all stimulated single cells per held-out lineage via scipy.stats.wasserstein_distance without
@@ -3547,7 +3519,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: FAO-OXPHOS composite-score 1D Wasserstein distance
   metric_canonical: wasserstein_1
-  ranking_equivalence_family: wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -3587,7 +3558,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_spearman
     - metric_expression_panel
@@ -3611,7 +3581,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - metric_wasserstein
     - fig2_tahoe_captions
@@ -3651,7 +3620,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - metric_wasserstein
     - metric_tahoe_reporting
@@ -3707,7 +3675,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: median
-    weight_source: uniform
     evidence:
     - metric_tahoe_reporting
     confidence: explicit
@@ -3746,7 +3713,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: other
-    weight_source: uniform
     evidence:
     - metric_tahoe_effect_strata
     - fig2_tahoe_captions
@@ -3775,7 +3741,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - fig5_pbmc_reporting
     confidence: explicit

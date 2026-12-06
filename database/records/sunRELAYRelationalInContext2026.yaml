@@ -139,8 +139,8 @@ protocols:
   - tahoe_unseen_factor_values
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -151,16 +151,16 @@ protocols:
       - score
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - implementation
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -171,14 +171,14 @@ protocols:
       - score
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - implementation
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000 HVGs selected from training-visible cells, including their controls, after library-size normalization
       and log1p transformation.
     target_gene_policy:
@@ -188,11 +188,10 @@ protocols:
       details: Intervention has no targeted gene.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -216,8 +215,8 @@ protocols:
   - tahoe_unseen_factor_values
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -228,16 +227,16 @@ protocols:
       - score
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - implementation
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -248,14 +247,14 @@ protocols:
       - score
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - implementation
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000 HVGs selected from training-visible cells, including their controls, after library-size normalization
       and log1p transformation.
     target_gene_policy:
@@ -265,11 +264,10 @@ protocols:
       details: Intervention has no targeted gene.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -293,8 +291,8 @@ protocols:
   - tahoe_unseen_factor_values
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -310,16 +308,16 @@ protocols:
       - score
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - implementation
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -335,14 +333,14 @@ protocols:
       - score
       - implementation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
     - implementation
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 2,000 HVGs selected from training-visible cells, including their controls, after library-size normalization
       and log1p transformation.
     target_gene_policy:
@@ -352,11 +350,10 @@ protocols:
       details: Intervention has no targeted gene.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDCorr
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -396,7 +393,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - experiment
     confidence: explicit
@@ -405,7 +401,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_summary
     confidence: explicit
@@ -424,7 +419,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - experiment
     confidence: explicit
@@ -433,7 +427,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_summary
     confidence: explicit
@@ -452,7 +445,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - experiment
     confidence: explicit
@@ -461,7 +453,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - seed_summary
     confidence: explicit

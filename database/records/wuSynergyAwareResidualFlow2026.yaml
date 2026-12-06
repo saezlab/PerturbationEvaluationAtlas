@@ -71,8 +71,8 @@ protocols:
   - norman_known_singles
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -86,8 +86,8 @@ protocols:
       evidence:
       - score
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -96,8 +96,8 @@ protocols:
       is inferred from the condition-level presentation; Figure 2 leaves the cell-reduction implementation unresolved.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -111,8 +111,8 @@ protocols:
       evidence:
       - score
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -120,7 +120,7 @@ protocols:
     details: The comparison concerns a response for a double perturbation. Averaging cells before residual scoring
       is inferred from the condition-level presentation; Figure 2 leaves the cell-reduction implementation unresolved.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Gene panel used for residual recovery in Figure 2; a separate DE-specific score and top-50 recall are
       also shown.
     target_gene_policy:
@@ -132,11 +132,10 @@ protocols:
       details: The reported gene panel does not establish special handling of a perturbation target.
       unresolved_reason: The selected sources do not establish the target rule at scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Synergy MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: additive_single_perturbations
   reference_construction:
@@ -170,8 +169,8 @@ protocols:
   - norman_known_singles
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -185,8 +184,8 @@ protocols:
       evidence:
       - score
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -195,8 +194,8 @@ protocols:
       is inferred from the condition-level presentation; Figure 2 leaves the cell-reduction implementation unresolved.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -210,8 +209,8 @@ protocols:
       evidence:
       - score
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -219,7 +218,7 @@ protocols:
     details: The comparison concerns a response for a double perturbation. Averaging cells before residual scoring
       is inferred from the condition-level presentation; Figure 2 leaves the cell-reduction implementation unresolved.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: Gene panel used for residual recovery in Figure 2; a separate DE-specific score and top-50 recall are
       also shown.
     target_gene_policy:
@@ -231,11 +230,10 @@ protocols:
       details: The reported gene panel does not establish special handling of a perturbation target.
       unresolved_reason: The selected sources do not establish the target rule at scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Synergy Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: additive_single_perturbations
   reference_construction:

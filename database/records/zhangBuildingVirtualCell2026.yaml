@@ -140,12 +140,12 @@ protocols:
   - well_temp_decitabine_response_dynamics
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: embed
-      target_space: PCA
+      target_space: pca
       method: pca
       dimensions: 30
       fit_scope: unknown
@@ -156,8 +156,8 @@ protocols:
       - code_pulsebridge_reviewer_guide
       details: Shared 30-dimensional HVG PCA coordinates (adata.obsm['X_latent'] via adata.varm['PCs'][:, :30]) computed on log1p_norm expression; upstream Well-TEMP-seq preprocessing script is absent from the public review bundle (review/REVIEWER_GUIDE.md#L39-L42), leaving whether PCs were fitted on all 20,000 observed cells or a subset unresolved.
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: partial
     evidence:
     - pulsebridge_task
@@ -169,13 +169,13 @@ protocols:
     details: Well-TEMP-seq log1p_norm HVG expression is projected to 30-dimensional PCA coordinates (adata.obsm['X_latent']); upstream count-to-log1p_norm preprocessing and PCA fit scope are external to the public archive.
   predicted_representation:
     input_state:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
       expression_scale: not_applicable
     steps: []
     output:
-      population: SC
-      space: PCA
+      population: single_cell
+      space: pca
     pipeline_completeness: complete
     evidence:
     - pulsebridge_task
@@ -184,7 +184,7 @@ protocols:
     - code_cytobridge_eval_rollout_all_t0
     details: PulseBridge simulates forward trajectories directly in the shared 30-dimensional PCA space X_latent via CytoBridge simulate_trajectory without an external decoder step.
   comparison_features:
-    feature_set: Other
+    feature_set: other
     details: 30-dimensional HVG PCA representation (adata.obsm['X_latent'] via adata.varm['PCs'][:, :30])
     k: 30
     target_gene_policy:
@@ -193,7 +193,7 @@ protocols:
       evidence: []
       details: No evaluated context in this protocol has a gene perturbation target.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Integrates all day-0 cells (8,000 cells in Well-TEMP-seq HCT116) forward without subsampling and compares
@@ -207,7 +207,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: Population Wasserstein-1 distance
   metric_canonical: wasserstein_1
-  ranking_equivalence_family: wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -253,7 +252,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: other
     function: mean
-    weight_source: uniform
     evidence:
     - pulsebridge_task
     - pulsebridge_methods

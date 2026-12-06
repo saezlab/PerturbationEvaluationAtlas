@@ -212,8 +212,8 @@ protocols:
   - four_line_single_source_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -224,8 +224,8 @@ protocols:
       reference_population: control
       details: 500 reference control cells disjoint from model inputs
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -235,8 +235,8 @@ protocols:
       cells for the headline rescoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -247,8 +247,8 @@ protocols:
       reference_population: control
       details: same disjoint 500-cell reference mean as the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -257,7 +257,7 @@ protocols:
     details: Baseline mean shifts are rendered on target controls for cell-level scoring; primary pseudobulk results
       subtract the sampled input-control noise from every method.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -270,11 +270,10 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -312,8 +311,8 @@ protocols:
   - four_line_single_source_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -324,8 +323,8 @@ protocols:
       reference_population: control
       details: 500 reference control cells disjoint from model inputs
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -335,8 +334,8 @@ protocols:
       cells for the headline rescoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -347,8 +346,8 @@ protocols:
       reference_population: control
       details: same disjoint 500-cell reference mean as the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -357,7 +356,7 @@ protocols:
     details: Baseline mean shifts are rendered on target controls for cell-level scoring; primary pseudobulk results
       subtract the sampled input-control noise from every method.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -370,11 +369,10 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbation discrimination
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -408,9 +406,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: best_rank
     rank_denominator: n_minus_1
   details: For each predicted shift, rank the matching observed shift among all test knockdowns by Manhattan distance
     and report 1 - 2r/(T-1), where chance is zero and a perfect match is one.
@@ -421,13 +419,13 @@ protocols:
   - four_line_single_source_transfer
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -436,13 +434,13 @@ protocols:
       BH correction over the 2,000-gene panel.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -450,7 +448,7 @@ protocols:
     details: Predicted-side moment-matched z tests use predicted pseudobulk shifts, reference-control standard deviations
       and observed experiment sample sizes, followed by BH correction.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -463,11 +461,10 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE AUPRC
   metric_canonical: average_precision
-  ranking_equivalence_family: average-precision
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -521,13 +518,13 @@ protocols:
   - four_line_single_source_transfer
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -536,13 +533,13 @@ protocols:
       BH correction over the 2,000-gene panel.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -550,10 +547,10 @@ protocols:
     details: Predicted-side moment-matched z tests use predicted pseudobulk shifts, reference-control standard deviations
       and observed experiment sample sizes, followed by BH correction.
   comparison_features:
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: control_variance
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: Observed and predicted BH-FDR<0.05 genes are ranked by absolute log2 fold change and truncated to the
       observed significant-set size.
@@ -586,11 +583,10 @@ protocols:
         < 0.05 DEG sets are selected; the evaluated DEG overlap size is the dynamic observed significant-gene count
         rather than a fixed K.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -645,13 +641,13 @@ protocols:
   - four_line_single_source_transfer
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -660,13 +656,13 @@ protocols:
       BH correction over the 2,000-gene panel.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -674,10 +670,10 @@ protocols:
     details: Predicted-side moment-matched z tests use predicted pseudobulk shifts, reference-control standard deviations
       and observed experiment sample sizes, followed by BH correction.
   comparison_features:
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: control_variance
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Observed BH-FDR<0.05 genes only.
     de_definition:
@@ -704,11 +700,10 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before the 2,000-HVG universe and downstream BH-FDR
         < 0.05 DEG set are selected; the evaluated DEG set is threshold-determined with no fixed K.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: fold-change Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -761,13 +756,13 @@ protocols:
   - four_line_single_source_transfer
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -776,13 +771,13 @@ protocols:
       BH correction over the 2,000-gene panel.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -790,7 +785,7 @@ protocols:
     details: Predicted-side moment-matched z tests use predicted pseudobulk shifts, reference-control standard deviations
       and observed experiment sample sizes, followed by BH correction.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -803,11 +798,10 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: direction agreement
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -858,13 +852,13 @@ protocols:
   - four_line_single_source_transfer
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -873,13 +867,13 @@ protocols:
       BH correction over the 2,000-gene panel.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -887,7 +881,7 @@ protocols:
     details: Predicted-side moment-matched z tests use predicted pseudobulk shifts, reference-control standard deviations
       and observed experiment sample sizes, followed by BH correction.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -900,11 +894,10 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: effect-size Spearman
-  metric_canonical: deg_count_spearman
-  ranking_equivalence_family: cross-perturbation-effect-size-agreement
+  metric_canonical: spearman
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -957,8 +950,8 @@ protocols:
   - four_line_single_source_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -969,8 +962,8 @@ protocols:
       reference_population: control
       details: 500 reference control cells disjoint from model inputs
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -980,8 +973,8 @@ protocols:
       cells for the headline rescoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -992,8 +985,8 @@ protocols:
       reference_population: control
       details: same disjoint 500-cell reference mean as the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1002,7 +995,7 @@ protocols:
     details: Baseline mean shifts are rendered on target controls for cell-level scoring; primary pseudobulk results
       subtract the sampled input-control noise from every method.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -1015,11 +1008,10 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MAE
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1058,8 +1050,8 @@ protocols:
   - four_line_single_source_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1070,8 +1062,8 @@ protocols:
       reference_population: control
       details: 500 reference control cells disjoint from model inputs
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1081,8 +1073,8 @@ protocols:
       cells for the headline rescoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1093,8 +1085,8 @@ protocols:
       reference_population: control
       details: same disjoint 500-cell reference mean as the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1103,7 +1095,7 @@ protocols:
     details: Baseline mean shifts are rendered on target controls for cell-level scoring; primary pseudobulk results
       subtract the sampled input-control noise from every method.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -1116,11 +1108,10 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1158,8 +1149,8 @@ protocols:
   - four_line_unseen_target_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1170,8 +1161,8 @@ protocols:
       reference_population: training_perturbations
       details: equal-weight mean shift of screened target-line knockdowns
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1180,8 +1171,8 @@ protocols:
     details: All-cells observed truth is centered on the perturbed mean defined by the target line's screened knockdowns.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1192,8 +1183,8 @@ protocols:
       reference_population: training_perturbations
       details: same screened-target-line perturbed mean as observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1201,10 +1192,10 @@ protocols:
     - noise_and_all_cells
     details: Noise-free predicted shifts are centered on the same fraction-specific perturbed mean.
   comparison_features:
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: control_variance
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 100 genes by absolute Welch t statistic from truth half A versus all other cells of the line.
     k: 100
@@ -1231,11 +1222,10 @@ protocols:
       - dataset_and_gene_space
       details: All measured perturbation targets are removed before the 2,000-gene universe is selected.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: top-100 Pearson delta relative to the perturbed mean
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1273,8 +1263,8 @@ protocols:
   - four_line_unseen_target_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1285,8 +1275,8 @@ protocols:
       reference_population: control
       details: 500 reference control cells disjoint from model inputs
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1296,8 +1286,8 @@ protocols:
       cells for the headline rescoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1308,8 +1298,8 @@ protocols:
       reference_population: control
       details: same disjoint 500-cell reference mean as the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1318,7 +1308,7 @@ protocols:
     details: Baseline mean shifts are rendered on target controls for cell-level scoring; primary pseudobulk results
       subtract the sampled input-control noise from every method.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -1331,15 +1321,14 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: other
     data: observed ground-truth split-half
     transform: abs-minmax-square
   metric_family: centroid
   metric_reported: weighted R2
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1380,8 +1369,8 @@ protocols:
   - four_line_unseen_target_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1392,8 +1381,8 @@ protocols:
       reference_population: training_perturbations
       details: equal-weight mean shift of screened target-line knockdowns
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1402,8 +1391,8 @@ protocols:
     details: All-cells observed truth is centered on the perturbed mean defined by the target line's screened knockdowns.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1414,8 +1403,8 @@ protocols:
       reference_population: training_perturbations
       details: same screened-target-line perturbed mean as observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1423,7 +1412,7 @@ protocols:
     - noise_and_all_cells
     details: Noise-free predicted shifts are centered on the same fraction-specific perturbed mean.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -1436,15 +1425,14 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: other
     data: observed ground-truth split-half
     transform: abs-minmax-square
   metric_family: centroid
   metric_reported: weighted R2 relative to the perturbed mean
   metric_canonical: r2
-  ranking_equivalence_family: r2
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1481,8 +1469,8 @@ protocols:
   - four_line_unseen_target_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1493,8 +1481,8 @@ protocols:
       reference_population: control
       details: 500 reference control cells disjoint from model inputs
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1504,8 +1492,8 @@ protocols:
       cells for the headline rescoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1516,8 +1504,8 @@ protocols:
       reference_population: control
       details: same disjoint 500-cell reference mean as the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1526,7 +1514,7 @@ protocols:
     details: Baseline mean shifts are rendered on target controls for cell-level scoring; primary pseudobulk results
       subtract the sampled input-control noise from every method.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -1539,15 +1527,14 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: continuous
-    weight_source: DE_statistic
+    scheme: weighted
+    weight_source: de_statistic
     reference_population: other
     data: observed ground-truth split-half
     transform: abs-minmax-square
   metric_family: centroid
   metric_reported: weighted mean squared error (WMSE)
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1588,8 +1575,8 @@ protocols:
   - four_line_unseen_target_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1600,8 +1587,8 @@ protocols:
       reference_population: control
       details: 500 reference control cells disjoint from model inputs
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1611,8 +1598,8 @@ protocols:
       cells for the headline rescoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1623,8 +1610,8 @@ protocols:
       reference_population: control
       details: same disjoint 500-cell reference mean as the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1633,7 +1620,7 @@ protocols:
     details: Baseline mean shifts are rendered on target controls for cell-level scoring; primary pseudobulk results
       subtract the sampled input-control noise from every method.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -1646,11 +1633,10 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: normalized inverse rank (NIR)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1686,9 +1672,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
   details: Fraction of other held-out observed truth shifts whose Euclidean distance from the predicted query exceeds
     the correct observed shift's distance.
@@ -1698,8 +1684,8 @@ protocols:
   - four_line_unseen_target_transfer
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1710,8 +1696,8 @@ protocols:
       reference_population: control
       details: 500 reference control cells disjoint from model inputs
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1721,8 +1707,8 @@ protocols:
       cells for the headline rescoring.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -1733,8 +1719,8 @@ protocols:
       reference_population: control
       details: same disjoint 500-cell reference mean as the observed side
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - dataset_and_gene_space
@@ -1743,7 +1729,7 @@ protocols:
     details: Baseline mean shifts are rendered on target controls for cell-level scoring; primary pseudobulk results
       subtract the sampled input-control noise from every method.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     details: Top 2,000 control-only dispersion genes after excluding every measured perturbation target.
     target_gene_policy:
@@ -1756,11 +1742,10 @@ protocols:
       details: All 1,850 measured knockdown targets are removed before control-only HVG selection, so no target
         gene enters the 2,000-gene evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: perturbation discrimination score (PDS)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1796,9 +1781,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
   details: NIR construction with Manhattan rather than Euclidean distance; distinct from the affine chance-centered
     perturbation-discrimination score used in the uncalibrated suite.
@@ -1812,7 +1797,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -1832,14 +1816,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -1859,7 +1841,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -1879,14 +1860,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -1905,7 +1884,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -1925,14 +1903,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -1952,7 +1928,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -1972,14 +1947,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -1998,7 +1971,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -2018,14 +1990,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -2044,7 +2014,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
@@ -2064,14 +2033,12 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - calibration_method
     confidence: explicit

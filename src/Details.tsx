@@ -75,7 +75,32 @@ function representationFieldValue(key: string, value: unknown): string {
     }
   }
   if (key === 'base' && value === 'e') return 'Natural logarithm (e)'
+  if (key === 'statistic' && typeof value === 'string') {
+    return protocolValueLabel('geneOtherStat', value)
+  }
+  if (key === 'target_space' && typeof value === 'string') {
+    return protocolValueLabel('space', value)
+  }
+  if (key === 'reference_population' && typeof value === 'string') {
+    return protocolValueLabel('referencePopulation', value)
+  }
   return displayValue(value, key)
+}
+
+function extractGeneOtherStat(
+  observed: JsonObject | null,
+  predicted: JsonObject | null,
+): string {
+  for (const rep of [observed, predicted]) {
+    const steps = Array.isArray(rep?.steps) ? (rep.steps as JsonObject[]) : []
+    for (let index = steps.length - 1; index >= 0; index -= 1) {
+      const step = steps[index]
+      if (step.operation === 'compute_gene_other_stat' && typeof step.statistic === 'string' && step.statistic.trim()) {
+        return step.statistic.trim()
+      }
+    }
+  }
+  return ''
 }
 
 function representationDetails(value: unknown): string {
@@ -107,6 +132,9 @@ function featureRankingSummary(value: string): string {
 function featureUniverseSummary(protocol: Protocol): string {
   if (!protocol.feature_universe_set) return ''
   const setLabels: Record<string, string> = {
+    hvg: 'HVGs',
+    heg: 'HEGs',
+    deg: 'DEGs',
     HVG: 'HVGs',
     HEG: 'HEGs',
     DEG: 'DEGs',
@@ -333,6 +361,7 @@ export function CellDetails({
           const pipelines = reportingPipelinesByProtocolId?.get(protocol.protocol_id) ?? []
           const observed = parsed(protocol.observed_representation)
           const predicted = parsed(protocol.predicted_representation)
+          const geneStat = extractGeneOtherStat(observed, predicted)
           const sameRepresentation = protocol.observed_representation === protocol.predicted_representation
           const featureDe = parsed(protocol.feature_de_definition)
           const deDefinition = parsed(protocol.de_definition)
@@ -377,6 +406,9 @@ export function CellDetails({
                   </div>
                 ) : null}
                 <div><dt>Representation</dt><dd>{protocolValueLabel('population', protocol.population)}</dd></div>
+                {geneStat ? (
+                  <div><dt>Gene statistic</dt><dd>{protocolValueLabel('geneOtherStat', geneStat)}</dd></div>
+                ) : null}
                 <div><dt>Feature space</dt><dd>{protocolValueLabel('space', protocol.space)}</dd></div>
                 <div><dt>Centering</dt><dd>{protocol.centering && protocol.centering !== 'uncentered' ? 'Yes' : 'No'}</dd></div>
                 <div>
@@ -516,7 +548,9 @@ export function CellDetails({
                       : protocol.comparison_axis && CROSS_CONDITION_AXES.has(protocol.comparison_axis)
                         ? protocolValueLabel('crossPerturbation', protocol.comparison_axis)
                         : protocolValueLabel('crossPerturbation', '')}
-                    {protocol.cross_perturbation_method ? ` · ${displayToken(protocol.cross_perturbation_method)}` : ''}
+                    {protocol.cross_perturbation_method
+                      ? ` · ${protocolValueLabel('crossPerturbationMethod', protocol.cross_perturbation_method, 'compact')}`
+                      : ''}
                   </dd>
                 </div>
                 {protocol.discrimination_distance_metric ? (
@@ -539,6 +573,12 @@ export function CellDetails({
                       </span>
                       {protocol.discrimination_details ? <p className="detail-note">{protocol.discrimination_details}</p> : null}
                     </dd>
+                  </div>
+                ) : null}
+                {protocol.discrimination_top_k?.trim() ? (
+                  <div>
+                    <dt>Top-K cutoff</dt>
+                    <dd>Top-{protocol.discrimination_top_k.trim()}</dd>
                   </div>
                 ) : null}
                 <div><dt>Code review</dt><dd>{protocolValueLabel('codeReview', protocol.code_review_outcome)}</dd></div>
@@ -661,7 +701,13 @@ function ReportingPipelinesDetails({
                           .map(([key, item]) => (
                             <div className="pipeline-field" key={key}>
                               <span>{displayToken(key)}</span>
-                              <span>{displayValue(item, key)}</span>
+                              <span>
+                                {key === 'weight_source' && typeof item === 'string'
+                                  ? protocolValueLabel('aggregationWeightSource', item)
+                                  : key === 'negative_reference' && typeof item === 'string'
+                                    ? protocolValueLabel('negativeReference', item)
+                                    : displayValue(item, key)}
+                              </span>
                             </div>
                           ))}
                       </div>
@@ -686,12 +732,22 @@ function ReportingPipelinesDetails({
 }
 
 function StructuredDetails({ title, value }: { title: string; value: JsonObject }) {
+  const entries = Object.entries(value).filter(([key, item]) => (
+    key !== 'target_class' || (typeof item === 'string' && item.trim() !== '')
+  ))
   return (
     <details className="structured-details">
       <summary>{title}</summary>
       <dl className="compact-list">
-        {Object.entries(value).map(([key, item]) => (
-          <div key={key}><dt>{formatToken(key)}</dt><dd>{displayValue(item, key)}</dd></div>
+        {entries.map(([key, item]) => (
+          key === 'target_class' ? (
+            <div key={key}>
+              <dt>Target polarity</dt>
+              <dd>{protocolValueLabel('deTargetClass', String(item).trim(), 'expanded')}</dd>
+            </div>
+          ) : (
+            <div key={key}><dt>{formatToken(key)}</dt><dd>{displayValue(item, key)}</dd></div>
+          )
         ))}
       </dl>
     </details>
@@ -753,7 +809,7 @@ function RepresentationPipeline({
   const inputRef = inputStateReference(value)
   const inputParts = [
     inputPop ? protocolValueLabel('population', inputPop, 'compact') : '',
-    inputSpace && inputSpace !== 'NR' ? protocolValueLabel('space', inputSpace, 'compact') : '',
+    inputSpace && inputSpace !== 'not_applicable' && inputSpace !== 'NR' ? protocolValueLabel('space', inputSpace, 'compact') : '',
     inputScale ? protocolValueLabel('expressionScale', inputScale, 'expanded') : '',
   ].filter(Boolean)
   const output = (value.output ?? {}) as JsonObject

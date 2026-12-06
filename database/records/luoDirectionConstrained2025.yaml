@@ -140,8 +140,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -153,8 +153,8 @@ protocols:
       details: Cell-level observed expression matrix subsetted per condition is averaged via true_sub.mean(0) in
         util/evaluate.py#L37-L38, L69.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task
@@ -164,8 +164,8 @@ protocols:
       uncertainty.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -177,8 +177,8 @@ protocols:
       details: Cell-level predicted expression matrix subsetted per condition is averaged via pred_sub.mean(0) in
         util/evaluate.py#L37-L38, L70.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task
@@ -186,7 +186,7 @@ protocols:
     details: Single-cell predicted expression matrices (~5,000 genes) averaged across cells per perturbation condition
       via pred_sub.mean(0); upstream expression scaling remains partial.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top-20 observed differentially expressed genes per condition supplied via GEARS-style de_idx[:20] (ext/gears/data_utils.py
       computes rank_genes_groups_cov via Scanpy rank_genes_groups).
@@ -215,11 +215,10 @@ protocols:
         (idx = de_idx[:20]) are sliced directly from Scanpy rank_genes_groups rankings and scored via de_eval without
         excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE of the top 20 DEGs
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -242,8 +241,8 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -255,8 +254,8 @@ protocols:
       details: Cell-level observed expression matrix subsetted per condition is averaged via true_sub.mean(0) in
         util/evaluate.py#L37-L38, L69.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task
@@ -265,8 +264,8 @@ protocols:
       via true_sub.mean(0); upstream expression scaling remains partial.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: mean_expression_across_cells
@@ -278,8 +277,8 @@ protocols:
       details: Cell-level predicted expression matrix subsetted per condition is averaged via pred_sub.mean(0) in
         util/evaluate.py#L37-L38, L70.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task
@@ -287,7 +286,7 @@ protocols:
     details: Single-cell predicted expression matrices (~5,000 genes) averaged across cells per perturbation condition
       via pred_sub.mean(0); upstream expression scaling remains partial.
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: ordinary
       confidence: code_backed
@@ -296,11 +295,10 @@ protocols:
       details: In util/evaluate.py (lines 35-88), PearsonCorr1d(pred_mean, true_mean) is computed across all panel
         genes without excluding the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC at the genome-wide level
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -323,13 +321,13 @@ protocols:
   - norman_unseen_combinations
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task
@@ -338,13 +336,13 @@ protocols:
       releasing implementation code for this metric.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_and_task
@@ -352,7 +350,7 @@ protocols:
     details: Section 3.3 and Fig. 3 compare predicted average gene expression against the true average over top-20
       DEGs without releasing implementation code for this metric.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: Top 20 DEGs described in Section 3.3 and Fig. 3; exact statistical DE method and target handling are
       not implemented in released code.
@@ -380,11 +378,10 @@ protocols:
         and ext/gears/data_utils.py) and manuscript Sec. 3.3 / Fig. 3; the +/- 5% tolerance diagnostic is not implemented
         in released code, so target-gene exclusion/inclusion cannot be verified.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Proportion of top 20 DEGs within +/- 5% of the true average
   metric_canonical: fraction_within_relative_error
-  ranking_equivalence_family: relative-error-within-5-percent
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -408,7 +405,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_code
     confidence: code_backed
@@ -425,7 +421,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - aggregation_code
     confidence: code_backed

@@ -268,8 +268,8 @@ protocols:
   - norman_combo_seen0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -293,8 +293,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gears_preprocessing_paper
@@ -302,8 +302,8 @@ protocols:
     details: GEARS-preprocessed library-size-normalized log1p expression from perturb_processed.h5ad.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -311,8 +311,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - gears_h5ad_code
@@ -320,7 +320,7 @@ protocols:
     details: PRIM operates directly on and outputs log-normalized expression (matching perturb_processed.h5ad
       X).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     de_definition:
@@ -348,11 +348,10 @@ protocols:
       details: Scanpy DE ranking across all genes in adata_cov does not exclude or force-include perturbed target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE, top 20 DEGs
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -391,8 +390,8 @@ protocols:
   - norman_combo_seen0
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -416,8 +415,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gears_preprocessing_paper
@@ -425,8 +424,8 @@ protocols:
     details: GEARS-preprocessed library-size-normalized log1p expression from perturb_processed.h5ad.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -434,8 +433,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - gears_h5ad_code
@@ -443,7 +442,7 @@ protocols:
     details: PRIM operates directly on and outputs log-normalized expression (matching perturb_processed.h5ad
       X).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     de_definition:
@@ -468,11 +467,10 @@ protocols:
       - de_panel_ranking_code
       details: Scanpy DE ranking across all genes does not exclude or force-include perturbed target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation, top 20 DEGs
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -500,8 +498,8 @@ protocols:
   - replogle_k562_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -530,8 +528,8 @@ protocols:
       evidence:
       - executed_deeper_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gears_preprocessing_paper
@@ -539,8 +537,8 @@ protocols:
     details: GEARS-preprocessed library-size-normalized log1p expression from perturb_processed.h5ad.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -553,8 +551,8 @@ protocols:
       evidence:
       - executed_deeper_delta_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - gears_h5ad_code
@@ -562,7 +560,7 @@ protocols:
     details: PRIM operates directly on and outputs log-normalized expression (matching perturb_processed.h5ad
       X).
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All genes in GEARS perturb_processed.h5ad (GPR.py line 539 evaluates pearson_delta from deeper_analysis
       over all genes).
     target_gene_policy:
@@ -573,11 +571,10 @@ protocols:
       - gpr_test_runner_code
       details: Evaluates all measured genes in test_res without target-gene exclusion or force-inclusion.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson_delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -620,8 +617,8 @@ protocols:
   contexts: *id001
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -643,8 +640,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - gears_preprocessing_paper
@@ -652,15 +649,15 @@ protocols:
     details: GEARS-preprocessed library-size-normalized log1p expression from perturb_processed.h5ad.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - gears_h5ad_code
@@ -668,7 +665,7 @@ protocols:
     details: PRIM outputs log-normalized expression, averaged per perturbation and compared to shared observed
       'ctrl' centroid signs.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     k: 20
     de_definition:
@@ -695,11 +692,10 @@ protocols:
       details: top_non_dropout_de_20 selects from Scanpy DE rankings without excluding or force-including target
         genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: percentage of incorrect directions
   metric_canonical: opposite_direction_fraction
-  ranking_equivalence_family: opposite-direction-fraction
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -752,7 +748,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mean_metric_code
     - gpr_test_runner_code
@@ -772,7 +767,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mean_metric_code
     - gpr_test_runner_code
@@ -792,7 +786,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mean_metric_code
     - gpr_test_runner_code
@@ -812,7 +805,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - mean_metric_code
     - gpr_test_runner_code

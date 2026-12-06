@@ -85,8 +85,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -112,8 +112,8 @@ protocols:
       reference_population: control
       details: matched control cells in the target cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -122,8 +122,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -149,8 +149,8 @@ protocols:
       reference_population: control
       details: matched control cells in the target cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -158,7 +158,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 6535
     target_gene_policy:
       policy: unspecified
@@ -172,11 +172,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -210,8 +209,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -232,8 +231,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -242,8 +241,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -264,8 +263,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -273,7 +272,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed genes with adjusted p-value below 0.05
     de_definition:
@@ -301,11 +300,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -347,8 +345,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -369,8 +367,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -379,8 +377,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -401,8 +399,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -410,7 +408,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed genes with adjusted p-value below 0.05
     de_definition:
@@ -438,11 +436,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Spearman Delta
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -484,8 +481,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -506,8 +503,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -516,8 +513,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -538,8 +535,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -547,7 +544,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed genes with adjusted p-value below 0.05
     de_definition:
@@ -575,11 +572,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Spearman LFC
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -622,8 +618,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -644,8 +640,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -654,8 +650,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -676,8 +672,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -685,7 +681,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed genes with adjusted p-value below 0.05
     de_definition:
@@ -713,11 +709,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Directionality Agreement
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -762,8 +757,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -784,8 +779,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -794,8 +789,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -816,8 +811,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -825,7 +820,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: independently rank observed and predicted genes by absolute control-delta magnitude
     k: 50
@@ -852,11 +847,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap_50
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -900,8 +894,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -922,8 +916,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -932,8 +926,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -954,8 +948,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -963,7 +957,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: independently rank observed and predicted genes by absolute control-delta magnitude
     k: 100
@@ -990,11 +984,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap_100
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1038,8 +1031,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1060,8 +1053,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1070,8 +1063,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1092,8 +1085,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1101,7 +1094,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
     details: independently rank observed and predicted genes by absolute control-delta magnitude
     k: 200
@@ -1128,11 +1121,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap_200
   metric_canonical: topk_overlap
-  ranking_equivalence_family: topk-overlap
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1176,8 +1168,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1198,8 +1190,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1208,8 +1200,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1230,8 +1222,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1239,7 +1231,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: independently rank observed and predicted genes by absolute control-delta magnitude; N is the observed
       adjusted-p-value-below-0.05 gene count
@@ -1270,11 +1262,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap_N
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1323,8 +1314,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1345,8 +1336,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1355,8 +1346,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1377,8 +1368,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1386,7 +1377,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1398,11 +1389,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1432,7 +1422,7 @@ protocols:
     reference_population: control
     multiple_testing: unknown
     evidence_basis: adjusted_p_value
-    evaluated_object: signed_classes
+    evaluated_object: binary_calls
     thresholds: []
     applies_to: both
     details: Observed adjusted-p-value-below-0.05 calls are binary labels and absolute predicted control-delta magnitude
@@ -1443,8 +1433,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1465,8 +1455,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1475,8 +1465,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1497,8 +1487,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1506,7 +1496,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: All
+    feature_set: all
     target_gene_policy:
       policy: unspecified
       confidence: uncertain
@@ -1518,11 +1508,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: AUPRC
   metric_canonical: auprc
-  ranking_equivalence_family: auprc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1552,7 +1541,7 @@ protocols:
     reference_population: control
     multiple_testing: unknown
     evidence_basis: adjusted_p_value
-    evaluated_object: signed_classes
+    evaluated_object: binary_calls
     thresholds: []
     applies_to: both
     details: Precision-recall area for observed adjusted-p-value-below-0.05 labels ranked by absolute predicted
@@ -1563,8 +1552,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1590,8 +1579,8 @@ protocols:
       reference_population: control
       details: matched control cells in the target cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1600,8 +1589,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1627,8 +1616,8 @@ protocols:
       reference_population: control
       details: matched control cells in the target cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1636,7 +1625,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 6535
     target_gene_policy:
       policy: unspecified
@@ -1649,11 +1638,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS L1
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1680,7 +1668,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -1692,8 +1680,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1719,8 +1707,8 @@ protocols:
       reference_population: control
       details: matched control cells in the target cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1729,8 +1717,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1756,8 +1744,8 @@ protocols:
       reference_population: control
       details: matched control cells in the target cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1765,7 +1753,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 6535
     target_gene_policy:
       policy: unspecified
@@ -1778,11 +1766,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS L2
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1809,7 +1796,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -1820,8 +1807,8 @@ protocols:
   - replogle_nadig_target_context__perturbation_responses_available
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1847,8 +1834,8 @@ protocols:
       reference_population: control
       details: matched control cells in the target cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1857,8 +1844,8 @@ protocols:
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1884,8 +1871,8 @@ protocols:
       reference_population: control
       details: matched control cells in the target cell line
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - dataset_design
@@ -1893,7 +1880,7 @@ protocols:
     details: library-size-normalized log1p expression over the 6,535 genes retained after merging and filtering
       the Replogle and Nadig screens; LFC metrics invert log1p before constructing log2 fold changes
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 6535
     target_gene_policy:
       policy: unspecified
@@ -1906,11 +1893,10 @@ protocols:
         the final evaluation panel ordinarily, are removed, or are force-included; model-input gene universes were
         not treated as evaluation evidence.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PDS cosine
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-cosine
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -1937,7 +1923,7 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: cosine
+    distance_metric: cosine_distance
     candidate_pool: held_out_only
     tie_handling: unspecified
     rank_denominator: unspecified
@@ -1952,7 +1938,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -1970,7 +1955,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -1988,7 +1972,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2006,7 +1989,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2024,7 +2006,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2042,7 +2023,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2060,7 +2040,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2078,7 +2057,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2096,7 +2074,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2114,7 +2091,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2132,7 +2108,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2150,7 +2125,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2168,7 +2142,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit
@@ -2186,7 +2159,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: median
-    weight_source: uniform
     evidence:
     - reported_evaluation
     confidence: explicit

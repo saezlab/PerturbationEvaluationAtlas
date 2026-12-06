@@ -314,8 +314,8 @@ protocols:
   - pbmc_unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -343,8 +343,8 @@ protocols:
       details: Matched within each held-out cell type (celltype_col); observed uses mu_obs(ctrl) and predicted
         uses mu_pred(ctrl).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data
@@ -354,8 +354,8 @@ protocols:
     details: Across 2,000 HVGs, compute observed drug-induced pseudobulk delta relative to matched control.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -367,8 +367,8 @@ protocols:
       details: Matched within each held-out cell type (celltype_col); observed uses mu_obs(ctrl) and predicted
         uses mu_pred(ctrl).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_preprocessing_code
@@ -377,7 +377,7 @@ protocols:
     details: Predicted log-expression across 2,000 HVGs aggregated to pseudobulk centroids minus predicted matched
       control centroid.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -386,11 +386,10 @@ protocols:
       details: All evaluated contexts apply small-molecule perturbations rather than genetic target knockdowns.
     details: Fixed ordered 2,000-HVG benchmark representation (not recomputed per fold).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -436,8 +435,8 @@ protocols:
   - pbmc_unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -461,8 +460,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data
@@ -472,8 +471,8 @@ protocols:
     details: Compute observed pseudobulk centroids over 2,000 HVGs in normalized log-expression space.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -481,8 +480,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_preprocessing_code
@@ -490,7 +489,7 @@ protocols:
     - metric_def
     details: Predicted log-expression across 2,000 HVGs aggregated to pseudobulk centroids without reference subtraction.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -499,11 +498,10 @@ protocols:
       details: All evaluated contexts apply small-molecule perturbations rather than genetic target knockdowns.
     details: Fixed ordered 2,000-HVG benchmark representation (not recomputed per fold).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -534,8 +532,8 @@ protocols:
   - pbmc_unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -563,8 +561,8 @@ protocols:
       details: Matched within each held-out cell type (celltype_col); observed uses mu_obs(ctrl) and predicted
         uses mu_pred(ctrl).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data
@@ -574,8 +572,8 @@ protocols:
     details: Observed pseudobulk signed effects e_obs(d) = mu_obs(d) - mu_obs(ctrl) across 2,000 HVGs.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -587,8 +585,8 @@ protocols:
       details: Matched within each held-out cell type (celltype_col); observed uses mu_obs(ctrl) and predicted
         uses mu_pred(ctrl).
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_preprocessing_code
@@ -596,7 +594,7 @@ protocols:
     - metric_def
     details: Predicted pseudobulk signed effects e_pred(d) = mu_pred(d) - mu_pred(ctrl) across 2,000 HVGs.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -605,11 +603,10 @@ protocols:
       details: All evaluated contexts apply small-molecule perturbations rather than genetic target knockdowns.
     details: Fixed ordered 2,000-HVG benchmark representation (not recomputed per fold).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Discrimination L1
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MAE
   comparison_axis: across_conditions
   reference_population: control
   reference_construction:
@@ -629,9 +626,9 @@ protocols:
       while predicted conditions subtract the corresponding held-out cell-type-matched predicted control centroid
       mu_pred(ctrl) via cell-eval==0.6.8.
   perturbation_discrimination:
-    distance_metric: l1
+    distance_metric: l1_distance
     candidate_pool: held_out_only
-    tie_handling: index_order
+    tie_handling: ordinal
     rank_denominator: n
     details: 'Computed by cell-eval==0.6.8 within each held-out cell-type context: ranks L1 distance from e_pred(d)
       to all P held-out observed signed effects e_obs(d'') and scores 1 - r / P.'
@@ -666,8 +663,8 @@ protocols:
   - pbmc_unseen_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -689,8 +686,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data
@@ -700,15 +697,15 @@ protocols:
     details: Observed 2,000-HVG log-expression cells tested against cell-type-matched observed controls via cell-eval==0.6.8.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_preprocessing_code
@@ -717,9 +714,9 @@ protocols:
     details: Predicted 2,000-HVG log-expression cells tested against cell-type-matched predicted controls via
       cell-eval==0.6.8.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: effect
-    feature_universe_set: HVG
+    feature_universe_set: hvg
     feature_universe_k: 2000
     feature_universe_ranking: unknown
     de_definition:
@@ -747,11 +744,10 @@ protocols:
       details: All evaluated contexts apply small-molecule perturbations rather than genetic target knockdowns.
     details: Top N = |R| BH-significant (FDR < 0.05) genes ordered by |logFC| within the 2,000-HVG universe.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: Overlap@N
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -815,8 +811,8 @@ protocols:
   - pbmc_shared_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -847,8 +843,8 @@ protocols:
       - systema_doc
       - systema_ref_and_agg_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data
@@ -859,8 +855,8 @@ protocols:
       effect.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -875,8 +871,8 @@ protocols:
       - systema_doc
       - systema_ref_and_agg_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_preprocessing_code
@@ -885,7 +881,7 @@ protocols:
     details: Predicted 2,000-HVG pseudobulk centroids centered on held-out control + train-only mean perturbation
       effect.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -894,11 +890,10 @@ protocols:
       details: All evaluated contexts apply small-molecule perturbations rather than genetic target knockdowns.
     details: Fixed ordered 2,000-HVG benchmark representation (not recomputed per fold).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Perturbed-centroid Pearson correlation (Systema, Table S7)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -937,8 +932,8 @@ protocols:
   - pbmc_shared_drug
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -962,8 +957,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - data
@@ -973,8 +968,8 @@ protocols:
     details: Observed 2,000-HVG pseudobulk centroids in log-expression space (no reference subtraction).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -982,8 +977,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - data_preprocessing_code
@@ -991,7 +986,7 @@ protocols:
     - metric_def
     details: Predicted 2,000-HVG pseudobulk centroids in log-expression space (no reference subtraction).
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     k: 2000
     target_gene_policy:
       policy: not_applicable
@@ -1000,17 +995,16 @@ protocols:
       details: All evaluated contexts apply small-molecule perturbations rather than genetic target knockdowns.
     details: Fixed ordered 2,000-HVG benchmark representation (not recomputed per fold).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Centroid accuracy (Systema, Table S7)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: none
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_only
-    tie_handling: strict
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
     details: Within each held-out cell-type context (src/dgpla/systema.py lines 46-55, 267-282), ranks pairwise
       Euclidean distances from each predicted centroid to all held-out observed centroids and takes the fraction
@@ -1044,7 +1038,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1053,7 +1046,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1077,7 +1069,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1086,7 +1077,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1110,7 +1100,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1119,7 +1108,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1143,7 +1131,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1152,7 +1139,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1176,7 +1162,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1185,7 +1170,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1209,7 +1193,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code
@@ -1218,7 +1201,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: context
     function: mean
-    weight_source: uniform
     evidence:
     - overlap_discrim_agg_doc
     - systema_ref_and_agg_code

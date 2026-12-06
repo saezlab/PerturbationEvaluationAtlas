@@ -142,13 +142,13 @@ protocols:
   - synthetic_unseen_parameter_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_wasserstein
@@ -158,13 +158,13 @@ protocols:
     details: Raw continuous non-negative 3-gene SDE concentrations (X1, X2, X3 >= 0) generated without library-size normalization or log transformation (scripts/generate_perturbation.py, wfr_mfm/data.py).
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: other
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_wasserstein
@@ -173,7 +173,7 @@ protocols:
     - code_wfr_mfm_weighted_w1
     details: Predicted 3-gene SDE cell states and evolved particle weights rolled out directly in raw non-negative concentration coordinates without normalization or log transformation.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 3
     details: All 3 continuous simulated SDE genes (X1, X2, X3).
     target_gene_policy:
@@ -183,7 +183,7 @@ protocols:
       details: 'Evaluates synthetic unbalanced-dynamics parameter perturbations (biological: 3); genetic target-gene
         policy is not applicable.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   cell_sample_size:
     policy: no_subsampling
     details: Propagates all initial/control cells forward through rollout without subsampling (n_pred = n_ctrl,
@@ -198,7 +198,6 @@ protocols:
   metric_family: joint_distribution
   metric_reported: 1-Wasserstein distance
   metric_canonical: wasserstein_1
-  ranking_equivalence_family: wasserstein-1
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -228,8 +227,8 @@ protocols:
   - synthetic_unseen_parameter_conditions
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: other
     steps:
     - operation: compute_cell_state_composition
@@ -241,8 +240,8 @@ protocols:
       - metric_rme_equation
       - code_wfr_mfm_rme
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - metric_wasserstein
@@ -252,8 +251,8 @@ protocols:
     details: Computes observed relative population abundance n_k / n_0 from raw 3-gene SDE cell counts without subsampling.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: other
     steps:
     - operation: compute_cell_state_composition
@@ -265,8 +264,8 @@ protocols:
       - metric_rme_equation
       - code_wfr_mfm_rme
     output:
-      population: COMP
-      space: NR
+      population: cell_composition
+      space: not_applicable
     pipeline_completeness: complete
     evidence:
     - metric_wasserstein
@@ -275,7 +274,7 @@ protocols:
     - code_wfr_mfm_rme
     details: Sums evolved predicted particle masses normalized by initial control cell count sum(w_i) / n_0.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 1
     details: Scalar control-normalized relative population mass ratio per condition (COMP approximation for unconstrained population abundance).
     target_gene_policy:
@@ -284,11 +283,10 @@ protocols:
       evidence: []
       details: 'Evaluates condition-level total cell population mass ratio (biological: 3) rather than per-gene expression vectors.'
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: composition
   metric_reported: Relative Mass Error (RME)
   metric_canonical: relative_mae
-  ranking_equivalence_family: relative-mae
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:

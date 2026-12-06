@@ -364,8 +364,8 @@ protocols:
   - k562_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -386,8 +386,8 @@ protocols:
       - ref
       - train_ref
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - effects
@@ -397,8 +397,8 @@ protocols:
     - centered
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps:
@@ -414,8 +414,8 @@ protocols:
       - ref
       - train_ref
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - ref
@@ -423,7 +423,7 @@ protocols:
     - centered
     details: The RNA-only model predicts a condition-level change from the decoded non-targeting state.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: after_feature_selection
@@ -452,15 +452,14 @@ protocols:
       applies_to: observed
       details: Select observed DE genes for this held-out knockout and exclude the knocked-down gene. At least five
         usable genes are needed to compute Pearson.
-    feature_universe_set: Curated
+    feature_universe_set: curated
     feature_universe_k: 3000
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean-centred pearDE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -524,8 +523,8 @@ protocols:
   - k562_targets
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -550,8 +549,8 @@ protocols:
       evidence:
       - ret_vectors
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - effects
@@ -561,8 +560,8 @@ protocols:
     - ret_vectors
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps:
@@ -574,8 +573,8 @@ protocols:
       - ref
       - train_ref
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - ref
@@ -583,7 +582,7 @@ protocols:
     - ret_vectors
     details: The RNA-only model predicts a condition-level change from the decoded non-targeting state.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: exclude_all_panel_targets
       exclusion_stage: after_feature_selection
@@ -612,15 +611,14 @@ protocols:
       applies_to: observed
       details: Use the union of training knockouts’ DE calls; remove all evaluable targets in this line. The paper
         calls them all target genes.
-    feature_universe_set: Curated
+    feature_universe_set: curated
     feature_universe_k: 3000
     feature_universe_ranking: other
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Held-out gene retrieval
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-pearson
   comparison_axis: across_conditions
   reference_population: training_perturbations
   reference_construction:
@@ -684,15 +682,15 @@ protocols:
   perturbation_discrimination:
     distance_metric: pearson
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: n_minus_1
 - id: citeseq_limma_rna_auroc
   contexts:
   - fig3b_zeroshot_dev_screens
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -710,8 +708,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig3_zeroshot_paper
@@ -721,8 +719,8 @@ protocols:
       empirical-Bayes moderated t-test via pblimma.limma_ko, BH FDR q < 0.05 and |LFC| >= 0.10).
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps:
@@ -734,8 +732,8 @@ protocols:
       - zeroshot_ctrl_code
       - rc_untouched_auroc_pe_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig3_zeroshot_paper
@@ -744,8 +742,8 @@ protocols:
     details: Zero-shot prediction encodes up to 4,000 target-screen non-targeting control cells and solves the mutated
       linear SCM; scoring ranks all non-target shared genes by |pr[k]| as DE-ranking scores.
   comparison_features:
-    feature_set: All
-    feature_universe_set: Curated
+    feature_set: all
+    feature_universe_set: curated
     feature_universe_k: 2692
     feature_universe_ranking: other
     target_gene_policy:
@@ -761,11 +759,10 @@ protocols:
     details: Evaluated across all shared vocabulary genes excluding the knocked-out target gene (at least 3 positive
       DE genes required).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: RNA-response AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -823,8 +820,8 @@ protocols:
   - fig3c_zeroshot_papalexi_untouched
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -842,8 +839,8 @@ protocols:
     - operation: compute_differential_expression
       definition: protocol_de_definition
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig3_zeroshot_paper
@@ -852,8 +849,8 @@ protocols:
       and |LFC| >= 0.10) against all 2,386 non-targeting control cells.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps:
@@ -865,8 +862,8 @@ protocols:
       - zeroshot_ctrl_code
       - rc_untouched_auroc_pe_code
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig3_zeroshot_paper
@@ -875,8 +872,8 @@ protocols:
     details: Zero-shot prediction encodes the 2,386 Papalexi non-targeting control cells and solves the mutated linear
       SCM; scoring ranks shared genes by |pr[k]| as DE-ranking scores.
   comparison_features:
-    feature_set: All
-    feature_universe_set: Curated
+    feature_set: all
+    feature_universe_set: curated
     feature_universe_k: 2692
     feature_universe_ranking: other
     target_gene_policy:
@@ -892,11 +889,10 @@ protocols:
     details: Evaluated across all shared vocabulary genes excluding the knocked-out target gene (at least 3 positive
       DE genes required).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: RNA-response AUROC
   metric_canonical: auroc
-  ranking_equivalence_family: auroc
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -948,8 +944,8 @@ protocols:
   - fig5a_interventional_finetuning_citeseq
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -975,8 +971,8 @@ protocols:
       evidence:
       - pblimma_de_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig3_zeroshot_paper
@@ -985,14 +981,14 @@ protocols:
     details: Condition-matched pseudobulk log-fold change (y ~ knockout + stratum) on log1p(10,000) RNA.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig3_zeroshot_paper
@@ -1000,7 +996,7 @@ protocols:
     details: Decoder-guided predicted RNA shift pr on standardized decoder scale without reference-mean subtraction
       (Supplementary Fig. 8a and Figure 5a / Supplementary Fig. 10).
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: after_feature_selection
@@ -1026,16 +1022,15 @@ protocols:
       threshold_combination: all
       applies_to: observed
       details: Condition-matched pseudobulk limma-trend BH FDR q < 0.05 and |LFC| >= 0.10.
-    feature_universe_set: Curated
+    feature_universe_set: curated
     feature_universe_k: 2692
     feature_universe_ranking: other
     details: Condition-matched limma DEGs excluding the perturbed target gene (at least 5 DEGs required).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Signed RNA pearDE
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -1074,8 +1069,8 @@ protocols:
   - fig5a_interventional_finetuning_citeseq
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1107,8 +1102,8 @@ protocols:
       - ref
       - train_ref
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig5a_citeseq_paper
@@ -1118,8 +1113,8 @@ protocols:
     details: Condition-matched pseudobulk LFC on log1p(10,000) RNA minus observed training-perturbation mean mu_o.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps:
@@ -1136,8 +1131,8 @@ protocols:
       - centered
       - rc_untouched_auroc_pe_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig5a_citeseq_paper
@@ -1146,7 +1141,7 @@ protocols:
     - rc_untouched_auroc_pe_code
     details: Predicted shift scaled to log expression and centered by predicted training-perturbation mean.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: after_feature_selection
@@ -1172,16 +1167,15 @@ protocols:
       threshold_combination: all
       applies_to: observed
       details: Condition-matched pseudobulk limma-trend BH FDR q < 0.05 and |LFC| >= 0.10.
-    feature_universe_set: Curated
+    feature_universe_set: curated
     feature_universe_k: 2692
     feature_universe_ranking: other
     details: Condition-matched limma DEGs excluding the perturbed target gene (at least 5 DEGs required).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean-centred pearDE (CITE-seq fine-tuning)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1236,8 +1230,8 @@ protocols:
   - fig3c_zeroshot_papalexi_untouched
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1269,8 +1263,8 @@ protocols:
       - ref
       - rc_untouched_auroc_pe_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig3_zeroshot_paper
@@ -1280,8 +1274,8 @@ protocols:
     details: Papalexi log1p(10,000) knockout LFC minus LOO mean across the other evaluable Papalexi knockouts.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps:
@@ -1297,8 +1291,8 @@ protocols:
       - ref
       - rc_untouched_auroc_pe_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig3_zeroshot_paper
@@ -1308,7 +1302,7 @@ protocols:
     details: Zero-shot predicted Papalexi shift scaled to log space and centered by side-specific LOO mean across
       evaluable knockouts.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: exclude_own_target
       exclusion_stage: after_feature_selection
@@ -1334,16 +1328,15 @@ protocols:
       threshold_combination: all
       applies_to: observed
       details: Cell-level two-sided Mann-Whitney U P < 0.05 and |LFC| >= 0.10 against 2,386 non-targeting controls.
-    feature_universe_set: Curated
+    feature_universe_set: curated
     feature_universe_k: 2692
     feature_universe_ranking: other
     details: Papalexi cell-level MWU DEGs excluding the perturbed target gene (at least 5 DEGs required).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Mean-centred pearDE (Papalexi pre-specified primary endpoint)
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   reference_construction:
@@ -1388,8 +1381,8 @@ protocols:
   - fig3c_zeroshot_papalexi_untouched
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -1425,8 +1418,8 @@ protocols:
       evidence:
       - ret_vectors
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig3_zeroshot_paper
@@ -1436,8 +1429,8 @@ protocols:
     details: Papalexi log1p(10,000) LFC minus observed LOO mean, standardized by line SD.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: standardized_expression
       reference_population: control
     steps:
@@ -1448,8 +1441,8 @@ protocols:
       - ref
       - rc_untouched_auroc_pe_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - fig3_zeroshot_paper
@@ -1457,7 +1450,7 @@ protocols:
     - ret_vectors
     details: Zero-shot predicted Papalexi shift minus side-specific predicted LOO mean.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     target_gene_policy:
       policy: exclude_all_panel_targets
       exclusion_stage: after_feature_selection
@@ -1483,16 +1476,15 @@ protocols:
       threshold_combination: all
       applies_to: observed
       details: Cell-level two-sided Mann-Whitney U P < 0.05 and |LFC| >= 0.10 against 2,386 non-targeting controls.
-    feature_universe_set: Curated
+    feature_universe_set: curated
     feature_universe_k: 2692
     feature_universe_ranking: other
     details: Union of Papalexi evaluable DE genes excluding all evaluable Papalexi target genes.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Held-out gene retrieval (Papalexi pre-specified primary endpoint)
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-pearson
   comparison_axis: across_conditions
   reference_population: training_perturbations
   reference_construction:
@@ -1541,7 +1533,7 @@ protocols:
   perturbation_discrimination:
     distance_metric: pearson
     candidate_pool: held_out_only
-    tie_handling: midrank
+    tie_handling: average_rank
     rank_denominator: n_minus_1
 reporting_pipelines:
 - id: centered_pearde_fig5c
@@ -1553,7 +1545,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - figure
     confidence: explicit
@@ -1562,7 +1553,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - figure
     - fig_c
@@ -1585,7 +1575,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - figure
     - dataset
@@ -1610,7 +1599,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - figure
     confidence: explicit
@@ -1630,7 +1618,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - figure
     - dataset
@@ -1655,7 +1642,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - figure
     confidence: explicit
@@ -1676,7 +1662,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig3_zeroshot_paper
     - fig3_plot_code
@@ -1699,7 +1684,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig3_zeroshot_paper
     - fig3_plot_code
@@ -1708,7 +1692,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: seed
     function: mean
-    weight_source: uniform
     evidence:
     - fig3_zeroshot_paper
     - fig3_plot_code
@@ -1728,7 +1711,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - fig5a_citeseq_paper
     confidence: explicit

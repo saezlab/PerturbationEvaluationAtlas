@@ -63,13 +63,13 @@ protocols:
   - datlinger_heldout_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -80,13 +80,13 @@ protocols:
       representation in the current ontology; no reduction step is asserted.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -96,7 +96,7 @@ protocols:
       across genes but does not specify cell aggregation or pairing, or averaging across targets. PBULK is an inferred
       representation in the current ontology; no reduction step is asserted.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Correlate predicted with measured gene profiles across all genes for the unseen perturbations. The
       exact pooling across cells and test targets is unresolved.
     target_gene_policy:
@@ -108,11 +108,10 @@ protocols:
       details: The reported gene panel does not establish special handling of a perturbation target.
       unresolved_reason: The selected sources do not establish the target rule at scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: unresolved
   reference_population: none
   code_review:
@@ -131,8 +130,8 @@ protocols:
   - datlinger_heldout_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -140,8 +139,8 @@ protocols:
       evidence:
       - score
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -152,8 +151,8 @@ protocols:
       representation in the current ontology; no reduction step is asserted.
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -161,8 +160,8 @@ protocols:
       evidence:
       - score
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - score
@@ -172,7 +171,7 @@ protocols:
       across genes but does not specify cell aggregation or pairing, or averaging across targets. PBULK is an inferred
       representation in the current ontology; no reduction step is asserted.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: Correlate predicted with measured gene profiles across all genes for the unseen perturbations. The
       exact pooling across cells and test targets is unresolved.
     target_gene_policy:
@@ -184,11 +183,10 @@ protocols:
       details: The reported gene panel does not establish special handling of a perturbation target.
       unresolved_reason: The selected sources do not establish the target rule at scoring.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: unresolved
   reference_population: control
   reference_construction:

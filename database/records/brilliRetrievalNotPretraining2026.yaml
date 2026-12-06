@@ -203,8 +203,8 @@ protocols:
   - b3
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -212,16 +212,16 @@ protocols:
       evidence:
       - transfer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
     details: Correlate the predicted and observed perturbation mean shifts relative to query-context controls.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -229,14 +229,14 @@ protocols:
       evidence:
       - transfer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
     details: Correlate the predicted and observed perturbation mean shifts relative to query-context controls.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -248,11 +248,10 @@ protocols:
         removed from this score.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -280,8 +279,8 @@ protocols:
   - chemical_zero
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -289,16 +288,16 @@ protocols:
       evidence:
       - tahoe
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe
     details: Correlate the predicted and observed perturbation mean shifts relative to query-context controls.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -306,14 +305,14 @@ protocols:
       evidence:
       - tahoe
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - tahoe
     details: Correlate the predicted and observed perturbation mean shifts relative to query-context controls.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: not_applicable
@@ -323,11 +322,10 @@ protocols:
       details: The intervention has no directly targeted gene.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -354,8 +352,8 @@ protocols:
   - b3
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -363,8 +361,8 @@ protocols:
       evidence:
       - transfer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
@@ -372,8 +370,8 @@ protocols:
       line’s output genes.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -381,15 +379,15 @@ protocols:
       evidence:
       - transfer
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - transfer
     details: Mean squared difference of the predicted and observed control-relative responses across the query
       line’s output genes.
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -401,11 +399,10 @@ protocols:
         removed from this score.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE Δ
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -434,8 +431,8 @@ protocols:
   - systema
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -443,16 +440,16 @@ protocols:
       evidence:
       - systema
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - systema
     details: Center both condition means on the control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -460,14 +457,14 @@ protocols:
       evidence:
       - systema
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - systema
     details: Center both condition means on the control mean.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -478,11 +475,10 @@ protocols:
       unresolved_reason: The cited source does not establish whether the directly targeted feature is separately
         removed from this score.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -507,8 +503,8 @@ protocols:
   - systema
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -516,16 +512,16 @@ protocols:
       evidence:
       - systema
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - systema
     details: Center both condition means on the control mean.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -533,14 +529,14 @@ protocols:
       evidence:
       - systema
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - systema
     details: Center both condition means on the control mean.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Systema observed non-dropout top-20 DE panel.
     target_gene_policy:
       policy: unspecified
@@ -565,11 +561,10 @@ protocols:
       top_k_rule: fixed
       details: observed-response non-dropout top-20 genes ranked by absolute GEARS/Scanpy t-test z-score
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ20
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -594,8 +589,8 @@ protocols:
   - systema
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -603,8 +598,8 @@ protocols:
       evidence:
       - systema
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - systema
@@ -612,8 +607,8 @@ protocols:
       condition equal weight.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -621,15 +616,15 @@ protocols:
       evidence:
       - systema
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - systema
     details: Center both condition means on the mean of the training perturbation centroids, giving each training
       condition equal weight.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -640,11 +635,10 @@ protocols:
       unresolved_reason: The cited source does not establish whether the directly targeted feature is separately
         removed from this score.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ pert
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   code_review:
@@ -671,8 +665,8 @@ protocols:
   - systema
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -680,8 +674,8 @@ protocols:
       evidence:
       - systema
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - systema
@@ -689,8 +683,8 @@ protocols:
       condition equal weight.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -698,15 +692,15 @@ protocols:
       evidence:
       - systema
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - systema
     details: Center both condition means on the mean of the training perturbation centroids, giving each training
       condition equal weight.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Systema observed non-dropout top-20 DE panel.
     target_gene_policy:
       policy: unspecified
@@ -731,11 +725,10 @@ protocols:
       top_k_rule: fixed
       details: observed-response non-dropout top-20 genes ranked by absolute GEARS/Scanpy t-test z-score
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson Δ20 pert
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: training_perturbations
   code_review:
@@ -762,13 +755,13 @@ protocols:
   - systema
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - systema
@@ -776,20 +769,20 @@ protocols:
       in expression space, using the published Systema definition.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - systema
     details: Rank the matched perturbation centroid against other single-perturbation centroids by Euclidean distance
       in expression space, using the published Systema definition.
   comparison_features:
-    feature_set: All
+    feature_set: all
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -800,11 +793,10 @@ protocols:
       unresolved_reason: The cited source does not establish whether the directly targeted feature is separately
         removed from this score.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Systema centroid accuracy
   metric_canonical: perturbation_discrimination_score
-  ranking_equivalence_family: transposed-retrieval-rank-MSE
   comparison_axis: across_conditions
   reference_population: none
   code_review:
@@ -819,9 +811,9 @@ protocols:
   cross_perturbation_group: perturbation_discrimination
   cross_perturbation_method: predicted_query_rank
   perturbation_discrimination:
-    distance_metric: euclidean
+    distance_metric: l2_distance
     candidate_pool: held_out_plus_training
-    tie_handling: strict
+    tie_handling: worst_rank
     rank_denominator: n_minus_1
     details: Rank the matched perturbation centroid against other single-perturbation centroids by Euclidean distance
       in expression space, using the published Systema definition.
@@ -830,8 +822,8 @@ protocols:
   - scperturbench
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -841,8 +833,8 @@ protocols:
       - upstream
       - port
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - breadth
@@ -851,8 +843,8 @@ protocols:
     details: Compare the observed and predicted changes from controls.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps:
     - operation: subtract_reference
@@ -862,8 +854,8 @@ protocols:
       - upstream
       - port
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - breadth
@@ -871,7 +863,7 @@ protocols:
     - port
     details: Compare the observed and predicted changes from controls.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 100 observed DE genes under the named scPerturBench protocol.
     target_gene_policy:
       policy: unspecified
@@ -900,11 +892,10 @@ protocols:
         method='t-test')`); Scanpy computes Benjamini-Hochberg adjusted p-values by default, though selection
         uses `abs(scores)` without p-value filtering.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: PCC Δ
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -935,13 +926,13 @@ protocols:
   - scperturbench
   observed_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - breadth
@@ -950,13 +941,13 @@ protocols:
     details: Compare the observed and predicted mean expression values.
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - breadth
@@ -964,7 +955,7 @@ protocols:
     - port
     details: Compare the observed and predicted mean expression values.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 100 observed DE genes under the named scPerturBench protocol.
     target_gene_policy:
       policy: unspecified
@@ -993,11 +984,10 @@ protocols:
         method='t-test')`); Scanpy computes Benjamini-Hochberg adjusted p-values by default, though selection
         uses `abs(scores)` without p-value filtering.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: MSE
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -1017,13 +1007,13 @@ protocols:
   - scperturbench
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Scored single-cell expression on the benchmark gene axis. The Zo-1 port is unavailable.
     evidence:
@@ -1032,13 +1022,13 @@ protocols:
     - upstream
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Scored single-cell expression on the benchmark gene axis. The Zo-1 port is unavailable.
     evidence:
@@ -1046,7 +1036,7 @@ protocols:
     - port
     - upstream
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 100 observed DE genes under the named scPerturBench protocol.
     target_gene_policy:
       policy: unspecified
@@ -1073,11 +1063,10 @@ protocols:
         method='t-test')`); Scanpy computes Benjamini-Hochberg adjusted p-values by default, though selection
         uses `abs(scores)` without p-value filtering.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: E-distance
   metric_canonical: energy_distance
-  ranking_equivalence_family: energy-distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1106,13 +1095,13 @@ protocols:
   - scperturbench
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Scored single-cell expression on the benchmark gene axis. The Zo-1 port is unavailable.
     evidence:
@@ -1121,13 +1110,13 @@ protocols:
     - upstream
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Scored single-cell expression on the benchmark gene axis. The Zo-1 port is unavailable.
     evidence:
@@ -1135,7 +1124,7 @@ protocols:
     - port
     - upstream
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 100 observed DE genes under the named scPerturBench protocol.
     target_gene_policy:
       policy: unspecified
@@ -1162,11 +1151,10 @@ protocols:
         method='t-test')`); Scanpy computes Benjamini-Hochberg adjusted p-values by default, though selection
         uses `abs(scores)` without p-value filtering.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: marginal_distribution
   metric_reported: symmetric KL
   metric_canonical: symmetric_gaussian_kl
-  ranking_equivalence_family: symmetric-gaussian-kl
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1195,13 +1183,13 @@ protocols:
   - scperturbench
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Scored single-cell expression on the benchmark gene axis. The Zo-1 port is unavailable.
     evidence:
@@ -1210,13 +1198,13 @@ protocols:
     - upstream
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: unknown
     steps: []
     output:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
     pipeline_completeness: partial
     details: Scored single-cell expression on the benchmark gene axis. The Zo-1 port is unavailable.
     evidence:
@@ -1224,7 +1212,7 @@ protocols:
     - port
     - upstream
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: Top 100 observed DE genes under the named scPerturBench protocol.
     target_gene_policy:
       policy: unspecified
@@ -1251,11 +1239,10 @@ protocols:
         method='t-test')`); Scanpy computes Benjamini-Hochberg adjusted p-values by default, though selection
         uses `abs(scores)` without p-value filtering.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: joint_distribution
   metric_reported: Wasserstein
-  metric_canonical: sinkhorn_wasserstein
-  ranking_equivalence_family: sinkhorn-wasserstein
+  metric_canonical: sinkhorn_distance
   comparison_axis: across_cells_and_features_per_condition
   reference_population: none
   code_review:
@@ -1284,14 +1271,14 @@ protocols:
   - b3
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval
@@ -1299,21 +1286,21 @@ protocols:
       control, including gene-level log-fold changes.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval
     details: Begin with the predicted per-condition differential-expression table relative to the query-context
       control, including gene-level log-fold changes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -1342,11 +1329,10 @@ protocols:
       details: Rank predicted significant genes by absolute log-fold change and compare with the observed list
         at its size.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap@N
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1394,14 +1380,14 @@ protocols:
   - chemical_few
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval
@@ -1409,21 +1395,21 @@ protocols:
       control, including gene-level log-fold changes.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval
     details: Begin with the predicted per-condition differential-expression table relative to the query-context
       control, including gene-level log-fold changes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: not_applicable
@@ -1450,11 +1436,10 @@ protocols:
       details: Rank predicted significant genes by absolute log-fold change and compare with the observed list
         at its size.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE overlap@N
   metric_canonical: set_overlap_at_truth_size
-  ranking_equivalence_family: set-overlap-at-truth-size
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1502,14 +1487,14 @@ protocols:
   - b3
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval
@@ -1517,21 +1502,21 @@ protocols:
       control, including gene-level log-fold changes.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval
     details: Begin with the predicted per-condition differential-expression table relative to the query-context
       control, including gene-level log-fold changes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -1556,11 +1541,10 @@ protocols:
       applies_to: observed
       details: Observed significant genes define the evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE direction
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1602,14 +1586,14 @@ protocols:
   - b3
   observed_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval
@@ -1617,21 +1601,21 @@ protocols:
       control, including gene-level log-fold changes.
   predicted_representation:
     input_state:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
       expression_scale: other
       reference_population: control
     steps: []
     output:
-      population: DE
-      space: GEX
+      population: differential_expression
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - cell_eval
     details: Begin with the predicted per-condition differential-expression table relative to the query-context
       control, including gene-level log-fold changes.
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     details: All features on the study-defined output axis.
     target_gene_policy:
       policy: unspecified
@@ -1656,11 +1640,10 @@ protocols:
       applies_to: observed
       details: Observed significant genes define the evaluation panel.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: differential_expression
   metric_reported: DE Spearman
   metric_canonical: spearman
-  ranking_equivalence_family: spearman
   comparison_axis: across_features_per_condition
   reference_population: control
   code_review:
@@ -1711,7 +1694,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: fold
     function: mean
-    weight_source: uniform
     details: Average scores across GEARS seeds 1–3 within each dataset.
     evidence:
     - systema

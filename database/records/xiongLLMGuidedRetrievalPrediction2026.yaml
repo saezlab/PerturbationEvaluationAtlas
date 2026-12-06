@@ -178,8 +178,8 @@ protocols:
   - closed_world_heldout_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -189,8 +189,8 @@ protocols:
         matching by plate or dose.
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Main-text preprocessing is log normalization followed by condition averaging. Appendix B gives the
       control-well definition but does not detail the normalization routine.
@@ -199,8 +199,8 @@ protocols:
     - vehicle
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -213,8 +213,8 @@ protocols:
       details: Average the control-subtracted expression profiles uniformly over the valid neighbors selected by
         the LLM.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The target-line responses here belong to neighbors. The selector sees names, and invalid and duplicate
       selections are removed before aggregation.
@@ -224,7 +224,7 @@ protocols:
     - average
     - neighbors
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The 2,000 most highly variable genes. The HVG selection implementation and split used for selection
       are unspecified.
     target_gene_policy:
@@ -234,10 +234,9 @@ protocols:
       details: Small-molecule treatment. The comparison has no genetically targeted transcript.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_canonical: cosine_similarity
-  ranking_equivalence_family: cosine
   comparison_axis: across_features_per_condition
   metric_reported: Cosine similarity
   reference_population: control
@@ -273,8 +272,8 @@ protocols:
   - closed_world_heldout_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -284,8 +283,8 @@ protocols:
         matching by plate or dose.
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Main-text preprocessing is log normalization followed by condition averaging. Appendix B gives the
       control-well definition but does not detail the normalization routine.
@@ -294,8 +293,8 @@ protocols:
     - vehicle
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -308,8 +307,8 @@ protocols:
       details: Average the control-subtracted expression profiles uniformly over the valid neighbors selected by
         the LLM.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The target-line responses here belong to neighbors. The selector sees names, and invalid and duplicate
       selections are removed before aggregation.
@@ -319,7 +318,7 @@ protocols:
     - average
     - neighbors
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The 2,000 most highly variable genes. The HVG selection implementation and split used for selection
       are unspecified.
     target_gene_policy:
@@ -329,10 +328,9 @@ protocols:
       details: Small-molecule treatment. The comparison has no genetically targeted transcript.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_canonical: mae
-  ranking_equivalence_family: absolute-error
   comparison_axis: across_features_per_condition
   metric_reported: Mean absolute error
   reference_population: control
@@ -368,8 +366,8 @@ protocols:
   - closed_world_heldout_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -379,8 +377,8 @@ protocols:
         matching by plate or dose.
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Main-text preprocessing is log normalization followed by condition averaging. Appendix B gives the
       control-well definition but does not detail the normalization routine.
@@ -389,8 +387,8 @@ protocols:
     - vehicle
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -403,8 +401,8 @@ protocols:
       details: Average the control-subtracted expression profiles uniformly over the valid neighbors selected by
         the LLM.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The target-line responses here belong to neighbors. The selector sees names, and invalid and duplicate
       selections are removed before aggregation.
@@ -414,7 +412,7 @@ protocols:
     - average
     - neighbors
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The 2,000 most highly variable genes. The HVG selection implementation and split used for selection
       are unspecified.
     target_gene_policy:
@@ -424,10 +422,9 @@ protocols:
       details: Small-molecule treatment. The comparison has no genetically targeted transcript.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_canonical: mse
-  ranking_equivalence_family: squared-error
   comparison_axis: across_features_per_condition
   metric_reported: Mean squared error
   reference_population: control
@@ -463,8 +460,8 @@ protocols:
   - closed_world_heldout_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -474,8 +471,8 @@ protocols:
         matching by plate or dose.
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Main-text preprocessing is log normalization followed by condition averaging. Appendix B gives the
       control-well definition but does not detail the normalization routine.
@@ -484,8 +481,8 @@ protocols:
     - vehicle
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -498,8 +495,8 @@ protocols:
       details: Average the control-subtracted expression profiles uniformly over the valid neighbors selected by
         the LLM.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The target-line responses here belong to neighbors. The selector sees names, and invalid and duplicate
       selections are removed before aggregation.
@@ -509,7 +506,7 @@ protocols:
     - average
     - neighbors
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The 2,000 most highly variable genes. The HVG selection implementation and split used for selection
       are unspecified.
     target_gene_policy:
@@ -519,10 +516,9 @@ protocols:
       details: Small-molecule treatment. The comparison has no genetically targeted transcript.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_canonical: direction_accuracy
-  ranking_equivalence_family: direction-agreement
   comparison_axis: across_features_per_condition
   metric_reported: Sign accuracy
   reference_population: control
@@ -563,8 +559,8 @@ protocols:
   - closed_world_heldout_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -574,8 +570,8 @@ protocols:
         matching by plate or dose.
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Main-text preprocessing is log normalization followed by condition averaging. Appendix B gives the
       control-well definition but does not detail the normalization routine.
@@ -584,8 +580,8 @@ protocols:
     - vehicle
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -598,8 +594,8 @@ protocols:
       details: Average the control-subtracted expression profiles uniformly over the valid neighbors selected by
         the LLM.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The target-line responses here belong to neighbors. The selector sees names, and invalid and duplicate
       selections are removed before aggregation.
@@ -609,7 +605,7 @@ protocols:
     - average
     - neighbors
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The 2,000 most highly variable genes. The HVG selection implementation and split used for selection
       are unspecified.
     target_gene_policy:
@@ -619,10 +615,9 @@ protocols:
       details: Small-molecule treatment. The comparison has no genetically targeted transcript.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   metric_reported: Pearson correlation
   reference_population: control
@@ -658,8 +653,8 @@ protocols:
   - closed_world_heldout_drugs
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -669,8 +664,8 @@ protocols:
         matching by plate or dose.
       reference_population: control
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: Main-text preprocessing is log normalization followed by condition averaging. Appendix B gives the
       control-well definition but does not detail the normalization routine.
@@ -679,8 +674,8 @@ protocols:
     - vehicle
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: log_expression
     steps:
     - operation: mean_expression_across_cells
@@ -693,8 +688,8 @@ protocols:
       details: Average the control-subtracted expression profiles uniformly over the valid neighbors selected by
         the LLM.
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     details: The target-line responses here belong to neighbors. The selector sees names, and invalid and duplicate
       selections are removed before aggregation.
@@ -704,7 +699,7 @@ protocols:
     - average
     - neighbors
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: The 2,000 most highly variable genes. The HVG selection implementation and split used for selection
       are unspecified.
     target_gene_policy:
@@ -714,10 +709,9 @@ protocols:
       details: Small-molecule treatment. The comparison has no genetically targeted transcript.
     k: 2000
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
-  metric_canonical: linear_regression_r2
-  ranking_equivalence_family: squared-pearson
+  metric_canonical: squared_pearson
   comparison_axis: across_features_per_condition
   metric_reported: R² of linear regression
   reference_population: control
@@ -759,7 +753,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - sign_mean
     confidence: explicit

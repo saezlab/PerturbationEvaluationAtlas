@@ -132,8 +132,8 @@ protocols:
   - few_shot_unseen_cell_context
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: mean_expression_across_cells
@@ -164,8 +164,8 @@ protocols:
       - pseudobulk_shift_preprocessing
       - hesc_shift_code
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - response_construction
@@ -175,14 +175,14 @@ protocols:
       subtract the non-targeting-control pseudobulk
   predicted_representation:
     input_state:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
       expression_scale: log_expression
       reference_population: control
     steps: []
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: complete
     evidence:
     - metric_definition
@@ -190,7 +190,7 @@ protocols:
     details: Ridge-regression and zero-shot SCMG predictors directly output predicted 18,108-gene pseudobulk expression-shift
       vectors in the same log1p-CP10K shift space without post-processing.
   comparison_features:
-    feature_set: All
+    feature_set: all
     k: 18108
     target_gene_policy:
       policy: ordinary
@@ -203,11 +203,10 @@ protocols:
         18,108 mapped human genes in adata_true.X[i, :] and adata_query.layers['predicted_X'][i, :] without dropping
         or force-including the perturbed target gene.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson correlation between predicted and measured expression-shift vectors
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:

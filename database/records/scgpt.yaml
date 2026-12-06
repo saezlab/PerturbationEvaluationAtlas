@@ -194,8 +194,8 @@ protocols:
   - replogle_k562_gwps_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -216,8 +216,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_setup
@@ -225,8 +225,8 @@ protocols:
       any perturbed genes omitted by HVG selection
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -247,15 +247,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_setup
     details: per-cell total-count normalization followed by log transformation; 5,000 highly variable genes plus
       any perturbed genes omitted by HVG selection
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 5,000 HVGs with all perturbation-target genes force-included
     k: 5000
     target_gene_policy:
@@ -270,11 +270,10 @@ protocols:
         prebuilt GEARS PertData without its own HVG-plus-targets preprocessing script, confidence is explicit rather
         than code_backed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -303,8 +302,8 @@ protocols:
   - replogle_k562_gwps_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -325,8 +324,8 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_setup
@@ -334,8 +333,8 @@ protocols:
       any perturbed genes omitted by HVG selection
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -356,15 +355,15 @@ protocols:
       - context
       - perturbation
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_setup
     details: per-cell total-count normalization followed by log transformation; 5,000 highly variable genes plus
       any perturbed genes omitted by HVG selection
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific rank_genes_groups_cov_all order
     k: 20
@@ -392,11 +391,10 @@ protocols:
         and corr_over_genes evaluates uncentered and control-centered Pearson correlation directly on those 20 genes
         without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson de
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: none
   code_review:
@@ -424,8 +422,8 @@ protocols:
   - replogle_k562_gwps_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -449,8 +447,8 @@ protocols:
       reference_population: control
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_setup
@@ -458,8 +456,8 @@ protocols:
       any perturbed genes omitted by HVG selection
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -483,15 +481,15 @@ protocols:
       reference_population: control
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_setup
     details: per-cell total-count normalization followed by log transformation; 5,000 highly variable genes plus
       any perturbed genes omitted by HVG selection
   comparison_features:
-    feature_set: HVG
+    feature_set: hvg
     details: 5,000 HVGs with all perturbation-target genes force-included
     k: 5000
     target_gene_policy:
@@ -506,11 +504,10 @@ protocols:
         prebuilt GEARS PertData without its own HVG-plus-targets preprocessing script, confidence is explicit rather
         than code_backed.
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -550,8 +547,8 @@ protocols:
   - replogle_k562_gwps_unseen_gene
   observed_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -575,8 +572,8 @@ protocols:
       reference_population: control
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_setup
@@ -584,8 +581,8 @@ protocols:
       any perturbed genes omitted by HVG selection
   predicted_representation:
     input_state:
-      population: SC
-      space: GEX
+      population: single_cell
+      space: gene_expression
       expression_scale: counts
     steps:
     - operation: normalize_counts
@@ -609,15 +606,15 @@ protocols:
       reference_population: control
       details: all control cells
     output:
-      population: PBULK
-      space: GEX
+      population: pseudobulk
+      space: gene_expression
     pipeline_completeness: partial
     evidence:
     - benchmark_setup
     details: per-cell total-count normalization followed by log transformation; 5,000 highly variable genes plus
       any perturbed genes omitted by HVG selection
   comparison_features:
-    feature_set: DEG
+    feature_set: deg
     feature_ranking_basis: significance
     details: observed condition-specific rank_genes_groups_cov_all order
     k: 20
@@ -645,11 +642,10 @@ protocols:
         and corr_over_genes evaluates uncentered and control-centered Pearson correlation directly on those 20 genes
         without excluding or force-including the perturbed target gene(s).
   feature_weighting:
-    weighting: uniform
+    scheme: unweighted
   metric_family: centroid
   metric_reported: Pearson delta+de
   metric_canonical: pearson
-  ranking_equivalence_family: pearson
   comparison_axis: across_features_per_condition
   reference_population: control
   reference_construction:
@@ -693,7 +689,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definition
     - perturbation_mean_reduction_code
@@ -712,7 +707,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definition
     - perturbation_mean_reduction_code
@@ -731,7 +725,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definition
     - perturbation_mean_reduction_code
@@ -750,7 +743,6 @@ reporting_pipelines:
   - operation: aggregation
     unit: perturbation
     function: mean
-    weight_source: uniform
     evidence:
     - metric_definition
     - perturbation_mean_reduction_code

@@ -19,23 +19,26 @@ import { useAtlasData, useAtlasEvidence, useAtlasReportingPipelines } from './us
 const DEFAULT_INTERVENTION = 'genetic:1'
 const DEFAULT_YEAR_TO = new Date().getFullYear()
 
-type ProtocolFilterKey =
+export type ProtocolFilterKey =
   | 'metricFamily' | 'metric' | 'population' | 'referencePopulation'
   | 'featureSet' | 'size' | 'targetPolicy' | 'space' | 'weighting' | 'deObject'
-type ProtocolFilters = Record<ProtocolFilterKey, Set<string>>
-type EvaluationScope = 'per-condition' | 'cross-condition'
+  | 'crossPerturbation'
+export type ProtocolFilters = Record<ProtocolFilterKey, Set<string>>
+export type EvaluationScope = 'per-condition' | 'cross-condition'
 
 function emptyFilters(): ProtocolFilters {
   return {
     metricFamily: new Set(), metric: new Set(), population: new Set(),
     referencePopulation: new Set(), featureSet: new Set(), size: new Set(),
     targetPolicy: new Set(), space: new Set(), weighting: new Set(), deObject: new Set(),
+    crossPerturbation: new Set(),
   }
 }
 
 const PROTOCOL_FILTER_KEYS: readonly ProtocolFilterKey[] = [
   'metricFamily', 'metric', 'population', 'referencePopulation',
   'featureSet', 'size', 'targetPolicy', 'space', 'weighting', 'deObject',
+  'crossPerturbation',
 ]
 
 function parseAtlasQuery(query = ''): {
@@ -48,13 +51,16 @@ function parseAtlasQuery(query = ''): {
   const rawInterventions = params.getAll('intervention').flatMap((v) => v.split(',')).filter(Boolean)
   const allInterventions = rawInterventions.includes('all')
   const interventions = allInterventions ? [] : rawInterventions
-  const rawScope = params.get('evaluationScope')
-  const evaluationScope: EvaluationScope = rawScope === 'cross-condition' ? 'cross-condition' : 'per-condition'
   const protocolFilters = emptyFilters()
   for (const key of PROTOCOL_FILTER_KEYS) {
     const values = params.getAll(key).filter(Boolean)
     if (values.length) protocolFilters[key] = new Set(values)
   }
+  const rawScope = params.get('evaluationScope')
+  const evaluationScope: EvaluationScope =
+    rawScope === 'cross-condition' || (rawScope === null && protocolFilters.crossPerturbation.size > 0)
+      ? 'cross-condition'
+      : 'per-condition'
   return { allInterventions, interventions, evaluationScope, protocolFilters }
 }
 
@@ -62,21 +68,21 @@ const FILTER_LABELS: Record<ProtocolFilterKey, string> = {
   metricFamily: 'Metric family', metric: 'Metric', population: 'Representation',
   referencePopulation: 'Reference population', featureSet: 'Feature set',
   size: 'Feature number', targetPolicy: 'Target-gene policy', space: 'Feature space', weighting: 'Feature weighting',
-  deObject: 'DE object',
+  deObject: 'DE object', crossPerturbation: 'Cross-condition mode',
 }
-const PRIMARY_PROTOCOL_FILTERS: ProtocolFilterKey[] = ['population', 'metric']
+const PRIMARY_PROTOCOL_FILTERS: ProtocolFilterKey[] = ['population', 'metric', 'crossPerturbation']
 const SECONDARY_PROTOCOL_FILTERS: ProtocolFilterKey[] = [
   'space', 'referencePopulation', 'featureSet', 'size', 'targetPolicy', 'weighting', 'deObject', 'metricFamily',
 ]
 
 const GUIDE_PROTOCOL_ROWS = [
-  { key: 'population', label: 'Representation', first: 'PBULK', second: 'PBULK', colorKey: 'population', colorValue: 'PBULK' },
-  { key: 'space', label: 'Feature space', first: 'GEX', second: 'GEX', colorKey: 'space', colorValue: 'GEX' },
+  { key: 'population', label: 'Representation', first: 'PBULK', second: 'PBULK', colorKey: 'population', colorValue: 'pseudobulk' },
+  { key: 'space', label: 'Feature space', first: 'GEX', second: 'GEX', colorKey: 'space', colorValue: 'gene_expression' },
   { key: 'referencePopulation', label: 'Reference population', first: 'Control', second: 'Control', colorKey: 'referencePopulation', colorValue: 'Control' },
-  { key: 'featureSet', label: 'Feature set', first: 'DEG', second: 'DEG', colorKey: 'featureSet', colorValue: 'DEG', focal: true },
+  { key: 'featureSet', label: 'Feature set', first: 'DEG', second: 'DEG', colorKey: 'featureSet', colorValue: 'deg', focal: true },
   { key: 'size', label: 'Feature number', first: '51–250', second: '51–250', colorKey: 'size', colorValue: '51-250' },
   { key: 'targetPolicy', label: 'Target-gene policy', first: 'Ordinary', second: 'Own target excluded', colorKey: 'targetPolicy', colorValue: 'ordinary', secondColorValue: 'exclude_own_target', focal: true, changed: true },
-  { key: 'weighting', label: 'Feature weighting', first: 'Uniform', second: 'Uniform', colorKey: 'weighting', colorValue: 'uniform' },
+  { key: 'weighting', label: 'Feature weighting', first: 'Unweighted', second: 'Unweighted', colorKey: 'weighting', colorValue: 'unweighted' },
   { key: 'deObject', label: 'DE object', first: 'N/A', second: 'N/A', colorKey: 'deObject', colorValue: 'N/A' },
   { key: 'metric', label: 'Metric', first: 'Pearson', second: 'Cosine', colorKey: 'metricGroup', colorValue: 'Expression centroid', changed: true },
 ]
@@ -358,11 +364,12 @@ export function AtlasPage({ query = '' }: { query?: string }) {
 
   const filteredProtocolIds = useMemo(() => new Set(
     allContextProtocols.filter((protocol) =>
-      (Object.keys(protocolFilters) as ProtocolFilterKey[]).every((key) =>
-        protocolFilters[key].size === 0 || protocolFilters[key].has(protocol[key]),
-      ),
+      (Object.keys(protocolFilters) as ProtocolFilterKey[]).every((key) => {
+        if (key === 'crossPerturbation' && evaluationScope !== 'cross-condition') return true
+        return protocolFilters[key].size === 0 || protocolFilters[key].has(protocol[key])
+      }),
     ).map((protocol) => protocol.id),
-  ), [allContextProtocols, protocolFilters])
+  ), [allContextProtocols, protocolFilters, evaluationScope])
 
   const roleAndYearPapers = useMemo(() => {
     if (!data) return []
@@ -473,6 +480,17 @@ export function AtlasPage({ query = '' }: { query?: string }) {
     setSelectedTargetContexts((current) => new Set([...current].filter((value) => !available.has(value))))
     resetScopeDependentView()
   }
+  function changeEvaluationScope(nextScope: EvaluationScope) {
+    setEvaluationScope(nextScope)
+    if (nextScope === 'per-condition') {
+      setProtocolFilters((current) => (
+        current.crossPerturbation.size
+          ? { ...current, crossPerturbation: new Set() }
+          : current
+      ))
+    }
+    setSelection(null)
+  }
   function toggleProtocolFilter(key: ProtocolFilterKey, value: string) {
     setProtocolFilters((current) => {
       const next = { ...current, [key]: new Set(current[key]) }
@@ -522,8 +540,29 @@ export function AtlasPage({ query = '' }: { query?: string }) {
             ? ` Registered members (${selectedCollection.constituent_scope}): ${selectedCollection.constituent_dataset_ids.map((id) => datasetNamesById.get(id) ?? formatToken(id)).join(', ')}.`
             : ` Registered membership is ${selectedCollection.constituent_scope}; no local constituent records are listed yet.`}
         </p> : null}
-        <div className="protocol-controls" ref={protocolControlsRef}><span className="protocol-filter-label">Protocol filters</span>
-          {PRIMARY_PROTOCOL_FILTERS.map((key) => <MultiFilter
+        <div className="protocol-controls" ref={protocolControlsRef}>
+          <div className="column-grouping-control atlas-scope-control" role="group" aria-label="Comparison scope">
+            <span className="protocol-filter-label">Scope</span>
+            <div className="segmented-control">
+              <button
+                type="button"
+                aria-pressed={evaluationScope === 'per-condition'}
+                className={evaluationScope === 'per-condition' ? 'is-active' : ''}
+                onClick={() => changeEvaluationScope('per-condition')}
+              >Per-condition</button>
+              <button
+                type="button"
+                aria-pressed={evaluationScope === 'cross-condition'}
+                className={evaluationScope === 'cross-condition' ? 'is-active' : ''}
+                onClick={() => changeEvaluationScope('cross-condition')}
+              >Cross-condition</button>
+            </div>
+          </div>
+          <span className="protocol-filter-label">Protocol filters</span>
+          {(evaluationScope === 'cross-condition'
+            ? PRIMARY_PROTOCOL_FILTERS
+            : PRIMARY_PROTOCOL_FILTERS.filter((key) => key !== 'crossPerturbation')
+          ).map((key) => <MultiFilter
             key={key} filterKey={key} values={protocolFilterValues[key]}
             selected={protocolFilters[key]} onChange={toggleProtocolFilter}
           />)}
@@ -549,19 +588,15 @@ export function AtlasPage({ query = '' }: { query?: string }) {
                 <option value="main">Only main</option>
                 <option value="supplementary">Only supplementary</option>
               </select></label>
-              <label><span>Comparison scope</span><select value={evaluationScope} onChange={(event) => setEvaluationScope(event.target.value as EvaluationScope)}>
-                <option value="per-condition">Per-condition</option>
-                <option value="cross-condition">Cross-condition</option>
-              </select></label>
-              <fieldset><legend>Publication role</legend>{VISIBLE_ROLE_ORDER.map((role) => <label key={role}>
-                <input type="checkbox" checked={roles.has(role)} onChange={() => toggleRole(role)} />
-                {ROLE_LABELS[role]}
-              </label>)}</fieldset>
               <label><span>Publication year</span><span className="atlas-view-year-range">
                 <input type="number" min="2010" max="2030" value={yearFrom} onChange={(event) => setYearFrom(Number(event.target.value))} />
                 <i>–</i>
                 <input type="number" min="2010" max="2030" value={yearTo} onChange={(event) => setYearTo(Number(event.target.value))} />
               </span></label>
+              <fieldset><legend>Publication role</legend>{VISIBLE_ROLE_ORDER.map((role) => <label key={role}>
+                <input type="checkbox" checked={roles.has(role)} onChange={() => toggleRole(role)} />
+                {ROLE_LABELS[role]}
+              </label>)}</fieldset>
             </div>
           </details>
           <div className="column-grouping-control" role="group" aria-label="Column grouping">
