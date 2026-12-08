@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T10:14:30+00:00",
+  "generated_at": "2026-12-08T23:33:50+00:00",
   "generator": {
     "repository": "scPertEval-reproducibility",
     "module": "analyses.web_export",
-    "commit": "a9fe7a4293f3fadd1648e72863dd52074bc29f46",
+    "commit": "9a23bb54afdd94ea6cfc507724f6a691842c71dd",
     "dirty": false
   },
-  "atlas_revision": "6ecd92a0ac8267852b57c8bb37e828d98f2c198d",
+  "atlas_revision": "6ecd92a",
   "protocol_universe_atlas_revision": "6ecd92a0ac8267852b57c8bb37e828d98f2c198d",
   "scperteval_revision": "a957c5760754b6290f5baf2683447419274acbdb",
   "census_inputs_sha256": {
@@ -18,18 +18,18 @@
     "public/data/datasets.json": "c7c4a1ebbbb8b5e2ae10ca5620b256919d09b5c1103407dca085ec20f3bcfba2"
   },
   "ranking_source_data_sha256": {
-    "aggregation-comparisons.csv": "512a9695304157df7f5544b5181521a2f07f9b55c2edc62418afb1759f016da8",
-    "bump-plot-candidates.csv": "55082db6d6a4b03e2660aadd0b6d4308fad5551d25cd5a35f09ca063ac4b1772",
-    "bump-plot-source.csv": "fe5be5d0410b804c3f369c7274d385f9b5fa4bf72ae7226e138e3860d5e63d16",
-    "canonical-scores.csv.gz": "8feb4b83bcbd6e7c113fe384f0b5eb0eadf3dfc9d653c3adc1b001b926b93730",
-    "concrete-factor-contrasts.csv": "47b5317014e147d91dea5f47a1b62e45a4f85476e91a2fadecfdb1d74ec83a32",
-    "factor-sensitivity.csv": "3a75f419421d3d5cb9421169989ee75704cf96a06b9911ec951081ec127d3987",
-    "protocol-pair-comparisons.csv": "dac37b094a648898f454c25d95698474781fb29bb670684d5131ea60a14e0e99",
-    "protocol-pair-model-ranks.csv": "727836c6a93536ab7353e507b8afa7074f39fa6ca472929fab3a8a41000ab1bb",
-    "protocol-rankings.csv": "2747d092fb2cd9af3953c515dd6bf7d4c2b76bcb527f5cf47a7cee464a701913",
-    "protocol-winners.csv": "3103537afdb80f63a821cecf2862c8e2332a90204d5d5ec3af7ef41a278f07d7",
-    "task-protocol-disagreement.csv": "5cc0ef491fc2cf36dd333868653bdc9a9eae5e73f0366467fad3450ae2b904a0",
-    "winner-shares.csv": "413b8833c08c4179963c4c08c423b27d6cf6983ef5a483615161d9a5d42be5bf"
+    "aggregation-comparisons.csv": "e67cd6fe16d61be8853deaddeb26d39bb109c7943e7cb3e4039a98733becd3dc",
+    "bump-plot-candidates.csv": "f7a6ed8cfb5a344f37f8408ae2be2cf3f3e4503cf15a1c2da62b0373d2b35521",
+    "bump-plot-source.csv": "dbe4cefc8c1996a2ad7134f6221a2878df8733b31e56021966bd83d14dff7df0",
+    "canonical-scores.csv.gz": "3de7301f528945fbb1b8a66897f987bcdaf12a9c222791fc8ec84ae296278425",
+    "concrete-factor-contrasts.csv": "341b7cee5d1dff89f1b61cc10bfb61c9632a927f857a70eab089d1f8add11a10",
+    "factor-sensitivity.csv": "cbfab982856d9babd6886f2790996a4b275313d1d989b334b91700a2764856a6",
+    "protocol-pair-comparisons.csv": "3ed0f05e4fcb0fc690dde6814c1344b694740a2708b1d8be2aabe26adf0ae0bb",
+    "protocol-pair-model-ranks.csv": "b472b736d014c3bff9a2deb680d56dd7dd6eee58f5025a9038a45e97f1671f61",
+    "protocol-rankings.csv": "8dd0394b5a833eb357ef6dfd6b3cc3694baec8e4a188e26f27d9c0a07b91c440",
+    "protocol-winners.csv": "24f0f484c7f1d9e1be677246d24301d2942fee87c753e40c2e77d43bf305df09",
+    "task-protocol-disagreement.csv": "83cee5fed5fcd86e282654fb50e8606f0f4071097d41efa70b6afb1ede5ace7a",
+    "winner-shares.csv": "b2a33fefccf0bee0150357eaeccdf57e7f99fd9e540fa82088dcdfd4e1f4a238"
   },
   "ranking_rules": {
     "coverage_threshold": 0.75,
@@ -38,7 +38,7 @@
     "winner_tie_credit": "fractional"
   },
   "files_sha256": {
-    "evaluation-diversity.json": "8b7dd12250670bcc515323b7e006f6e7efb910b0fd2012a5c7bc735a5adf369f",
-    "protocol-explorer.json": "d8b2e936255f02fdeac00714cd3f19422c329b1cb09825449b3b3230c5c2d8c5"
+    "evaluation-diversity.json": "ae1cc376a2402e78a194006f97d7dc03c5da7acc37ae8cbd482ce9e7adf1fa29",
+    "protocol-explorer.json": "0a0c4a8796eed825100829b2761089a04569074748825a882416eec8ae7758e8"
   }
 }
