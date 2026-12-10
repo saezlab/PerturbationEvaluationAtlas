@@ -61,7 +61,7 @@ describe('protocol explorer snapshot', () => {
   it('shows the curated manuscript examples with their winners', () => {
     const examples: [string, string, string, Side['aggregation'], string, string][] = [
       ['essential_perturbation_generalization', 'atlas-82fa0e6eeea5', 'atlas-a59ef7a63008', 'mean', 'tabicl', 'scgpt'],
-      ['genetic_context_transfer', 'atlas-c71f67d8c406', 'atlas-aba5a0c5e9da', 'mean', 'linear', 'no-change'],
+      ['genetic_context_transfer', 'atlas-c71f67d8c406', 'atlas-aba5a0c5e9da', 'mean', 'linear', 'txpert-xcell-gat'],
       ['chemical_context_transfer', 'atlas-a742ad649071', 'atlas-91bc534a0bfd', 'mean', 'linear', 'sams-vae-s'],
       ['chemical_context_transfer', 'atlas-a73f96af6466', 'atlas-a73f96af6466', 'median', 'sams-vae-s', 'no-change'],
     ]

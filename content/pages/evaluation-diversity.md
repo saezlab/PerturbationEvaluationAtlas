@@ -1,6 +1,6 @@
 # Evaluation practice diverges, and the choice of protocol changes which model wins
 
-Studies that address the same prediction task rarely evaluate their models in the same way: for 86–92% of pairs of such studies, not one evaluation protocol is shared. In a controlled benchmark, these differences are not cosmetic. Depending on the task, 60–65% of pairs of literature protocols select different best-performing models from the same predictions.
+Studies that address the same prediction task rarely evaluate their models in the same way: for 86–92% of pairs of such studies, not one evaluation protocol is shared. In a controlled benchmark, these differences are not cosmetic. Depending on the task, 60–67% of pairs of literature protocols select different best-performing models from the same predictions.
 
 ## How much do evaluation protocols differ?
 
@@ -22,9 +22,9 @@ Combined (right), the disagreement accumulates. Once feature selection is added,
 
 To test whether the divergence matters, we scored the same model predictions under every protocol that the literature uses repeatedly. Starting from the Atlas, we took each protocol family reported by at least two independent studies and implementable in [scPertEval](https://github.com/Virtual-Cell-Research-Community/scPertEval): 124 families (out of 189 recurring families), of which 124, 124, and 104 are compared across the three benchmark tasks.
 
-- **Genetic single, few-shot:** perturbation generalization on Replogle K562 essential genes, with perturbed genes held out in five folds. Eighteen models and four baselines.
-- **Genetic single, zero-shot:** genetic context transfer across four cell lines (K562, RPE1, HepG2, Jurkat), each held out in turn. Nine models and three baselines.
-- **Chemical single, zero-shot:** chemical context transfer across the three sci-Plex 3 cell lines (A549, K562, MCF7). Thirteen models and three baselines.
+- **Genetic single, few-shot:** perturbation generalization on Replogle K562 essential genes, with perturbed genes held out in five folds. Nineteen models and four baselines.
+- **Genetic single, zero-shot:** genetic context transfer across four cell lines (K562, RPE1, HepG2, Jurkat), each held out in turn. Eleven models and three baselines.
+- **Chemical single, zero-shot:** chemical context transfer across the three sci-Plex 3 cell lines (A549, K562, MCF7). Fifteen models and three baselines.
 
 The baselines are the training mean of each fold (Fold mean), a linear model, No change (the control profile), and, for unseen genetic perturbations, a CRISPR-informed mean that sets the targeted gene to zero. Under each protocol, scores were averaged within each fold and then across folds, and the model with the best average is the winner. Two protocols are compared on the evaluation units both of them define.
 
@@ -32,7 +32,7 @@ The baselines are the training mean of each fold (Fold mean), a linear model, No
 ranking-task-disagreement
 ```
 
-The winner depends on the protocol across all three tasks (65%, 63%, and 60% of protocol pairs), with 7, 7, and 10 different models ranking first in perturbation generalization, genetic context transfer, and chemical context transfer. In genetic context transfer, the linear baseline (66 of 124 protocols), the training mean (26 of 124), and PIE (25 of 124) split nearly all protocols among them, alongside two wins each for CPA, No change, and OCCAM and one for STATE, producing 63% winner disagreement. In chemical context transfer, SAMS-VAE wins 64 of 104 protocols, CRISP wins 14, trVAE and the training mean win 7 each, the linear baseline wins 4, PRnet wins 3 DEG-focused protocols, CMonge-RDKit wins 2, and bioLORD, scDisInFact, and Squidiff win 1 each.
+The winner depends on the protocol across all three tasks (67%, 67%, and 60% of protocol pairs), with 8, 7, and 11 different models ranking first in perturbation generalization, genetic context transfer, and chemical context transfer. In genetic context transfer, the linear baseline (62 of 124 protocols), the training mean (26 of 124), and PIE (25 of 124) split most protocols among them, alongside six wins for TxPert-GAT, two each for CPA and OCCAM, and one for STATE, producing 67% winner disagreement. In chemical context transfer, SAMS-VAE wins 64 of 104 protocols, CRISP wins 13, trVAE and the training mean win 7 each, the linear baseline wins 4, PRnet wins 3 DEG-focused protocols, CMonge-RDKit wins 2, and bioLORD, cycleCDR, scDisInFact, and Squidiff win 1 each.
 
 ```chart
 ranking-winner-shares
@@ -46,7 +46,7 @@ To attribute changes to individual choices, we compared protocol pairs that diff
 ranking-choice-sensitivity
 ```
 
-Changing the representation (pseudobulk, single-cell, or differential-expression comparison) changes the winner in 78% of matched pairs in the chemical task and 36–40% in the genetic tasks. Feature selection changes the winner in 39% of matched pairs for perturbation generalization, 40% for genetic context transfer, and 29% for chemical context transfer, while switching between mean and median aggregation changes the winner in 41% of chemical protocols and 18–22% of genetic protocols.
+Changing the representation (pseudobulk, single-cell, or differential-expression comparison) changes the winner in 78% of matched pairs in the chemical task and 38–49% in the genetic tasks. Feature selection changes the winner in 43% of matched pairs for perturbation generalization, 40% for genetic context transfer, and 30% for chemical context transfer, while switching between mean and median aggregation changes the winner in 42% of chemical protocols and 23% of genetic protocols.
 
 ```chart
 ranking-switches
