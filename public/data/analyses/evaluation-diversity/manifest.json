@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T10:49:45+00:00",
+  "generated_at": "2026-12-13T12:13:04+00:00",
   "generator": {
     "repository": "scPertEval-reproducibility",
     "module": "analyses.web_export",
-    "commit": "48a613c8450f57e290ac5764fd06493f14c9cb27",
+    "commit": "b6e6ba56902483613d00f7e55715020a20ed4bb0",
     "dirty": false
   },
   "atlas_revision": "d2b3bcb49e112fac59d6ec5450f61d7444184c3e",
@@ -19,9 +19,9 @@
   },
   "ranking_source_data_sha256": {
     "aggregation-comparisons.csv": "4e934abfd05165aa581c3668c72fad35772e2959887a3a4e31798bbb3c477504",
-    "bump-plot-candidates.csv": "f0853e8fde0da469dfe726b86f4058e0997cab6d6fbe71fccb1699e812dcb365",
-    "bump-plot-source.csv": "179e97ef66e2ea66b9b1bc97fb7fd0266feecc15616db3895c3e769352563bd9",
-    "canonical-scores.csv.gz": "e9e9472da93bf3e5695d80054c8c5f163f94979763b6c5e968de7ab14eb53d6b",
+    "bump-plot-candidates.csv": "925f5c2135258611aefaed752bd20c4c0064a2a7685af958cc92ffe13b35104e",
+    "bump-plot-source.csv": "5e770d061a3f6e365a7a6332a8e627acba85fbb8056f1cbc76ac0fef066b778e",
+    "canonical-scores.csv.gz": "d5e8647500cbbef2960712a32337fdb79bd4c6e9d3db63f0ada7e9bdcb3c3984",
     "concrete-factor-contrasts.csv": "117001da5ceb2d9bcb5ae83ec88fa6b833390583f61ccd319c1c3144908651d8",
     "factor-sensitivity.csv": "f9cc769ab595734dd5b0e7ad9b6ed4f9b1d594bf2247fde8cc68abff8fb68976",
     "protocol-pair-comparisons.csv": "44b3beeebe566d1e3a16c8ca9315971d8179bb5e0335fe000a7a7904e4216355",
