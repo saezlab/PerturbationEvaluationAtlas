@@ -1,10 +1,10 @@
 # Evaluation practice diverges, and the choice of protocol changes which model wins
 
-Studies that address the same prediction task rarely evaluate their models in the same way: for 86–92% of pairs of such studies, not one evaluation protocol is shared. In a controlled benchmark, these differences are not cosmetic. Depending on the task, 61–67% of pairs of literature protocols select different best-performing models from the same predictions.
+Studies that address the same prediction task rarely evaluate their models in the same way: for 85–92% of pairs of such studies, not one evaluation protocol is shared. In a controlled benchmark, these differences are not cosmetic. Depending on the task, 61–67% of pairs of literature protocols select different best-performing models from the same predictions.
 
 ## How much do evaluation protocols differ?
 
-We described every evaluation reported in the Atlas as a protocol: one combination of six evaluation choices from the [Evaluation Framework](#/framework): [population summarization](#/framework/population-summarization) (representation), [embedding](#/framework/embedding), [perturbation-effect isolation](#/framework/effect-isolation), [feature selection](#/framework/feature-selection) (including target-gene handling for genetic perturbations), feature weighting, and [metric](#/framework/metrics). The census covers 309 studies (240 model papers, 63 benchmark papers, and 6 community challenges) that together report 1,189 distinct protocols.
+We described every evaluation reported in the Atlas as a protocol: one combination of six evaluation choices from the [Evaluation Framework](#/framework): [population summarization](#/framework/population-summarization) (representation), [embedding](#/framework/embedding), [perturbation-effect isolation](#/framework/effect-isolation), [feature selection](#/framework/feature-selection) (including target-gene handling for genetic perturbations), feature weighting, and [metric](#/framework/metrics). The census covers 312 studies (243 model papers, 63 benchmark papers, and 6 community challenges) that together report 1,199 distinct protocols.
 
 Studies were grouped into prediction tasks by intervention modality and order (for example, single genetic perturbations) and by the data available from the target context: perturbation responses (few-shot) or only control cells (zero-shot). We report the six tasks with at least 30 studies.
 
@@ -14,13 +14,13 @@ For every pair of studies in a task, we asked whether they share a protocol. Bec
 census-disagreement
 ```
 
-Taken one at a time (left), four choices are rarely contested: at most 21% of pairs disagree on the representation, embedding, effect isolation, or feature weighting. Feature selection (59–80%, including target-gene handling) and the metric (38–57%) are where studies part ways.
+Taken one at a time (left), four choices are rarely contested: at most 21% of pairs disagree on the representation, embedding, effect isolation, or feature weighting. Feature selection (58–80%, including target-gene handling) and the metric (38–55%) are where studies part ways.
 
-Combined (right), the disagreement accumulates. Once feature selection is added, 73–87% of pairs share no protocol; with all six choices, 86–92% do not. A row adds its choice to every row above it, so how much a row adds depends on the order of the choices, which here follows the taxonomy.
+Combined (right), the disagreement accumulates. Once feature selection is added, 73–87% of pairs share no protocol; with all six choices, 85–92% do not. A row adds its choice to every row above it, so how much a row adds depends on the order of the choices, which here follows the taxonomy.
 
 ## Do these differences change which model wins?
 
-To test whether the divergence matters, we scored the same model predictions under every protocol that the literature uses repeatedly. Starting from the Atlas, we took each protocol family reported by at least two independent studies and implementable in [scPertEval](https://github.com/Virtual-Cell-Research-Community/scPertEval): 124 families (out of 189 recurring families), of which 124, 124, and 104 are compared across the three benchmark tasks.
+To test whether the divergence matters, we scored the same model predictions under every protocol that the literature uses repeatedly. Starting from the Atlas, we took each protocol family reported by at least two independent studies and implementable in [scPertEval](https://github.com/Virtual-Cell-Research-Community/scPertEval): 124 families (out of 191 recurring families), of which 124, 124, and 104 are compared across the three benchmark tasks.
 
 - **Genetic single, few-shot:** perturbation generalization on Replogle K562 essential genes, with perturbed genes held out in five folds. Nineteen models and four baselines.
 - **Genetic single, zero-shot:** genetic context transfer across four cell lines (K562, RPE1, HepG2, Jurkat), each held out in turn. Eleven models and three baselines.
@@ -46,7 +46,7 @@ To attribute changes to individual choices, we compared protocol pairs that diff
 ranking-choice-sensitivity
 ```
 
-Changing the representation (pseudobulk, single-cell, or differential-expression comparison) changes the winner in 80% of matched pairs in the chemical task and 38–49% in the genetic tasks. Feature selection changes the winner in 43% of matched pairs for perturbation generalization, 40% for genetic context transfer, and 35% for chemical context transfer, while switching between mean and median aggregation changes the winner in 41% of chemical protocols and 23–24% of genetic protocols.
+Changing the representation (pseudobulk, single-cell, or differential-expression comparison) changes the winner in 80% of matched pairs in the chemical task and 38–49% in the genetic tasks. Feature selection changes the winner in 43% of matched pairs for perturbation generalization, 40% for genetic context transfer, and 35% for chemical context transfer, while switching between mean and median aggregation changes the winner in 42% of chemical protocols and 23–24% of genetic protocols.
 
 ```chart
 ranking-switches

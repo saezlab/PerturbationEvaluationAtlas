@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T17:53:58+00:00",
+  "generated_at": "2026-12-13T10:49:45+00:00",
   "generator": {
     "repository": "scPertEval-reproducibility",
     "module": "analyses.web_export",
-    "commit": "f9fcc11e4cffa87d8237862cad18f89b160f6b8b",
+    "commit": "48a613c8450f57e290ac5764fd06493f14c9cb27",
     "dirty": false
   },
-  "atlas_revision": "6ecd92a0ac8267852b57c8bb37e828d98f2c198d",
-  "protocol_universe_atlas_revision": "6ecd92a0ac8267852b57c8bb37e828d98f2c198d",
+  "atlas_revision": "d2b3bcb49e112fac59d6ec5450f61d7444184c3e",
+  "protocol_universe_atlas_revision": "d2b3bcb49e112fac59d6ec5450f61d7444184c3e",
   "scperteval_revision": "a957c5760754b6290f5baf2683447419274acbdb",
   "census_inputs_sha256": {
-    "data/papers.csv": "f65178a0ce7ffc395d961f5361e85f852efaf975c6e689a9884277c06d79605c",
-    "data/protocols.csv": "a0923f5294bdb99fbe36baf0837d7a622c37c0fd2f1a55234778da9ec9e2c079",
-    "data/protocol_contexts.csv": "c6582b29469d86b49e8c88be40156db216f8286673ace6a89293741c8a0ba427",
-    "data/manifest.json": "c84da33591eaca6a51e3b78fe3e5df18f9f646e2d5a76c6bfef56d2496769478",
-    "public/data/datasets.json": "c7c4a1ebbbb8b5e2ae10ca5620b256919d09b5c1103407dca085ec20f3bcfba2"
+    "data/papers.csv": "0e0c6d693f6cce75283d4ffbe1e1fc0dd0500930ca719d4725b52b134149f6fb",
+    "data/protocols.csv": "fc389ffce510b9448d6b596148315730bab2c31671e041cf84bb7c3dcad8af87",
+    "data/protocol_contexts.csv": "99ff3e750bef9895a1c06f1bfe328644b9e1e8349885c33ceda26af8989708a7",
+    "data/manifest.json": "f7afc388bb9846d1cbc273a3373212bea8168ab3c64aea4a61e783173b122fb3",
+    "public/data/datasets.json": "50aa3560e58d46c5f3efca9bfb4f6a7d75c077a73fd3a743dda097d174e00137"
   },
   "ranking_source_data_sha256": {
-    "aggregation-comparisons.csv": "3f0dfb55b9e5dc285fff4355e66e470b185644374f7c3cce8b4dd79e651a4036",
-    "bump-plot-candidates.csv": "6b253f7d3f26e2685c92b7d5c6832d043b3ee299ca08d8e122734f5b45aadaf3",
-    "bump-plot-source.csv": "c1f67526e5a6b3f052bcf3e584add7a3d8c38483f9bb14a7a9cf3ac00aa737a9",
-    "canonical-scores.csv.gz": "b4e20f21fcae695a81bb544ac8af6bf612f19180dd615889302ad42b953bb91b",
-    "concrete-factor-contrasts.csv": "9dec5b151d13502be2631acea17482708ab6707b313ffcc32ba16d770faff902",
-    "factor-sensitivity.csv": "dab9b261d3ad24ecd2501e86fdaad303cdb3c0aabd2a6394bc820785c28fe937",
-    "protocol-pair-comparisons.csv": "e0ae60cf44da4d1a54f7942011d4a3f7bd8db87230916ed570c29b66ec115848",
-    "protocol-pair-model-ranks.csv": "2659a9f9ea14f2e00ec769ed80558fd60182c0d7bb28edfbac73f914307d8908",
-    "protocol-rankings.csv": "244720c36b4f6e81c73a1f8cb033d89bfb35860b9c2903be7501b1fefa490a8d",
-    "protocol-winners.csv": "b508729e850ca00963a3deaad6de52fa40f8f1544b331cba2fa93ea90f42af2e",
-    "task-protocol-disagreement.csv": "4eb66b786bf793d926f0fb9da78e4c92548c3012db9401e2a412bd88f51a5cd4",
+    "aggregation-comparisons.csv": "4e934abfd05165aa581c3668c72fad35772e2959887a3a4e31798bbb3c477504",
+    "bump-plot-candidates.csv": "f0853e8fde0da469dfe726b86f4058e0997cab6d6fbe71fccb1699e812dcb365",
+    "bump-plot-source.csv": "179e97ef66e2ea66b9b1bc97fb7fd0266feecc15616db3895c3e769352563bd9",
+    "canonical-scores.csv.gz": "e9e9472da93bf3e5695d80054c8c5f163f94979763b6c5e968de7ab14eb53d6b",
+    "concrete-factor-contrasts.csv": "117001da5ceb2d9bcb5ae83ec88fa6b833390583f61ccd319c1c3144908651d8",
+    "factor-sensitivity.csv": "f9cc769ab595734dd5b0e7ad9b6ed4f9b1d594bf2247fde8cc68abff8fb68976",
+    "protocol-pair-comparisons.csv": "44b3beeebe566d1e3a16c8ca9315971d8179bb5e0335fe000a7a7904e4216355",
+    "protocol-pair-model-ranks.csv": "f26f82fdb60624189ce8049915bbf7d20f050db018a5930b3ab3657f3ccd8902",
+    "protocol-rankings.csv": "6f55c5cda5f36ad8179d44478545a53f0f3d827430a0d960b7036362bfe4d505",
+    "protocol-winners.csv": "45d9764b0c23dded3169e4f4f41d19e0cf2245047ede2c06df12119eb3049d5f",
+    "task-protocol-disagreement.csv": "48e5ed1f924ec8ac63dcdfe26d07fe67e6b04969c2feecbba540284d385dd04f",
     "winner-shares.csv": "5ce9be56f3b9884ac2e8f01a8c1bd042c18b7701b8682a2bef1b5e9b617ac4ab"
   },
   "ranking_rules": {
@@ -38,7 +38,7 @@
     "winner_tie_credit": "fractional"
   },
   "files_sha256": {
-    "evaluation-diversity.json": "fe0448a7254f8ac1119727e152f5742f9788c7aea625cef5a34d97d4722507b1",
-    "protocol-explorer.json": "3f44780e926629cedce2f8b75dfc00f13fa1ae8c47b7277597443caa471a5174"
+    "evaluation-diversity.json": "484d8f89d1dadd17d542dbe204ea0ba0e4afcfd0e197f83727e82f0fcb1dad96",
+    "protocol-explorer.json": "3d78a7f8468501ec5167504cb86ad5d222d33c83fc1326401da2d54468a63170"
   }
 }
