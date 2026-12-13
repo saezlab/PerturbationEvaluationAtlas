@@ -4,13 +4,16 @@ slug: dong_cytokines
 short_name: Dong cytokine perturbation dataset
 name: Dong cytokine perturbation dataset
 status: canonical
-source_year: 2025
+source_year: 2023
 organism_taxonomy_ids:
 - 9606
 intervention_mechanisms:
 - cytokine_or_ligand
-cell_system: Primary human immune cells exposed to single and combined cytokine conditions
+cell_system: Peripheral blood mononuclear cells from multiple human donors exposed to single and combined
+  cytokine conditions
 source_urls:
-- https://www.biorxiv.org/content/10.1101/2025.11.21.689783v2
+- https://doi.org/10.1038/s41592-023-02040-5
+- https://doi.org/10.5061/dryad.4xgxd25g1
 originating_papers: []
-notes: Cytokine-response dataset used by C2S for scFID evaluation in scGPT embedding space.
+notes: PBMC cytokine-stimulation screen from Dong et al. 2023 (CINEMA-OT), released on Dryad. C2S, STACK, scDRP and
+  CellGemma cite this source for their Dong cytokine evaluations.

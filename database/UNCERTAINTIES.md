@@ -49,9 +49,9 @@ The public challenge page establishes the adipocyte CRISPR resource but does not
 
 ## Record-level uncertainty index
 
-Generated from **183 records** containing **1467 flagged objects**:
+Generated from **184 records** containing **1487 flagged objects**:
 
-- `confidence=uncertain`: 1392
+- `confidence=uncertain`: 1412
 - `status=not_publicly_documented`: 39
 - `status=unresolved`: 99
 
@@ -1217,6 +1217,29 @@ labels describe documentation coverage, not a discrete unresolved claim.
 
 - `protocols[0].comparison_features.target_gene_policy` — **confidence=uncertain** — Appendix B.5 defines Pearson_Delta over all 2,018 canonical RNA genes (whereas PDS explicitly excludes the target gene), and Table 11 lists 18 targets and 2,018 canonical RNA genes on K562 (and 19 targets / 2,013 canonical RNA genes on GSE274113), but Appendix B never specifies how the canonical gene list was constructed.
 - `protocols[0].reference_construction` — **confidence=uncertain** — Fixed pool of 1,024 global DMSO control cells in K562.
+
+### [saabCrispyDrugCausalFramework2026.yaml](records/saabCrispyDrugCausalFramework2026.yaml)
+
+- `protocols[0]` — **confidence=uncertain** — Mean absolute error (MAE) between predicted and observed post-perturbation expression of the held-out perturbations (Table 2). Whether values are pooled over cells and genes or averaged per perturbation is not stated.
+- `protocols[0].comparison_features.target_gene_policy` — **confidence=uncertain** — All shared genes are scored.
+- `protocols[0].cell_sample_size` — **confidence=uncertain** — Not stated.
+- `protocols[1].comparison_features.target_gene_policy` — **confidence=uncertain** — All shared genes are scored.
+- `protocols[2]` — **confidence=uncertain** — Mean squared error (MSE) between predicted and observed post-perturbation expression of the held-out perturbations (Table 2). Whether values are pooled over cells and genes or averaged per perturbation is not stated.
+- `protocols[2].comparison_features.target_gene_policy` — **confidence=uncertain** — All shared genes are scored.
+- `protocols[2].cell_sample_size` — **confidence=uncertain** — Not stated.
+- `protocols[3].comparison_features.target_gene_policy` — **confidence=uncertain** — All shared genes are scored.
+- `protocols[4]` — **confidence=uncertain** — R2-score between predicted and observed post-perturbation expression of the held-out perturbations (Table 2). Whether values are pooled over cells and genes or averaged per perturbation is not stated.
+- `protocols[4].comparison_features.target_gene_policy` — **confidence=uncertain** — All shared genes are scored.
+- `protocols[4].cell_sample_size` — **confidence=uncertain** — Not stated.
+- `protocols[5].comparison_features.target_gene_policy` — **confidence=uncertain** — All shared genes are scored.
+- `protocols[6]` — **confidence=uncertain** — Pearson correlation (r) between predicted and observed post-perturbation expression of the held-out perturbations (Table 2). Whether values are pooled over cells and genes or averaged per perturbation is not stated.
+- `protocols[6].comparison_features.target_gene_policy` — **confidence=uncertain** — All shared genes are scored.
+- `protocols[6].cell_sample_size` — **confidence=uncertain** — Not stated.
+- `protocols[7].comparison_features.target_gene_policy` — **confidence=uncertain** — All shared genes are scored.
+- `protocols[8]` — **confidence=uncertain** — Spearman correlation (rho) between predicted and observed post-perturbation expression of the held-out perturbations (Table 2). Whether values are pooled over cells and genes or averaged per perturbation is not stated.
+- `protocols[8].comparison_features.target_gene_policy` — **confidence=uncertain** — All shared genes are scored.
+- `protocols[8].cell_sample_size` — **confidence=uncertain** — Not stated.
+- `protocols[9].comparison_features.target_gene_policy` — **confidence=uncertain** — All shared genes are scored.
 
 ### [sadriaScVAEDerIntegratingDeep2025.yaml](records/sadriaScVAEDerIntegratingDeep2025.yaml)
 

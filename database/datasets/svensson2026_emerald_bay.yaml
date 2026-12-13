@@ -1,0 +1,21 @@
+schema_version: 3
+record_kind: dataset
+slug: svensson2026_emerald_bay
+short_name: Emerald Bay
+name: Svensson 2026 · Emerald Bay drug screen in pooled Mosaic tumor models
+status: canonical
+source_year: 2026
+organism_taxonomy_ids:
+- 9606
+intervention_mechanisms:
+- small_molecule
+cell_system: Pooled Mosaic tumor models of diverse solid-tumor cancer cell lines in multi-day culture
+source_urls:
+- https://huggingface.co/datasets/tahoebio/EmeraldBay
+- https://doi.org/10.64898/2026.06.09.731197
+originating_papers:
+- work_id: lit_01M5Y5BQYZ162F2GB2D6SYKRXH
+  citekey: rhaister
+notes: Tahoe screen of anticancer drugs, at several doses and including drug combinations, across a pooled
+  Mosaic tumor panel, with drug-sensitivity readouts and single-cell transcriptomes of about 1.8 million cells.
+  Introduced in the Rhaister preprint and released on Hugging Face.

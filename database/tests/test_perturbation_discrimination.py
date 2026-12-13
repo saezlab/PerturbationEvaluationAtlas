@@ -646,7 +646,7 @@ class PerturbationDiscriminationCorpusTests(unittest.TestCase):
                 else:
                     self.assertNotIn("perturbation_discrimination", proto)
 
-        self.assertEqual(len(disc_protocols), 128)
+        self.assertEqual(len(disc_protocols), 129)
 
     def test_weicapra_median_rank_has_dedicated_mse_median_family(self) -> None:
         metrics = v3_load_registries()
@@ -668,7 +668,7 @@ class PerturbationDiscriminationCorpusTests(unittest.TestCase):
         with PROTOCOLS_CSV.open(newline="", encoding="utf-8") as handle:
             rows = list(csv.DictReader(handle))
         disc_rows = [r for r in rows if r["cross_perturbation_group"] == "perturbation_discrimination"]
-        self.assertEqual(len(disc_rows), 128)
+        self.assertEqual(len(disc_rows), 129)
         for row in disc_rows:
             self.assertTrue(row["discrimination_distance_metric"])
             self.assertTrue(row["discrimination_candidate_pool"])

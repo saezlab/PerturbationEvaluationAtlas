@@ -18908,6 +18908,254 @@
           "manuscript_stage": "preprint"
         }
       ]
+    },
+    {
+      "work_id": "lit_01M9MSQKQXJTCY1PSVA6ZY3PWS",
+      "citekey": "mukhtarovSmallModelApproachZeroShot2026",
+      "item_type": "preprint",
+      "title": "A Small-Model Approach to Zero-Shot Perturbation Response Prediction",
+      "creators": [
+        {
+          "creator_type": "author",
+          "first_name": "Yusif",
+          "last_name": "Mukhtarov"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Aleksandr",
+          "last_name": "Sharipov"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Igor",
+          "last_name": "Molybog"
+        }
+      ],
+      "date": "2026-12-07",
+      "doi": "10.48550/arXiv.2612.12026",
+      "url": "http://arxiv.org/abs/2612.12026",
+      "publication_title": null,
+      "conference_name": null,
+      "publisher": null,
+      "documents": [
+        {
+          "sha256": "ede2c0e907b3ea23c9dcb07b498daacd388af0070a84ac68c3665ffbfab3e510",
+          "source_url": "http://arxiv.org/pdf/2612.12026v1",
+          "document_type": "manuscript",
+          "manuscript_stage": "preprint"
+        },
+        {
+          "sha256": "50aa29d3d0c01d132b3aa1338bf5b5d0f573a94f5f79f4f746f55fd2caa61e4f",
+          "source_url": "http://arxiv.org/abs/2612.12026",
+          "document_type": "webpage",
+          "manuscript_stage": null
+        }
+      ]
+    },
+    {
+      "work_id": "lit_01M9MSQKRPDPNQDW31CZXREVR4",
+      "citekey": "saabCrispyDrugCausalFramework2026",
+      "item_type": "preprint",
+      "title": "CrispyDrug: A Causal Framework for Learning Shared Representations of Genetic and Chemical Perturbations",
+      "creators": [
+        {
+          "creator_type": "author",
+          "first_name": "Frederic",
+          "last_name": "Saab"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Valentyn",
+          "last_name": "Melnychuk"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Jonas",
+          "last_name": "Schweisthal"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Stefan",
+          "last_name": "Feuerriegel"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Dieter",
+          "last_name": "Saur"
+        }
+      ],
+      "date": "2026-12-03",
+      "doi": "10.48550/arXiv.2612.06605",
+      "url": "http://arxiv.org/abs/2612.06605",
+      "publication_title": null,
+      "conference_name": null,
+      "publisher": null,
+      "documents": [
+        {
+          "sha256": "4568d577cb1823ae2babae2bdb45cdd52df1dfe7e1edfdcfa2dbe4f9ff70c654",
+          "source_url": "http://arxiv.org/pdf/2612.06605v1",
+          "document_type": "manuscript",
+          "manuscript_stage": "preprint"
+        },
+        {
+          "sha256": "bf25df32dba76b5e69699a26687f2fe091650c672f11d6d74105882f371b69b4",
+          "source_url": "http://arxiv.org/abs/2612.06605",
+          "document_type": "webpage",
+          "manuscript_stage": null
+        }
+      ]
+    },
+    {
+      "work_id": "lit_01M9MSQKTRBYR953584VM2QRXR",
+      "citekey": "wangPredictingTranscriptionalResponses2026",
+      "item_type": "preprint",
+      "title": "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma",
+      "creators": [
+        {
+          "creator_type": "author",
+          "first_name": "Eric",
+          "last_name": "Wang"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Parsa",
+          "last_name": "Mahmoudieh"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Wei",
+          "last_name": "Zhou"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Daniel",
+          "last_name": "Zhu"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Samuel",
+          "last_name": "Alber"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Michael",
+          "last_name": "Galkin"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Lukas",
+          "last_name": "Fesser"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Glenn",
+          "last_name": "Cameron"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "James M.",
+          "last_name": "George"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Ahmad",
+          "last_name": "Humayun"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Dave",
+          "last_name": "Steiner"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Justin",
+          "last_name": "Chen"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Aarush",
+          "last_name": "Sahni"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Samuel I.",
+          "last_name": "Kim"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Katharine",
+          "last_name": "Kelley"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Vahab",
+          "last_name": "Mirrokni"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Zoubin",
+          "last_name": "Ghahramani"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Bryan",
+          "last_name": "Perozzi"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Carl H.",
+          "last_name": "June"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Zolt",
+          "last_name": "Arany"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Pushmeet",
+          "last_name": "Kohli"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Demis",
+          "last_name": "Hassabis"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Raia",
+          "last_name": "Hadsell"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Joelle",
+          "last_name": "Barral"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Daniel J.",
+          "last_name": "Baker"
+        },
+        {
+          "creator_type": "author",
+          "first_name": "Shekoofeh",
+          "last_name": "Azizi"
+        }
+      ],
+      "date": "2026-12-07",
+      "doi": "10.64898/2026.12.02.770332",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.02.770332v1",
+      "publication_title": null,
+      "conference_name": null,
+      "publisher": null,
+      "documents": [
+        {
+          "sha256": "2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8",
+          "source_url": "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf",
+          "document_type": "manuscript",
+          "manuscript_stage": "preprint"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,1597 @@
+paper:
+  work_id: lit_01M9MSQKQXJTCY1PSVA6ZY3PWS
+  citekey: mukhtarovSmallModelApproachZeroShot2026
+  display_name: Small-model zero-shot predictor
+  role: model_paper
+  record_type: paper
+coverage: The seven cell-eval 0.7.2 metrics on the official Virtual Cell Challenge H1 test split (Table 2), on all
+  300 H1 perturbations across three splits, and on a K562 target (Table 3, Appendix Z); per-metric means, the average-rank
+  summary and the DES/PDS/MAE composite. Ablations, data-addition experiments, the oracle direction/magnitude decomposition
+  and per-perturbation diagnostics are not recorded.
+contexts:
+- id: smp_h1_official_test100
+  datasets:
+  - arc2025_virtual_cell_challenge_h1
+  dataset_selections:
+    arc2025_virtual_cell_challenge_h1:
+      subset_scope: selected
+      subset_details: 'Official Virtual Cell Challenge test split: 100 CRISPRi perturbations (170,846 cells), with
+        150 training and 50 validation perturbations.'
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  external_training_provenance: Inputs for a held-out perturbation are its measured responses in other cell lines
+    (Replogle K562 genome-wide and essential, Replogle RPE1, five Jiang 2025 pathway screens) and KOLF2.1J iPSC
+    z-scores, plus an ESM2 embedding of the target protein. Only the response in the evaluated cell line is withheld.
+  evidence:
+  - smp_task
+  - smp_data
+  - smp_table2
+  details: Held-out H1 responses for the official challenge split. All fitted components are trained on the 150
+    H1 training perturbations; the response scale is calibrated jointly over the predicted perturbations (the paper
+    calls this calibration transductive), without using measured test responses. Table 2 compares against 26 published
+    challenge entries.
+- id: smp_h1_three_splits
+  datasets:
+  - arc2025_virtual_cell_challenge_h1
+  dataset_selections:
+    arc2025_virtual_cell_challenge_h1:
+      subset_scope: complete
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  external_training_provenance: Inputs for a held-out perturbation are its measured responses in other cell lines
+    (Replogle K562 genome-wide and essential, Replogle RPE1, five Jiang 2025 pathway screens) and KOLF2.1J iPSC
+    z-scores, plus an ESM2 embedding of the target protein. Only the response in the evaluated cell line is withheld.
+  split_provenance: Official split plus folds B and C, which each hold out 100 of the 200 non-test perturbations
+    (balanced on cell count, seed 2027) and divide the rest into 150 training and 50 calibration perturbations;
+    each of the 300 perturbations is tested once.
+  evidence:
+  - smp_additional_splits
+  - smp_baselines
+  details: Rebuilt model and six controlled baselines scored on all 300 H1 perturbations across three splits. Components
+    are refitted within each split and the control population is shared.
+- id: smp_k562_three_folds
+  datasets:
+  - replogle2022_k562_gwps
+  dataset_selections:
+    replogle2022_k562_gwps:
+      subset_scope: selected
+      subset_details: 268 Virtual Cell Challenge perturbations with at least 50 cells; three cell-count-balanced
+        folds of 134 training, 44-45 calibration and 89-90 test perturbations; 20,000 control cells drawn once (seed
+        2027) from 75,328.
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  external_training_provenance: Source profiles come from H1, RPE1 and the pathway screens with their K562 cells
+    removed; the Replogle K562 essential screen is excluded, so no measured K562 response enters a source profile.
+  evidence:
+  - smp_data
+  - smp_additional_splits
+  details: K562 as a second target cell line. Other K562 perturbations supervise training, so this is unseen-perturbation
+    prediction in a partly observed cell line, not an unseen cell line.
+evidence:
+- id: smp_task
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.12026
+  document_sha256: ede2c0e907b3ea23c9dcb07b498daacd388af0070a84ac68c3665ffbfab3e510
+  line_start: 45
+  line_end: 49
+  locator: Section 3, Task and Evaluation, page 2
+  excerpt: We adopt the split and scoring protocol released with the Virtual Cell Challenge ... Seven metrics are
+    computed ... DES, PDS, MAE, Pearson response correlation, Spearman correlation of log fold-change, Spearman
+    correlation of differential-expression count, and AUPRC ... summarize performance by average rank, the criterion
+    of the benchmark's Generalist Prize.
+  interpretation: Defines the H1 task, the seven cell-eval metrics and average rank as the headline summary; the
+    DES/PDS/MAE composite is reported but not primary.
+- id: smp_data
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.12026
+  document_sha256: ede2c0e907b3ea23c9dcb07b498daacd388af0070a84ac68c3665ffbfab3e510
+  line_start: 62
+  line_end: 62
+  locator: Section 4, Data, pages 2-3, and Table 1
+  excerpt: For the second target cell line, K562, we use Replogle K562 genome-wide data for the 268 benchmark perturbations
+    with at least 50 cells. External profiles then come from H1, RPE1 and the pathway datasets without their K562
+    cells.
+  interpretation: Lists the external datasets that supply source profiles and the K562 target construction.
+- id: smp_table2
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.12026
+  document_sha256: ede2c0e907b3ea23c9dcb07b498daacd388af0070a84ac68c3665ffbfab3e510
+  line_start: 148
+  line_end: 148
+  locator: Section 6.1 and Table 2 caption, pages 4-5
+  excerpt: Average rank uses all 26 published entries plus our model, with minimum rank for ties. We ran cell-eval
+    0.7.2 on the public split and test file.
+  interpretation: Average rank over a 27-entry pool, ties take the minimum rank, scores from cell-eval 0.7.2.
+- id: smp_seeds
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.12026
+  document_sha256: ede2c0e907b3ea23c9dcb07b498daacd388af0070a84ac68c3665ffbfab3e510
+  line_start: 129
+  line_end: 129
+  locator: Section 6, Experiments, page 4
+  excerpt: Rescoring the model under four responder-sampling seeds gives a composite of 0.2085 +/- 0.00065 on test
+    ... tables report seed 0. This spread covers rescoring, not retraining.
+  interpretation: Reported tables use one construction seed; seed spread is a robustness check only.
+- id: smp_metrics_appendix
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.12026
+  document_sha256: ede2c0e907b3ea23c9dcb07b498daacd388af0070a84ac68c3665ffbfab3e510
+  line_start: 289
+  line_end: 289
+  locator: Appendix A, Evaluation metrics, pages 8-9
+  excerpt: 'DES: calls significant genes in the predicted and true populations with a Wilcoxon rank-sum test at
+    a Benjamini-Hochberg false discovery rate of 0.05, ranks them by absolute log fold-change, and reports the overlap
+    ... with the set size fixed to the number of true significant genes.'
+  interpretation: Paper definitions of the seven metrics; they match cell-eval 0.7.2.
+- id: smp_composite_appendix
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.12026
+  document_sha256: ede2c0e907b3ea23c9dcb07b498daacd388af0070a84ac68c3665ffbfab3e510
+  line_start: 298
+  line_end: 298
+  locator: Appendix A, The composite score, page 9
+  excerpt: 'It normalizes DES, PDS and MAE against fixed baseline values $\mathrm{DES}_{0}=0.106, \mathrm{PDS}_{0}=$
+    0.514 and $\mathrm{MAE}_{0}=0.027$, floors each term at zero, and averages the three:'
+  interpretation: Composite of baseline-scaled, zero-floored DES, PDS and MAE.
+- id: smp_baselines
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.12026
+  document_sha256: ede2c0e907b3ea23c9dcb07b498daacd388af0070a84ac68c3665ffbfab3e510
+  line_start: 1008
+  line_end: 1008
+  locator: Section 6.2, Table 3 and Appendix Z.1, pages 5 and 20
+  excerpt: Every baseline replaces only the direct, neural and magnitude models ... the global calibration, DE heads,
+    control sampling, clipping and evaluator are shared.
+  interpretation: Controlled baselines share the scorer and prediction construction with the full model.
+- id: smp_additional_splits
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.12026
+  document_sha256: ede2c0e907b3ea23c9dcb07b498daacd388af0070a84ac68c3665ffbfab3e510
+  line_start: 1042
+  line_end: 1042
+  locator: Appendix Z.2, Additional H1 splits and the K562 target, page 21
+  excerpt: For each target, we concatenate per-perturbation test metrics across folds. DE-count Spearman is a split-level
+    statistic and is averaged over folds. Average rank is computed within the seven-method pool in each fold, then
+    averaged.
+  interpretation: Defines folds B and C, the K562 folds and how fold results are combined.
+- id: smp_software
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.12026
+  document_sha256: ede2c0e907b3ea23c9dcb07b498daacd388af0070a84ac68c3665ffbfab3e510
+  line_start: 1000
+  line_end: 1000
+  locator: Appendix, software and hardware paragraph, page 20
+  excerpt: versions were Python 3.12.3, NumPy 2.4.6, SciPy 1.17.1, pandas 2.3.3, scikit-learn 1.8.0, PyTorch 2.12.0,
+    cell-eval 0.7.2 and pdex 0.2.2.
+  interpretation: Pins the scorer to cell-eval 0.7.2 with pdex 0.2.2.
+- id: smp_normlog_code
+  source_type: code
+  source_url: https://github.com/yusif-mukhtarov/small-model-perturbation/blob/e32d5da35151262c993563bc7c202ad10f06c38d/src/virtualcell/core/evaluation.py#L29-L55
+  repo_url: https://github.com/yusif-mukhtarov/small-model-perturbation
+  commit: e32d5da35151262c993563bc7c202ad10f06c38d
+  file_path: src/virtualcell/core/evaluation.py
+  permalink: https://github.com/yusif-mukhtarov/small-model-perturbation/blob/e32d5da35151262c993563bc7c202ad10f06c38d/src/virtualcell/core/evaluation.py#L29-L55
+  excerpt: |-
+    def raw_median_total(adata, chunk_size=2048):
+        """Compute the same positive-cell median total used by scanpy/cell_eval."""
+        totals = np.empty(adata.n_obs, np.float64)
+        for start in range(0, adata.n_obs, chunk_size):
+            end = min(start + chunk_size, adata.n_obs)
+            block = adata.X[start:end]
+            totals[start:end] = (
+                np.asarray(block.sum(1)).ravel()
+                if hasattr(block, "sum")
+                else np.asarray(block).sum(1)
+            )
+        positive = totals[totals > 0]
+        if not len(positive):
+            raise ValueError("raw scoring dataset has no cells with positive total counts")
+        return float(np.median(positive))
+
+
+    def official_normlog(adata, target_su
+    ...
+  interpretation: Computes the median total count over cells with positive totals in the raw scored file and applies
+    scanpy normalize_total to that median followed by log1p.
+- id: smp_normlog_call
+  source_type: code
+  source_url: https://github.com/yusif-mukhtarov/small-model-perturbation/blob/e32d5da35151262c993563bc7c202ad10f06c38d/src/virtualcell/core/evaluation.py#L196-L208
+  repo_url: https://github.com/yusif-mukhtarov/small-model-perturbation
+  commit: e32d5da35151262c993563bc7c202ad10f06c38d
+  file_path: src/virtualcell/core/evaluation.py
+  permalink: https://github.com/yusif-mukhtarov/small-model-perturbation/blob/e32d5da35151262c993563bc7c202ad10f06c38d/src/virtualcell/core/evaluation.py#L196-L208
+  excerpt: |2-
+        raw_identity = scoring_file_identity(raw_path)
+        raw_full = ad.read_h5ad(raw_path, backed="r")
+        storage = matrix_storage(raw_full)
+        if storage != RAW_COUNTS:
+            raise ValueError(
+                f"{raw_path} must store raw UMI counts for scoring; found {storage}"
+            )
+        target_sum = raw_median_total(raw_full)
+        print(
+            f"[eval] official median library target_sum={target_sum:.3f} from raw {raw_path}",
+            flush=True,
+        )
+        areal = official_normlog(raw_full, target_sum)
+  interpretation: Requires raw UMI counts in the scored file and normalizes it with the file's own median total.
+- id: smp_build_pred
+  source_type: code
+  source_url: https://github.com/yusif-mukhtarov/small-model-perturbation/blob/e32d5da35151262c993563bc7c202ad10f06c38d/src/virtualcell/core/evaluation.py#L84-L160
+  repo_url: https://github.com/yusif-mukhtarov/small-model-perturbation
+  commit: e32d5da35151262c993563bc7c202ad10f06c38d
+  file_path: src/virtualcell/core/evaluation.py
+  permalink: https://github.com/yusif-mukhtarov/small-model-perturbation/blob/e32d5da35151262c993563bc7c202ad10f06c38d/src/virtualcell/core/evaluation.py#L84-L160
+  excerpt: |-
+    def build_pred(
+        areal,
+        delta,
+        clip_max,
+        probability,
+        de_count,
+        seed=0,
+        target_column="target_gene",
+        batch_column="batch",
+        control_label="non-targeting",
+    ):
+        """Canonical matched-control, top-k-graded cell construction.
+
+        Perturbations of ``areal`` without an entry in ``delta`` keep their sampled
+        control vectors; their names are listed in
+        ``uns["perturbations_without_prediction"]`` of the result.
+        """
+        rng = np.random.default_rng(seed)
+        tg = areal.obs[target_column].astype(str).values
+        bt = areal.obs[batch_column].astype(str).values
+        X = areal.X
+        X = X.toarray() if hasattr(X, "toarray") else np.asarray(X)
+        X = X.astype(np.
+    ...
+  interpretation: Predicted cells are log-normalized control cells from the same batch plus the predicted response,
+    clipped to [0, observed maximum + 1.3]. Control rows are copied unchanged.
+- id: smp_scorer_call
+  source_type: code
+  source_url: https://github.com/yusif-mukhtarov/small-model-perturbation/blob/e32d5da35151262c993563bc7c202ad10f06c38d/src/virtualcell/core/evaluation.py#L248-L285
+  repo_url: https://github.com/yusif-mukhtarov/small-model-perturbation
+  commit: e32d5da35151262c993563bc7c202ad10f06c38d
+  file_path: src/virtualcell/core/evaluation.py
+  permalink: https://github.com/yusif-mukhtarov/small-model-perturbation/blob/e32d5da35151262c993563bc7c202ad10f06c38d/src/virtualcell/core/evaluation.py#L248-L285
+  excerpt: |2-
+        ev = MetricsEvaluator(
+            adata_pred=apred,
+            adata_real=areal,
+            de_real=(de_real_cache if have_cache else None),
+            control_pert=args.control_label,
+            pert_col=args.target_column,
+            num_threads=evaluator_threads,
+            outdir=outdir,
+            allow_discrete=False,
+            pdex_kwargs={},
+        )
+        from cell_eval._types import MetricType
+        from cell_eval.metrics import metrics_registry
+
+        keep = {
+            "overlap_at_N",
+            "discrimination_score_l1",
+            "mae",
+            "de_spearman_sig",
+            "de_spearman_lfc_sig",
+            "pr_auc",
+            "pearson_delta",
+        }
+        registered = set(metrics_registry.list_metrics(MetricType.DE)) | set(
+    ...
+  interpretation: Runs cell-eval MetricsEvaluator on the observed and predicted files, keeps the seven metrics,
+    and reads the mean row of the aggregated results.
+- id: smp_composite_code
+  source_type: code
+  source_url: https://github.com/yusif-mukhtarov/small-model-perturbation/blob/e32d5da35151262c993563bc7c202ad10f06c38d/src/virtualcell/core/evaluation.py#L286-L289
+  repo_url: https://github.com/yusif-mukhtarov/small-model-perturbation
+  commit: e32d5da35151262c993563bc7c202ad10f06c38d
+  file_path: src/virtualcell/core/evaluation.py
+  permalink: https://github.com/yusif-mukhtarov/small-model-perturbation/blob/e32d5da35151262c993563bc7c202ad10f06c38d/src/virtualcell/core/evaluation.py#L286-L289
+  excerpt: |2-
+        des_n = max(0, (ov - DES_B) / (1 - DES_B))
+        pds_n = max(0, (pds - PDS_B) / (1 - PDS_B))
+        mae_n = max(0, 1 - mae / MAE_B)
+        vcc = (des_n + pds_n + mae_n) / 3
+  interpretation: 'Composite: (max(0,(DES-0.106)/(1-0.106)) + max(0,(PDS-0.514)/(1-0.514)) + max(0,1-MAE/0.027))/3.'
+- id: cell_eval_normlog_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/_evaluator.py#L196-L229
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/_evaluator.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/_evaluator.py#L196-L229
+  excerpt: |-
+    def _convert_to_normlog(
+        adata: ad.AnnData,
+        which: str | None = None,
+        allow_discrete: bool = False,
+    ):
+        """Performs a norm-log conversion if the input is integer data (inplace).
+
+        Will skip if the input is not integer data.
+        """
+        if guess_is_lognorm(adata=adata, validate=not allow_discrete):
+            logger.info(
+                "Input is found to be log-normalized already - skipping transformation."
+            )
+            return  # Input is already log-normalized
+
+        # User specified that they want to allow discrete data
+        if allow_discrete:
+            if which:
+                logger.info(
+                    f"Discovered integer data for {which}. Configuration set to allow discrete.
+    ...
+  interpretation: cell-eval skips its own normalization when the input already looks log-normalized, which applies
+    to both files the authors pass in.
+- id: cell_eval_pdex_call_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/_evaluator.py#L288-L324
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/_evaluator.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/_evaluator.py#L288-L324
+  excerpt: |-
+    def _load_or_build_de(
+        mode: Literal["pred", "real"],
+        de_path: pl.DataFrame | str | None = None,
+        anndata_pair: PerturbationAnndataPair | None = None,
+        num_threads: int = 1,
+        outdir: str | None = None,
+        prefix: str | None = None,
+        allow_discrete: bool = False,
+        pdex_kwargs: dict[str, Any] | None = None,
+    ) -> pl.DataFrame:
+        if de_path is None:
+            if anndata_pair is None:
+                raise ValueError("anndata_pair must be provided if de_path is not provided")
+            logger.info(f"Computing DE for {mode} data")
+            pdex_kwargs = _build_pdex_kwargs(
+                reference=anndata_pair.control_pert,
+                groupby=anndata_pair.pert_col,
+                threa
+    ...
+  interpretation: Builds observed and predicted DE tables by calling pdex in reference mode against control cells.
+- id: pdex_ref_mwu_bh
+  source_type: code
+  source_url: https://github.com/ArcInstitute/pdex/blob/167dc1a65a3b697a77ff78cc9649ded0b096967d/src/pdex/__init__.py#L353-L421
+  repo_url: https://github.com/ArcInstitute/pdex
+  commit: 167dc1a65a3b697a77ff78cc9649ded0b096967d
+  file_path: src/pdex/__init__.py
+  permalink: https://github.com/ArcInstitute/pdex/blob/167dc1a65a3b697a77ff78cc9649ded0b096967d/src/pdex/__init__.py#L353-L421
+  excerpt: |-
+    def _pdex_ref(
+        adata: ad.AnnData,
+        groupby: str,
+        reference: str = DEFAULT_REFERENCE,
+        geometric_mean: bool = True,
+        is_log1p: bool = False,
+        epsilon: float = 0.0,
+    ) -> pl.DataFrame:
+        unique_groups, unique_group_indices = _unique_groups(adata.obs, groupby)
+        log.info("Found %d groups (excluding reference)", len(unique_groups) - 1)
+
+        ref_index = _identify_reference_index(unique_groups, reference)
+        ref_mask = np.flatnonzero(unique_group_indices == ref_index)
+        log.info("Reference %r: %d cells", reference, ref_mask.size)
+
+        ref_matrix = _isolate_matrix(adata, ref_mask)
+        ref_bulk = pseudobulk(ref_matrix, geometric_mean=geometric_mean, is_log1p=is_log1p)
+        r
+    ...
+  interpretation: pdex 0.2.2 tests each perturbation against the control cells with a Mann-Whitney U test and applies
+    Benjamini-Hochberg separately within each perturbation.
+- id: cell_eval_des_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/_types/_de.py#L217-L278
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/_types/_de.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/_types/_de.py#L217-L278
+  excerpt: |2-
+        def compute_overlap(
+            self,
+            k: int | None,
+            metric: Literal["overlap", "precision"] = "overlap",
+            fdr_threshold: float | None = None,
+            sort_by: DESortBy = DESortBy.ABS_LOG2_FOLD_CHANGE,
+        ) -> dict[str, float]:
+            """
+            Compute overlap metrics across perturbations.
+
+            Args:
+                k: If specified, use top k genes from real data
+                fdr_threshold: If specified, only consider genes below this FDR
+                sort_by: Metric to sort genes by
+
+            Returns:
+                Dictionary mapping perturbation names to overlap scores
+            """
+            real_sig_rank_matrix = self.real.get_top_genes(
+                sort_by=sort_by, fd
+    ...
+  interpretation: 'Overlap: both DE tables are filtered to FDR < 0.05 and ranked by absolute log2 fold change; k
+    is the number of observed significant genes; score = |intersection of the top-k lists| / k.'
+- id: cell_eval_pds_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_anndata.py#L129-L198
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/metrics/_anndata.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_anndata.py#L129-L198
+  excerpt: |-
+    def discrimination_score(
+        data: PerturbationAnndataPair,
+        metric: str = "l1",
+        embed_key: str | None = None,
+        exclude_target_gene: bool = True,
+    ) -> dict[str, float]:
+        """Base implementation for discrimination score computation.
+
+        Best score is 1.0 - worst score is 0.0.
+
+        Args:
+            data: PerturbationAnndataPair containing real and predicted data
+            embed_key: Key for embedding data in obsm, None for expression data
+            metric: Metric for distance calculation (e.g., "l1", "l2", see `scipy.metrics.pairwise.distance_metrics`)
+            exclude_target_gene: Whether to exclude target gene from calculation
+
+        Returns:
+            Dictionary mapping perturbation names
+    ...
+  interpretation: 'PDS: signed control-subtracted pseudobulks, the target gene removed, L1 distance from each prediction
+    to all observed responses, score 1 - rank/n.'
+- id: cell_eval_mae_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_anndata.py#L45-L51
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/metrics/_anndata.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_anndata.py#L45-L51
+  excerpt: |-
+    def mae(
+        data: PerturbationAnndataPair, embed_key: str | None = None
+    ) -> dict[str, float]:
+        """Compute mean absolute error of each perturbation from control."""
+        return _generic_evaluation(
+            data, skm.mean_absolute_error, use_delta=False, embed_key=embed_key
+        )
+  interpretation: MAE on predicted versus observed perturbation pseudobulks, without control subtraction.
+- id: cell_eval_pearson_delta_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_anndata.py#L24-L33
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/metrics/_anndata.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_anndata.py#L24-L33
+  excerpt: |-
+    def pearson_delta(
+        data: PerturbationAnndataPair, embed_key: str | None = None
+    ) -> dict[str, float]:
+        """Compute Pearson correlation between mean differences from control."""
+        return _generic_evaluation(
+            data,
+            pearsonr,
+            use_delta=True,
+            embed_key=embed_key,
+        )
+  interpretation: Pearson delta on control-subtracted pseudobulks.
+- id: cell_eval_generic_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_anndata.py#L201-L222
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/metrics/_anndata.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_anndata.py#L201-L222
+  excerpt: |-
+    def _generic_evaluation(
+        data: PerturbationAnndataPair,
+        func: Callable[[np.ndarray, np.ndarray], float],
+        use_delta: bool = False,
+        embed_key: str | None = None,
+    ) -> dict[str, float]:
+        """Generic evaluation function for anndata pair."""
+        res = {}
+        for bulk_array in data.iter_bulk_arrays(embed_key=embed_key):
+            if use_delta:
+                x = bulk_array.perturbation_effect(which="pred", abs=False)
+                y = bulk_array.perturbation_effect(which="real", abs=False)
+            else:
+                x = bulk_array.pert_pred
+                y = bulk_array.pert_real
+
+            result = func(x, y)
+            if isinstance(result, tuple):
+                result = result[0]
+
+            res[b
+    ...
+  interpretation: Per-perturbation loop over all genes shared by MAE and Pearson delta.
+- id: cell_eval_spearman_sig_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_de.py#L31-L75
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/metrics/_de.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_de.py#L31-L75
+  excerpt: |-
+    class DESpearmanSignificant:
+        """Compute Spearman correlation on number of significant DE genes."""
+
+        def __init__(self, fdr_threshold: float = 0.05) -> None:
+            self.fdr_threshold = fdr_threshold
+
+        def __call__(self, data: DEComparison) -> float:
+            """Compute correlation between number of significant genes in real and predicted DE."""
+
+            filt_real = (
+                data.real.filter_to_significant(fdr_threshold=self.fdr_threshold)
+                .group_by(data.real.target_col)
+                .len()
+            )
+            filt_pred = (
+                data.pred.filter_to_significant(fdr_threshold=self.fdr_threshold)
+                .group_by(data.pred.target_col)
+                .len()
+    ...
+  interpretation: Counts FDR < 0.05 genes per perturbation in both tables, left-joins on observed perturbations
+    with missing predicted counts set to 0, and returns one Spearman correlation.
+- id: cell_eval_spearman_lfc_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_de.py#L109-L147
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/metrics/_de.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_de.py#L109-L147
+  excerpt: |-
+    class DESpearmanLFC:
+        """Compute Spearman correlation on log fold changes of significant genes."""
+
+        def __init__(self, fdr_threshold: float = 0.05) -> None:
+            self.fdr_threshold = fdr_threshold
+
+        def __call__(self, data: DEComparison) -> dict[str, float]:
+            """Compute correlation between log fold changes of significant genes."""
+            correlations = {}
+
+            merged = (
+                data.real.filter_to_significant(fdr_threshold=self.fdr_threshold)
+                .join(
+                    data.pred.data,
+                    on=[data.real.target_col, data.real.feature_col],
+                    suffix="_pred",
+                    how="left",
+                )
+                .with_columns(
+    ...
+  interpretation: Per perturbation, Spearman correlation of observed and predicted log2 fold change over observed
+    FDR < 0.05 genes; missing predicted values are set to 0.
+- id: cell_eval_auprc_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_de.py#L218-L271
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/metrics/_de.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/metrics/_de.py#L218-L271
+  excerpt: |-
+    def compute_generic_auc(
+        data: DEComparison,
+        method: Literal["pr", "roc"] = "pr",
+    ) -> dict[str, float]:
+        """Compute AUC values for significant recovery per perturbation."""
+
+        target_col = data.real.target_col
+        feature_col = data.real.feature_col
+        real_fdr_col = data.real.fdr_col
+        pred_fdr_col = data.pred.fdr_col
+
+        labeled_real = data.real.data.with_columns(
+            (pl.col(real_fdr_col) < 0.05).cast(pl.Float32).alias("label")
+        ).select([target_col, feature_col, "label"])
+
+        pred_q = pl.col(pred_fdr_col).fill_null(1.0).clip(1e-10, 1.0)
+        merged = (
+            labeled_real.join(
+                data.pred.data.select([target_col, feature_col, pred_fdr_col]),
+    ...
+  interpretation: Labels are observed FDR < 0.05 over all genes; scores are -log10 of the predicted FDR, missing
+    values set to 1 and clipped at 1e-10; average precision per perturbation, NaN when labels are all 0 or 1.
+- id: cell_eval_aggregation_072
+  source_type: code
+  source_url: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/_pipeline/_runner.py#L222-L238
+  repo_url: https://github.com/ArcInstitute/cell-eval
+  commit: 44f9009d6f3d4a4f944cba333c96ed258dd0d973
+  file_path: src/cell_eval/_pipeline/_runner.py
+  permalink: https://github.com/ArcInstitute/cell-eval/blob/44f9009d6f3d4a4f944cba333c96ed258dd0d973/src/cell_eval/_pipeline/_runner.py#L222-L238
+  excerpt: |2-
+        def get_results(self) -> pl.DataFrame:
+            """Get results as a DataFrame."""
+            if self._results_df is None:
+                self._results_df = (
+                    pl.DataFrame()
+                    if not self._results
+                    else pl.DataFrame([r.to_dict() for r in self._results]).pivot(
+                        index="perturbation",
+                        on="metric",
+                        values="value",
+                    )
+                )
+            return self._results_df
+
+        def get_agg_results(self) -> pl.DataFrame:
+            """Get aggregated results as a DataFrame."""
+            return self.get_results().drop("perturbation").describe()
+  interpretation: Aggregated results are polars describe() statistics over per-perturbation values; the mean row
+    is what the authors report.
+protocols:
+- id: smp_des
+  contexts:
+  - smp_h1_official_test100
+  - smp_h1_three_splits
+  - smp_k562_three_folds
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: median_input_total
+      evidence:
+      - smp_normlog_code
+      - smp_normlog_call
+      details: Median over cells with positive totals in the scored file, controls included.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - smp_normlog_code
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cell_eval_pdex_call_072
+      - pdex_ref_mwu_bh
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_normlog_code
+    - smp_normlog_call
+    - cell_eval_normlog_072
+    details: The authors normalize the raw scored file to its median total count and apply log1p before calling
+      cell-eval.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cell_eval_pdex_call_072
+      - pdex_ref_mwu_bh
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_build_pred
+    - cell_eval_normlog_072
+    details: Predicted cells are built in the observed log-normalized space from control cells of the same batch
+      plus the predicted response, then clipped; cell-eval detects log-normalized input and does not transform it
+      again.
+  comparison_features:
+    feature_set: deg
+    feature_ranking_basis: effect
+    details: Observed and predicted FDR < 0.05 gene lists, each ranked by absolute log2 fold change.
+    k: observed significant DEG count
+    de_definition:
+      method: wilcoxon_mann_whitney
+      reference_population: control
+      multiple_testing: benjamini_hochberg
+      evidence_basis: mixed
+      evaluated_object: top_k_set
+      thresholds: &id001
+      - quantity: adjusted_p_value
+        operator: lt
+        value: 0.05
+      ranking_direction: descending
+      threshold_combination: all
+      applies_to: observed
+      ranking_basis: effect_size
+      details: Observed genes with BH-adjusted p < 0.05 (BH within each perturbation), ranked by absolute log2 fold
+        change.
+    target_gene_policy:
+      policy: ordinary
+      confidence: code_backed
+      evidence:
+      - cell_eval_des_072
+      details: The target gene is scored like any other gene.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: differential_expression
+  metric_reported: Differential expression score (DES)
+  metric_canonical: set_overlap_at_truth_size
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: &id002
+    matching_policy: no_matching
+    pairing: shared_observed
+    confidence: code_backed
+    evidence:
+    - smp_build_pred
+    - cell_eval_pds_072
+    details: All non-targeting controls in the scored file, pooled. cell-eval computes the control mean from each
+      file separately, but the predicted file carries the observed control cells unchanged, so both sides use the
+      same control mean.
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - smp_scorer_call
+    - cell_eval_des_072
+    - cell_eval_pdex_call_072
+    - pdex_ref_mwu_bh
+  evidence:
+  - smp_task
+  - smp_metrics_appendix
+  - smp_software
+  - smp_scorer_call
+  - cell_eval_des_072
+  - cell_eval_pdex_call_072
+  - pdex_ref_mwu_bh
+  confidence: code_backed
+  details: 'cell-eval overlap_at_N: share of the observed significant genes recovered in the same-size top of the
+    predicted significant list.'
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: mixed
+    evaluated_object: binary_calls
+    thresholds: *id001
+    ranking_direction: descending
+    threshold_combination: all
+    ranking_basis: effect_size
+    applies_to: both
+    top_k_rule: other
+    ranking_details: Both lists are cut at FDR < 0.05 and ranked by absolute log2 fold change; the predicted list
+      is truncated to the observed list length.
+    details: pdex 0.2.2 Mann-Whitney U test against all control cells, BH within each perturbation.
+- id: smp_pds_l1
+  contexts:
+  - smp_h1_official_test100
+  - smp_h1_three_splits
+  - smp_k562_three_folds
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: median_input_total
+      evidence:
+      - smp_normlog_code
+      - smp_normlog_call
+      details: Median over cells with positive totals in the scored file, controls included.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - smp_normlog_code
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cell_eval_generic_072
+    - operation: subtract_reference
+      reference_population: control
+      details: Mean of the non-targeting control cells in the same file.
+      evidence:
+      - cell_eval_pds_072
+      - cell_eval_pearson_delta_072
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_normlog_code
+    - smp_normlog_call
+    - cell_eval_normlog_072
+    details: The authors normalize the raw scored file to its median total count and apply log1p before calling
+      cell-eval.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cell_eval_generic_072
+    - operation: subtract_reference
+      reference_population: control
+      details: Mean of the non-targeting control cells in the same file.
+      evidence:
+      - cell_eval_pds_072
+      - cell_eval_pearson_delta_072
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_build_pred
+    - cell_eval_normlog_072
+    details: Predicted cells are built in the observed log-normalized space from control cells of the same batch
+      plus the predicted response, then clipped; cell-eval detects log-normalized input and does not transform it
+      again.
+  comparison_features:
+    feature_set: all
+    target_gene_policy:
+      policy: exclude_own_target
+      exclusion_stage: not_applicable
+      backfill: not_applicable
+      confidence: code_backed
+      evidence:
+      - cell_eval_pds_072
+      details: The perturbed gene is removed before distances are computed.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Perturbation discrimination score (PDS)
+  metric_canonical: perturbation_discrimination_score
+  comparison_axis: across_conditions
+  reference_population: control
+  reference_construction: *id002
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - smp_scorer_call
+    - cell_eval_pds_072
+  evidence:
+  - smp_metrics_appendix
+  - smp_scorer_call
+  - cell_eval_pds_072
+  confidence: code_backed
+  cross_perturbation_group: perturbation_discrimination
+  cross_perturbation_method: predicted_query_rank
+  perturbation_discrimination:
+    distance_metric: l1_distance
+    candidate_pool: held_out_only
+    tie_handling: ordinal
+    rank_denominator: n
+  details: Signed L1 distance from each predicted response to every observed response among the scored perturbations;
+    score 1 - rank/n, so 1 means the correct match is closest.
+- id: smp_mae
+  contexts:
+  - smp_h1_official_test100
+  - smp_h1_three_splits
+  - smp_k562_three_folds
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: median_input_total
+      evidence:
+      - smp_normlog_code
+      - smp_normlog_call
+      details: Median over cells with positive totals in the scored file, controls included.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - smp_normlog_code
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cell_eval_generic_072
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_normlog_code
+    - smp_normlog_call
+    - cell_eval_normlog_072
+    details: The authors normalize the raw scored file to its median total count and apply log1p before calling
+      cell-eval.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cell_eval_generic_072
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_build_pred
+    - cell_eval_normlog_072
+    details: Predicted cells are built in the observed log-normalized space from control cells of the same batch
+      plus the predicted response, then clipped; cell-eval detects log-normalized input and does not transform it
+      again.
+  comparison_features:
+    feature_set: all
+    target_gene_policy:
+      policy: ordinary
+      confidence: code_backed
+      evidence:
+      - cell_eval_mae_072
+      details: The target gene is scored like any other gene.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Mean absolute error (MAE)
+  metric_canonical: mae
+  comparison_axis: across_features_per_condition
+  reference_population: none
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - smp_scorer_call
+    - cell_eval_mae_072
+  evidence:
+  - smp_metrics_appendix
+  - smp_scorer_call
+  - cell_eval_mae_072
+  confidence: code_backed
+  details: Mean absolute difference over all genes between predicted and observed perturbation pseudobulks.
+- id: smp_pearson_delta
+  contexts:
+  - smp_h1_official_test100
+  - smp_h1_three_splits
+  - smp_k562_three_folds
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: median_input_total
+      evidence:
+      - smp_normlog_code
+      - smp_normlog_call
+      details: Median over cells with positive totals in the scored file, controls included.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - smp_normlog_code
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cell_eval_generic_072
+    - operation: subtract_reference
+      reference_population: control
+      details: Mean of the non-targeting control cells in the same file.
+      evidence:
+      - cell_eval_pds_072
+      - cell_eval_pearson_delta_072
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_normlog_code
+    - smp_normlog_call
+    - cell_eval_normlog_072
+    details: The authors normalize the raw scored file to its median total count and apply log1p before calling
+      cell-eval.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cell_eval_generic_072
+    - operation: subtract_reference
+      reference_population: control
+      details: Mean of the non-targeting control cells in the same file.
+      evidence:
+      - cell_eval_pds_072
+      - cell_eval_pearson_delta_072
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_build_pred
+    - cell_eval_normlog_072
+    details: Predicted cells are built in the observed log-normalized space from control cells of the same batch
+      plus the predicted response, then clipped; cell-eval detects log-normalized input and does not transform it
+      again.
+  comparison_features:
+    feature_set: all
+    target_gene_policy:
+      policy: ordinary
+      confidence: code_backed
+      evidence:
+      - cell_eval_pearson_delta_072
+      details: The target gene is scored like any other gene.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Pearson response correlation (Pearson delta)
+  metric_canonical: pearson
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: *id002
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - smp_scorer_call
+    - cell_eval_pearson_delta_072
+    - cell_eval_generic_072
+  evidence:
+  - smp_metrics_appendix
+  - smp_scorer_call
+  - cell_eval_pearson_delta_072
+  confidence: code_backed
+  details: Pearson correlation across all genes between predicted and observed control-subtracted pseudobulks.
+- id: smp_spearman_lfc
+  contexts:
+  - smp_h1_official_test100
+  - smp_h1_three_splits
+  - smp_k562_three_folds
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: median_input_total
+      evidence:
+      - smp_normlog_code
+      - smp_normlog_call
+      details: Median over cells with positive totals in the scored file, controls included.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - smp_normlog_code
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cell_eval_pdex_call_072
+      - pdex_ref_mwu_bh
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_normlog_code
+    - smp_normlog_call
+    - cell_eval_normlog_072
+    details: The authors normalize the raw scored file to its median total count and apply log1p before calling
+      cell-eval.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cell_eval_pdex_call_072
+      - pdex_ref_mwu_bh
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_build_pred
+    - cell_eval_normlog_072
+    details: Predicted cells are built in the observed log-normalized space from control cells of the same batch
+      plus the predicted response, then clipped; cell-eval detects log-normalized input and does not transform it
+      again.
+  comparison_features:
+    feature_set: deg
+    feature_ranking_basis: significance
+    details: Observed genes with FDR < 0.05.
+    de_definition:
+      method: wilcoxon_mann_whitney
+      reference_population: control
+      multiple_testing: benjamini_hochberg
+      evidence_basis: adjusted_p_value
+      evaluated_object: binary_calls
+      thresholds: *id001
+      threshold_combination: all
+      applies_to: observed
+      ranking_basis: significance
+      details: Observed BH-adjusted p < 0.05, BH within each perturbation.
+    target_gene_policy:
+      policy: ordinary
+      confidence: code_backed
+      evidence:
+      - cell_eval_spearman_lfc_072
+      details: The target gene is scored like any other gene.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: differential_expression
+  metric_reported: Spearman correlation of log fold-change
+  metric_canonical: spearman
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: *id002
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - smp_scorer_call
+    - cell_eval_spearman_lfc_072
+    - cell_eval_pdex_call_072
+    - pdex_ref_mwu_bh
+  evidence:
+  - smp_metrics_appendix
+  - smp_scorer_call
+  - cell_eval_spearman_lfc_072
+  - cell_eval_pdex_call_072
+  - pdex_ref_mwu_bh
+  confidence: code_backed
+  details: Per perturbation, Spearman correlation of observed and predicted log2 fold change over the observed significant
+    genes. Undefined when a perturbation has no observed significant genes.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: effect_size
+    evaluated_object: continuous_evidence
+    thresholds: *id001
+    threshold_combination: all
+    applies_to: both
+    ranking_details: The observed FDR < 0.05 set selects genes; both sides contribute log2 fold changes, with missing
+      predicted values set to 0.
+    details: pdex 0.2.2 Mann-Whitney U test with BH within each perturbation; log2 fold change of pseudobulk means.
+- id: smp_auprc
+  contexts:
+  - smp_h1_official_test100
+  - smp_h1_three_splits
+  - smp_k562_three_folds
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: median_input_total
+      evidence:
+      - smp_normlog_code
+      - smp_normlog_call
+      details: Median over cells with positive totals in the scored file, controls included.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - smp_normlog_code
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cell_eval_pdex_call_072
+      - pdex_ref_mwu_bh
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_normlog_code
+    - smp_normlog_call
+    - cell_eval_normlog_072
+    details: The authors normalize the raw scored file to its median total count and apply log1p before calling
+      cell-eval.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cell_eval_pdex_call_072
+      - pdex_ref_mwu_bh
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_build_pred
+    - cell_eval_normlog_072
+    details: Predicted cells are built in the observed log-normalized space from control cells of the same batch
+      plus the predicted response, then clipped; cell-eval detects log-normalized input and does not transform it
+      again.
+  comparison_features:
+    feature_set: all
+    target_gene_policy:
+      policy: ordinary
+      confidence: code_backed
+      evidence:
+      - cell_eval_auprc_072
+      details: The target gene is scored like any other gene.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: differential_expression
+  metric_reported: Area under the precision-recall curve (AUPRC)
+  metric_canonical: average_precision
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: *id002
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - smp_scorer_call
+    - cell_eval_auprc_072
+    - cell_eval_pdex_call_072
+    - pdex_ref_mwu_bh
+  evidence:
+  - smp_metrics_appendix
+  - smp_scorer_call
+  - cell_eval_auprc_072
+  - cell_eval_pdex_call_072
+  - pdex_ref_mwu_bh
+  confidence: code_backed
+  details: Per perturbation, observed FDR < 0.05 gives binary labels over all genes and -log10 of the predicted
+    FDR gives the score; scikit-learn average precision.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: adjusted_p_value
+    evaluated_object: continuous_evidence
+    thresholds: *id001
+    threshold_combination: all
+    applies_to: both
+    details: Observed labels use FDR < 0.05; predicted FDR is clipped to [1e-10, 1], with missing values set to
+      1.
+- id: smp_spearman_de_count
+  contexts:
+  - smp_h1_official_test100
+  - smp_h1_three_splits
+  - smp_k562_three_folds
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: median_input_total
+      evidence:
+      - smp_normlog_code
+      - smp_normlog_call
+      details: Median over cells with positive totals in the scored file, controls included.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - smp_normlog_code
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cell_eval_pdex_call_072
+      - pdex_ref_mwu_bh
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_normlog_code
+    - smp_normlog_call
+    - cell_eval_normlog_072
+    details: The authors normalize the raw scored file to its median total count and apply log1p before calling
+      cell-eval.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cell_eval_pdex_call_072
+      - pdex_ref_mwu_bh
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: complete
+    evidence:
+    - smp_build_pred
+    - cell_eval_normlog_072
+    details: Predicted cells are built in the observed log-normalized space from control cells of the same batch
+      plus the predicted response, then clipped; cell-eval detects log-normalized input and does not transform it
+      again.
+  comparison_features:
+    feature_set: deg
+    feature_ranking_basis: significance
+    de_definition:
+      method: wilcoxon_mann_whitney
+      reference_population: control
+      multiple_testing: benjamini_hochberg
+      evidence_basis: adjusted_p_value
+      evaluated_object: binary_calls
+      thresholds: *id001
+      applies_to: observed
+      ranking_basis: significance
+      threshold_combination: all
+      details: Number of FDR < 0.05 genes per perturbation, observed and predicted.
+    target_gene_policy:
+      policy: ordinary
+      confidence: code_backed
+      evidence:
+      - cell_eval_spearman_sig_072
+      details: The target gene is scored like any other gene.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: differential_expression
+  metric_reported: Spearman correlation of differential-expression count
+  metric_canonical: spearman
+  comparison_axis: across_conditions
+  reference_population: control
+  reference_construction: *id002
+  code_review:
+    outcome: code_evidence_linked
+    evidence:
+    - smp_scorer_call
+    - cell_eval_spearman_sig_072
+    - cell_eval_pdex_call_072
+    - pdex_ref_mwu_bh
+  evidence:
+  - smp_metrics_appendix
+  - smp_scorer_call
+  - cell_eval_spearman_sig_072
+  - cell_eval_pdex_call_072
+  - pdex_ref_mwu_bh
+  - smp_additional_splits
+  confidence: code_backed
+  cross_perturbation_group: effect_size
+  cross_perturbation_method: cross_perturbation_effect_size_agreement
+  details: One Spearman correlation across perturbations between observed and predicted counts of significant genes.
+    Perturbations without observed significant genes drop out of the join.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: adjusted_p_value
+    evaluated_object: binary_calls
+    thresholds: *id001
+    threshold_combination: all
+    applies_to: both
+    details: Counts of FDR < 0.05 genes; a missing predicted count is set to 0.
+reporting_pipelines:
+- id: smp_des__reported
+  label: Reported DES
+  inputs:
+  - smp_des
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - smp_scorer_call
+    - cell_eval_aggregation_072
+    - smp_additional_splits
+    confidence: code_backed
+    details: Equal mean over scored perturbations (finite values only for metrics that can be undefined). For the
+      three-split and K562 contexts, per-perturbation values are pooled across folds before averaging.
+  evidence:
+  - smp_table2
+  - smp_scorer_call
+  - cell_eval_aggregation_072
+  confidence: code_backed
+  details: Reported for construction seed 0.
+- id: smp_pds_l1__reported
+  label: Reported PDS
+  inputs:
+  - smp_pds_l1
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - smp_scorer_call
+    - cell_eval_aggregation_072
+    - smp_additional_splits
+    confidence: code_backed
+    details: Equal mean over scored perturbations (finite values only for metrics that can be undefined). For the
+      three-split and K562 contexts, per-perturbation values are pooled across folds before averaging.
+  evidence:
+  - smp_table2
+  - smp_scorer_call
+  - cell_eval_aggregation_072
+  confidence: code_backed
+  details: Reported for construction seed 0.
+- id: smp_mae__reported
+  label: Reported MAE
+  inputs:
+  - smp_mae
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - smp_scorer_call
+    - cell_eval_aggregation_072
+    - smp_additional_splits
+    confidence: code_backed
+    details: Equal mean over scored perturbations (finite values only for metrics that can be undefined). For the
+      three-split and K562 contexts, per-perturbation values are pooled across folds before averaging.
+  evidence:
+  - smp_table2
+  - smp_scorer_call
+  - cell_eval_aggregation_072
+  confidence: code_backed
+  details: Reported for construction seed 0.
+- id: smp_pearson_delta__reported
+  label: Reported Pearson delta
+  inputs:
+  - smp_pearson_delta
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - smp_scorer_call
+    - cell_eval_aggregation_072
+    - smp_additional_splits
+    confidence: code_backed
+    details: Equal mean over scored perturbations (finite values only for metrics that can be undefined). For the
+      three-split and K562 contexts, per-perturbation values are pooled across folds before averaging.
+  evidence:
+  - smp_table2
+  - smp_scorer_call
+  - cell_eval_aggregation_072
+  confidence: code_backed
+  details: Reported for construction seed 0.
+- id: smp_spearman_lfc__reported
+  label: Reported Spearman log fold-change
+  inputs:
+  - smp_spearman_lfc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - smp_scorer_call
+    - cell_eval_aggregation_072
+    - smp_additional_splits
+    confidence: code_backed
+    details: Equal mean over scored perturbations (finite values only for metrics that can be undefined). For the
+      three-split and K562 contexts, per-perturbation values are pooled across folds before averaging.
+  evidence:
+  - smp_table2
+  - smp_scorer_call
+  - cell_eval_aggregation_072
+  confidence: code_backed
+  details: Reported for construction seed 0.
+- id: smp_auprc__reported
+  label: Reported AUPRC
+  inputs:
+  - smp_auprc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - smp_scorer_call
+    - cell_eval_aggregation_072
+    - smp_additional_splits
+    confidence: code_backed
+    details: Equal mean over scored perturbations (finite values only for metrics that can be undefined). For the
+      three-split and K562 contexts, per-perturbation values are pooled across folds before averaging.
+  evidence:
+  - smp_table2
+  - smp_scorer_call
+  - cell_eval_aggregation_072
+  confidence: code_backed
+  details: Reported for construction seed 0.
+- id: smp_average_rank
+  label: Average rank over seven metrics
+  inputs:
+  - smp_des
+  - smp_pds_l1
+  - smp_mae
+  - smp_pearson_delta
+  - smp_spearman_lfc
+  - smp_auprc
+  - smp_spearman_de_count
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: metric
+    function: mean_rank
+    tie_handling: best_rank
+    evidence:
+    - smp_table2
+    - smp_additional_splits
+    confidence: explicit
+    details: Rank each entry on each of the seven metrics and average the ranks. On the official split the pool
+      is 26 published challenge entries plus this model (27), with minimum rank for ties. On the three-split and
+      K562 contexts the pool is the model and six controlled baselines, ranked per fold and then averaged over folds;
+      DE-count Spearman is averaged over folds first.
+  evidence:
+  - smp_task
+  - smp_table2
+  - smp_additional_splits
+  confidence: explicit
+  details: Primary summary of the paper, following the Virtual Cell Challenge Generalist Prize. The authors report
+    that their ranking reproduces all 26 published average ranks within 0.05.
+- id: smp_composite
+  label: DES, PDS and MAE composite
+  inputs:
+  - smp_des
+  - smp_pds_l1
+  - smp_mae
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: metric
+    function: mean
+    evidence:
+    - smp_composite_appendix
+    - smp_composite_code
+    confidence: code_backed
+    details: 'Equal mean of three scaled terms: max(0,(DES-0.106)/(1-0.106)), max(0,(PDS-0.514)/(1-0.514)) and max(0,1-MAE/0.027),
+      each computed from the perturbation mean. The fixed anchors are given in the paper without their source.'
+  evidence:
+  - smp_task
+  - smp_composite_appendix
+  - smp_composite_code
+  - smp_seeds
+  confidence: code_backed
+  details: Reported next to the seven metrics but not used as the main criterion. The authors note that the zero
+    floor can remove the MAE term, so the composite can rise while MAE gets worse.

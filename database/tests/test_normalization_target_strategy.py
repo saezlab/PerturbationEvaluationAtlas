@@ -115,6 +115,7 @@ class NormalizationTargetStrategyTests(unittest.TestCase):
             {
                 "conciSinglecellPerturbationPrediction2026.yaml",
                 "scCBGM.yaml",
+                "wangPredictingTranscriptionalResponses2026.yaml",
             },
         )
 

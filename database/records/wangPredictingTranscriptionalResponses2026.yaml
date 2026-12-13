@@ -1,0 +1,2776 @@
+paper:
+  work_id: lit_01M9MSQKTRBYR953584VM2QRXR
+  citekey: wangPredictingTranscriptionalResponses2026
+  display_name: CellGemma
+  role: model_paper
+  record_type: paper
+coverage: 'The single-cell benchmark settings of the CellGemma technical report: Tahoe-100M, Emerald Bay, sci-Plex
+  3, Nadig & Replogle (four cell lines), Virtual Cell Challenge, Norman, Parse PBMC and Dong PBMC (27 of 32 settings),
+  with the Top-K DEG metrics, Pearson delta and the cell-eval DE metrics, their per-setting means, Normalized Recovery
+  and Benchmark Score. The three LINCS L1000 settings are bulk assays and are out of scope. The two TISCH2 clinical-cohort
+  settings are not recorded: the within-study setting holds out cells of observed conditions, and the cross-study
+  cohorts have no dataset records yet and need a separate review of their treatment-versus-baseline design. Data-scaling
+  ablations, the GPNMB screen and CAR T assays are not recorded.'
+contexts:
+- id: cg_tahoe_pair
+  datasets:
+  - tahoe100m
+  dataset_selections:
+    tahoe100m:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen pert./cell'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: This perturbation-context pair is withheld; the perturbation is observed in other contexts and the context
+    is observed with other perturbations. Conditions failing the dataset's Wilcoxon effect-score filter are removed
+    (Table A.2). Controls are plate-matched vehicle cells. At inference CellGemma receives an unperturbed control
+    profile and a mean-shift prior estimated from training data for the split (Section M.1.1).
+- id: cg_tahoe_pert
+  datasets:
+  - tahoe100m
+  dataset_selections:
+    tahoe100m:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen pert.'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: The perturbation is withheld in every context and, after cross-dataset holdout synchronization, in every
+    other screen of the same modality. Conditions failing the dataset's Wilcoxon effect-score filter are removed
+    (Table A.2). Controls are plate-matched vehicle cells. At inference CellGemma receives an unperturbed control
+    profile and a mean-shift prior estimated from training data for the split (Section M.1.1).
+- id: cg_tahoe_moa
+  datasets:
+  - tahoe100m
+  dataset_selections:
+    tahoe100m:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen mechanism'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Whole mechanism-of-action classes are withheld. Conditions failing the dataset's Wilcoxon effect-score
+    filter are removed (Table A.2). Controls are plate-matched vehicle cells. At inference CellGemma receives an
+    unperturbed control profile and a mean-shift prior estimated from training data for the split (Section M.1.1).
+- id: cg_tahoe_cell_line
+  datasets:
+  - tahoe100m
+  dataset_selections:
+    tahoe100m:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen cell line'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: controls_only
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: The whole cell line is withheld; only its control cells are given at inference. Conditions failing the
+    dataset's Wilcoxon effect-score filter are removed (Table A.2). Controls are plate-matched vehicle cells. At
+    inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training data
+    for the split (Section M.1.1).
+- id: cg_emerald_bay_pair
+  datasets:
+  - svensson2026_emerald_bay
+  dataset_selections:
+    svensson2026_emerald_bay:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen pert./cell'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: This perturbation-context pair is withheld; the perturbation is observed in other contexts and the context
+    is observed with other perturbations. No condition filter is applied. The paper does not report separately whether
+    drug combinations are among the scored conditions; the context is recorded as single compounds. At inference
+    CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training data for the
+    split (Section M.1.1).
+- id: cg_emerald_bay_pert
+  datasets:
+  - svensson2026_emerald_bay
+  dataset_selections:
+    svensson2026_emerald_bay:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen pert.'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: The perturbation is withheld in every context and, after cross-dataset holdout synchronization, in every
+    other screen of the same modality. No condition filter is applied. The paper does not report separately whether
+    drug combinations are among the scored conditions; the context is recorded as single compounds. At inference
+    CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training data for the
+    split (Section M.1.1).
+- id: cg_emerald_bay_moa
+  datasets:
+  - svensson2026_emerald_bay
+  dataset_selections:
+    svensson2026_emerald_bay:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen mechanism'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Whole mechanism-of-action classes are withheld. No condition filter is applied. The paper does not report
+    separately whether drug combinations are among the scored conditions; the context is recorded as single compounds.
+    At inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training
+    data for the split (Section M.1.1).
+- id: cg_emerald_bay_cell_line
+  datasets:
+  - svensson2026_emerald_bay
+  dataset_selections:
+    svensson2026_emerald_bay:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen cell line'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: controls_only
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: The whole cell line is withheld; only its control cells are given at inference. No condition filter is
+    applied. The paper does not report separately whether drug combinations are among the scored conditions; the
+    context is recorded as single compounds. At inference CellGemma receives an unperturbed control profile and
+    a mean-shift prior estimated from training data for the split (Section M.1.1).
+- id: cg_sciplex3_pair
+  datasets:
+  - srivatsan2020_sciplex3
+  dataset_selections:
+    srivatsan2020_sciplex3:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen pert./cell'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: This perturbation-context pair is withheld; the perturbation is observed in other contexts and the context
+    is observed with other perturbations. A549, K562 and MCF7 with cell-line-matched vehicle controls; no condition
+    filter. At inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated from
+    training data for the split (Section M.1.1).
+- id: cg_sciplex3_pert
+  datasets:
+  - srivatsan2020_sciplex3
+  dataset_selections:
+    srivatsan2020_sciplex3:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen pert.'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: The perturbation is withheld in every context and, after cross-dataset holdout synchronization, in every
+    other screen of the same modality. A549, K562 and MCF7 with cell-line-matched vehicle controls; no condition
+    filter. At inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated from
+    training data for the split (Section M.1.1).
+- id: cg_sciplex3_moa
+  datasets:
+  - srivatsan2020_sciplex3
+  dataset_selections:
+    srivatsan2020_sciplex3:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen mechanism'.
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Whole mechanism-of-action classes are withheld. A549, K562 and MCF7 with cell-line-matched vehicle controls;
+    no condition filter. At inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated
+    from training data for the split (Section M.1.1).
+- id: cg_nadig_replogle_hepg2
+  datasets:
+  - nadig2025_hepg2
+  dataset_selections:
+    nadig2025_hepg2:
+      subset_scope: selected
+      subset_details: 'CellGemma Nadig & Replogle setting for HEPG2: held-out knockdowns.'
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Held-out knockdowns are withheld in this cell line and quarantined across all genetic screens. Single-gene
+    CRISPRi with batch-matched non-targeting controls; conditions below a Wilcoxon effect score of 3.7 are removed.
+    At inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training
+    data for the split (Section M.1.1).
+- id: cg_nadig_replogle_jurkat
+  datasets:
+  - nadig2025_jurkat
+  dataset_selections:
+    nadig2025_jurkat:
+      subset_scope: selected
+      subset_details: 'CellGemma Nadig & Replogle setting for Jurkat: held-out knockdowns.'
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Held-out knockdowns are withheld in this cell line and quarantined across all genetic screens. Single-gene
+    CRISPRi with batch-matched non-targeting controls; conditions below a Wilcoxon effect score of 3.7 are removed.
+    At inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training
+    data for the split (Section M.1.1).
+- id: cg_nadig_replogle_k562
+  datasets:
+  - replogle2022_k562_unspecified
+  dataset_selections:
+    replogle2022_k562_unspecified:
+      subset_scope: selected
+      subset_details: 'CellGemma Nadig & Replogle setting for K562: held-out knockdowns.'
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Held-out knockdowns are withheld in this cell line and quarantined across all genetic screens. Single-gene
+    CRISPRi with batch-matched non-targeting controls; conditions below a Wilcoxon effect score of 3.7 are removed.
+    The paper cites the Replogle 2022 screens without saying whether the K562 genome-wide or essential screen was
+    used. At inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training
+    data for the split (Section M.1.1).
+- id: cg_nadig_replogle_rpe1
+  datasets:
+  - replogle2022_rpe1_essential
+  dataset_selections:
+    replogle2022_rpe1_essential:
+      subset_scope: selected
+      subset_details: 'CellGemma Nadig & Replogle setting for RPE1: held-out knockdowns.'
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Held-out knockdowns are withheld in this cell line and quarantined across all genetic screens. Single-gene
+    CRISPRi with batch-matched non-targeting controls; conditions below a Wilcoxon effect score of 3.7 are removed.
+    At inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training
+    data for the split (Section M.1.1).
+- id: cg_vcc_kd
+  datasets:
+  - arc2025_virtual_cell_challenge_h1
+  dataset_selections:
+    arc2025_virtual_cell_challenge_h1:
+      subset_scope: selected
+      subset_details: CellGemma setting 'Unseen gene KD' on the fixed Virtual Cell Challenge split.
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Held-out knockdowns are withheld in this cell line and quarantined across all genetic screens. Uses the
+    fixed Virtual Cell Challenge train, validation and test split; no condition filter. At inference CellGemma receives
+    an unperturbed control profile and a mean-shift prior estimated from training data for the split (Section M.1.1).
+- id: cg_norman_both_seen
+  datasets:
+  - norman2019
+  dataset_selections:
+    norman2019:
+      subset_scope: selected
+      subset_details: 'CellGemma setting ''Both genes seen'': held-out CRISPRa gene pairs.'
+  intervention_compositions:
+  - genetic: 2
+  target_context_combination_component_support:
+    available:
+      genetic: 2
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Held-out two-gene activations with 2 of 2 single-gene responses seen in training, using the fixed Norman
+    benchmark split; no condition filter. At inference CellGemma receives an unperturbed control profile and a mean-shift
+    prior estimated from training data for the split (Section M.1.1).
+- id: cg_norman_one_seen
+  datasets:
+  - norman2019
+  dataset_selections:
+    norman2019:
+      subset_scope: selected
+      subset_details: 'CellGemma setting ''One gene seen'': held-out CRISPRa gene pairs.'
+  intervention_compositions:
+  - genetic: 2
+  target_context_combination_component_support:
+    available:
+      genetic: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Held-out two-gene activations with 1 of 2 single-gene responses seen in training, using the fixed Norman
+    benchmark split; no condition filter. At inference CellGemma receives an unperturbed control profile and a mean-shift
+    prior estimated from training data for the split (Section M.1.1).
+- id: cg_norman_both_unseen
+  datasets:
+  - norman2019
+  dataset_selections:
+    norman2019:
+      subset_scope: selected
+      subset_details: 'CellGemma setting ''Both genes unseen'': held-out CRISPRa gene pairs.'
+  intervention_compositions:
+  - genetic: 2
+  target_context_combination_component_support:
+    available:
+      genetic: 0
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: Held-out two-gene activations with 0 of 2 single-gene responses seen in training, using the fixed Norman
+    benchmark split; no condition filter. At inference CellGemma receives an unperturbed control profile and a mean-shift
+    prior estimated from training data for the split (Section M.1.1).
+- id: cg_parse_pbmc_pair
+  datasets:
+  - parse2024_pbmc_cytokines
+  dataset_selections:
+    parse2024_pbmc_cytokines:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen pert./cell'.
+  intervention_compositions:
+  - biological: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: This perturbation-context pair is withheld; the perturbation is observed in other contexts and the context
+    is observed with other perturbations. Donor- and cell-type-matched vehicle controls; conditions below a Wilcoxon
+    effect score of 3.7 are removed. At inference CellGemma receives an unperturbed control profile and a mean-shift
+    prior estimated from training data for the split (Section M.1.1).
+- id: cg_parse_pbmc_pert
+  datasets:
+  - parse2024_pbmc_cytokines
+  dataset_selections:
+    parse2024_pbmc_cytokines:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen pert.'.
+  intervention_compositions:
+  - biological: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: The perturbation is withheld in every context and, after cross-dataset holdout synchronization, in every
+    other screen of the same modality. Donor- and cell-type-matched vehicle controls; conditions below a Wilcoxon
+    effect score of 3.7 are removed. At inference CellGemma receives an unperturbed control profile and a mean-shift
+    prior estimated from training data for the split (Section M.1.1).
+- id: cg_parse_pbmc_donor
+  datasets:
+  - parse2024_pbmc_cytokines
+  dataset_selections:
+    parse2024_pbmc_cytokines:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen donor'.
+  intervention_compositions:
+  - biological: 1
+  target_context_data: controls_only
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: All perturbed cells of held-out donors are withheld; their control cells are given at inference. Donor-
+    and cell-type-matched vehicle controls; conditions below a Wilcoxon effect score of 3.7 are removed. At inference
+    CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training data for the
+    split (Section M.1.1).
+- id: cg_parse_pbmc_cell_type
+  datasets:
+  - parse2024_pbmc_cytokines
+  dataset_selections:
+    parse2024_pbmc_cytokines:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen cell type'.
+  intervention_compositions:
+  - biological: 1
+  target_context_data: controls_only
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: All perturbed cells of a held-out cell type are withheld; its control cells are given at inference. Donor-
+    and cell-type-matched vehicle controls; conditions below a Wilcoxon effect score of 3.7 are removed. At inference
+    CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training data for the
+    split (Section M.1.1).
+- id: cg_dong_pbmc_pair
+  datasets:
+  - dong_cytokines
+  dataset_selections:
+    dong_cytokines:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen pert./cell'.
+  intervention_compositions:
+  - biological: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: This perturbation-context pair is withheld; the perturbation is observed in other contexts and the context
+    is observed with other perturbations. Dong et al. 2023 (CINEMA-OT) PBMC cytokine screen with unstimulated baseline
+    controls; conditions below a Wilcoxon effect score of 3.0 are removed. The paper does not report separately
+    whether combined cytokines are among the scored conditions; the context is recorded as single cytokines. At
+    inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training data
+    for the split (Section M.1.1).
+- id: cg_dong_pbmc_pert
+  datasets:
+  - dong_cytokines
+  dataset_selections:
+    dong_cytokines:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen pert.'.
+  intervention_compositions:
+  - biological: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: The perturbation is withheld in every context and, after cross-dataset holdout synchronization, in every
+    other screen of the same modality. Dong et al. 2023 (CINEMA-OT) PBMC cytokine screen with unstimulated baseline
+    controls; conditions below a Wilcoxon effect score of 3.0 are removed. The paper does not report separately
+    whether combined cytokines are among the scored conditions; the context is recorded as single cytokines. At
+    inference CellGemma receives an unperturbed control profile and a mean-shift prior estimated from training data
+    for the split (Section M.1.1).
+- id: cg_dong_pbmc_donor
+  datasets:
+  - dong_cytokines
+  dataset_selections:
+    dong_cytokines:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen donor'.
+  intervention_compositions:
+  - biological: 1
+  target_context_data: controls_only
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: All perturbed cells of held-out donors are withheld; their control cells are given at inference. Dong
+    et al. 2023 (CINEMA-OT) PBMC cytokine screen with unstimulated baseline controls; conditions below a Wilcoxon
+    effect score of 3.0 are removed. The paper does not report separately whether combined cytokines are among the
+    scored conditions; the context is recorded as single cytokines. At inference CellGemma receives an unperturbed
+    control profile and a mean-shift prior estimated from training data for the split (Section M.1.1).
+- id: cg_dong_pbmc_cell_type
+  datasets:
+  - dong_cytokines
+  dataset_selections:
+    dong_cytokines:
+      subset_scope: selected
+      subset_details: CellGemma benchmark setting 'Unseen cell type'.
+  intervention_compositions:
+  - biological: 1
+  target_context_data: controls_only
+  evidence:
+  - cg_regimes
+  - cg_datasets
+  - cg_qc_table
+  - cg_table_a9
+  details: All perturbed cells of a held-out cell type are withheld; its control cells are given at inference. Dong
+    et al. 2023 (CINEMA-OT) PBMC cytokine screen with unstimulated baseline controls; conditions below a Wilcoxon
+    effect score of 3.0 are removed. The paper does not report separately whether combined cytokines are among the
+    scored conditions; the context is recorded as single cytokines. At inference CellGemma receives an unperturbed
+    control profile and a mean-shift prior estimated from training data for the split (Section M.1.1).
+evidence:
+- id: cg_datasets
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 385
+  line_end: 385
+  locator: Section M.2.1, Datasets & Pretraining Corpora, pages 29-30
+  excerpt: Nadig & Replogle Perturb-seq. Genome-scale single-cell CRISPRi screens of essential and non-essential
+    gene knockdowns across HepG2 ... Jurkat ... K562 ... and RPE1 ... cells, paired with batch-matched non-targeting
+    sgRNA controls.
+  interpretation: Describes the ten perturbation datasets and their controls.
+- id: cg_preprocessing
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 424
+  line_end: 432
+  locator: Section M.2.2, Preprocessing Pipeline, pages 30-32
+  excerpt: single cells within each experimental condition are aggregated into variance-preserving micro-pseudobulks
+    via balanced k-means clustering in PCA space ... Raw count vectors within each cluster are aggregated by summation
+    ... scaling total counts per profile to a target library size S (dataset-specific median library size, Table
+    M.4), followed by a natural log(1 + x) transformation.
+  interpretation: Micro-pseudobulks of k cells, depth normalization to a dataset-specific target, natural log1p,
+    then two-sided Wilcoxon tests with BH correction against matched controls.
+- id: cg_table_m4
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 409
+  line_end: 409
+  locator: Table M.4, page 31
+  excerpt: Dataset curation and preprocessing parameters ... pseudobulk neighborhood aggregation size (k), library
+    size depth normalization targets, and DEG response selection thresholds.
+  interpretation: k ranges from 3 to 20 cells and the target library depth is set per dataset.
+- id: cg_qc_table
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 718
+  line_end: 727
+  locator: Table A.2, page 52
+  excerpt: Dataset-specific QC and filtering rationales ... Tahoe-100M Filtered (Score >= 4.2) ... Virtual Cell
+    Challenge Unfiltered (Bypassed).
+  interpretation: Which datasets drop weak conditions before evaluation.
+- id: cg_regimes
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 447
+  line_end: 453
+  locator: Section M.2.3, Holdout Splits & Generalization Regimes, pages 32-33
+  excerpt: 'Unseen Contextual Combinations: specific cell-line x perturbation pairings are withheld while observing
+    individual components in other training contexts ... Any entity held out in one screen is reassigned from train
+    to test in all other screens where assayed.'
+  interpretation: Defines the seven generalization regimes and the cross-dataset holdout synchronization.
+- id: cg_baselines
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 476
+  line_end: 476
+  locator: Section M.3.1, Baselines & Empirical Upper Bound, pages 33-34
+  excerpt: 'For each perturbation condition, observed ground-truth perturbed cells are randomly partitioned into
+    two equal halves: one half is treated as the pseudo-prediction while the remaining half serves as the ground-truth
+    evaluation reference.'
+  interpretation: Control-cell baseline (zero shift) and split-half upper bound used to normalize scores.
+- id: cg_topk_metrics
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 504
+  line_end: 507
+  locator: Section M.3.3.1, Top-K DEG Evaluation Metrics, page 37
+  excerpt: the Top-K DEG branch isolates the top-K DEGs for each perturbation (K in {10, 20, 50, 100}, ranked by
+    ground-truth Wilcoxon test statistic or absolute LFC) ... MMD with a Radial Basis Function (RBF) kernel (gamma
+    = 1/K) ... (N <= 500 cells per condition).
+  interpretation: Defines pseudobulk R2, RBF MMD and multivariate 1-Wasserstein distance over the observed top-K
+    DEGs.
+- id: cg_celleval_metrics
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 515
+  line_end: 518
+  locator: Section M.3.3.2, The cell-eval Metric Framework, pages 37-38
+  excerpt: Comparing predicted top- $N$ sets $S_{\text {pred }, N}$ against ground-truth significant DEGs $S_{\text
+    {real }}$ (FDR < 0.05 from Wilcoxon rank-sum tests), cell-eval computes Jaccard Overlap ... Over ground-truth
+    significant DEGs (FDR < 0.05), cell-eval computes the Spearman rank correlation ... computing PR-AUC and ROC-AUC
+    per perturbation $p$.
+  interpretation: Defines Pearson delta, Overlap@N, significant-gene recall, Spearman LFC, direction match, PR-AUC
+    and ROC-AUC. No cell-eval version is given.
+- id: cg_aggregates
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 522
+  line_end: 527
+  locator: Section M.3.3, Aggregate Benchmark Scoring, page 38
+  excerpt: raw performance v_m,s is linearly rescaled between the unperturbed control baseline v_ctrl,s ... (mapped
+    to 0) and the empirical split-half replicate upper bound v_upper,s (mapped to 1) ... Benchmark Score averages
+    raw metric values across the complete benchmark suite, assigning 0 to any setting where a model cannot generate
+    predictions.
+  interpretation: Defines Normalized Recovery and Benchmark Score over the 32 settings.
+- id: cg_table_a9
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 958
+  line_end: 958
+  locator: Table A.9 caption, page 66
+  excerpt: Values are means over held-out perturbation-cell line pairs; the smaller number beneath is the s.e.m.
+  interpretation: Per-setting values are equal means over held-out perturbation-context pairs.
+- id: cg_code
+  source_type: paper
+  source_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  document_sha256: 2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8
+  line_start: 152
+  line_end: 152
+  locator: Code availability, page 18
+  excerpt: The inference code, trained CellGemma model weights, extended gene-native tokenizer ... and pretrained
+    expression reconstruction decoders ... will be publicly released under the Apache 2.0 License on Hugging Face.
+  interpretation: Released code covers inference, not evaluation.
+protocols:
+- id: cg_deg_r2
+  contexts:
+  - cg_tahoe_pair
+  - cg_tahoe_pert
+  - cg_tahoe_moa
+  - cg_tahoe_cell_line
+  - cg_emerald_bay_pair
+  - cg_emerald_bay_pert
+  - cg_emerald_bay_moa
+  - cg_emerald_bay_cell_line
+  - cg_sciplex3_pair
+  - cg_sciplex3_pert
+  - cg_sciplex3_moa
+  - cg_nadig_replogle_hepg2
+  - cg_nadig_replogle_jurkat
+  - cg_nadig_replogle_k562
+  - cg_nadig_replogle_rpe1
+  - cg_vcc_kd
+  - cg_norman_both_seen
+  - cg_norman_one_seen
+  - cg_norman_both_unseen
+  - cg_parse_pbmc_pair
+  - cg_parse_pbmc_pert
+  - cg_parse_pbmc_donor
+  - cg_parse_pbmc_cell_type
+  - cg_dong_pbmc_pair
+  - cg_dong_pbmc_pert
+  - cg_dong_pbmc_donor
+  - cg_dong_pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: sum_counts_across_cells
+      group_by:
+      - context
+      - perturbation
+      - other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Within each condition, balanced k-means in 50 PCs forms non-overlapping micro-pseudobulks of k cells
+        (k = 3-20 by dataset); raw counts are summed.
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Scaled to a fixed dataset-specific median library size (Table M.4), for example 1,543 for Tahoe-100M
+        and 52,343 for the Virtual Cell Challenge.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - cg_preprocessing
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cg_topk_metrics
+      - cg_celleval_metrics
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_table_m4
+    details: The paper describes this preprocessing for all perturbation data; that the evaluation uses the same
+      micro-pseudobulks is inferred. Single-cell distribution metrics therefore compare k-cell micro-pseudobulks.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cg_topk_metrics
+      - cg_celleval_metrics
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_topk_metrics
+    details: The expression decoder turns each generated answer into a log-normalized profile, one per paired control
+      micro-pseudobulk.
+  comparison_features: &id001
+    feature_set: deg
+    feature_ranking_basis: other
+    k: 10, 20, 50 or 100
+    details: Top-K observed DEGs per perturbation.
+    de_definition:
+      method: wilcoxon_mann_whitney
+      reference_population: control
+      multiple_testing: benjamini_hochberg
+      evidence_basis: mixed
+      evaluated_object: top_k_set
+      thresholds: []
+      ranking_direction: descending
+      applies_to: observed
+      ranking_basis: other
+      details: Observed top-K genes ranked by the Wilcoxon statistic or by absolute log fold change; the paper names
+        both without saying which applies to which result.
+    target_gene_policy: &id003
+      policy: ordinary
+      confidence: inferred
+      evidence:
+      - cg_celleval_metrics
+      details: No target-gene handling is described; the target gene is treated as an ordinary gene.
+  metric_family: centroid
+  metric_reported: Top-K DEG R2 (R2_DEG)
+  metric_canonical: r2
+  comparison_axis: across_features_per_condition
+  reference_population: none
+  details: Coefficient of determination over the observed top-K DEGs between predicted and observed mean profiles,
+    without control subtraction. K = 20 is the headline value.
+  feature_weighting:
+    scheme: unweighted
+  code_review:
+    outcome: no_verifiable_code
+    details: The Hugging Face release google/cellgemma-e4b (revision 6212145e0131d3744171739ea5232afc6aaa7c76) contains
+      weights, tokenizer, expression decoders and inference examples, but no evaluation code, split files or cell-eval
+      version. The paper attributes several metrics to cell-eval without naming a release.
+  evidence:
+  - cg_topk_metrics
+  - cg_table_a9
+  - cg_code
+  confidence: explicit
+- id: cg_deg_mmd
+  contexts:
+  - cg_tahoe_pair
+  - cg_tahoe_pert
+  - cg_tahoe_moa
+  - cg_tahoe_cell_line
+  - cg_emerald_bay_pair
+  - cg_emerald_bay_pert
+  - cg_emerald_bay_moa
+  - cg_emerald_bay_cell_line
+  - cg_sciplex3_pair
+  - cg_sciplex3_pert
+  - cg_sciplex3_moa
+  - cg_nadig_replogle_hepg2
+  - cg_nadig_replogle_jurkat
+  - cg_nadig_replogle_k562
+  - cg_nadig_replogle_rpe1
+  - cg_vcc_kd
+  - cg_norman_both_seen
+  - cg_norman_one_seen
+  - cg_norman_both_unseen
+  - cg_parse_pbmc_pair
+  - cg_parse_pbmc_pert
+  - cg_parse_pbmc_donor
+  - cg_parse_pbmc_cell_type
+  - cg_dong_pbmc_pair
+  - cg_dong_pbmc_pert
+  - cg_dong_pbmc_donor
+  - cg_dong_pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: sum_counts_across_cells
+      group_by:
+      - context
+      - perturbation
+      - other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Within each condition, balanced k-means in 50 PCs forms non-overlapping micro-pseudobulks of k cells
+        (k = 3-20 by dataset); raw counts are summed.
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Scaled to a fixed dataset-specific median library size (Table M.4), for example 1,543 for Tahoe-100M
+        and 52,343 for the Virtual Cell Challenge.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - cg_preprocessing
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_table_m4
+    details: The paper describes this preprocessing for all perturbation data; that the evaluation uses the same
+      micro-pseudobulks is inferred. Single-cell distribution metrics therefore compare k-cell micro-pseudobulks.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_topk_metrics
+    details: The expression decoder turns each generated answer into a log-normalized profile, one per paired control
+      micro-pseudobulk.
+  comparison_features: *id001
+  metric_family: joint_distribution
+  metric_reported: Top-K DEG MMD (MMD_DEG)
+  metric_canonical: mmd_rbf
+  comparison_axis: across_cells_and_features_per_condition
+  reference_population: none
+  cell_sample_size: &id002
+    policy: independent_cap
+    n_cells: 500
+    confidence: explicit
+    evidence:
+    - cg_topk_metrics
+    details: Each population is subsampled to at most 500 profiles per condition.
+  details: RBF-kernel MMD with gamma = 1/K over the top-K DEG coordinates; whether the squared or square-root form
+    is reported is not stated. Tables give K = 20 and K = 100.
+  feature_weighting:
+    scheme: unweighted
+  code_review:
+    outcome: no_verifiable_code
+    details: The Hugging Face release google/cellgemma-e4b (revision 6212145e0131d3744171739ea5232afc6aaa7c76) contains
+      weights, tokenizer, expression decoders and inference examples, but no evaluation code, split files or cell-eval
+      version. The paper attributes several metrics to cell-eval without naming a release.
+  evidence:
+  - cg_topk_metrics
+  - cg_code
+  confidence: explicit
+- id: cg_deg_w1
+  contexts:
+  - cg_tahoe_pair
+  - cg_tahoe_pert
+  - cg_tahoe_moa
+  - cg_tahoe_cell_line
+  - cg_emerald_bay_pair
+  - cg_emerald_bay_pert
+  - cg_emerald_bay_moa
+  - cg_emerald_bay_cell_line
+  - cg_sciplex3_pair
+  - cg_sciplex3_pert
+  - cg_sciplex3_moa
+  - cg_nadig_replogle_hepg2
+  - cg_nadig_replogle_jurkat
+  - cg_nadig_replogle_k562
+  - cg_nadig_replogle_rpe1
+  - cg_vcc_kd
+  - cg_norman_both_seen
+  - cg_norman_one_seen
+  - cg_norman_both_unseen
+  - cg_parse_pbmc_pair
+  - cg_parse_pbmc_pert
+  - cg_parse_pbmc_donor
+  - cg_parse_pbmc_cell_type
+  - cg_dong_pbmc_pair
+  - cg_dong_pbmc_pert
+  - cg_dong_pbmc_donor
+  - cg_dong_pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: sum_counts_across_cells
+      group_by:
+      - context
+      - perturbation
+      - other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Within each condition, balanced k-means in 50 PCs forms non-overlapping micro-pseudobulks of k cells
+        (k = 3-20 by dataset); raw counts are summed.
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Scaled to a fixed dataset-specific median library size (Table M.4), for example 1,543 for Tahoe-100M
+        and 52,343 for the Virtual Cell Challenge.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - cg_preprocessing
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_table_m4
+    details: The paper describes this preprocessing for all perturbation data; that the evaluation uses the same
+      micro-pseudobulks is inferred. Single-cell distribution metrics therefore compare k-cell micro-pseudobulks.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_topk_metrics
+    details: The expression decoder turns each generated answer into a log-normalized profile, one per paired control
+      micro-pseudobulk.
+  comparison_features: *id001
+  metric_family: joint_distribution
+  metric_reported: Top-K DEG 1-Wasserstein distance (W1_DEG)
+  metric_canonical: wasserstein_1
+  comparison_axis: across_cells_and_features_per_condition
+  reference_population: none
+  cell_sample_size: *id002
+  details: Multivariate 1-Wasserstein distance by linear programming over the top-K DEG coordinates with uniform
+    weights. Tables give K = 20 and K = 100.
+  feature_weighting:
+    scheme: unweighted
+  code_review:
+    outcome: no_verifiable_code
+    details: The Hugging Face release google/cellgemma-e4b (revision 6212145e0131d3744171739ea5232afc6aaa7c76) contains
+      weights, tokenizer, expression decoders and inference examples, but no evaluation code, split files or cell-eval
+      version. The paper attributes several metrics to cell-eval without naming a release.
+  evidence:
+  - cg_topk_metrics
+  - cg_code
+  confidence: explicit
+- id: cg_pearson_delta
+  contexts:
+  - cg_tahoe_pair
+  - cg_tahoe_pert
+  - cg_tahoe_moa
+  - cg_tahoe_cell_line
+  - cg_emerald_bay_pair
+  - cg_emerald_bay_pert
+  - cg_emerald_bay_moa
+  - cg_emerald_bay_cell_line
+  - cg_sciplex3_pair
+  - cg_sciplex3_pert
+  - cg_sciplex3_moa
+  - cg_nadig_replogle_hepg2
+  - cg_nadig_replogle_jurkat
+  - cg_nadig_replogle_k562
+  - cg_nadig_replogle_rpe1
+  - cg_vcc_kd
+  - cg_norman_both_seen
+  - cg_norman_one_seen
+  - cg_norman_both_unseen
+  - cg_parse_pbmc_pair
+  - cg_parse_pbmc_pert
+  - cg_parse_pbmc_donor
+  - cg_parse_pbmc_cell_type
+  - cg_dong_pbmc_pair
+  - cg_dong_pbmc_pert
+  - cg_dong_pbmc_donor
+  - cg_dong_pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: sum_counts_across_cells
+      group_by:
+      - context
+      - perturbation
+      - other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Within each condition, balanced k-means in 50 PCs forms non-overlapping micro-pseudobulks of k cells
+        (k = 3-20 by dataset); raw counts are summed.
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Scaled to a fixed dataset-specific median library size (Table M.4), for example 1,543 for Tahoe-100M
+        and 52,343 for the Virtual Cell Challenge.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - cg_preprocessing
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cg_topk_metrics
+      - cg_celleval_metrics
+    - operation: subtract_reference
+      reference_population: control
+      details: Mean of the matched control profiles.
+      evidence:
+      - cg_celleval_metrics
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_table_m4
+    details: The paper describes this preprocessing for all perturbation data; that the evaluation uses the same
+      micro-pseudobulks is inferred. Single-cell distribution metrics therefore compare k-cell micro-pseudobulks.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cg_topk_metrics
+      - cg_celleval_metrics
+    - operation: subtract_reference
+      reference_population: control
+      details: Mean of the matched control profiles.
+      evidence:
+      - cg_celleval_metrics
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_topk_metrics
+    details: The expression decoder turns each generated answer into a log-normalized profile, one per paired control
+      micro-pseudobulk.
+  comparison_features:
+    feature_set: all
+    target_gene_policy: *id003
+  metric_family: centroid
+  metric_reported: Pearson delta
+  metric_canonical: pearson
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: &id004
+    matching_policy: matched
+    matching_factors:
+    - plate
+    - batch
+    - cell_line
+    - donor
+    - cell_type
+    pairing: shared_observed
+    confidence: explicit
+    evidence:
+    - cg_datasets
+    - cg_celleval_metrics
+    details: Predicted and observed responses are both taken against the same observed control mean. Controls are
+      matched by plate (Tahoe-100M), cell line (sci-Plex 3), batch (Norman, Nadig/Replogle), donor and cell type
+      (Parse PBMC), or are unstimulated baseline cells (Dong PBMC).
+  details: Pearson correlation over all genes between predicted and observed mean responses relative to the control
+    mean. Headline metric of the paper.
+  feature_weighting:
+    scheme: unweighted
+  code_review:
+    outcome: no_verifiable_code
+    details: The Hugging Face release google/cellgemma-e4b (revision 6212145e0131d3744171739ea5232afc6aaa7c76) contains
+      weights, tokenizer, expression decoders and inference examples, but no evaluation code, split files or cell-eval
+      version. The paper attributes several metrics to cell-eval without naming a release.
+  evidence:
+  - cg_celleval_metrics
+  - cg_table_a9
+  - cg_code
+  confidence: explicit
+- id: cg_deg_overlap
+  contexts:
+  - cg_tahoe_pair
+  - cg_tahoe_pert
+  - cg_tahoe_moa
+  - cg_tahoe_cell_line
+  - cg_emerald_bay_pair
+  - cg_emerald_bay_pert
+  - cg_emerald_bay_moa
+  - cg_emerald_bay_cell_line
+  - cg_sciplex3_pair
+  - cg_sciplex3_pert
+  - cg_sciplex3_moa
+  - cg_nadig_replogle_hepg2
+  - cg_nadig_replogle_jurkat
+  - cg_nadig_replogle_k562
+  - cg_nadig_replogle_rpe1
+  - cg_vcc_kd
+  - cg_norman_both_seen
+  - cg_norman_one_seen
+  - cg_norman_both_unseen
+  - cg_parse_pbmc_pair
+  - cg_parse_pbmc_pert
+  - cg_parse_pbmc_donor
+  - cg_parse_pbmc_cell_type
+  - cg_dong_pbmc_pair
+  - cg_dong_pbmc_pert
+  - cg_dong_pbmc_donor
+  - cg_dong_pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: sum_counts_across_cells
+      group_by:
+      - context
+      - perturbation
+      - other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Within each condition, balanced k-means in 50 PCs forms non-overlapping micro-pseudobulks of k cells
+        (k = 3-20 by dataset); raw counts are summed.
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Scaled to a fixed dataset-specific median library size (Table M.4), for example 1,543 for Tahoe-100M
+        and 52,343 for the Virtual Cell Challenge.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - cg_preprocessing
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_table_m4
+    details: The paper describes this preprocessing for all perturbation data; that the evaluation uses the same
+      micro-pseudobulks is inferred. Single-cell distribution metrics therefore compare k-cell micro-pseudobulks.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_topk_metrics
+    details: The expression decoder turns each generated answer into a log-normalized profile, one per paired control
+      micro-pseudobulk.
+  comparison_features:
+    feature_set: deg
+    feature_ranking_basis: significance
+    k: 50, 100, 200, 500 or the observed significant count
+    details: Observed FDR < 0.05 set compared with the predicted top-N genes.
+    de_definition: &id006
+      method: wilcoxon_mann_whitney
+      reference_population: control
+      multiple_testing: benjamini_hochberg
+      evidence_basis: adjusted_p_value
+      evaluated_object: binary_calls
+      thresholds: &id005
+      - quantity: adjusted_p_value
+        operator: lt
+        value: 0.05
+      threshold_combination: all
+      applies_to: observed
+      ranking_basis: significance
+      details: Observed genes with BH-adjusted Wilcoxon p < 0.05.
+    target_gene_policy: *id003
+  metric_family: differential_expression
+  metric_reported: DEG overlap (Overlap@N)
+  metric_canonical: jaccard
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: *id004
+  details: Jaccard index between the observed significant genes and the top-N genes ranked by predicted log fold
+    change, as the paper states. The paper credits this to cell-eval; cell-eval's overlap_at_N divides the intersection
+    by N rather than by the union, so the reported values may follow that rule.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: mixed
+    evaluated_object: binary_calls
+    thresholds: *id005
+    threshold_combination: all
+    applies_to: both
+    ranking_basis: effect
+    ranking_direction: descending
+    top_k_rule: other
+    ranking_details: 'Observed side: FDR < 0.05. Predicted side: top N by predicted log fold change.'
+    details: Two-sided Wilcoxon rank-sum test with BH correction.
+  feature_weighting:
+    scheme: unweighted
+  code_review:
+    outcome: no_verifiable_code
+    details: The Hugging Face release google/cellgemma-e4b (revision 6212145e0131d3744171739ea5232afc6aaa7c76) contains
+      weights, tokenizer, expression decoders and inference examples, but no evaluation code, split files or cell-eval
+      version. The paper attributes several metrics to cell-eval without naming a release.
+  evidence:
+  - cg_celleval_metrics
+  - cg_code
+  confidence: explicit
+- id: cg_sig_recall
+  contexts:
+  - cg_tahoe_pair
+  - cg_tahoe_pert
+  - cg_tahoe_moa
+  - cg_tahoe_cell_line
+  - cg_emerald_bay_pair
+  - cg_emerald_bay_pert
+  - cg_emerald_bay_moa
+  - cg_emerald_bay_cell_line
+  - cg_sciplex3_pair
+  - cg_sciplex3_pert
+  - cg_sciplex3_moa
+  - cg_nadig_replogle_hepg2
+  - cg_nadig_replogle_jurkat
+  - cg_nadig_replogle_k562
+  - cg_nadig_replogle_rpe1
+  - cg_vcc_kd
+  - cg_norman_both_seen
+  - cg_norman_one_seen
+  - cg_norman_both_unseen
+  - cg_parse_pbmc_pair
+  - cg_parse_pbmc_pert
+  - cg_parse_pbmc_donor
+  - cg_parse_pbmc_cell_type
+  - cg_dong_pbmc_pair
+  - cg_dong_pbmc_pert
+  - cg_dong_pbmc_donor
+  - cg_dong_pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: sum_counts_across_cells
+      group_by:
+      - context
+      - perturbation
+      - other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Within each condition, balanced k-means in 50 PCs forms non-overlapping micro-pseudobulks of k cells
+        (k = 3-20 by dataset); raw counts are summed.
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Scaled to a fixed dataset-specific median library size (Table M.4), for example 1,543 for Tahoe-100M
+        and 52,343 for the Virtual Cell Challenge.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - cg_preprocessing
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_table_m4
+    details: The paper describes this preprocessing for all perturbation data; that the evaluation uses the same
+      micro-pseudobulks is inferred. Single-cell distribution metrics therefore compare k-cell micro-pseudobulks.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_topk_metrics
+    details: The expression decoder turns each generated answer into a log-normalized profile, one per paired control
+      micro-pseudobulk.
+  comparison_features:
+    feature_set: all
+    target_gene_policy: *id003
+  metric_family: differential_expression
+  metric_reported: Significant-gene recall (Recall_sig)
+  metric_canonical: recall
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: *id004
+  details: Share of observed FDR < 0.05 genes that are also significant in the predicted DE test.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: adjusted_p_value
+    evaluated_object: binary_calls
+    thresholds: *id005
+    threshold_combination: all
+    applies_to: both
+    details: Two-sided Wilcoxon rank-sum test with BH correction on both sides.
+  feature_weighting:
+    scheme: unweighted
+  code_review:
+    outcome: no_verifiable_code
+    details: The Hugging Face release google/cellgemma-e4b (revision 6212145e0131d3744171739ea5232afc6aaa7c76) contains
+      weights, tokenizer, expression decoders and inference examples, but no evaluation code, split files or cell-eval
+      version. The paper attributes several metrics to cell-eval without naming a release.
+  evidence:
+  - cg_celleval_metrics
+  - cg_code
+  confidence: explicit
+- id: cg_spearman_lfc
+  contexts:
+  - cg_tahoe_pair
+  - cg_tahoe_pert
+  - cg_tahoe_moa
+  - cg_tahoe_cell_line
+  - cg_emerald_bay_pair
+  - cg_emerald_bay_pert
+  - cg_emerald_bay_moa
+  - cg_emerald_bay_cell_line
+  - cg_sciplex3_pair
+  - cg_sciplex3_pert
+  - cg_sciplex3_moa
+  - cg_nadig_replogle_hepg2
+  - cg_nadig_replogle_jurkat
+  - cg_nadig_replogle_k562
+  - cg_nadig_replogle_rpe1
+  - cg_vcc_kd
+  - cg_norman_both_seen
+  - cg_norman_one_seen
+  - cg_norman_both_unseen
+  - cg_parse_pbmc_pair
+  - cg_parse_pbmc_pert
+  - cg_parse_pbmc_donor
+  - cg_parse_pbmc_cell_type
+  - cg_dong_pbmc_pair
+  - cg_dong_pbmc_pert
+  - cg_dong_pbmc_donor
+  - cg_dong_pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: sum_counts_across_cells
+      group_by:
+      - context
+      - perturbation
+      - other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Within each condition, balanced k-means in 50 PCs forms non-overlapping micro-pseudobulks of k cells
+        (k = 3-20 by dataset); raw counts are summed.
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Scaled to a fixed dataset-specific median library size (Table M.4), for example 1,543 for Tahoe-100M
+        and 52,343 for the Virtual Cell Challenge.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - cg_preprocessing
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_table_m4
+    details: The paper describes this preprocessing for all perturbation data; that the evaluation uses the same
+      micro-pseudobulks is inferred. Single-cell distribution metrics therefore compare k-cell micro-pseudobulks.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_topk_metrics
+    details: The expression decoder turns each generated answer into a log-normalized profile, one per paired control
+      micro-pseudobulk.
+  comparison_features:
+    feature_set: deg
+    feature_ranking_basis: significance
+    details: Observed FDR < 0.05 genes.
+    de_definition: *id006
+    target_gene_policy: *id003
+  metric_family: differential_expression
+  metric_reported: DE Spearman LFC
+  metric_canonical: spearman
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: *id004
+  details: Spearman correlation of predicted and observed log fold change over the observed significant genes.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: effect_size
+    evaluated_object: continuous_evidence
+    thresholds: *id005
+    threshold_combination: all
+    applies_to: both
+    details: Log fold change is the difference of log1p means.
+  feature_weighting:
+    scheme: unweighted
+  code_review:
+    outcome: no_verifiable_code
+    details: The Hugging Face release google/cellgemma-e4b (revision 6212145e0131d3744171739ea5232afc6aaa7c76) contains
+      weights, tokenizer, expression decoders and inference examples, but no evaluation code, split files or cell-eval
+      version. The paper attributes several metrics to cell-eval without naming a release.
+  evidence:
+  - cg_celleval_metrics
+  - cg_code
+  confidence: explicit
+- id: cg_direction_match
+  contexts:
+  - cg_tahoe_pair
+  - cg_tahoe_pert
+  - cg_tahoe_moa
+  - cg_tahoe_cell_line
+  - cg_emerald_bay_pair
+  - cg_emerald_bay_pert
+  - cg_emerald_bay_moa
+  - cg_emerald_bay_cell_line
+  - cg_sciplex3_pair
+  - cg_sciplex3_pert
+  - cg_sciplex3_moa
+  - cg_nadig_replogle_hepg2
+  - cg_nadig_replogle_jurkat
+  - cg_nadig_replogle_k562
+  - cg_nadig_replogle_rpe1
+  - cg_vcc_kd
+  - cg_norman_both_seen
+  - cg_norman_one_seen
+  - cg_norman_both_unseen
+  - cg_parse_pbmc_pair
+  - cg_parse_pbmc_pert
+  - cg_parse_pbmc_donor
+  - cg_parse_pbmc_cell_type
+  - cg_dong_pbmc_pair
+  - cg_dong_pbmc_pert
+  - cg_dong_pbmc_donor
+  - cg_dong_pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: sum_counts_across_cells
+      group_by:
+      - context
+      - perturbation
+      - other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Within each condition, balanced k-means in 50 PCs forms non-overlapping micro-pseudobulks of k cells
+        (k = 3-20 by dataset); raw counts are summed.
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Scaled to a fixed dataset-specific median library size (Table M.4), for example 1,543 for Tahoe-100M
+        and 52,343 for the Virtual Cell Challenge.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - cg_preprocessing
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_table_m4
+    details: The paper describes this preprocessing for all perturbation data; that the evaluation uses the same
+      micro-pseudobulks is inferred. Single-cell distribution metrics therefore compare k-cell micro-pseudobulks.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_topk_metrics
+    details: The expression decoder turns each generated answer into a log-normalized profile, one per paired control
+      micro-pseudobulk.
+  comparison_features:
+    feature_set: deg
+    feature_ranking_basis: significance
+    details: Observed FDR < 0.05 genes.
+    de_definition: *id006
+    target_gene_policy: *id003
+  metric_family: differential_expression
+  metric_reported: DE direction match (D_match)
+  metric_canonical: direction_accuracy
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: *id004
+  details: Share of observed significant genes whose predicted log fold change has the observed sign.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: effect_size
+    evaluated_object: continuous_evidence
+    thresholds: *id005
+    threshold_combination: all
+    applies_to: both
+    details: Signs of predicted and observed log fold change.
+  feature_weighting:
+    scheme: unweighted
+  code_review:
+    outcome: no_verifiable_code
+    details: The Hugging Face release google/cellgemma-e4b (revision 6212145e0131d3744171739ea5232afc6aaa7c76) contains
+      weights, tokenizer, expression decoders and inference examples, but no evaluation code, split files or cell-eval
+      version. The paper attributes several metrics to cell-eval without naming a release.
+  evidence:
+  - cg_celleval_metrics
+  - cg_code
+  confidence: explicit
+- id: cg_pr_auc
+  contexts:
+  - cg_tahoe_pair
+  - cg_tahoe_pert
+  - cg_tahoe_moa
+  - cg_tahoe_cell_line
+  - cg_emerald_bay_pair
+  - cg_emerald_bay_pert
+  - cg_emerald_bay_moa
+  - cg_emerald_bay_cell_line
+  - cg_sciplex3_pair
+  - cg_sciplex3_pert
+  - cg_sciplex3_moa
+  - cg_nadig_replogle_hepg2
+  - cg_nadig_replogle_jurkat
+  - cg_nadig_replogle_k562
+  - cg_nadig_replogle_rpe1
+  - cg_vcc_kd
+  - cg_norman_both_seen
+  - cg_norman_one_seen
+  - cg_norman_both_unseen
+  - cg_parse_pbmc_pair
+  - cg_parse_pbmc_pert
+  - cg_parse_pbmc_donor
+  - cg_parse_pbmc_cell_type
+  - cg_dong_pbmc_pair
+  - cg_dong_pbmc_pert
+  - cg_dong_pbmc_donor
+  - cg_dong_pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: sum_counts_across_cells
+      group_by:
+      - context
+      - perturbation
+      - other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Within each condition, balanced k-means in 50 PCs forms non-overlapping micro-pseudobulks of k cells
+        (k = 3-20 by dataset); raw counts are summed.
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Scaled to a fixed dataset-specific median library size (Table M.4), for example 1,543 for Tahoe-100M
+        and 52,343 for the Virtual Cell Challenge.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - cg_preprocessing
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_table_m4
+    details: The paper describes this preprocessing for all perturbation data; that the evaluation uses the same
+      micro-pseudobulks is inferred. Single-cell distribution metrics therefore compare k-cell micro-pseudobulks.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_topk_metrics
+    details: The expression decoder turns each generated answer into a log-normalized profile, one per paired control
+      micro-pseudobulk.
+  comparison_features:
+    feature_set: all
+    target_gene_policy: *id003
+  metric_family: differential_expression
+  metric_reported: DEG prioritization PR-AUC
+  metric_canonical: auprc
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: *id004
+  details: Per perturbation, labels are observed FDR < 0.05 and scores are -log10(max(predicted FDR, 1e-10)) over
+    all genes. The integration rule is not stated.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: adjusted_p_value
+    evaluated_object: continuous_evidence
+    thresholds: *id005
+    threshold_combination: all
+    applies_to: both
+    details: Observed labels from FDR < 0.05; predicted FDR as a continuous score.
+  feature_weighting:
+    scheme: unweighted
+  code_review:
+    outcome: no_verifiable_code
+    details: The Hugging Face release google/cellgemma-e4b (revision 6212145e0131d3744171739ea5232afc6aaa7c76) contains
+      weights, tokenizer, expression decoders and inference examples, but no evaluation code, split files or cell-eval
+      version. The paper attributes several metrics to cell-eval without naming a release.
+  evidence:
+  - cg_celleval_metrics
+  - cg_code
+  confidence: explicit
+- id: cg_roc_auc
+  contexts:
+  - cg_tahoe_pair
+  - cg_tahoe_pert
+  - cg_tahoe_moa
+  - cg_tahoe_cell_line
+  - cg_emerald_bay_pair
+  - cg_emerald_bay_pert
+  - cg_emerald_bay_moa
+  - cg_emerald_bay_cell_line
+  - cg_sciplex3_pair
+  - cg_sciplex3_pert
+  - cg_sciplex3_moa
+  - cg_nadig_replogle_hepg2
+  - cg_nadig_replogle_jurkat
+  - cg_nadig_replogle_k562
+  - cg_nadig_replogle_rpe1
+  - cg_vcc_kd
+  - cg_norman_both_seen
+  - cg_norman_one_seen
+  - cg_norman_both_unseen
+  - cg_parse_pbmc_pair
+  - cg_parse_pbmc_pert
+  - cg_parse_pbmc_donor
+  - cg_parse_pbmc_cell_type
+  - cg_dong_pbmc_pair
+  - cg_dong_pbmc_pert
+  - cg_dong_pbmc_donor
+  - cg_dong_pbmc_cell_type
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: counts
+    steps:
+    - operation: sum_counts_across_cells
+      group_by:
+      - context
+      - perturbation
+      - other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Within each condition, balanced k-means in 50 PCs forms non-overlapping micro-pseudobulks of k cells
+        (k = 3-20 by dataset); raw counts are summed.
+    - operation: normalize_counts
+      method: total_count
+      target:
+        strategy: other
+      evidence:
+      - cg_preprocessing
+      - cg_table_m4
+      details: Scaled to a fixed dataset-specific median library size (Table M.4), for example 1,543 for Tahoe-100M
+        and 52,343 for the Virtual Cell Challenge.
+    - operation: log_transform
+      base: e
+      pseudocount: 1
+      evidence:
+      - cg_preprocessing
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_table_m4
+    details: The paper describes this preprocessing for all perturbation data; that the evaluation uses the same
+      micro-pseudobulks is inferred. Single-cell distribution metrics therefore compare k-cell micro-pseudobulks.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: log_expression
+    steps:
+    - operation: compute_differential_expression
+      definition: protocol_de_definition
+      evidence:
+      - cg_preprocessing
+      - cg_celleval_metrics
+    output:
+      population: differential_expression
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cg_preprocessing
+    - cg_topk_metrics
+    details: The expression decoder turns each generated answer into a log-normalized profile, one per paired control
+      micro-pseudobulk.
+  comparison_features:
+    feature_set: all
+    target_gene_policy: *id003
+  metric_family: differential_expression
+  metric_reported: DEG prioritization ROC-AUC
+  metric_canonical: auroc
+  comparison_axis: across_features_per_condition
+  reference_population: control
+  reference_construction: *id004
+  details: As PR-AUC, but the area under the ROC curve.
+  de_definition:
+    method: wilcoxon_mann_whitney
+    reference_population: control
+    multiple_testing: benjamini_hochberg
+    evidence_basis: adjusted_p_value
+    evaluated_object: continuous_evidence
+    thresholds: *id005
+    threshold_combination: all
+    applies_to: both
+    details: Observed labels from FDR < 0.05; predicted FDR as a continuous score.
+  feature_weighting:
+    scheme: unweighted
+  code_review:
+    outcome: no_verifiable_code
+    details: The Hugging Face release google/cellgemma-e4b (revision 6212145e0131d3744171739ea5232afc6aaa7c76) contains
+      weights, tokenizer, expression decoders and inference examples, but no evaluation code, split files or cell-eval
+      version. The paper attributes several metrics to cell-eval without naming a release.
+  evidence:
+  - cg_celleval_metrics
+  - cg_code
+  confidence: explicit
+reporting_pipelines:
+- id: cg_deg_r2__reported
+  label: Reported Top-K DEG R2 (R2_DEG) per setting
+  inputs:
+  - cg_deg_r2
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  evidence:
+  - cg_table_a9
+  confidence: explicit
+  details: Appendix Tables A.4-A.20 report one value per setting.
+- id: cg_deg_r2__normalized_recovery
+  label: Normalized Recovery, Top-K DEG R2 (R2_DEG)
+  inputs:
+  - cg_deg_r2
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: baseline_normalization
+    reference_scope:
+    - other
+    - metric
+    negative_reference: no_change
+    positive_reference: bootstrap_replicate
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - cg_aggregates
+    - cg_baselines
+    confidence: explicit
+    details: Per setting, (v - v_ctrl)/(v_upper - v_ctrl), where v_ctrl scores the unperturbed control profiles
+      and v_upper scores one random half of the observed cells against the other half.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Equal mean over the settings the method supports, out of 32. The 32 settings include LINCS L1000 and
+      TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  - cg_baselines
+  confidence: explicit
+  details: Per-task fidelity summary.
+- id: cg_deg_r2__benchmark_score
+  label: Benchmark Score, Top-K DEG R2 (R2_DEG)
+  inputs:
+  - cg_deg_r2
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Mean of raw per-setting values over all 32 settings, with 0 for settings a method cannot predict. CellGemma
+      supports all 32. The settings include LINCS L1000 and TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  confidence: explicit
+  details: Coverage-weighted summary across modalities.
+- id: cg_deg_mmd__reported
+  label: Reported Top-K DEG MMD (MMD_DEG) per setting
+  inputs:
+  - cg_deg_mmd
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  evidence:
+  - cg_table_a9
+  confidence: explicit
+  details: Appendix Tables A.4-A.20 report one value per setting.
+- id: cg_deg_mmd__normalized_recovery
+  label: Normalized Recovery, Top-K DEG MMD (MMD_DEG)
+  inputs:
+  - cg_deg_mmd
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: baseline_normalization
+    reference_scope:
+    - other
+    - metric
+    negative_reference: no_change
+    positive_reference: bootstrap_replicate
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - cg_aggregates
+    - cg_baselines
+    confidence: explicit
+    details: Per setting, (v - v_ctrl)/(v_upper - v_ctrl), where v_ctrl scores the unperturbed control profiles
+      and v_upper scores one random half of the observed cells against the other half. Signs are flipped for this
+      lower-is-better distance so that 1 still marks the replicate level.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Equal mean over the settings the method supports, out of 32. The 32 settings include LINCS L1000 and
+      TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  - cg_baselines
+  confidence: explicit
+  details: Per-task fidelity summary.
+- id: cg_deg_mmd__benchmark_score
+  label: Benchmark Score, Top-K DEG MMD (MMD_DEG)
+  inputs:
+  - cg_deg_mmd
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Mean of raw per-setting values over all 32 settings, with 0 for settings a method cannot predict. CellGemma
+      supports all 32. The settings include LINCS L1000 and TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  confidence: explicit
+  details: Coverage-weighted summary across modalities.
+- id: cg_deg_w1__reported
+  label: Reported Top-K DEG 1-Wasserstein distance (W1_DEG) per setting
+  inputs:
+  - cg_deg_w1
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  evidence:
+  - cg_table_a9
+  confidence: explicit
+  details: Appendix Tables A.4-A.20 report one value per setting.
+- id: cg_deg_w1__normalized_recovery
+  label: Normalized Recovery, Top-K DEG 1-Wasserstein distance (W1_DEG)
+  inputs:
+  - cg_deg_w1
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: baseline_normalization
+    reference_scope:
+    - other
+    - metric
+    negative_reference: no_change
+    positive_reference: bootstrap_replicate
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - cg_aggregates
+    - cg_baselines
+    confidence: explicit
+    details: Per setting, (v - v_ctrl)/(v_upper - v_ctrl), where v_ctrl scores the unperturbed control profiles
+      and v_upper scores one random half of the observed cells against the other half. Signs are flipped for this
+      lower-is-better distance so that 1 still marks the replicate level.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Equal mean over the settings the method supports, out of 32. The 32 settings include LINCS L1000 and
+      TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  - cg_baselines
+  confidence: explicit
+  details: Per-task fidelity summary.
+- id: cg_deg_w1__benchmark_score
+  label: Benchmark Score, Top-K DEG 1-Wasserstein distance (W1_DEG)
+  inputs:
+  - cg_deg_w1
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Mean of raw per-setting values over all 32 settings, with 0 for settings a method cannot predict. CellGemma
+      supports all 32. The settings include LINCS L1000 and TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  confidence: explicit
+  details: Coverage-weighted summary across modalities.
+- id: cg_pearson_delta__reported
+  label: Reported Pearson delta per setting
+  inputs:
+  - cg_pearson_delta
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  evidence:
+  - cg_table_a9
+  confidence: explicit
+  details: Appendix Tables A.4-A.20 report one value per setting.
+- id: cg_pearson_delta__normalized_recovery
+  label: Normalized Recovery, Pearson delta
+  inputs:
+  - cg_pearson_delta
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: baseline_normalization
+    reference_scope:
+    - other
+    - metric
+    negative_reference: no_change
+    positive_reference: bootstrap_replicate
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - cg_aggregates
+    - cg_baselines
+    confidence: explicit
+    details: Per setting, (v - v_ctrl)/(v_upper - v_ctrl), where v_ctrl scores the unperturbed control profiles
+      and v_upper scores one random half of the observed cells against the other half.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Equal mean over the settings the method supports, out of 32. The 32 settings include LINCS L1000 and
+      TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  - cg_baselines
+  confidence: explicit
+  details: Per-task fidelity summary.
+- id: cg_pearson_delta__benchmark_score
+  label: Benchmark Score, Pearson delta
+  inputs:
+  - cg_pearson_delta
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Mean of raw per-setting values over all 32 settings, with 0 for settings a method cannot predict. CellGemma
+      supports all 32. The settings include LINCS L1000 and TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  confidence: explicit
+  details: Coverage-weighted summary across modalities.
+- id: cg_deg_overlap__reported
+  label: Reported DEG overlap (Overlap@N) per setting
+  inputs:
+  - cg_deg_overlap
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  evidence:
+  - cg_table_a9
+  confidence: explicit
+  details: Appendix Tables A.4-A.20 report one value per setting.
+- id: cg_deg_overlap__normalized_recovery
+  label: Normalized Recovery, DEG overlap (Overlap@N)
+  inputs:
+  - cg_deg_overlap
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: baseline_normalization
+    reference_scope:
+    - other
+    - metric
+    negative_reference: no_change
+    positive_reference: bootstrap_replicate
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - cg_aggregates
+    - cg_baselines
+    confidence: explicit
+    details: Per setting, (v - v_ctrl)/(v_upper - v_ctrl), where v_ctrl scores the unperturbed control profiles
+      and v_upper scores one random half of the observed cells against the other half.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Equal mean over the settings the method supports, out of 32. The 32 settings include LINCS L1000 and
+      TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  - cg_baselines
+  confidence: explicit
+  details: Per-task fidelity summary.
+- id: cg_deg_overlap__benchmark_score
+  label: Benchmark Score, DEG overlap (Overlap@N)
+  inputs:
+  - cg_deg_overlap
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Mean of raw per-setting values over all 32 settings, with 0 for settings a method cannot predict. CellGemma
+      supports all 32. The settings include LINCS L1000 and TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  confidence: explicit
+  details: Coverage-weighted summary across modalities.
+- id: cg_sig_recall__reported
+  label: Reported Significant-gene recall (Recall_sig) per setting
+  inputs:
+  - cg_sig_recall
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  evidence:
+  - cg_table_a9
+  confidence: explicit
+  details: Appendix Tables A.4-A.20 report one value per setting.
+- id: cg_sig_recall__normalized_recovery
+  label: Normalized Recovery, Significant-gene recall (Recall_sig)
+  inputs:
+  - cg_sig_recall
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: baseline_normalization
+    reference_scope:
+    - other
+    - metric
+    negative_reference: no_change
+    positive_reference: bootstrap_replicate
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - cg_aggregates
+    - cg_baselines
+    confidence: explicit
+    details: Per setting, (v - v_ctrl)/(v_upper - v_ctrl), where v_ctrl scores the unperturbed control profiles
+      and v_upper scores one random half of the observed cells against the other half.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Equal mean over the settings the method supports, out of 32. The 32 settings include LINCS L1000 and
+      TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  - cg_baselines
+  confidence: explicit
+  details: Per-task fidelity summary.
+- id: cg_sig_recall__benchmark_score
+  label: Benchmark Score, Significant-gene recall (Recall_sig)
+  inputs:
+  - cg_sig_recall
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Mean of raw per-setting values over all 32 settings, with 0 for settings a method cannot predict. CellGemma
+      supports all 32. The settings include LINCS L1000 and TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  confidence: explicit
+  details: Coverage-weighted summary across modalities.
+- id: cg_spearman_lfc__reported
+  label: Reported DE Spearman LFC per setting
+  inputs:
+  - cg_spearman_lfc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  evidence:
+  - cg_table_a9
+  confidence: explicit
+  details: Appendix Tables A.4-A.20 report one value per setting.
+- id: cg_spearman_lfc__normalized_recovery
+  label: Normalized Recovery, DE Spearman LFC
+  inputs:
+  - cg_spearman_lfc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: baseline_normalization
+    reference_scope:
+    - other
+    - metric
+    negative_reference: no_change
+    positive_reference: bootstrap_replicate
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - cg_aggregates
+    - cg_baselines
+    confidence: explicit
+    details: Per setting, (v - v_ctrl)/(v_upper - v_ctrl), where v_ctrl scores the unperturbed control profiles
+      and v_upper scores one random half of the observed cells against the other half.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Equal mean over the settings the method supports, out of 32. The 32 settings include LINCS L1000 and
+      TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  - cg_baselines
+  confidence: explicit
+  details: Per-task fidelity summary.
+- id: cg_spearman_lfc__benchmark_score
+  label: Benchmark Score, DE Spearman LFC
+  inputs:
+  - cg_spearman_lfc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Mean of raw per-setting values over all 32 settings, with 0 for settings a method cannot predict. CellGemma
+      supports all 32. The settings include LINCS L1000 and TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  confidence: explicit
+  details: Coverage-weighted summary across modalities.
+- id: cg_direction_match__reported
+  label: Reported DE direction match (D_match) per setting
+  inputs:
+  - cg_direction_match
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  evidence:
+  - cg_table_a9
+  confidence: explicit
+  details: Appendix Tables A.4-A.20 report one value per setting.
+- id: cg_direction_match__normalized_recovery
+  label: Normalized Recovery, DE direction match (D_match)
+  inputs:
+  - cg_direction_match
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: baseline_normalization
+    reference_scope:
+    - other
+    - metric
+    negative_reference: no_change
+    positive_reference: bootstrap_replicate
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - cg_aggregates
+    - cg_baselines
+    confidence: explicit
+    details: Per setting, (v - v_ctrl)/(v_upper - v_ctrl), where v_ctrl scores the unperturbed control profiles
+      and v_upper scores one random half of the observed cells against the other half.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Equal mean over the settings the method supports, out of 32. The 32 settings include LINCS L1000 and
+      TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  - cg_baselines
+  confidence: explicit
+  details: Per-task fidelity summary.
+- id: cg_direction_match__benchmark_score
+  label: Benchmark Score, DE direction match (D_match)
+  inputs:
+  - cg_direction_match
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Mean of raw per-setting values over all 32 settings, with 0 for settings a method cannot predict. CellGemma
+      supports all 32. The settings include LINCS L1000 and TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  confidence: explicit
+  details: Coverage-weighted summary across modalities.
+- id: cg_pr_auc__reported
+  label: Reported DEG prioritization PR-AUC per setting
+  inputs:
+  - cg_pr_auc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  evidence:
+  - cg_table_a9
+  confidence: explicit
+  details: Appendix Tables A.4-A.20 report one value per setting.
+- id: cg_pr_auc__normalized_recovery
+  label: Normalized Recovery, DEG prioritization PR-AUC
+  inputs:
+  - cg_pr_auc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: baseline_normalization
+    reference_scope:
+    - other
+    - metric
+    negative_reference: no_change
+    positive_reference: bootstrap_replicate
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - cg_aggregates
+    - cg_baselines
+    confidence: explicit
+    details: Per setting, (v - v_ctrl)/(v_upper - v_ctrl), where v_ctrl scores the unperturbed control profiles
+      and v_upper scores one random half of the observed cells against the other half.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Equal mean over the settings the method supports, out of 32. The 32 settings include LINCS L1000 and
+      TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  - cg_baselines
+  confidence: explicit
+  details: Per-task fidelity summary.
+- id: cg_pr_auc__benchmark_score
+  label: Benchmark Score, DEG prioritization PR-AUC
+  inputs:
+  - cg_pr_auc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Mean of raw per-setting values over all 32 settings, with 0 for settings a method cannot predict. CellGemma
+      supports all 32. The settings include LINCS L1000 and TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  confidence: explicit
+  details: Coverage-weighted summary across modalities.
+- id: cg_roc_auc__reported
+  label: Reported DEG prioritization ROC-AUC per setting
+  inputs:
+  - cg_roc_auc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  evidence:
+  - cg_table_a9
+  confidence: explicit
+  details: Appendix Tables A.4-A.20 report one value per setting.
+- id: cg_roc_auc__normalized_recovery
+  label: Normalized Recovery, DEG prioritization ROC-AUC
+  inputs:
+  - cg_roc_auc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: baseline_normalization
+    reference_scope:
+    - other
+    - metric
+    negative_reference: no_change
+    positive_reference: bootstrap_replicate
+    formula: fraction_of_reference_gap
+    orientation: higher_is_better
+    clipping: none
+    invalid_case_handling: not_applicable
+    evidence:
+    - cg_aggregates
+    - cg_baselines
+    confidence: explicit
+    details: Per setting, (v - v_ctrl)/(v_upper - v_ctrl), where v_ctrl scores the unperturbed control profiles
+      and v_upper scores one random half of the observed cells against the other half.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Equal mean over the settings the method supports, out of 32. The 32 settings include LINCS L1000 and
+      TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  - cg_baselines
+  confidence: explicit
+  details: Per-task fidelity summary.
+- id: cg_roc_auc__benchmark_score
+  label: Benchmark Score, DEG prioritization ROC-AUC
+  inputs:
+  - cg_roc_auc
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cg_table_a9
+    confidence: explicit
+    details: Equal mean over held-out perturbation-context pairs within a setting, reported with its s.e.m.
+  - operation: aggregation
+    unit: context
+    function: mean
+    evidence:
+    - cg_aggregates
+    confidence: explicit
+    details: Mean of raw per-setting values over all 32 settings, with 0 for settings a method cannot predict. CellGemma
+      supports all 32. The settings include LINCS L1000 and TISCH2, which this record does not curate.
+  evidence:
+  - cg_aggregates
+  confidence: explicit
+  details: Coverage-weighted summary across modalities.

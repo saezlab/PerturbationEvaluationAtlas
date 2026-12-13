@@ -114,7 +114,7 @@ evidence:
     \ vals[key]=np.array([np.intersect1d(aa,bb,assume_unique=True).size/k for aa,bb in zip(a,b)]) ... per['sign20']=np.mean(np.sign(yy)==np.sign(pp),axis=1)\
     \ ... per['all_r']=corr(y,p,constant_pred_zero=False)"
   interpretation: Resolves all 23 atomic metric constructions, feature-selection sides and directions, set-overlap
-    denominators, fixed-query exclusions, sign handling, and constant-vector behavior at the manuscript release.
+    denominators, fixed-query exclusions, sign handling, and constant-vector behavior at the manuscript release. The repository was removed by 12 December 2026 and no archived copy exists; this excerpt is the remaining record of the code.
 - id: external_reporting_code
   source_type: code
   repo_url: https://github.com/Royoone/GRAFT-reproducibility
@@ -125,7 +125,7 @@ evidence:
     \ ... values=runs.groupby(['method','cell'])[METRICS].mean().groupby('method').mean() ... ranks[metric]=values[metric].rank(ascending=metric.startswith(('mse','mae')),method='average')\
     \ ... np.testing.assert_allclose(ranks.mean(axis=1).loc[overall.index],overall.mean_rank,rtol=0,atol=1e-12)"
   interpretation: Supplies the exact twelve external ranking inputs that the paper reports only by count, and confirms
-    the seed, context, and metric reduction order.
+    the seed, context, and metric reduction order. The repository was removed by 12 December 2026 and no archived copy exists; this excerpt is the remaining record of the code.
 - id: constant_prediction_rule
   source_type: paper
   source_url: https://doi.org/10.64898/2026.10.27.762107
@@ -146,7 +146,7 @@ evidence:
   excerpt: 'panel = _strings(archive["genes"], f"{cell} genes") if len(panel) != 976: raise ValueError(f"{cell}
     requires the frozen 976-gene panel") ... for modality in ("genetic", "chemical"): ... y = archive[f"{modality}_native"]'
   interpretation: Confirms that evaluation reads precomputed float32 976-gene signed response matrices directly without
-    further transformation or control subtraction before scoring.
+    further transformation or control subtraction before scoring. The repository was removed by 12 December 2026 and no archived copy exists; this excerpt is the remaining record of the code.
 - id: internal_reporting_code
   source_type: code
   repo_url: https://github.com/Royoone/GRAFT-reproducibility
@@ -158,7 +158,53 @@ evidence:
     summary=pd.DataFrame({'mean_rank':ranks.mean(1),'first_place_count':ranks.eq(1).sum(1),'r20':value.r20})"
   interpretation: Verifies the 21-metric Figure 2b internal ranking pipeline across the five LINCS target cells and
     three seeds using average ties and uniform mean rank across M2 (r, rho, recall, pos_p, neg_p, mse, mae at K=20,
-    50, 100).
+    50, 100). The repository was removed by 12 December 2026 and no archived copy exists; this excerpt is the remaining record of the code.
+- id: release_metric_panels_code
+  source_type: code
+  repo_url: https://github.com/Royoone/GRAFT-manuscript-reproduction
+  commit: 0d1bc69b7f2c97ab2bed641a03e727947facae1c
+  file_path: reproduce.py
+  permalink: https://github.com/Royoone/GRAFT-manuscript-reproduction/blob/0d1bc69b7f2c97ab2bed641a03e727947facae1c/reproduce.py#L49-L64
+  excerpt: |-
+    def metric_groups(panel):
+        windows = (("Top20", 20, "#3a8da8", "Blues_r"),
+                   ("Top50", 50, "#cf7950", "OrRd_r"),
+                   ("Top100", 100, "#b78433", "YlOrBr_r"))
+        if panel == "fig2f":
+            return [
+                (title, color, palette, [(f"{key}{k}", value) for key, value in METRICS.items()])
+                for title, k, color, palette in windows
+            ]
+        return [
+            ("Top20", "#3a8da8", "Blues_r", [(key + "20", label) for key, label in METRICS.items()
+              if key not in {"mse", "mae"}] + [("sign20", "Sign"), ("mse20", "MSE"), ("mae20", "MAE")]),
+            ("Top50", "#cf7950", "OrRd_r", [("r50", "Pearson"), ("mae50", "MAE")]),
+            ("Top100", "#b78433", "YlOrBr_r", [("r100", "Pearson")]),
+            ("All", "#797792", "Purples_r", [("all_r", "Pearson")]),
+        ]
+  interpretation: In the authors' replacement reproduction repository, Figure 2f ranks the seven metrics r, rho,
+    recall, pos_p, neg_p, mse and mae at Top20, Top50 and Top100 (21 columns), and Figure 3c ranks the same twelve
+    external columns as the removed figure code.
+- id: release_ranking_code
+  source_type: code
+  repo_url: https://github.com/Royoone/GRAFT-manuscript-reproduction
+  commit: 0d1bc69b7f2c97ab2bed641a03e727947facae1c
+  file_path: reproduce.py
+  permalink: https://github.com/Royoone/GRAFT-manuscript-reproduction/blob/0d1bc69b7f2c97ab2bed641a03e727947facae1c/reproduce.py#L67-L77
+  excerpt: |-
+    def benchmark_tables(runs, metrics, average_seeds_for_points):
+        by_cell = runs.groupby(["method", "cell"])[metrics].mean()
+        scores = by_cell.groupby(level="method").mean()
+        errors = [metric for metric in metrics if metric.startswith(("mae", "mse"))]
+        ranks = scores.rank(ascending=False)
+        ranks[errors] = scores[errors].rank(ascending=True)
+        summary = pd.DataFrame({
+            "mean_rank": ranks.mean(axis=1),
+            "first_place_count": ranks.eq(1).sum(axis=1),
+            "r20": scores["r20"],
+        }).sort_values(["mean_rank", "r20"], ascending=[True, False])
+  interpretation: Averages run metrics within method and context, then across contexts, ranks error metrics ascending
+    and all others descending with pandas average ties, and reports the mean rank, as the removed figure code did.
 - id: adaptation_metric_code
   source_type: code
   repo_url: https://github.com/Royoone/GRAFT-reproducibility
@@ -168,7 +214,7 @@ evidence:
   excerpt: "def metric_arrays(y, p, names, full=True): ... err = v-t\nout[f'mse{k}'] = np.mean(err**2, axis=1)\n\
     out[f'rmse{k}'] = np.sqrt(out[f'mse{k}'])\nout[f'mae{k}'] = np.mean(np.abs(err), axis=1)"
   interpretation: Implements Top20/50/100 adaptation metrics per query drug, computing rmse{k} directly as per-drug
-    sqrt(mse{k}) on the observed-magnitude TopK gene window.
+    sqrt(mse{k}) on the observed-magnitude TopK gene window. The repository was removed by 12 December 2026 and no archived copy exists; this excerpt is the remaining record of the code.
 - id: adaptation_rmse_definition_code
   source_type: code
   repo_url: https://github.com/Royoone/GRAFT-reproducibility
@@ -179,7 +225,7 @@ evidence:
     \ lists across three model seeds; frozen query split', rmse_definition='mean of per-drug sqrt(MSE), not sqrt\
     \ of pooled MSE')"
   interpretation: Documents the 30-draw, 3-seed frozen-split adaptation protocol and clarifies that adaptation RMSE
-    is the mean of per-drug sqrt(MSE) rather than sqrt of pooled MSE.
+    is the mean of per-drug sqrt(MSE) rather than sqrt of pooled MSE. The repository was removed by 12 December 2026 and no archived copy exists; this excerpt is the remaining record of the code.
 - id: adaptation_ranking_code
   source_type: code
   repo_url: https://github.com/Royoone/GRAFT-reproducibility
@@ -194,7 +240,7 @@ evidence:
     aggregate = pd.DataFrame({"mean_rank": ranks.mean(axis=1), "first_place_count": ranks.eq(1).sum(axis=1), "r20":
     means.r20})'
   interpretation: Defines both the displayed 6-metric adaptation ranking and the complete 18-metric source-table ranking
-    with equal weights and average tie ranks.
+    with equal weights and average tie ranks. The repository was removed by 12 December 2026 and no archived copy exists; this excerpt is the remaining record of the code.
 - id: figure4_ranking_code
   source_type: code
   repo_url: https://github.com/Royoone/GRAFT-reproducibility
@@ -205,7 +251,7 @@ evidence:
     \ ... means=d.groupby(['method','metric'])['mean'].mean().unstack().loc[methods,metrics] ... for m in metrics:ranks[m]=means[m].rank(ascending=m.startswith(('mse','rmse','mae')),method='average')\n\
     overall=pd.DataFrame({'mean_rank':ranks.mean(axis=1),"
   interpretation: Verifies that Figure 4b renders the 6-metric adaptation ranking (r20, r50, mse20, mse50, mae20, mae50)
-    using raw context macro-averages and average-tie equal-weight mean rank.
+    using raw context macro-averages and average-tie equal-weight mean rank. The repository was removed by 12 December 2026 and no archived copy exists; this excerpt is the remaining record of the code.
 protocols:
 - id: pearson_top20_observed_response
   contexts:
@@ -292,6 +338,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -389,6 +436,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -486,6 +534,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -581,6 +630,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -676,6 +726,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -771,6 +822,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -866,6 +918,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -961,6 +1014,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -1056,6 +1110,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -1151,6 +1206,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -1246,6 +1302,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -1341,6 +1398,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -1436,6 +1494,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -1531,6 +1590,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -1626,6 +1686,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -1721,6 +1782,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -1816,6 +1878,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -1911,6 +1974,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -2006,6 +2070,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -2101,6 +2166,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -2196,6 +2262,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -2291,6 +2358,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
   evidence:
@@ -2370,6 +2438,7 @@ protocols:
       factors.
   code_review:
     outcome: code_evidence_linked
+    details: Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.
     evidence:
     - metric_implementation_code
     discrepancy:
@@ -2484,7 +2553,7 @@ protocols:
     details: 'Verified in GRAFT-reproducibility experiments/adaptation/evaluate_fixed.py#L48-L72 and #L337-L345 (commit
       31877d3c3d0934b8345373170edcf90eda314229), which computes per-drug sqrt(MSE) on the Top20 observed-magnitude
       genes for the 18-metric adaptation source table (whereas backbone metrics.py#L44 records sqrt of pooled MSE in
-      flat summaries without displaying it in Figs. 2b or 3).'
+      flat summaries without displaying it in Figs. 2b or 3). Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.'
   evidence:
   - split_and_aggregation
   - metric_definitions
@@ -2585,7 +2654,7 @@ protocols:
     details: 'Verified in GRAFT-reproducibility experiments/adaptation/evaluate_fixed.py#L48-L72 and #L337-L345 (commit
       31877d3c3d0934b8345373170edcf90eda314229), which computes per-drug sqrt(MSE) on the Top50 observed-magnitude
       genes for the 18-metric adaptation source table (whereas backbone metrics.py#L44 records sqrt of pooled MSE in
-      flat summaries without displaying it in Figs. 2b or 3).'
+      flat summaries without displaying it in Figs. 2b or 3). Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.'
   evidence:
   - split_and_aggregation
   - metric_definitions
@@ -2686,7 +2755,7 @@ protocols:
     details: 'Verified in GRAFT-reproducibility experiments/adaptation/evaluate_fixed.py#L48-L72 and #L337-L345 (commit
       31877d3c3d0934b8345373170edcf90eda314229), which computes per-drug sqrt(MSE) on the Top100 observed-magnitude
       genes for the 18-metric adaptation source table (whereas backbone metrics.py#L44 records sqrt of pooled MSE in
-      flat summaries without displaying it in Figs. 2b or 3).'
+      flat summaries without displaying it in Figs. 2b or 3). Checked against GRAFT-reproducibility at commit 31877d3c3d0934b8345373170edcf90eda314229. The authors removed that repository by 12 December 2026, and the cited files are not in their replacement repositories GRAFT and GRAFT-manuscript-reproduction, so the linked lines no longer open. The quoted code in the evidence is the remaining record.'
   evidence:
   - split_and_aggregation
   - metric_definitions
@@ -3419,12 +3488,16 @@ reporting_pipelines:
     evidence:
     - reduction_pipeline
     - internal_reporting_code
+    - release_metric_panels_code
+    - release_ranking_code
     - metric_implementation_code
     confidence: code_backed
     details: Rank methods per reported metric after target-context macro-averaging, then average 21 ranks equally.
   evidence:
   - reduction_pipeline
   - internal_reporting_code
+  - release_metric_panels_code
+  - release_ranking_code
   - metric_implementation_code
   confidence: code_backed
   details: 'Kept separate from atomic representation-metric protocols. Verified in figures/figure2b/code/draw_main_grids.py#L43-L59
@@ -3454,11 +3527,15 @@ reporting_pipelines:
     evidence:
     - reduction_pipeline
     - external_reporting_code
+    - release_metric_panels_code
+    - release_ranking_code
     confidence: code_backed
     details: Rank methods per reported metric after target-context macro-averaging, then average twelve ranks equally.
   evidence:
   - reduction_pipeline
   - external_reporting_code
+  - release_metric_panels_code
+  - release_ranking_code
   confidence: code_backed
   details: Kept separate from atomic representation-metric protocols. Released v0.1.0 resolves the paper's count-only
     statement to Pearson Top20/50/100, Spearman Top20, all-gene Pearson, absolute recall Top20, positive and negative

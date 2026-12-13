@@ -9,11 +9,11 @@ handling unless the source establishes that the same matrix is scored.
 | Policy | Protocols | Distinct works |
 | --- | ---: | ---: |
 | `exclude_all_panel_targets` | 28 | 5 |
-| `exclude_own_target` | 212 | 43 |
+| `exclude_own_target` | 213 | 44 |
 | `force_include_target` | 113 | 27 |
 | `not_applicable` | 708 | 134 |
-| `ordinary` | 904 | 139 |
-| `unspecified` | 413 | 89 |
+| `ordinary` | 920 | 141 |
+| `unspecified` | 423 | 90 |
 
 ## Exclusion timing and backfill
 
@@ -28,7 +28,7 @@ replace excluded targets to preserve panel size `k`.
 | --- | ---: | ---: |
 | `after_feature_selection` | 56 | 20 |
 | `before_feature_selection` | 61 | 7 |
-| `not_applicable` | 59 | 18 |
+| `not_applicable` | 60 | 19 |
 | `unknown` | 64 | 6 |
 
 ### By backfill
@@ -36,7 +36,7 @@ replace excluded targets to preserve panel size `k`.
 | Backfill | Protocols | Distinct works |
 | --- | ---: | ---: |
 | `no` | 42 | 17 |
-| `not_applicable` | 77 | 20 |
+| `not_applicable` | 78 | 21 |
 | `unknown` | 66 | 7 |
 | `yes` | 55 | 5 |
 
@@ -54,7 +54,7 @@ replace excluded targets to preserve panel size `k`.
 | `exclude_own_target` | `before_feature_selection` | `not_applicable` | 2 | 1 |
 | `exclude_own_target` | `before_feature_selection` | `unknown` | 2 | 1 |
 | `exclude_own_target` | `before_feature_selection` | `yes` | 42 | 4 |
-| `exclude_own_target` | `not_applicable` | `not_applicable` | 56 | 18 |
+| `exclude_own_target` | `not_applicable` | `not_applicable` | 57 | 19 |
 | `exclude_own_target` | `unknown` | `unknown` | 64 | 6 |
 
 ## Global family replication
@@ -65,23 +65,23 @@ target policy; the ‘after’ identity includes it.
 
 | Distinct-work threshold | Families before | Families after | Change |
 | ---: | ---: | ---: | ---: |
-| 1 | 885 | 1189 | +304 |
-| 2 | 208 | 232 | +24 |
-| 3 | 120 | 113 | -7 |
-| 5 | 61 | 47 | -14 |
+| 1 | 894 | 1199 | +305 |
+| 2 | 211 | 235 | +24 |
+| 3 | 121 | 115 | -6 |
+| 5 | 63 | 48 | -15 |
 
 For the current global-eligibility threshold of two independent works,
-the eligible-family count changes from **208**
-to **232**.
+the eligible-family count changes from **211**
+to **235**.
 
 ## Families split by target policy
 
-**195** pre-policy families split into multiple target-policy families.
+**196** pre-policy families split into multiple target-policy families.
 The complete mapping is in `audit_outputs/target_gene_policy_family_splits.csv`.
 
 ## Unresolved cases
 
-**413 protocols across 89 works** remain unresolved.
+**423 protocols across 90 works** remain unresolved.
 They are retained as `unspecified`, never silently treated as ordinary.
 The machine-readable audit contains the evidence reviewed and the reason for
 each unresolved row. Work-level counts are:
@@ -142,6 +142,7 @@ each unresolved row. Work-level counts are:
 - `perturbODE`: 2
 - `perturbVAE`: 2
 - `ruanTranscriptomeChromatinInformedPrediction2026`: 1
+- `saabCrispyDrugCausalFramework2026`: 10
 - `saltPeper`: 2
 - `scDFM`: 3
 - `scLDM`: 19

@@ -1,0 +1,1027 @@
+paper:
+  work_id: lit_01M9MSQKRPDPNQDW31CZXREVR4
+  citekey: saabCrispyDrugCausalFramework2026
+  display_name: CrispyDrug
+  role: model_paper
+  record_type: paper
+coverage: 'Stage 1 expression prediction for held-out drugs and genes: MAE, MSE, R2, Pearson and Spearman in K562
+  (Table 2) and across K562, A549 and MCF7 (Table 7). The differential-expression consistency metrics of Tables
+  3 and 8 (cosine log fold change, cosine rank, DEG recall, weighted MSE) are not recorded because the paper does
+  not define them. Stage 2 representation and retrieval analyses are not perturbation-response evaluations and are
+  not recorded.'
+contexts:
+- id: cd_k562_chemical
+  datasets:
+  - srivatsan2020_sciplex3
+  dataset_selections:
+    srivatsan2020_sciplex3: &id001
+      subset_scope: selected
+      subset_details: 'K562 arm; 10 held-out drugs at all doses (Biolord held-out set: Dacinostat, Givinostat, Belinostat,
+        Hesperadin, Quisinostat, Alvespimycin, Tanespimycin, TAK-901, Flavopiridol, Trametinib).'
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cd_setup
+  - cd_data
+  - cd_heldout
+  details: Table 2 chemical block. Features are restricted to the genes shared by the fused datasets. The other
+    drugs and genes in K562 are used for training; the mean expression of unperturbed K562 cells is a model input.
+- id: cd_k562_genetic
+  datasets:
+  - replogle2022_k562_essential
+  dataset_selections:
+    replogle2022_k562_essential: &id002
+      subset_scope: selected
+      subset_details: 'GEARS-filtered release with 1,089 perturbations, obtained through pertpy; 10 held-out genes
+        (CPA held-out set: MRPL24, MMS22L, GTF2H1, CDC73, IPO9, RPL6, AARS, NUMA1, KANSL3, TCERG1).'
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cd_setup
+  - cd_data
+  - cd_heldout
+  details: Table 2 genetic block. Features are restricted to the genes shared by the fused datasets. The other drugs
+    and genes in K562 are used for training; the mean expression of unperturbed K562 cells is a model input.
+- id: cd_k562_joint
+  datasets:
+  - srivatsan2020_sciplex3
+  - replogle2022_k562_essential
+  dataset_selections:
+    srivatsan2020_sciplex3: *id001
+    replogle2022_k562_essential: *id002
+  intervention_compositions:
+  - chemical: 1
+  - genetic: 1
+  composition_reporting: pooled
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cd_setup
+  - cd_data
+  - cd_heldout
+  details: 'Table 2 joint block: one score over the pooled 10 held-out drugs and 10 held-out genes. Features are
+    restricted to the genes shared by the fused datasets. The other drugs and genes in K562 are used for training;
+    the mean expression of unperturbed K562 cells is a model input.'
+- id: cd_multi_chemical
+  datasets:
+  - srivatsan2020_sciplex3
+  dataset_selections:
+    srivatsan2020_sciplex3: &id003
+      subset_scope: selected
+      subset_details: A549, K562 and MCF7 arms; the same 10 held-out drugs (Dacinostat, Givinostat, Belinostat,
+        Hesperadin, Quisinostat, Alvespimycin, Tanespimycin, TAK-901, Flavopiridol, Trametinib).
+  intervention_compositions:
+  - chemical: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cd_multi
+  - cd_heldout
+  - cd_table7
+  details: Table 7 chemical block. Multi-cell-line extension with K562, A549 and MCF7, adding the Jiang 2025 screen.
+    Held-out perturbations are the same across cell lines; control means of each cell line are model inputs.
+- id: cd_multi_genetic
+  datasets:
+  - replogle2022_k562_essential
+  - jiang2024_signaling_perturbseq
+  dataset_selections:
+    replogle2022_k562_essential: *id002
+    jiang2024_signaling_perturbseq: &id004
+      subset_scope: selected
+      subset_details: A549, K562 and MCF7 cell lines; 11 held-out genes (TSC1, FOS, JUN, SMAD9, RELA, TRAFD1, PARP12,
+        BRD9, UBA7, TRAF3, JUNB).
+  intervention_compositions:
+  - genetic: 1
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cd_multi
+  - cd_heldout
+  - cd_table7
+  details: Table 7 genetic block, pooled over the two genetic screens. Multi-cell-line extension with K562, A549
+    and MCF7, adding the Jiang 2025 screen. Held-out perturbations are the same across cell lines; control means
+    of each cell line are model inputs.
+- id: cd_multi_joint
+  datasets:
+  - srivatsan2020_sciplex3
+  - replogle2022_k562_essential
+  - jiang2024_signaling_perturbseq
+  dataset_selections:
+    srivatsan2020_sciplex3: *id003
+    replogle2022_k562_essential: *id002
+    jiang2024_signaling_perturbseq: *id004
+  intervention_compositions:
+  - chemical: 1
+  - genetic: 1
+  composition_reporting: pooled
+  target_context_data: perturbation_responses_available
+  evidence:
+  - cd_multi
+  - cd_heldout
+  - cd_table7
+  details: Table 7 joint block, pooled over all held-out drugs and genes. Multi-cell-line extension with K562, A549
+    and MCF7, adding the Jiang 2025 screen. Held-out perturbations are the same across cell lines; control means
+    of each cell line are model inputs.
+evidence:
+- id: cd_setup
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.06605
+  document_sha256: 4568d577cb1823ae2babae2bdb45cdd52df1dfe7e1edfdcfa2dbe4f9ff70c654
+  line_start: 246
+  line_end: 246
+  locator: Section 5, Experiments, Setup and Table 2 caption, page 9
+  excerpt: 'Table 2: K562 datasets results, mean +/- standard error over 5 random seeds for all models after hyperparameter
+    tuning. Reported: mean absolute error (MAE), mean squared error (MSE), R2-score, and Pearson correlation (r).'
+  interpretation: Stage 1 is scored on held-out perturbations within K562, mean and standard error over five seeds.
+    The table also has a Spearman column. The caption does not say whether scores are pooled or averaged per perturbation.
+- id: cd_data
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.06605
+  document_sha256: 4568d577cb1823ae2babae2bdb45cdd52df1dfe7e1edfdcfa2dbe4f9ff70c654
+  line_start: 274
+  line_end: 274
+  locator: Section 5, Data, page 9
+  excerpt: For genetic perturbations, we use the K562 Replogle dataset, which contains 1,089 perturbations. For
+    chemical perturbations, we use the K562 sci-Plex 3 dataset ... Genetic perturbations were preprocessed following
+    the procedure used in GEARS ... we restricted the features to their common set.
+  interpretation: Dataset sources and the shared gene space.
+- id: cd_heldout
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.06605
+  document_sha256: 4568d577cb1823ae2babae2bdb45cdd52df1dfe7e1edfdcfa2dbe4f9ff70c654
+  line_start: 642
+  line_end: 642
+  locator: Appendix E.1, Heldout sets, and Table 6, page 23
+  excerpt: We have chosen identical sets as BioLord for chemical perturbations and CPA for genetic perturbations
+    see Table 6.
+  interpretation: Lists the held-out drugs and genes per source dataset.
+- id: cd_covariates
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.06605
+  document_sha256: 4568d577cb1823ae2babae2bdb45cdd52df1dfe7e1edfdcfa2dbe4f9ff70c654
+  line_start: 639
+  line_end: 639
+  locator: Appendix E.1, Cellular covariates, page 23
+  excerpt: We therefore use the average RNA expression of unexposed cells from the corresponding parent cell line
+    as a proxy for the pre-treatment covariates X.
+  interpretation: The model receives the control mean as input and predicts post-perturbation expression, not a
+    difference from control.
+- id: cd_multi
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.06605
+  document_sha256: 4568d577cb1823ae2babae2bdb45cdd52df1dfe7e1edfdcfa2dbe4f9ff70c654
+  line_start: 677
+  line_end: 677
+  locator: Appendix E.2, Multi cell line results, pages 25-26
+  excerpt: we increased the dataset size specifically around the cell lines - adding more datasets of perturbations
+    where the same cell line is involved ... we have also added the baseline expressions (X) of the respective cell
+    lines.
+  interpretation: Describes the K562, A549 and MCF7 extension.
+- id: cd_table7
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.06605
+  document_sha256: 4568d577cb1823ae2babae2bdb45cdd52df1dfe7e1edfdcfa2dbe4f9ff70c654
+  line_start: 679
+  line_end: 679
+  locator: Appendix E.2, Table 7 caption, page 27
+  excerpt: 'Table 7: Multi cell line results, reported as mean +/- standard error across seeds: Per-perturbation
+    metrics.'
+  interpretation: Table 7 scores are per-perturbation metrics, mean and standard error over seeds.
+- id: cd_code_statement
+  source_type: paper
+  source_url: https://arxiv.org/abs/2612.06605
+  document_sha256: 4568d577cb1823ae2babae2bdb45cdd52df1dfe7e1edfdcfa2dbe4f9ff70c654
+  line_start: 731
+  line_end: 731
+  locator: Section 1, footnote 2, page 2
+  excerpt: Code is available via an anonymized Git repository (https://anonymous.4open.science/r/crispydrug_iclr-B11F/).
+  interpretation: The only code link is an anonymous repository without an immutable commit.
+protocols:
+- id: cd_k562_mae
+  contexts:
+  - cd_k562_chemical
+  - cd_k562_genetic
+  - cd_k562_joint
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_setup
+    - cd_data
+    details: Expression scale and any averaging before scoring are not stated.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_setup
+    - cd_data
+    details: Expression scale and any averaging before scoring are not stated.
+  comparison_features: &id005
+    feature_set: all
+    details: All genes shared across the fused datasets.
+    target_gene_policy:
+      policy: unspecified
+      confidence: uncertain
+      evidence:
+      - cd_data
+      details: All shared genes are scored.
+      unresolved_reason: The paper does not say whether the perturbed target gene is kept in the scored gene set,
+        and the scoring script is not released.
+  feature_weighting:
+    scheme: unweighted
+  metric_family: marginal_distribution
+  metric_reported: Mean absolute error (MAE)
+  metric_canonical: mae
+  comparison_axis: unresolved
+  reference_population: none
+  cell_sample_size:
+    policy: unspecified
+    confidence: uncertain
+    evidence:
+    - cd_setup
+    details: Not stated.
+    unresolved_reason: The paper does not say whether cells are subsampled or how predicted and observed cells are
+      paired.
+  code_review: &id006
+    outcome: no_verifiable_code
+    details: The paper links the anonymous repository https://anonymous.4open.science/r/crispydrug_iclr-B11F/, which
+      has no immutable commit. Its README says the script that produced the reported tables (compute_metrics.py)
+      is not included. The released metrics.py can score either pooled cells and genes or per-perturbation means,
+      so it does not settle how Table 2 was computed.
+  evidence:
+  - cd_setup
+  - cd_covariates
+  - cd_code_statement
+  confidence: uncertain
+  details: Mean absolute error (MAE) between predicted and observed post-perturbation expression of the held-out
+    perturbations (Table 2). Whether values are pooled over cells and genes or averaged per perturbation is not
+    stated.
+- id: cd_multi_mae
+  contexts:
+  - cd_multi_chemical
+  - cd_multi_genetic
+  - cd_multi_joint
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cd_table7
+      details: Mean expression of each held-out perturbation in each cell line.
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_data
+    - cd_table7
+    details: Expression scale is not stated; the genetic data follow GEARS preprocessing.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cd_table7
+      details: Mean expression of each held-out perturbation in each cell line.
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_data
+    - cd_table7
+    details: Expression scale is not stated; the genetic data follow GEARS preprocessing.
+  comparison_features: *id005
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Mean absolute error (MAE), per perturbation
+  metric_canonical: mae
+  comparison_axis: across_features_per_condition
+  reference_population: none
+  code_review: *id006
+  evidence:
+  - cd_table7
+  - cd_covariates
+  - cd_code_statement
+  confidence: inferred
+  details: Mean absolute error (MAE) across genes between predicted and observed mean expression of each held-out
+    perturbation (Table 7, labelled per-perturbation metrics).
+- id: cd_k562_mse
+  contexts:
+  - cd_k562_chemical
+  - cd_k562_genetic
+  - cd_k562_joint
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_setup
+    - cd_data
+    details: Expression scale and any averaging before scoring are not stated.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_setup
+    - cd_data
+    details: Expression scale and any averaging before scoring are not stated.
+  comparison_features: *id005
+  feature_weighting:
+    scheme: unweighted
+  metric_family: marginal_distribution
+  metric_reported: Mean squared error (MSE)
+  metric_canonical: mse
+  comparison_axis: unresolved
+  reference_population: none
+  cell_sample_size:
+    policy: unspecified
+    confidence: uncertain
+    evidence:
+    - cd_setup
+    details: Not stated.
+    unresolved_reason: The paper does not say whether cells are subsampled or how predicted and observed cells are
+      paired.
+  code_review: *id006
+  evidence:
+  - cd_setup
+  - cd_covariates
+  - cd_code_statement
+  confidence: uncertain
+  details: Mean squared error (MSE) between predicted and observed post-perturbation expression of the held-out
+    perturbations (Table 2). Whether values are pooled over cells and genes or averaged per perturbation is not
+    stated.
+- id: cd_multi_mse
+  contexts:
+  - cd_multi_chemical
+  - cd_multi_genetic
+  - cd_multi_joint
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cd_table7
+      details: Mean expression of each held-out perturbation in each cell line.
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_data
+    - cd_table7
+    details: Expression scale is not stated; the genetic data follow GEARS preprocessing.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cd_table7
+      details: Mean expression of each held-out perturbation in each cell line.
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_data
+    - cd_table7
+    details: Expression scale is not stated; the genetic data follow GEARS preprocessing.
+  comparison_features: *id005
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Mean squared error (MSE), per perturbation
+  metric_canonical: mse
+  comparison_axis: across_features_per_condition
+  reference_population: none
+  code_review: *id006
+  evidence:
+  - cd_table7
+  - cd_covariates
+  - cd_code_statement
+  confidence: inferred
+  details: Mean squared error (MSE) across genes between predicted and observed mean expression of each held-out
+    perturbation (Table 7, labelled per-perturbation metrics).
+- id: cd_k562_r2
+  contexts:
+  - cd_k562_chemical
+  - cd_k562_genetic
+  - cd_k562_joint
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_setup
+    - cd_data
+    details: Expression scale and any averaging before scoring are not stated.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_setup
+    - cd_data
+    details: Expression scale and any averaging before scoring are not stated.
+  comparison_features: *id005
+  feature_weighting:
+    scheme: unweighted
+  metric_family: marginal_distribution
+  metric_reported: R2-score
+  metric_canonical: r2
+  comparison_axis: unresolved
+  reference_population: none
+  cell_sample_size:
+    policy: unspecified
+    confidence: uncertain
+    evidence:
+    - cd_setup
+    details: Not stated.
+    unresolved_reason: The paper does not say whether cells are subsampled or how predicted and observed cells are
+      paired.
+  code_review: *id006
+  evidence:
+  - cd_setup
+  - cd_covariates
+  - cd_code_statement
+  confidence: uncertain
+  details: R2-score between predicted and observed post-perturbation expression of the held-out perturbations (Table
+    2). Whether values are pooled over cells and genes or averaged per perturbation is not stated.
+- id: cd_multi_r2
+  contexts:
+  - cd_multi_chemical
+  - cd_multi_genetic
+  - cd_multi_joint
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cd_table7
+      details: Mean expression of each held-out perturbation in each cell line.
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_data
+    - cd_table7
+    details: Expression scale is not stated; the genetic data follow GEARS preprocessing.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cd_table7
+      details: Mean expression of each held-out perturbation in each cell line.
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_data
+    - cd_table7
+    details: Expression scale is not stated; the genetic data follow GEARS preprocessing.
+  comparison_features: *id005
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: R2-score, per perturbation
+  metric_canonical: r2
+  comparison_axis: across_features_per_condition
+  reference_population: none
+  code_review: *id006
+  evidence:
+  - cd_table7
+  - cd_covariates
+  - cd_code_statement
+  confidence: inferred
+  details: R2-score across genes between predicted and observed mean expression of each held-out perturbation (Table
+    7, labelled per-perturbation metrics).
+- id: cd_k562_pearson
+  contexts:
+  - cd_k562_chemical
+  - cd_k562_genetic
+  - cd_k562_joint
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_setup
+    - cd_data
+    details: Expression scale and any averaging before scoring are not stated.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_setup
+    - cd_data
+    details: Expression scale and any averaging before scoring are not stated.
+  comparison_features: *id005
+  feature_weighting:
+    scheme: unweighted
+  metric_family: marginal_distribution
+  metric_reported: Pearson correlation (r)
+  metric_canonical: pearson
+  comparison_axis: unresolved
+  reference_population: none
+  cell_sample_size:
+    policy: unspecified
+    confidence: uncertain
+    evidence:
+    - cd_setup
+    details: Not stated.
+    unresolved_reason: The paper does not say whether cells are subsampled or how predicted and observed cells are
+      paired.
+  code_review: *id006
+  evidence:
+  - cd_setup
+  - cd_covariates
+  - cd_code_statement
+  confidence: uncertain
+  details: Pearson correlation (r) between predicted and observed post-perturbation expression of the held-out perturbations
+    (Table 2). Whether values are pooled over cells and genes or averaged per perturbation is not stated.
+- id: cd_multi_pearson
+  contexts:
+  - cd_multi_chemical
+  - cd_multi_genetic
+  - cd_multi_joint
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cd_table7
+      details: Mean expression of each held-out perturbation in each cell line.
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_data
+    - cd_table7
+    details: Expression scale is not stated; the genetic data follow GEARS preprocessing.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cd_table7
+      details: Mean expression of each held-out perturbation in each cell line.
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_data
+    - cd_table7
+    details: Expression scale is not stated; the genetic data follow GEARS preprocessing.
+  comparison_features: *id005
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Pearson correlation (r), per perturbation
+  metric_canonical: pearson
+  comparison_axis: across_features_per_condition
+  reference_population: none
+  code_review: *id006
+  evidence:
+  - cd_table7
+  - cd_covariates
+  - cd_code_statement
+  confidence: inferred
+  details: Pearson correlation (r) across genes between predicted and observed mean expression of each held-out
+    perturbation (Table 7, labelled per-perturbation metrics).
+- id: cd_k562_spearman
+  contexts:
+  - cd_k562_chemical
+  - cd_k562_genetic
+  - cd_k562_joint
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_setup
+    - cd_data
+    details: Expression scale and any averaging before scoring are not stated.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps: []
+    output:
+      population: single_cell
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_setup
+    - cd_data
+    details: Expression scale and any averaging before scoring are not stated.
+  comparison_features: *id005
+  feature_weighting:
+    scheme: unweighted
+  metric_family: marginal_distribution
+  metric_reported: Spearman correlation (rho)
+  metric_canonical: spearman
+  comparison_axis: unresolved
+  reference_population: none
+  cell_sample_size:
+    policy: unspecified
+    confidence: uncertain
+    evidence:
+    - cd_setup
+    details: Not stated.
+    unresolved_reason: The paper does not say whether cells are subsampled or how predicted and observed cells are
+      paired.
+  code_review: *id006
+  evidence:
+  - cd_setup
+  - cd_covariates
+  - cd_code_statement
+  confidence: uncertain
+  details: Spearman correlation (rho) between predicted and observed post-perturbation expression of the held-out
+    perturbations (Table 2). Whether values are pooled over cells and genes or averaged per perturbation is not
+    stated.
+- id: cd_multi_spearman
+  contexts:
+  - cd_multi_chemical
+  - cd_multi_genetic
+  - cd_multi_joint
+  observed_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cd_table7
+      details: Mean expression of each held-out perturbation in each cell line.
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_data
+    - cd_table7
+    details: Expression scale is not stated; the genetic data follow GEARS preprocessing.
+  predicted_representation:
+    input_state:
+      population: single_cell
+      space: gene_expression
+      expression_scale: unknown
+    steps:
+    - operation: mean_expression_across_cells
+      group_by:
+      - context
+      - perturbation
+      evidence:
+      - cd_table7
+      details: Mean expression of each held-out perturbation in each cell line.
+    output:
+      population: pseudobulk
+      space: gene_expression
+    pipeline_completeness: partial
+    evidence:
+    - cd_data
+    - cd_table7
+    details: Expression scale is not stated; the genetic data follow GEARS preprocessing.
+  comparison_features: *id005
+  feature_weighting:
+    scheme: unweighted
+  metric_family: centroid
+  metric_reported: Spearman correlation (rho), per perturbation
+  metric_canonical: spearman
+  comparison_axis: across_features_per_condition
+  reference_population: none
+  code_review: *id006
+  evidence:
+  - cd_table7
+  - cd_covariates
+  - cd_code_statement
+  confidence: inferred
+  details: Spearman correlation (rho) across genes between predicted and observed mean expression of each held-out
+    perturbation (Table 7, labelled per-perturbation metrics).
+reporting_pipelines:
+- id: cd_k562_mae__reported
+  label: Reported Mean absolute error (MAE), K562 (Table 2)
+  inputs:
+  - cd_k562_mae
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - cd_setup
+    confidence: explicit
+    details: Mean, with standard error, over five training seeds after hyperparameter tuning.
+  evidence:
+  - cd_setup
+  confidence: explicit
+  details: How values are combined within a seed is not stated.
+- id: cd_multi_mae__reported
+  label: Reported Mean absolute error (MAE), multi-cell-line (Table 7)
+  inputs:
+  - cd_multi_mae
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cd_table7
+    confidence: inferred
+    details: Per-perturbation values combined over held-out perturbations; the paper does not name the function,
+      an equal mean is assumed.
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - cd_table7
+    confidence: explicit
+    details: Mean, with standard error, across seeds.
+  evidence:
+  - cd_table7
+  confidence: inferred
+  details: Table 7, appendix.
+- id: cd_k562_mse__reported
+  label: Reported Mean squared error (MSE), K562 (Table 2)
+  inputs:
+  - cd_k562_mse
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - cd_setup
+    confidence: explicit
+    details: Mean, with standard error, over five training seeds after hyperparameter tuning.
+  evidence:
+  - cd_setup
+  confidence: explicit
+  details: How values are combined within a seed is not stated.
+- id: cd_multi_mse__reported
+  label: Reported Mean squared error (MSE), multi-cell-line (Table 7)
+  inputs:
+  - cd_multi_mse
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cd_table7
+    confidence: inferred
+    details: Per-perturbation values combined over held-out perturbations; the paper does not name the function,
+      an equal mean is assumed.
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - cd_table7
+    confidence: explicit
+    details: Mean, with standard error, across seeds.
+  evidence:
+  - cd_table7
+  confidence: inferred
+  details: Table 7, appendix.
+- id: cd_k562_r2__reported
+  label: Reported R2-score, K562 (Table 2)
+  inputs:
+  - cd_k562_r2
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - cd_setup
+    confidence: explicit
+    details: Mean, with standard error, over five training seeds after hyperparameter tuning.
+  evidence:
+  - cd_setup
+  confidence: explicit
+  details: How values are combined within a seed is not stated.
+- id: cd_multi_r2__reported
+  label: Reported R2-score, multi-cell-line (Table 7)
+  inputs:
+  - cd_multi_r2
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cd_table7
+    confidence: inferred
+    details: Per-perturbation values combined over held-out perturbations; the paper does not name the function,
+      an equal mean is assumed.
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - cd_table7
+    confidence: explicit
+    details: Mean, with standard error, across seeds.
+  evidence:
+  - cd_table7
+  confidence: inferred
+  details: Table 7, appendix.
+- id: cd_k562_pearson__reported
+  label: Reported Pearson correlation (r), K562 (Table 2)
+  inputs:
+  - cd_k562_pearson
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - cd_setup
+    confidence: explicit
+    details: Mean, with standard error, over five training seeds after hyperparameter tuning.
+  evidence:
+  - cd_setup
+  confidence: explicit
+  details: How values are combined within a seed is not stated.
+- id: cd_multi_pearson__reported
+  label: Reported Pearson correlation (r), multi-cell-line (Table 7)
+  inputs:
+  - cd_multi_pearson
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cd_table7
+    confidence: inferred
+    details: Per-perturbation values combined over held-out perturbations; the paper does not name the function,
+      an equal mean is assumed.
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - cd_table7
+    confidence: explicit
+    details: Mean, with standard error, across seeds.
+  evidence:
+  - cd_table7
+  confidence: inferred
+  details: Table 7, appendix.
+- id: cd_k562_spearman__reported
+  label: Reported Spearman correlation (rho), K562 (Table 2)
+  inputs:
+  - cd_k562_spearman
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - cd_setup
+    confidence: explicit
+    details: Mean, with standard error, over five training seeds after hyperparameter tuning.
+  evidence:
+  - cd_setup
+  confidence: explicit
+  details: How values are combined within a seed is not stated.
+- id: cd_multi_spearman__reported
+  label: Reported Spearman correlation (rho), multi-cell-line (Table 7)
+  inputs:
+  - cd_multi_spearman
+  status: encoded
+  steps:
+  - operation: aggregation
+    unit: perturbation
+    function: mean
+    evidence:
+    - cd_table7
+    confidence: inferred
+    details: Per-perturbation values combined over held-out perturbations; the paper does not name the function,
+      an equal mean is assumed.
+  - operation: aggregation
+    unit: seed
+    function: mean
+    evidence:
+    - cd_table7
+    confidence: explicit
+    details: Mean, with standard error, across seeds.
+  evidence:
+  - cd_table7
+  confidence: inferred
+  details: Table 7, appendix.

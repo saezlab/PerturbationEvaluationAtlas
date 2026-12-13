@@ -239,15 +239,15 @@ class ComparisonAxisCorpusTests(unittest.TestCase):
             )
             counts[axis] += 1
 
-        self.assertEqual(sum(counts.values()), 2378)
+        self.assertEqual(sum(counts.values()), 2405)
         self.assertEqual(
             dict(counts),
             {
-                "across_features_per_condition": 1536,
-                "across_cells_and_features_per_condition": 254,
+                "across_features_per_condition": 1554,
+                "across_cells_and_features_per_condition": 256,
                 "across_features_per_cell": 27,
-                "unresolved": 44,
-                "across_conditions": 175,
+                "unresolved": 49,
+                "across_conditions": 177,
                 "across_conditions_and_features": 252,
                 "across_conditions_per_feature": 51,
                 "other": 39,
